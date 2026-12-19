@@ -8,8 +8,10 @@
     <div class="flex flexrow" style="margin:2px;gap:2px;">
       {{#if (eq actor.type 'character')}}
         {{formGroup systemFields.class value=system.class localize=true}}
-        {{formGroup systemFields.species value=system.species localize=true}}
-        {{formGroup systemFields.homeworld value=system.homeworld localize=true}}
+        {{#unless gameSettings.hideSpeciesHomeworld}}
+          {{formGroup systemFields.species value=system.species localize=true}}
+          {{formGroup systemFields.homeworld value=system.homeworld localize=true}}
+        {{/unless}}
         {{formGroup systemFields.background value=system.background localize=true}}
         {{formGroup systemFields.employer value=system.employer localize=true}}
       {{/if}}

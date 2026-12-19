@@ -15,6 +15,7 @@ import { registerHandlebarHelpers } from './helpers/handlebar.mjs';
 import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './helpers/chat.mjs';
 import * as refreshHelpers from './helpers/refresh-helpers.mjs';
 import * as refreshOrchestrator from './helpers/refresh-orchestrator.mjs';
+import { addActorImportButton, importActorFromJSON } from './helpers/actor-import.mjs';
 
 // Import dialog classes
 
@@ -41,6 +42,7 @@ globalThis.swnr = {
   },
   utils: {
     rollItemMacro,
+    importActorFromJSON,
     ...refreshHelpers,
     ...refreshOrchestrator,
   },
@@ -253,6 +255,12 @@ Hooks.once('ready', async function () {
     }
   }
 });
+
+/* -------------------------------------------- */
+/*  Actor Import                                */
+/* -------------------------------------------- */
+
+Hooks.on('renderActorDirectory', addActorImportButton);
 
 /* -------------------------------------------- */
 /*  Settings Enhancement Hook                   */

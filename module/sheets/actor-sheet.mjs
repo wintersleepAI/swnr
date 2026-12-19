@@ -814,7 +814,9 @@ export class SWNActorSheet extends SWNBaseSheet {
     event.preventDefault();
     const skillID = target.dataset.itemId;
     const skill = this.actor.items.get(skillID);
-    skill.roll(event.shiftKey);
+    // Item#roll takes the event and reads shiftKey off it; handing it the boolean
+    // lost the shift-click that reopens the dialog for a remembered skill.
+    skill.roll(event);
   }
 
   static async _onSkillUp(event, target) {

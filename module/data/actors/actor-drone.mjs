@@ -85,7 +85,9 @@ export default class SWNDrone extends SWNVehicleBase {
   }
 
   static migrateData(data) {
-    if (data.model !== null && data.model !== 'custom') {
+    // `model` is absent from the partial diff of an update that does not touch it;
+    // treating that as an unknown model reset the drone to "custom" on every edit.
+    if (data.model != null && data.model !== 'custom') {
       if (!(data.model in CONFIG.SWN.DroneModelsData)) {
         let oldName = data.model;
         data.model = 'custom';

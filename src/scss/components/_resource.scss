@@ -3,6 +3,9 @@
 @mixin resource-bar-fill($background) {
   background: $background;
   height: 100%;
+  // A value above its max (not every model clamps the percentage) must not
+  // spill the fill out of the bar.
+  max-width: 100%;
 }
 
 .resource-label {
@@ -136,15 +139,53 @@
     height: 100%;
   
     justify-content: center;
+    gap: 2px;
+    white-space: nowrap;
     
     color: var(--font-color);
-    
-    input:first-child {
-      text-align: right;
+
+    // The value and max inputs split whatever room the label leaves. They used
+    // to be a fixed 20px each, which clipped anything past two digits.
+    input[type="text"].nested-field,
+    input[type="number"].nested-field {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+      // Each number hugs the slash between them.
+      text-align: left;
+
+      &:first-child {
+        text-align: right;
+      }
     }
     
     p {
       margin: 0;
+    }
+  }
+}
+
+// Where the browser can size an input to its content, do that instead: the
+// numbers sit together in the middle of the bar, and a bar over a portrait grows
+// past its usual 80% (up to the portrait's width) when the numbers need it.
+@supports (field-sizing: content) {
+  .resource-bar .text {
+    input[type="text"].nested-field,
+    input[type="number"].nested-field {
+      field-sizing: content;
+      flex: 0 1 auto;
+      // Keeps a one-digit or emptied field wide enough to click into.
+      min-width: 2ch;
+    }
+  }
+
+  .profile-img,
+  .item-img {
+    > .resource-bar {
+      width: max-content;
+      min-width: 80%;
+      max-width: 100%;
     }
   }
 }

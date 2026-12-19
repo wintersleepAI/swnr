@@ -271,11 +271,7 @@ export function registerHandlebarHelpers() {
       weapon,
       forDamage = false
     ) => {
-      const skillID = weapon.system.skill;
-      let skillItem = actor.getEmbeddedDocument("Item", skillID);
-      if (!skillItem || skillItem.type !== "skill") {
-        skillItem = undefined;
-      }
+      const skillItem = weapon.system.resolveSkill(actor) ?? undefined;
       //console.log({ skillID, skillItem });
       const skillBonus =
         forDamage && weapon.system.skillBoostsDamage

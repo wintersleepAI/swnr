@@ -61,11 +61,30 @@ export default class SWNWeapon extends SWNBaseGearItem {
       data.trauma.rating = null;
     }
 
-    if (!(data.stat in CONFIG.SWN.stats)) {
+    // Only when `stat` is present. migrateData also runs on the partial diff of
+    // every update, where an absent key means "unchanged" -- coercing it there
+    // reset the weapon's stat to "ask" on any unrelated edit (e.g. spending ammo).
+    if (data.stat !== undefined && data.stat !== "ask" && !(data.stat in CONFIG.SWN.stats)) {
       data.stat = "ask";
     }
 
     return data;
+  }
+
+  /**
+   * The skill item on `actor` that this weapon rolls with. `skill` normally holds
+   * the embedded skill's id, but compendium weapons and characters imported from
+   * other tools name the skill instead ("shoot"), so fall back to a name match.
+   * @param {Actor} actor               The actor wielding the weapon.
+   * @param {string} [skillRef]         An id or name; defaults to this weapon's skill.
+   * @returns {Item|null}               The skill item, or null when none matches.
+   */
+  resolveSkill(actor, skillRef = this.skill) {
+    if (!actor || !skillRef || skillRef === "ask") return null;
+    const byId = actor.items.get(skillRef);
+    if (byId) return byId.type === "skill" ? byId : null;
+    const name = String(skillRef).toLowerCase();
+    return actor.itemTypes.skill.find((s) => s.name.toLowerCase() === name) ?? null;
   }
 
   get canBurstFire() {
@@ -359,16 +378,20 @@ export default class SWNWeapon extends SWNBaseGearItem {
       statName = secStatName;
     }
 
+    // A remembered roll has no dialog to pick a stat in, so a character's weapon
+    // still set to "ask" has to fall through to it rather than roll with +0.
+    const needsStatChoice = actor.type == "character" && statName == "ask";
+    if (!shiftKey && this.remember?.use && needsStatChoice) {
+      ui.notifications?.info(game.i18n.localize("swnr.weapon.rememberNeedsStat"));
+    }
+
     // Set to not ask and just roll
-    if (!shiftKey && this.remember && this.remember.use) {
+    if (!shiftKey && this.remember && this.remember.use && !needsStatChoice) {
       const stat = actor.system["stats"]?.[statName] || {
         mod: 0,
       };
 
-      const skill = actor.getEmbeddedDocument(
-        "Item",
-        this.skill
-      );
+      const skill = this.resolveSkill(actor);
       let skillMod = -2;
       if (skill) {
         skillMod = skill?.system.rank < 0 ? -2 : skill.system.rank;
@@ -386,7 +409,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
       }
 
       if (actor?.type == "character") {
-        dmgBonus = this.skillBoostsDamage ? skill.system.rank : 0;
+        dmgBonus = this.skillBoostsDamage ? (skill?.system.rank ?? 0) : 0;
       }
       return this.rollAttack(
         dmgBonus,
@@ -402,7 +425,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
       weapon: this,
       skills: actor.itemTypes.skill,
       statName: statName,
-      skill: this.skill,
+      skill: this.resolveSkill(actor)?.id ?? "",
       burstFireHasAmmo,
       stats: actor.system.stats,
     };
@@ -412,7 +435,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
     const _rollForm = async (_event, button, html) => {
       const modifier = parseInt(button.form.elements.modifier.value);
       const burstFire = (button.form.elements.burstFire?.checked) ? true : false;
-      const skillId = button.form.elements.skill?.value || this.skill;
+      const skillRef = button.form.elements.skill?.value || this.skill;
 
       if (!actor) {
         console.log("Error actor no longer exists ");
@@ -420,10 +443,8 @@ export default class SWNWeapon extends SWNBaseGearItem {
       }
       let skillMod = 0;
 
-      const skill = actor.getEmbeddedDocument(
-        "Item",
-        skillId
-      );
+      const skill = this.resolveSkill(actor, skillRef);
+      const skillId = skill?.id ?? skillRef;
 
       if (actor?.type == "npc") {
         const npcSkillMod = button.form.elements.skilled?.checked ? actor.system.skillBonus : 0;
@@ -433,22 +454,16 @@ export default class SWNWeapon extends SWNBaseGearItem {
       } else {
         skillMod = -2;
       }
-      // for finesse weapons take the stat with the higher mod
-      let statName = this.stat;
-      const secStatName = this.secondStat;
-      // check if there is 2nd stat name and its mod is better
-      if (
-        actor?.type == "character" &&
-        statName != "ask" && 
-        secStatName != null &&
-        secStatName != "none" &&
-        actor.system.stats[statName].mod <
-        actor.system.stats[secStatName].mod
-      ) {
-        statName = secStatName;
+      // `statName` was resolved above (including the finesse second stat). When
+      // the weapon is set to "ask" the dialog offers a stat select instead, and
+      // its choice is the stat to roll with.
+      let rollStatName = statName;
+      const chosenStat = button.form.elements.stat?.value;
+      if (rollStatName == "ask" && chosenStat) {
+        rollStatName = chosenStat;
       }
 
-      const stat = actor.system.stats?.[statName] || {
+      const stat = actor.system.stats?.[rollStatName] || {
         mod: 0,
       };
       // 1d20 + attack bonus (PC plus weapon) + skill mod (-2 if untrained)
@@ -457,7 +472,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
       // const skill = actor.items.filter(w => w.)
       // Burst is +2 To hit and to damage
       if (actor?.type == "character") {
-        dmgBonus = this.skillBoostsDamage ? skill.system.rank : 0;
+        dmgBonus = this.skillBoostsDamage ? (skill?.system.rank ?? 0) : 0;
       } else if (actor?.type == "npc") {
         dmgBonus = this.skillBoostsDamage
           ? actor.system.skillBonus
@@ -469,16 +484,20 @@ export default class SWNWeapon extends SWNBaseGearItem {
       // If remember is checked, set the skill and data
       const remember = (button.form.elements.remember?.checked) ? true : false;
       if (remember) {
-        await this.parent.update({
-          system: {
-            remember: {
-              use: true,
-              burst: burstFire,
-              modifier: modifier,
-            },
-            skill: skillId,
+        const remembered = {
+          remember: {
+            use: true,
+            burst: burstFire,
+            modifier: modifier,
           },
-        });
+          skill: skillId,
+        };
+        // Remembering an "ask" weapon keeps the stat picked here; otherwise the
+        // next quick roll would have nothing to roll with.
+        if (this.stat == "ask" && rollStatName in CONFIG.SWN.stats) {
+          remembered.stat = rollStatName;
+        }
+        await this.parent.update({ system: remembered });
       }
 
       return this.rollAttack(dmgBonus, stat.mod, skillMod, modifier, burstFire);
