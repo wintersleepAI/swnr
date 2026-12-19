@@ -1,6 +1,6 @@
 import SWNItemBase from './base-item.mjs';
 import SWNShared from '../shared.mjs';
-import { getChatMessageMode } from '../../helpers/utils.mjs';
+import { getChatMessageMode, rollablePools } from '../../helpers/utils.mjs';
 
 export default class SWNSkill extends SWNItemBase {
   static LOCALIZATION_PREFIXES = [
@@ -140,12 +140,16 @@ export default class SWNSkill extends SWNItemBase {
         ? this.remember.modifier
         : 0;
     const title = `${game.i18n.localize("swnr.chat.skillCheck")}: ${skillName}`;
+    // Offer only pools that can be rolled, starting on the one the skill is set
+    // to. "ask" is what brought the dialog up, so it is not an answer here.
+    const pools = rollablePools();
     const dialogData = {
       title: title,
       skillName: skillName,
       skill: item,
       modifier,
-      pool: CONFIG.SWN.pool,
+      pool: pools,
+      selectedPool: this.pool in pools ? this.pool : "2d6",
       stats: actor.system.stats
     };
 
@@ -161,7 +165,7 @@ export default class SWNSkill extends SWNItemBase {
         ui.notifications?.error("Stat must be set and not ask");
         return;
       }
-      if (["2d6", "3d6kh2", "4d6kh2"].includes(dice) == false) {
+      if (!(dice in pools)) {
         ui.notifications?.error("Dice must be set and not ask");
         return;
       }

@@ -48,7 +48,7 @@
       {{#if (eq item.parent.type 'character')}}
       <label>{{localize 'swnr.sheet.skill'}}:</label>
       <select name="system.skill">
-        {{selectOptions related.skills selected=system.skill blank=(localize 'swnr.weapon.noSetSkill')}}
+        {{selectOptions related.skills selected=related.selectedSkill blank=(localize 'swnr.weapon.noSetSkill')}}
       </select>
       {{/if}}
       {{/if}}

@@ -5,6 +5,16 @@ All notable changes to the Systems Without Number Redux (SWNR) system for Foundr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.4] Misc Fixes
+- Fixed a weapon's attribute resetting to Ask whenever anything else on the weapon changed, including the ammo spent by firing it, so the attribute modifier went missing from attacks. Weapons already reset by this need their attribute chosen once more. Ship weapons and drone models had the same fault.
+- A weapon set to Ask now rolls with the attribute picked in the attack dialog; the choice was shown but ignored. Ticking Remember on such a weapon keeps the attribute picked.
+- A weapon's skill is matched by name when it is not linked to one of the character's skills, so compendium weapons and imported characters pick up the right skill without setting it by hand.
+- The skill roll dialog starts on the dice pool set on the skill (3D6 or 4D6) rather than always 2D6, and shift-clicking a remembered skill opens the dialog again.
+- HP, System Strain and Armor bars no longer clip values of three or more digits. (#246)
+- Ship cargo is automated like vehicle cargo: Cargo Used is the total of the cargo list and is shown as a bar against capacity. The used figure entered by hand before is no longer read. Gear in the ship's locker does not count against the hold. (#244)
+- New world setting to hide Species and Homeworld on the character Biography tab.
+- New Import Actor button in the Actors sidebar creates an actor directly from an exported actor JSON file, such as the Foundry VTT export from Characters Without Number. (#241)
+
 ## [2.3.3] 2026-09-05 AWN Compendium and fixes
 - Fix on attack roll failing if first attribute was ask and second was set.
 - Weapon attack bonus accepts a dice formula or an annotated number (e.g. `1d4`, `2[cyberarm]`) instead of a plain number. Existing values are converted automatically. (Thanks @pandanielxd)

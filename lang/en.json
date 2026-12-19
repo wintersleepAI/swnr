@@ -1930,6 +1930,7 @@
           "crew": "Crew"
         },
         "cargo-name": "Cargo",
+        "cargo-used": "Cargo Used",
         "cargo-amount": "Amount",
         "cargo-cost": "Cost/Unit"
       },
@@ -2021,6 +2022,8 @@
       "useCWNCyberHint": "Use CWN cyber options (concealment, type, complications, etc)?",
       "showAccess" : "Show CWN Access?",
       "showAccessHint" : "Show Access on the character sheet?",
+      "hideSpeciesHomeworld": "Hide Species and Homeworld?",
+      "hideSpeciesHomeworldHint": "Hide the Species and Homeworld fields on the character sheet's Biography tab?",
       "search": "Compendium item search?",
       "searchHint": "What compendiums to search for items for in-sheet item adds?",
       "languagePresetSelector": "Add Language Preset",
@@ -2158,7 +2161,8 @@
       "burst": "Use Burst Fire",
       "skillAddDamage": "Skill adds to damage",
       "skillAddShockDamage": "Skill adds to shock",
-      "remember": "Remember these settings (do not ask again, reset in edit)"
+      "remember": "Remember these settings (do not ask again, reset in edit)",
+      "rememberNeedsStat": "This weapon's attribute is set to Ask, so the roll needs one picked. Choose it and tick Remember to keep it."
     },
     "titles": {
       "savingThrow": "{throwType} Saving Throw"
@@ -2183,7 +2187,8 @@
       "effortReleased": "Effort Released",
       "refreshSummary": {
         "scene": "Scene Refresh",
-        "day": "Day Refresh"
+        "day": "Day Refresh", 
+        "frailRest": "Frail Refresh (no HP recovered)"
       },
       "commitment": {
         "release": "Release committed effort",
@@ -2293,6 +2298,13 @@
         "failure": "{actor} failed (target: {target})",
         "success": "{actor} succeeded (target: {target})"
       }
+    },
+    "import": {
+      "button": "Import Actor",
+      "buttonHint": "Create a new actor from an exported actor JSON file, such as the Foundry VTT export from Characters Without Number.",
+      "invalidJSON": "That file is not valid JSON.",
+      "notAnActor": "That file is not an actor exported for this system.",
+      "failed": "The actor could not be imported: {error}"
     },
     "migration": {
       "start": "SWNR: Starting migration from {oldVersion} to {newVersion}. Please let this finish before closing.",

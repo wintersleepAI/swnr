@@ -102,6 +102,15 @@ export default class SWNShip extends SWNVehicleBase {
     this.power.value = shipPower;
     this.mass.value = shipMass;
     this.hardpoints.value = shipHardpoint;
+
+    // Cargo in use is derived from the cargo list, as on vehicles. Unlike a
+    // vehicle, gear in the ship's locker is left out: the hold is measured in
+    // tons, and an item's encumbrance is not a ton.
+    this.cargo.value = this.cargoCarried.reduce((acc, curr) => acc + (curr.value ?? 0), 0);
+    // No capacity at all still reads as full once anything is loaded.
+    this.cargo.percentage = this.cargo.max > 0
+      ? Math.clamp((this.cargo.value * 100) / this.cargo.max, 0, 100)
+      : (this.cargo.value > 0 ? 100 : 0);
   }
 
   async moveDates(n) {

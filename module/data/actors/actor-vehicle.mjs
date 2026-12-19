@@ -71,9 +71,12 @@ export default class SWNVehicle extends SWNVehicleBase {
     this.mass.value = shipMass;
     this.hardpoints.value = shipHardpoint;
 
-    let cargoUsed = this.cargoCarried.reduce((acc, curr) => acc + curr.value, 0);
+    let cargoUsed = this.cargoCarried.reduce((acc, curr) => acc + (curr.value ?? 0), 0);
     let gearUsed =  this.carriedGear.reduce((acc, curr) => acc + curr.system.encumbrance, 0);
     this.cargo.value = (cargoUsed + gearUsed);
-    this.cargo.percentage = Math.clamp((this.cargo.value * 100) / this.cargo.max, 0, 100);
+    // No capacity at all still reads as full once anything is loaded.
+    this.cargo.percentage = this.cargo.max > 0
+      ? Math.clamp((this.cargo.value * 100) / this.cargo.max, 0, 100)
+      : (this.cargo.value > 0 ? 100 : 0);
   }
 }

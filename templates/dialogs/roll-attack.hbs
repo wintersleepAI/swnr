@@ -12,7 +12,7 @@
       <div class="flex flex-col">
         <label for="skill">{{localize 'swnr.sheet.skill'}}: </label>
         <select name="skill"  required > 
-          {{selectOptions (getSkillChoices skills true) selected=weapon.skill localize=true}}
+          {{selectOptions (getSkillChoices skills true) selected=skill localize=true}}
         </select>
       </div>
       {{else}}
@@ -28,7 +28,7 @@
     </div>
     <div class="flex flexrow">
       
-      {{#if (eq 'ask' statName)}}
+      {{#if (and (eq 'ask' statName) (eq actor.type 'character'))}}
         <div class="flex flex-col">
           <label for="stat">{{localize 'swnr.sheet.stats'}}: </label>
           <select name="stat">

@@ -159,6 +159,23 @@ export const registerSettings = function () {
     default: false,
   });
 
+  game.settings.register("swnr", "hideSpeciesHomeworld", {
+    name: "swnr.settings.hideSpeciesHomeworld",
+    hint: "swnr.settings.hideSpeciesHomeworldHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    // Open character sheets were rendered with the old value.
+    onChange: () => {
+      for (const app of foundry.applications.instances.values()) {
+        if (app.document?.documentName === "Actor" && app.document.type === "character") {
+          app.render();
+        }
+      }
+    },
+  });
+
   // game.settings.register("swnr", "search", {
   //   name: "swnr.settings.search",
   //   hint: "swnr.settings.searchHint",
@@ -364,6 +381,7 @@ export const getGameSettings = function () {
     useAWNVehicle: game.settings.get("swnr", "useAWNVehicle"),
     useAWNGearCondition: game.settings.get("swnr", "useAWNGearCondition"),
     showAccess: game.settings.get("swnr", "showAccess"),
+    hideSpeciesHomeworld: game.settings.get("swnr", "hideSpeciesHomeworld"),
     // search: game.settings.get("swnr", "search"),
     languagePresetSelector: game.settings.get("swnr", "languagePresetSelector"),
     availableLanguages: game.settings.get("swnr", "availableLanguages"),

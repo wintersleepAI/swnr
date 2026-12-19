@@ -43,7 +43,9 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
       data.trauma.rating = null;
     }
 
-    if (!(data.stat in CONFIG.SWN.stats)) {
+    // Only when `stat` is present: migrateData also runs on the partial diff of
+    // every update, where an absent key means "unchanged".
+    if (data.stat !== undefined && data.stat !== "ask" && !(data.stat in CONFIG.SWN.stats)) {
       data.stat = "ask";
     }
 

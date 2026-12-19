@@ -623,6 +623,8 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
     const related = {
       ammo: ammo,
       skills: skills,
+      // The stored skill may be a name rather than an id; show what it resolves to.
+      selectedSkill: item.type === 'weapon' ? (item.system.resolveSkill(parent)?.id ?? "") : "",
     };
     return related;
   }
