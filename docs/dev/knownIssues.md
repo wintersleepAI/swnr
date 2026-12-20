@@ -40,7 +40,7 @@ This document tracks known issues in the codebase that should be considered when
 Every open issue was checked against the code on the `dev-2.3.5` branch.
 
 ### Fixed on `dev-2.3.5` (its PR closes them)
-#29, #134, #177, #179, #180, #195, #196, #201, #203, #209, #237.
+#29, #78, #134, #177, #179, #180, #195, #196, #201, #203, #209, #237.
 
 ### Fixed in earlier releases but still open
 These can be closed now.
@@ -48,8 +48,7 @@ These can be closed now.
 - **#52** Better reload: added in #173. Reload uses up the selected ammo item, shift-click forces a full reload, and the chat message notes a long reload.
 
 ### Partly done
-- **#78** Compendium default weapon skill: since 2.3.4 a weapon whose `skill` is a name ("shoot") resolves to the character's matching skill. The WWN pack's weapons are set up that way. The SWN weapons (42, `skill: ''`), CWN (39, `ask`) and AWN (63, `ask`) are not. Setting their `skill` would close it; that's a data-only change.
-- **#66** Missing AWN features: stress and item quality, the two features it names, both exist. It's an open request thread, so closing it is a maintainer's call.
+- **#66** Missing AWN features: stress and item quality, the two features it names, both exist. The `dev-2.3.5` commit closes it; open new issues for any other AWN features.
 - **#177** (fixed on `dev-2.3.5`) leaves open questions; see item 13 below.
 
 ### Still open, with what was found in the code
@@ -157,6 +156,12 @@ Decisions made while fixing issues on `dev-2.3.5` that a maintainer may want to 
 ### 21. Version number before release
 - **Now**: `system.json` says 2.3.5, but the `CHANGELOG.md` heading says `[2.4.0]`. `npm run compile-release-notes` builds the in-game release notes from `CHANGELOG.md`.
 - **To do**: pick one before tagging.
+
+### 22. No way to set a default skill on an unowned weapon (#78 follow-up)
+**Location**: `templates/item/attribute-parts/weapon.hbs` (the skill select), `SWNWeapon#resolveSkill`
+- **Now**: the weapon sheet shows its skill picker only when a character owns the weapon, and picking a skill stores that skill's id. A weapon in the world's item list or a compendium has no skill field at all, so its default can only be set in the YAML source. The SWN, CWN and AWN compendium weapons now name `shoot`, `stab` or `punch` that way, and `resolveSkill` matches the name to a character's skill.
+- **Option**: on a weapon no character owns, show a small select (Ask, Shoot, Stab, Punch, Exert) that stores the lowercase name. That would let GMs and contributors set defaults without editing YAML. Owned weapons keep the current select of the character's own skills.
+- **Related**: a skill picked on an owned weapon is stored as an id, so a copy given to another character doesn't match the new owner's skill and shows No Skill Set. Storing the skill's name when the weapon leaves its owner would carry the choice over.
 
 ## Development Considerations
 
