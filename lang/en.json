@@ -266,6 +266,10 @@
           "moralScore": {
             "label": "Morale Score"
           },
+          "xp": {
+            "label": "XP",
+            "hint": "XP awarded from the party window. A tally only."
+          },
           "skillBonus": {
             "label": "Skill Bonus"
           },
@@ -2055,7 +2059,11 @@
       "unskilledPenalty": "Unskilled Skill Roll Penalty",
       "unskilledPenaltyHint": "The penalty for unskilled skill rolls. Default is -1.",
       "encumbranceWarnings": "Encumbrance Warnings",
-      "encumbranceWarningsHint": "Warn a player when their character goes over the Readied or Stowed limit, and show on the character sheet whether they are lightly or heavily encumbered and their reduced Move."
+      "encumbranceWarningsHint": "Warn a player when their character goes over the Readied or Stowed limit, and show on the character sheet whether they are lightly or heavily encumbered and their reduced Move.",
+      "partyTrackerName": "Party Tracker Name",
+      "partyTrackerNameHint": "A score the whole party shares, shown in the party window where the GM can raise and lower it: Heat in Cities Without Number, or Renown, Supplies, Doom. Leave blank to hide it. Renaming it keeps the current value.",
+      "partyPlayerAccess": "Share Party Window with Players",
+      "partyPlayerAccessHint": "Let players open the party window from the Actors sidebar and see every member's hit points, strain, AC, saves, XP and money, including members whose sheets they cannot open. Only the GM can change the party or hand out awards."
     },
     "chat": {
       "dicepool": "Dice Pool",
@@ -2335,6 +2343,82 @@
       "invalidJSON": "That file is not valid JSON.",
       "notAnActor": "That file is not an actor exported for this system.",
       "failed": "The actor could not be imported: {error}"
+    },
+    "party": {
+      "title": "Party",
+      "buttonHint": "Open the party window: every member's hit points, saves, XP and money side by side.",
+      "notShared": "The GM has not shared the party window with players.",
+      "empty": "Nobody is in the party yet.",
+      "emptyGM": "Nobody is in the party yet. Drag characters or a folder of them here from the Actors sidebar, or use Choose Members.",
+      "cannotAdd": "Only characters and NPCs from this world's Actors directory can join the party.",
+      "noCandidates": "There are no characters in this world to choose from.",
+      "openSheet": "Open sheet",
+      "remove": "Remove from party",
+      "levelN": "Level {level}",
+      "npcHD": "NPC, HD {hd}",
+      "columns": {
+        "member": "Member",
+        "strain": "Strain"
+      },
+      "summary": {
+        "members": "Members",
+        "averageLevel": "Average level",
+        "total": "Carried"
+      },
+      "select": {
+        "title": "Choose Members",
+        "hint": "Pick the party from a list of this world's characters.",
+        "listHint": "Tick the characters who are in the party. To add an NPC, drag it onto the party window.",
+        "playerOwned": "Player",
+        "save": "Set Party"
+      },
+      "xp": {
+        "title": "Award XP",
+        "hint": "Give experience points to the party. NPCs get a half share unless you change it; theirs is only a tally.",
+        "ready": "Has the XP for the next level"
+      },
+      "scene": {
+        "title": "End Scene",
+        "hint": "End the scene for the party: what the End Scene button on each sheet does, for everyone at once.",
+        "description": "End the scene for the members ticked. Effort committed for the scene comes back and per-scene uses and soak are restored."
+      },
+      "rest": {
+        "title": "Sleep",
+        "hint": "A night's rest for the party: what the rest button on each sheet does, for everyone at once.",
+        "description": "A night's rest for the members ticked. Characters heal their level in HP and lose a point of System Strain, NPCs heal fully, and pools, uses and soak are restored.",
+        "noHP": "No HP",
+        "noHPHint": "Tick for a character who recovers no HP from this rest, such as one who is frail.",
+        "noHPShort": "no HP recovered"
+      },
+      "tracker": {
+        "raise": "Raise by 1",
+        "lower": "Lower by 1"
+      },
+      "refreshFailed": "Could not finish for: {names}. See the console for details.",
+      "currency": {
+        "title": "Share Money",
+        "hint": "Divide a sum among the party, or give or charge each member an amount. NPCs get a half share unless you change it."
+      },
+      "award": {
+        "amount": "Amount",
+        "amountHint": "A negative amount takes away instead.",
+        "current": "Has now",
+        "currency": "Currency",
+        "mode": "Distribution",
+        "each": "Each full share gets the amount",
+        "split": "Split the amount by share",
+        "share": "Share",
+        "shareHint": "How much of a full share this member gets. Characters start at 1 and NPCs at a half; change it here for this award.",
+        "gets": "Gets",
+        "note": "Note",
+        "notePlaceholder": "What it is for (optional)",
+        "toChat": "Announce in chat",
+        "confirm": "Award",
+        "summary": "{total} {unit} in all, to {count}.",
+        "leftOver": "{remainder} {unit} left over.",
+        "noRecipients": "Nobody is selected.",
+        "nothing": "Nothing to hand out."
+      }
     },
     "migration": {
       "start": "SWNR: Starting migration from {oldVersion} to {newVersion}. Please let this finish before closing.",

@@ -1,3 +1,5 @@
+import { SWNPartySheet } from '../apps/party-sheet.mjs';
+
 /**
  * Get predefined language lists based on preset selection
  * @param {string} preset - The preset type ("none", "earth", "wwn", "both")
@@ -58,6 +60,8 @@ function refreshAfterSettingChange({ reprepare = false } = {}) {
       app.render();
     }
   }
+  // The party window is not a document sheet, but shows the same prepared values.
+  SWNPartySheet.refresh();
 }
 
 // Debounced: the settings form and the currency menu each save several settings
@@ -384,6 +388,54 @@ export const registerSettings = function () {
     type: Boolean,
     default: true,
     onChange: refreshSheets,
+  });
+
+  // Party --------------------------------------------------------------------
+
+  // The party's members: world actor ids, in the GM's order. Edited from the
+  // party window (helpers/party.mjs), never from the settings form.
+  game.settings.register("swnr", "partyMembers", {
+    name: "Party Members",
+    scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+    // Also the sheets: an NPC shows its XP only while it is in the party.
+    onChange: refreshSheets,
+  });
+
+  game.settings.register("swnr", "partyTrackerName", {
+    name: "swnr.settings.partyTrackerName",
+    hint: "swnr.settings.partyTrackerNameHint",
+    scope: "world",
+    config: true,
+    type: String,
+    default: "Heat",
+    onChange: () => SWNPartySheet.refresh(),
+  });
+
+  // The tracker's current value, changed from the party window.
+  game.settings.register("swnr", "partyTrackerValue", {
+    name: "Party Tracker Value",
+    scope: "world",
+    config: false,
+    type: Number,
+    default: 0,
+    onChange: () => SWNPartySheet.refresh(),
+  });
+
+  game.settings.register("swnr", "partyPlayerAccess", {
+    name: "swnr.settings.partyPlayerAccess",
+    hint: "swnr.settings.partyPlayerAccessHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => {
+      SWNPartySheet.refresh();
+      // The sidebar button comes and goes with access.
+      ui.actors?.render();
+    },
   });
 
   // Currency Settings----------------------------------------------------------

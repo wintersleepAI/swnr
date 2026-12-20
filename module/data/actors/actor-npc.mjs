@@ -48,6 +48,9 @@ export default class SWNNPC extends SWNActorBase {
     schema.hitDice = SWNShared.requiredString("1d8");
     schema.saves = SWNShared.requiredNumber(0);
     schema.moralScore = SWNShared.requiredNumber(6);
+    // XP an NPC in the party has been awarded. A tally only: NPCs have no levels to
+    // spend it on, so there is no cap, and it keeps the fractions of a half share.
+    schema.xp = SWNShared.requiredNumber(0, 0, false);
     schema.reaction = SWNShared.stringChoices("unknown", CONFIG.SWN.reactionTypes);
     schema.homeworld = SWNShared.emptyString();
     schema.faction = SWNShared.emptyString();

@@ -3,6 +3,8 @@ import { getGameSettings } from '../helpers/register-settings.mjs';
 import { headerFieldWidget, groupFieldWidget } from '../helpers/handlebar.mjs';
 import { initSkills, initCompendSkills, calcMod, chatMode } from '../helpers/utils.mjs';
 import { SWNBaseSheet } from './base-sheet.mjs';
+import { resetActorSoak } from '../helpers/refresh-orchestrator.mjs';
+import { isPartyMember } from '../helpers/party.mjs';
 
 
 const { api, sheets } = foundry.applications;
@@ -206,6 +208,8 @@ export class SWNActorSheet extends SWNBaseSheet {
       fields: this.document.schema.fields,
       systemFields: this.document.system.schema.fields,
       gameSettings: getGameSettings(),
+      // An NPC in the party shows the XP it has been awarded.
+      isPartyMember: isPartyMember(this.actor),
       headerWidget: headerFieldWidget.bind(this),
       groupWidget: groupFieldWidget.bind(this),
       // Add expanded descriptions state for item description toggle functionality
@@ -787,28 +791,7 @@ export class SWNActorSheet extends SWNBaseSheet {
   }
 
   async _resetSoak() {
-    if (game.settings.get("swnr", "useCWNArmor")) {
-      if (this.actor.type == "npc") {
-        const maxSoak = this.actor.system.baseSoakTotal.max;
-        await this.actor.update({
-          "system.baseSoakTotal.value": maxSoak,
-        });
-      }
-
-      const armorWithSoak = (
-        this.actor.items.filter(
-          (i) =>
-            i.type === "armor" &&
-            i.system.soak.value < i.system.soak.max
-        )
-      );
-      for (const armor of armorWithSoak) {
-        const soak = armor.system.soak.max;
-        await armor.update({
-          "system.soak.value": soak,
-        });
-      }
-    }
+    await resetActorSoak(this.actor);
   }
 
   /**

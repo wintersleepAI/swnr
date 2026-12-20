@@ -1,0 +1,455 @@
+// The party window, its dialogs, and the chat card an award posts.
+//
+// Colours come from the text colour of whatever the piece sits in (a window, a
+// dialog, a chat message), so light and dark themes need no separate rules.
+
+$party-line: color-mix(in srgb, currentColor 18%, transparent);
+$party-faint: color-mix(in srgb, currentColor 7%, transparent);
+$party-ready: #2f8f2f;
+
+.swnr.party-sheet {
+  min-width: 640px;
+
+  .window-content {
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+
+  .party-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 0;
+  }
+
+  .party-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 0 0.75rem;
+    }
+
+    .party-toolbar-end {
+      margin-left: auto;
+    }
+  }
+
+  // One grid for the heading and every member, so the columns line up.
+  .party-row {
+    display: grid;
+    grid-template-columns:
+      36px minmax(120px, 1.7fr) minmax(76px, 1fr) minmax(76px, 1fr)
+      minmax(48px, 0.6fr) minmax(104px, 1.1fr) minmax(64px, 0.8fr) minmax(80px, 1fr) 20px;
+    align-items: center;
+    column-gap: 0.6rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .party-head {
+    padding-top: 0;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid $party-line;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    opacity: 0.75;
+  }
+
+  .party-members {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .party-member {
+    border-bottom: 1px solid $party-faint;
+    cursor: grab;
+
+    &:nth-child(even) {
+      background: $party-faint;
+    }
+  }
+
+  .party-portrait {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .party-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+
+    > a, > span {
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    small {
+      opacity: 0.7;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .party-bar {
+    position: relative;
+    height: 1.35rem;
+    border: 1px solid $party-line;
+    border-radius: 3px;
+    background: $party-faint;
+    overflow: hidden;
+
+    .party-bar-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      max-width: 100%;
+      opacity: 0.55;
+
+      &.health { background: var(--health-bar-color); }
+      &.strain { background: var(--strain-bar-color); }
+    }
+
+    > span {
+      position: relative;
+      display: block;
+      line-height: 1.35rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  .party-ac,
+  .party-xp,
+  .party-number {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .party-number {
+    text-align: right;
+  }
+
+  .party-saves {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+
+    &.single {
+      display: block;
+    }
+  }
+
+  .party-xp.ready {
+    color: $party-ready;
+    font-weight: bold;
+  }
+
+  .party-credits {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    small {
+      opacity: 0.7;
+    }
+  }
+
+  .party-none {
+    text-align: center;
+    opacity: 0.4;
+  }
+
+  .party-controls {
+    text-align: right;
+
+    a {
+      opacity: 0.5;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .party-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0.2rem 0.4rem 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // The party's shared score: Heat, or whatever the GM has named it.
+  .party-tracker {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    .party-tracker-name {
+      font-weight: bold;
+    }
+
+    input.party-tracker-value {
+      width: 3.5rem;
+      height: 1.6rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      opacity: 0.6;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    strong {
+      font-size: var(--font-size-16, 1rem);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .party-summary {
+    display: flex;
+    gap: 1.25rem;
+    margin-left: auto;
+    font-size: var(--font-size-13, 0.8125rem);
+
+    span {
+      opacity: 0.85;
+    }
+  }
+
+  .party-empty {
+    margin: 1.5rem 1rem;
+    text-align: center;
+    opacity: 0.75;
+  }
+}
+
+// The XP on a dark window needs a lighter green to read.
+.theme-dark .swnr.party-sheet .party-xp.ready,
+.theme-dark .swnr-party-card .party-card-ready {
+  color: #6fcf6f;
+}
+
+/* Award and member-selection dialogs */
+.swnr.party-dialog {
+  .party-award-mode {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+
+    label {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: normal;
+    }
+
+    input {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+  }
+
+  .party-pick {
+    list-style: none;
+    margin: 0.25rem 0;
+    padding: 0;
+    max-height: 40vh;
+    overflow-y: auto;
+    border: 1px solid $party-line;
+    border-radius: 4px;
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 0.75rem;
+      padding: 0.2rem 0.5rem;
+
+      &:nth-child(odd):not(.party-pick-head) {
+        background: $party-faint;
+      }
+    }
+
+    // Column headings, in the same grid as the rows beneath.
+    .party-pick-head {
+      border-bottom: 1px solid $party-line;
+      font-size: var(--font-size-11, 0.6875rem);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+
+      span {
+        opacity: 0.75;
+      }
+
+      span:not(:first-child) {
+        text-align: right;
+      }
+    }
+
+    // Member, has now, share, gets.
+    &.with-shares li {
+      grid-template-columns: 1fr 4.5rem 3.75rem 4.5rem;
+    }
+
+    // Member, HP, no HP.
+    &.with-frail li {
+      grid-template-columns: 1fr 4.5rem 3.5rem;
+    }
+
+    input.party-pick-share {
+      height: 1.6rem;
+      padding: 0 0.25rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .party-pick-frail {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    img {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 3px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .party-pick-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .party-pick-current {
+      text-align: right;
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .party-share {
+      text-align: right;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    // The award would take this member below zero.
+    .party-short .party-share {
+      color: var(--swnr-c-warning);
+    }
+  }
+
+  .party-award-summary {
+    min-height: 1.4em;
+    margin: 0.25rem 0 0.5rem;
+    font-weight: bold;
+  }
+}
+
+/* Chat card */
+.swnr-party-card {
+  h4 {
+    margin: 0 0 0.25rem;
+    border: none;
+    font-size: var(--font-size-16, 1rem);
+    font-weight: bold;
+  }
+
+  .party-card-note {
+    margin: 0 0 0.35rem;
+    font-style: italic;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.15rem 0;
+    border-top: 1px solid $party-faint;
+  }
+
+  img {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 3px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .party-card-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .party-card-ready {
+    color: $party-ready;
+  }
+
+  .party-card-text {
+    flex: 0 0 auto;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .party-card-footer {
+    margin: 0.35rem 0 0;
+    opacity: 0.8;
+  }
+}

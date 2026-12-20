@@ -1,0 +1,17 @@
+<div class="party-select">
+  <p class="hint">{{localize 'swnr.party.select.listHint'}}</p>
+  <ul class="party-pick">
+    {{#each candidates}}
+    <li>
+      <label>
+        <input type="checkbox" name="member" value="{{id}}" {{#if member}}checked{{/if}}>
+        <img src="{{img}}" alt="">
+        <span class="party-pick-name">{{name}}</span>
+      </label>
+      <span class="party-pick-current">
+        {{#if isNPC}}{{localize 'TYPES.Actor.npc'}}{{else if playerOwned}}{{localize 'swnr.party.select.playerOwned'}}{{/if}}
+      </span>
+    </li>
+    {{/each}}
+  </ul>
+</div>

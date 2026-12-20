@@ -1,0 +1,19 @@
+<div class="swnr-party-card">
+  <h4><i class="{{icon}}" inert></i> {{title}}</h4>
+  {{#if note}}<p class="party-card-note">{{note}}</p>{{/if}}
+  <ul>
+    {{#each rows}}
+    <li>
+      <img src="{{img}}" alt="">
+      <span class="party-card-name">{{name}}</span>
+      {{#if ready}}
+      <span class="party-card-ready" data-tooltip="{{localize 'swnr.party.xp.ready'}}">
+        <i class="fa-solid fa-circle-up" inert></i>
+      </span>
+      {{/if}}
+      {{#if text}}<span class="party-card-text">{{text}}</span>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{#if footer}}<p class="party-card-footer">{{footer}}</p>{{/if}}
+</div>

@@ -11,6 +11,7 @@
 @include meta.load-css("utils/system-variables");
 
 @include meta.load-css('components/chat');
+@include meta.load-css('components/party');
 
 /* Styles limited to swnr sheets */
 .swnr {

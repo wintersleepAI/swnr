@@ -1,0 +1,68 @@
+<div class="party-award">
+  <div class="form-group">
+    <label for="swnr-party-award-amount">{{localize 'swnr.party.award.amount'}}</label>
+    <div class="form-fields">
+      <input type="number" id="swnr-party-award-amount" name="amount" value="{{amount}}" step="1" autofocus>
+      {{#if currencies}}
+      <select name="currency" aria-label="{{localize 'swnr.party.award.currency'}}">
+        {{#each currencies}}
+        <option value="{{type}}">{{label}}</option>
+        {{/each}}
+      </select>
+      {{/if}}
+    </div>
+    <p class="hint">{{localize 'swnr.party.award.amountHint'}}</p>
+  </div>
+
+  <div class="form-group stacked">
+    <label>{{localize 'swnr.party.award.mode'}}</label>
+    <div class="form-fields party-award-mode">
+      <label>
+        <input type="radio" name="mode" value="each" {{#if isEach}}checked{{/if}}>
+        {{localize 'swnr.party.award.each'}}
+      </label>
+      <label>
+        <input type="radio" name="mode" value="split" {{#unless isEach}}checked{{/unless}}>
+        {{localize 'swnr.party.award.split'}}
+      </label>
+    </div>
+  </div>
+
+  <ul class="party-pick with-shares">
+    <li class="party-pick-head">
+      <span>{{localize 'swnr.party.columns.member'}}</span>
+      <span>{{localize 'swnr.party.award.current'}}</span>
+      <span data-tooltip="{{localize 'swnr.party.award.shareHint'}}">{{localize 'swnr.party.award.share'}}</span>
+      <span>{{localize 'swnr.party.award.gets'}}</span>
+    </li>
+    {{#each recipients}}
+    <li data-recipient="{{id}}">
+      <label>
+        <input type="checkbox" name="member" value="{{id}}" checked>
+        <img src="{{img}}" alt="">
+        <span class="party-pick-name">{{name}}</span>
+      </label>
+      <span class="party-pick-current">{{current}}</span>
+      <input type="number" class="party-pick-share" data-share="{{id}}" value="{{share}}" min="0" step="0.25"
+             aria-label="{{localize 'swnr.party.award.share'}}: {{name}}">
+      <span class="party-share"></span>
+    </li>
+    {{/each}}
+  </ul>
+
+  <p class="party-award-summary" aria-live="polite"></p>
+
+  <div class="form-group">
+    <label for="swnr-party-award-note">{{localize 'swnr.party.award.note'}}</label>
+    <div class="form-fields">
+      <input type="text" id="swnr-party-award-note" name="note" placeholder="{{localize 'swnr.party.award.notePlaceholder'}}">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="swnr-party-award-chat">{{localize 'swnr.party.award.toChat'}}</label>
+    <div class="form-fields">
+      <input type="checkbox" id="swnr-party-award-chat" name="toChat" checked>
+    </div>
+  </div>
+</div>

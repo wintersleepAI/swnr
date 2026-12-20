@@ -1,0 +1,145 @@
+<section class="party-body">
+  {{#if isGM}}
+  <header class="party-toolbar">
+    <button type="button" data-action="awardXP" {{#unless hasMembers}}disabled{{/unless}}
+            data-tooltip="{{localize 'swnr.party.xp.hint'}}">
+      <i class="fa-solid fa-star" inert></i>
+      <span>{{localize 'swnr.party.xp.title'}}</span>
+    </button>
+    <button type="button" data-action="awardCurrency" {{#unless hasMembers}}disabled{{/unless}}
+            data-tooltip="{{localize 'swnr.party.currency.hint'}}">
+      <i class="fa-solid fa-coins" inert></i>
+      <span>{{localize 'swnr.party.currency.title'}}</span>
+    </button>
+    <button type="button" data-action="endScene" {{#unless hasMembers}}disabled{{/unless}}
+            data-tooltip="{{localize 'swnr.party.scene.hint'}}">
+      <i class="fa-solid fa-hourglass-end" inert></i>
+      <span>{{localize 'swnr.party.scene.title'}}</span>
+    </button>
+    <button type="button" data-action="rest" {{#unless hasMembers}}disabled{{/unless}}
+            data-tooltip="{{localize 'swnr.party.rest.hint'}}">
+      <i class="fa-solid fa-bed" inert></i>
+      <span>{{localize 'swnr.party.rest.title'}}</span>
+    </button>
+    <button type="button" class="party-toolbar-end" data-action="selectMembers"
+            data-tooltip="{{localize 'swnr.party.select.hint'}}">
+      <i class="fa-solid fa-users-gear" inert></i>
+      <span>{{localize 'swnr.party.select.title'}}</span>
+    </button>
+  </header>
+  {{/if}}
+
+  {{#if hasMembers}}
+  <div class="party-row party-head">
+    <span></span>
+    <span>{{localize 'swnr.party.columns.member'}}</span>
+    <span>{{localize 'swnr.sheet.hp'}}</span>
+    <span data-tooltip="{{localize 'swnr.sheet.system-strain'}}">{{localize 'swnr.party.columns.strain'}}</span>
+    <span {{#if useCWNArmor}}data-tooltip="{{localize 'swnr.sheet.acCWNLong'}}"{{/if}}>{{localize 'swnr.sheet.ac'}}</span>
+    <span class="party-saves">
+      {{#each saveLabels}}<span data-tooltip="{{label}}">{{abbr}}</span>{{/each}}
+    </span>
+    <span>{{localize 'swnr.sheet.xp'}}</span>
+    <span class="party-number">{{baseCurrency}}</span>
+    <span></span>
+  </div>
+
+  <ol class="party-members">
+    {{#each members as |m|}}
+    <li class="party-row party-member" data-actor-id="{{m.id}}">
+      <img class="party-portrait" src="{{m.img}}" alt="" loading="lazy">
+      <div class="party-name">
+        {{#if m.canView}}
+        <a data-action="openMember" data-tooltip="{{localize 'swnr.party.openSheet'}}">{{m.name}}</a>
+        {{else}}
+        <span>{{m.name}}</span>
+        {{/if}}
+        <small>{{m.subtitle}}</small>
+      </div>
+
+      <div class="party-bar" data-tooltip="{{localize 'swnr.sheet.hp'}}">
+        <div class="party-bar-fill health" style="width: {{m.hp.percentage}}%"></div>
+        <span>{{m.hp.value}} / {{m.hp.max}}</span>
+      </div>
+
+      {{#if m.strain}}
+      <div class="party-bar" data-tooltip="{{localize 'swnr.sheet.system-strain'}}">
+        <div class="party-bar-fill strain" style="width: {{m.strain.percentage}}%"></div>
+        <span>{{m.strain.value}} / {{m.strain.max}}</span>
+      </div>
+      {{else}}
+      <span class="party-none">&ndash;</span>
+      {{/if}}
+
+      <span class="party-ac">{{m.ac}}{{#if @root.useCWNArmor}} / {{m.meleeAc}}{{/if}}</span>
+
+      {{#if m.saves}}
+      <span class="party-saves">
+        {{#each m.saves}}<span data-tooltip="{{label}}">{{value}}</span>{{/each}}
+      </span>
+      {{else}}
+      <span class="party-saves single" data-tooltip="{{localize 'swnr.npc.saving'}}">{{m.npcSave}}+</span>
+      {{/if}}
+
+      {{#if m.xp}}
+      <span class="party-xp {{#if m.xp.ready}}ready{{/if}}"
+            {{#if m.xp.ready}}data-tooltip="{{localize 'swnr.party.xp.ready'}}"{{/if}}>
+        {{m.xp.value}}{{#if m.isCharacter}} / {{m.xp.next}}{{/if}}
+        {{#if m.xp.ready}}<i class="fa-solid fa-circle-up" inert></i>{{/if}}
+      </span>
+      {{else}}
+      <span class="party-none">&ndash;</span>
+      {{/if}}
+
+      <div class="party-credits party-number">
+        <span>{{m.credits}}</span>
+        {{#each m.currencies}}
+        <small>{{value}} {{label}}</small>
+        {{/each}}
+      </div>
+
+      <span class="party-controls">
+        {{#if @root.isGM}}
+        <a data-action="removeMember" data-tooltip="{{localize 'swnr.party.remove'}}"
+           aria-label="{{localize 'swnr.party.remove'}}">
+          <i class="fa-solid fa-user-minus" inert></i>
+        </a>
+        {{/if}}
+      </span>
+    </li>
+    {{/each}}
+  </ol>
+
+  {{else}}
+  <p class="party-empty">
+    {{#if isGM}}{{localize 'swnr.party.emptyGM'}}{{else}}{{localize 'swnr.party.empty'}}{{/if}}
+  </p>
+  {{/if}}
+
+  <footer class="party-footer">
+    {{#if tracker}}
+    <div class="party-tracker">
+      <span class="party-tracker-name">{{tracker.name}}</span>
+      {{#if isGM}}
+      <a data-action="trackerStep" data-step="-1" data-tooltip="{{localize 'swnr.party.tracker.lower'}}"
+         aria-label="{{localize 'swnr.party.tracker.lower'}}"><i class="fa-solid fa-minus" inert></i></a>
+      <input type="number" class="party-tracker-value" value="{{tracker.value}}" step="1"
+             aria-label="{{tracker.name}}">
+      <a data-action="trackerStep" data-step="1" data-tooltip="{{localize 'swnr.party.tracker.raise'}}"
+         aria-label="{{localize 'swnr.party.tracker.raise'}}"><i class="fa-solid fa-plus" inert></i></a>
+      {{else}}
+      <strong>{{tracker.value}}</strong>
+      {{/if}}
+    </div>
+    {{/if}}
+    {{#if hasMembers}}
+    <div class="party-summary">
+      <span>{{localize 'swnr.party.summary.members'}} <strong>{{summary.count}}</strong></span>
+      {{#if summary.averageLevel}}
+      <span>{{localize 'swnr.party.summary.averageLevel'}} <strong>{{summary.averageLevel}}</strong></span>
+      {{/if}}
+      <span>{{localize 'swnr.party.summary.total'}} <strong>{{summary.credits}} {{baseCurrency}}</strong></span>
+    </div>
+    {{/if}}
+  </footer>
+</section>

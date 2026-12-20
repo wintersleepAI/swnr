@@ -1,0 +1,35 @@
+<div class="party-refresh">
+  <p class="hint">{{description}}</p>
+  <ul class="party-pick {{#if isDay}}with-frail{{/if}}">
+    <li class="party-pick-head">
+      <span>{{localize 'swnr.party.columns.member'}}</span>
+      <span>{{localize 'swnr.sheet.hp'}}</span>
+      {{#if isDay}}<span data-tooltip="{{localize 'swnr.party.rest.noHPHint'}}">{{localize 'swnr.party.rest.noHP'}}</span>{{/if}}
+    </li>
+    {{#each members}}
+    <li>
+      <label>
+        <input type="checkbox" name="member" value="{{id}}" checked>
+        <img src="{{img}}" alt="">
+        <span class="party-pick-name">{{name}}</span>
+      </label>
+      <span class="party-pick-current">{{hp}}</span>
+      {{#if @root.isDay}}
+      <span class="party-pick-frail">
+        {{#if isCharacter}}
+        <input type="checkbox" name="frail" value="{{id}}"
+               aria-label="{{localize 'swnr.party.rest.noHP'}}: {{name}}">
+        {{/if}}
+      </span>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+
+  <div class="form-group">
+    <label for="swnr-party-refresh-chat">{{localize 'swnr.party.award.toChat'}}</label>
+    <div class="form-fields">
+      <input type="checkbox" id="swnr-party-refresh-chat" name="toChat" checked>
+    </div>
+  </div>
+</div>

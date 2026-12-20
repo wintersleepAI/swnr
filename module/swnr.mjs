@@ -8,6 +8,7 @@ import { SWNItemSheet } from './sheets/item-sheet.mjs';
 import { SWNVehicleSheet } from './sheets/vehicle-sheet.mjs';
 import { SWNCyberdeckSheet } from './sheets/cyberdeck-sheet.mjs';
 import { SWNFactionSheet } from './sheets/faction-sheet.mjs';
+import { SWNPartySheet } from './apps/party-sheet.mjs';
 
 // Import helper/utility classes and constants.
 import { SWN } from './helpers/config.mjs';
@@ -18,6 +19,7 @@ import * as refreshHelpers from './helpers/refresh-helpers.mjs';
 import * as refreshOrchestrator from './helpers/refresh-orchestrator.mjs';
 import { addActorImportButton, importActorFromJSON } from './helpers/actor-import.mjs';
 import { suggestSectorImporter } from './helpers/sector-importer.mjs';
+import * as party from './helpers/party.mjs';
 
 // Import dialog classes
 
@@ -42,6 +44,12 @@ globalThis.swnr = {
   applications: {
     SWNActorSheet,
     SWNItemSheet,
+    SWNPartySheet,
+  },
+  // The party: members, awards, and `swnr.party.open()` for a macro.
+  party: {
+    ...party,
+    open: () => SWNPartySheet.open(),
   },
   utils: {
     rollItemMacro,
@@ -269,6 +277,12 @@ Hooks.once('ready', async function () {
 /* -------------------------------------------- */
 
 Hooks.on('renderActorDirectory', addActorImportButton);
+
+/* -------------------------------------------- */
+/*  Party Window                                */
+/* -------------------------------------------- */
+
+Hooks.on('renderActorDirectory', (app, html) => SWNPartySheet.addDirectoryButton(app, html));
 
 /* -------------------------------------------- */
 /*  Settings Enhancement Hook                   */

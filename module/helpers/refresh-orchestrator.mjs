@@ -87,6 +87,24 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
 }
 
 /**
+ * Refill an actor's soak: every armor's, and an NPC's base soak. Soak is the CWN
+ * armor rule, so this does nothing unless Use CWN Armor is on. The sheet's Scene
+ * and Rest buttons call it after a refresh, as does the party window.
+ * @param {Actor} actor
+ * @returns {Promise<void>}
+ */
+export async function resetActorSoak(actor) {
+  if (!game.settings.get("swnr", "useCWNArmor")) return;
+  if (actor.type === "npc" && actor.system.baseSoakTotal.value !== actor.system.baseSoakTotal.max) {
+    await actor.update({ "system.baseSoakTotal.value": actor.system.baseSoakTotal.max });
+  }
+  const updates = actor.items
+    .filter((i) => i.type === "armor" && i.system.soak.value < i.system.soak.max)
+    .map((i) => ({ _id: i.id, "system.soak.value": i.system.soak.max }));
+  if (updates.length) await actor.updateEmbeddedDocuments("Item", updates);
+}
+
+/**
  * Refresh many actors for a cadence and create a GM summary chat.
  * @param {Object} options
  * @param {'scene'|'day'} options.cadence

@@ -4,6 +4,9 @@
       <div class="resource-group">
         <b>{{localize 'swnr.sheet.stats'}} </b>
         {{formGroup systemFields.hitDice value=system.hitDice localize=true}}
+        {{#if isPartyMember}}
+        {{formGroup systemFields.xp value=system.xp localize=true}}
+        {{/if}}
         {{#if (eq gameSettings.useCWNArmor true)}}
         <div class="flex flexrow gap-4">
           <div class="flex flex-col">
