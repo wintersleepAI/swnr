@@ -2136,6 +2136,7 @@
       "confirmTitle": "Apply Level Advancement?",
       "confirmBody": "{features} changes {actor}'s advancement, which has been set by hand. Apply these changes?",
       "noteAdded": "added {features}",
+      "noteHpRoll": "rolled {total} on {hitDie} for level {level}",
       "applied": "{actor}: {changes}",
       "levelUp": "Level up",
       "lockedTooltip": "Unlock the sheet to edit",
@@ -2146,7 +2147,8 @@
         "ab": "AB",
         "hitDie": "HD",
         "saves": "Base save",
-        "saveBonus": "{save} save bonus"
+        "saveBonus": "{save} save bonus",
+        "hp": "HP max"
       }
     },
     "chat": {

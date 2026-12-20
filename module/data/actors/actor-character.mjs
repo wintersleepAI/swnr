@@ -481,6 +481,7 @@ export default class SWNCharacter extends SWNActorBase {
           hpRoll = Math.max(hpRoll, currentHp + 1);
         }
         msg += `Setting HP max to ${hpRoll}<br>`;
+        // swnrHpRoll: SWNActor#_preUpdate puts the roll in the advancement log.
         await this.parent.update({ 
           system: {
             health_max_modified: currentLevel,
@@ -488,7 +489,7 @@ export default class SWNCharacter extends SWNActorBase {
               max: hpRoll,
             }
           }
-        });
+        }, { swnrHpRoll: { total: roll.total, hitDie: hd, level: currentLevel } });
         getDocumentClass("ChatMessage").create({
           speaker: ChatMessage.getSpeaker({ actor: this.parent }),
           flavor: msg,

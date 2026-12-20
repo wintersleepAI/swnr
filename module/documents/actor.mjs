@@ -71,6 +71,12 @@ export class SWNActor extends Actor {
     noticeEncumbranceChange(this, userId);
     if (options.swnrLevelChange) {
       Hooks.callAll("swnr.levelChange", this, { ...options.swnrLevelChange, userId });
+      // Going up: offer the user who levelled the character a hit point roll.
+      // rollHitDice asks first, and skips a level already rolled for.
+      const { from, to } = options.swnrLevelChange;
+      if (userId === game.user.id && Number(to) > Number(from) && !options.swnrSkipHpRoll) {
+        this.system.rollHitDice?.(false);
+      }
     }
   }
 

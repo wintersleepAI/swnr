@@ -308,9 +308,11 @@ export function appendLog(log, line) {
  * Describe what a pending update changes among the logged values.
  * @param {Actor} actor     Before the update.
  * @param {object} changes  The pending update, expanded.
+ * @param {object} [options]  The update's options; `swnrHpRoll` marks a hit
+ *   point roll, which is logged even if max HP comes out the same.
  * @returns {string[]}
  */
-export function describeChanges(actor, changes) {
+export function describeChanges(actor, changes, options = {}) {
   const system = actor.system;
   const get = (path) => foundry.utils.getProperty(changes, path);
   const has = (path) => foundry.utils.hasProperty(changes, path);
@@ -339,6 +341,9 @@ export function describeChanges(actor, changes) {
   if (toLevel !== fromLevel) {
     parts.push(...describeSaves(savesAt(actor.items, fromLevel), savesAt(actor.items, toLevel)));
   }
+  if (options.swnrHpRoll && has("system.health.max")) {
+    parts.push(`${L("hp")} ${Number(system.health.max)} → ${Number(get("system.health.max"))}`);
+  }
   return parts;
 }
 
@@ -347,15 +352,20 @@ export function describeChanges(actor, changes) {
  * SWNActor#_preUpdate after everything else has written into `changes`.
  * @param {Actor} actor
  * @param {object} changes
- * @param {object} options   `options.swnrAdvancementNote` explains the change.
+ * @param {object} options   `options.swnrAdvancementNote` explains the change;
+ *   `options.swnrHpRoll` ({ total, hitDie, level }) marks a hit point roll.
  */
 export function logChanges(actor, changes, options) {
   if (actor.type !== "character") return;
   // The GM editing the log by hand: leave that edit alone.
   if (changesValue(actor, changes, "system.advancementLog")) return;
-  const parts = describeChanges(actor, changes);
+  const parts = describeChanges(actor, changes, options ?? {});
   if (!parts.length) return;
-  const line = formatLogLine(parts, options?.swnrAdvancementNote);
+  const hpRoll = options?.swnrHpRoll;
+  const note = options?.swnrAdvancementNote ?? (hpRoll
+    ? game.i18n.format("swnr.advancement.noteHpRoll", { total: hpRoll.total, hitDie: hpRoll.hitDie, level: hpRoll.level })
+    : undefined);
+  const line = formatLogLine(parts, note);
   foundry.utils.setProperty(changes, "system.advancementLog", appendLog(actor.system.advancementLog, line));
 }
 

@@ -928,14 +928,16 @@ export class SWNActorSheet extends SWNBaseSheet {
   }
 
   /**
-   * Fields the lock protects on a character: level, XP to level, attack bonus
-   * and the advancement log are read-only until the sheet is unlocked. Levelling
-   * goes through the header's + button instead.
+   * Fields the lock protects on a character: level, XP to level, attack bonus,
+   * max HP and the advancement log are read-only until the sheet is unlocked.
+   * Levelling goes through the header's + button, and max HP through the hit
+   * dice roll, instead.
    */
   static LOCKED_FIELDS = [
     "system.level.value",
     "system.level.expToLevel",
     "system.ab",
+    "system.health.max",
     "system.advancementLog",
   ];
 
