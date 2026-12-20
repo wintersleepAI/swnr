@@ -65,7 +65,8 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
 
     let details = '';
     if (poolsRef > 0) details += `<li>${poolsRef} pools refreshed</li>`;
-    if (unprepared > 0 && cadence === 'day') details += `<li>${unprepared} powers unprepared</li>`;
+    // On a scene refresh this counts only powers whose committed effort came back.
+    if (unprepared > 0) details += `<li>${unprepared} powers unprepared</li>`;
     if ((engineResult.effortReleased || []).length > 0) {
       details += `<li>${engineResult.effortReleased.length} commitments released</li>`;
     }
@@ -117,7 +118,11 @@ export async function refreshMany({ cadence, actors = null } = {}) {
   let content = `<div class="chat-card refresh-summary">`;
   content += `<h3><i class="fas fa-sync-alt"></i> ${game.i18n.localize(`swnr.pools.refreshSummary.${cadence}`) || (cadence === 'scene' ? 'Scene Refresh' : 'Day Refresh')}</h3>`;
   if (totalPools > 0) content += `<p>Refreshed ${totalPools} resource pools across ${successful.length} actors.</p>`;
-  if (totalUnprep > 0 && cadence === 'day') content += `<p>Unprepared ${totalUnprep} prepared powers (rest for the day).</p>`;
+  if (totalUnprep > 0) {
+    content += cadence === 'day'
+      ? `<p>Unprepared ${totalUnprep} prepared powers (rest for the day).</p>`
+      : `<p>Unprepared ${totalUnprep} prepared powers (their committed effort was released).</p>`;
+  }
   if (successful.length <= 5) {
     content += `<ul>`;
     for (const r of successful) {

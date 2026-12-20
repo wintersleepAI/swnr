@@ -1,0 +1,35 @@
+name: Survive
+type: skill
+_id: PzxAgycAlrKJmpm1
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>Every post-apocalyptic survivor is likely to know the basics of daily subsistence, but
+    Survive skill gives the PC the knowledge to find food, avoid natural perils, track targets, and
+    identify plants and animals in their familiar regions.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 15000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!PzxAgycAlrKJmpm1'

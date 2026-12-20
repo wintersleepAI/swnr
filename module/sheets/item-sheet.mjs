@@ -606,12 +606,16 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
     // combines two fields (name and rank), which selectOptions cannot compose.
     const skills = {};
     const parent = item.parent;
-    if (parent && parent.type === 'character' && item.type === 'weapon') {
-      //console.log(`Getting related items for ${item.name} with parent ${parent.name}`);
-      for (const skill of parent.itemTypes.skill) {
-        skills[skill.id] = `${skill.name} ${skill.system.rank}`;
+    if (parent?.documentName === 'Actor' && item.type === 'weapon') {
+      // NPCs roll with a skill bonus rather than skill items, so only characters
+      // get a skill list. Any owner can hold ammo, though: limiting the ammo list
+      // to characters left NPC weapons with no way to pick an ammo source, and
+      // reload then refused without a shift-click (#179).
+      if (parent.type === 'character') {
+        for (const skill of parent.itemTypes.skill) {
+          skills[skill.id] = `${skill.name} ${skill.system.rank}`;
+        }
       }
-      // Get the related
       const ammoType = item.system.ammo?.type;
       //console.log(`Ammo type for ${item.name} is ${ammoType}`);
       if (ammoType && ammoType !== 'none') {

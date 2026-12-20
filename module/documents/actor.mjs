@@ -1,3 +1,6 @@
+import { isHeroicDamageEnabled, heroicHitPoints } from '../helpers/heroic.mjs';
+import { rememberEncumbrance, noticeEncumbranceChange } from '../helpers/encumbrance.mjs';
+
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
@@ -34,6 +37,68 @@ export class SWNActor extends Actor {
     super.prepareDerivedData();
     const actorData = this;
     const flags = actorData.flags.swnr || {};
+    rememberEncumbrance(this);
+  }
+
+  // Encumbrance can change through the actor (Strength, carried currency) or its
+  // items and effects. Core re-prepares the actor before each of these runs.
+
+  /** @override */
+  _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId);
+    noticeEncumbranceChange(this, userId);
+  }
+
+  /** @override */
+  _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
+    super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
+    noticeEncumbranceChange(this, userId);
+  }
+
+  /** @override */
+  _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
+    super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
+    noticeEncumbranceChange(this, userId);
+  }
+
+  /** @override */
+  _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+    super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+    noticeEncumbranceChange(this, userId);
+  }
+
+  /**
+   * @override
+   * Under the heroic damage option an NPC brought in from a compendium starts with
+   * one hit point per hit die, where the stat block's own figure is a rolled total.
+   */
+  async _preCreate(data, options, user) {
+    const allowed = await super._preCreate(data, options, user);
+    if (allowed === false) return false;
+    if (options?.fromCompendium && this.type === "npc" && isHeroicDamageEnabled()) {
+      const hitPoints = heroicHitPoints(String(this.system.hitDice ?? "").split("+")[0].trim());
+      if (hitPoints !== null && hitPoints > 0) {
+        this.updateSource({ "system.health": { value: hitPoints, max: hitPoints } });
+      }
+    }
+  }
+
+  /**
+   * @override
+   * Soak total is the sum of several stored values rather than one of its own, so
+   * a change made from the token HUD is handed to the data model to spread over
+   * them. Everything else is a plain field and takes the core path.
+   */
+  async modifyTokenAttribute(attribute, value, isDelta = false, isBar = true) {
+    if (attribute === "soakTotal" && typeof this.system.setSoakTotal === "function") {
+      const allowed = Hooks.call("modifyTokenAttribute", { attribute, value, isDelta, isBar }, {}, this);
+      if (allowed !== false) {
+        const current = this.system.soakTotal?.value ?? 0;
+        await this.system.setSoakTotal(isDelta ? current + value : value);
+      }
+      return this;
+    }
+    return super.modifyTokenAttribute(attribute, value, isDelta, isBar);
   }
 
   /**

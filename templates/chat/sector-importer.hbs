@@ -1,0 +1,13 @@
+<div class="chat-card sector-importer-note">
+  <h4>{{localize 'swnr.sectorImporter.title'}}</h4>
+  <p>{{localize 'swnr.sectorImporter.about'}}</p>
+  {{#if installed}}
+  <p>{{localize 'swnr.sectorImporter.enable'}}</p>
+  {{#if outdated}}<p>{{localize 'swnr.sectorImporter.update'}}</p>{{/if}}
+  {{else}}
+  <p>{{localize 'swnr.sectorImporter.install'}}</p>
+  <p><code style="user-select: all; word-break: break-all;">{{manifestUrl}}</code></p>
+  <p>{{localize 'swnr.sectorImporter.thenEnable'}}</p>
+  {{/if}}
+  <p><small>{{localize 'swnr.sectorImporter.once'}}</small></p>
+</div>

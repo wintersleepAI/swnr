@@ -1,0 +1,62 @@
+name: Two-Gun Style
+type: power
+_id: Su6fyafF09ZXTgqT
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: Gqd0pd8xzxzyxc2I
+system:
+  description: >-
+    <h3>Skill Bonus</h3><p>Shoot</p><h3>Full Description</h3><p>Gain Shoot as a bonus skill, and you
+    can dual-wield pistols even if you currently lack Shoot-1 skill. When dual-wielding pistols,
+    Commit Effort for the day as a Main Action to empty both weapons and let one of them make a
+    Suppressive Fire attack on any targets in a 90-degree cone in front of them up to half the
+    weapon’s maximum range. This art can be used only once per scene and more targets cannot be
+    chosen than the cowboy has bullets left in their guns.</p>
+  favorite: false
+  subType: art
+  source: Cowboy
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: poolResource
+      resourceName: Effort
+      subResource: Cowboy
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+    - type: uses
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: scene
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 12000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!Su6fyafF09ZXTgqT'

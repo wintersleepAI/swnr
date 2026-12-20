@@ -259,6 +259,33 @@
   .trained {
     color: var(--swnr-c-dark);
   }
+
+  // One row per skill. The name takes the free width and wraps inside it, so the
+  // edit controls keep a column of their own rather than dropping under a long
+  // name and throwing the rows out of line.
+  .combat-skill {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 1px 0;
+
+    > a:first-child {
+      flex: 1 1 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // Edit, delete and level up. Hidden until the sheet is unlocked; the rule that
+  // shows them is in swnr.scss, where it can key off the sheet's own class.
+  .skill-controls {
+    display: none;
+    flex: 0 0 auto;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
 }
 
 .asset-prop {

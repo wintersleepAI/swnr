@@ -1,4 +1,10 @@
 import { applyChatMessageMode, getChatMessageMode } from './utils.mjs';
+import {
+  isHeroicDamageEnabled,
+  heroicDamageFromRoll,
+  heroicDamageFromRenderedRoll,
+  buildHeroicDamageRow,
+} from './heroic.mjs';
 
 function _canApplyChatDamage(li) {
   const message = game.messages.get(li.dataset.messageId);
@@ -98,6 +104,25 @@ export const addChatMessageContextOptions = function (html, options) {
       multiplier: -1
     },
   ];
+
+  // Heroic damage reads the dice one by one, so it works from the roll itself
+  // where the entries above work from its total.
+  const canApplyHeroic = (li) => isHeroicDamageEnabled() && _canApplyChatDamage(li);
+  const applyHeroic = (target) => {
+    const message = game.messages.get(target.dataset.messageId);
+    const heroic = heroicDamageFromRoll(message?.rolls?.[0]);
+    if (heroic) applyHealthDrop(heroic.total);
+  };
+  const heroicName = game.i18n.localize("swnr.chat.heroic.apply");
+  options.push({
+    condition: canApplyHeroic,
+    visible: canApplyHeroic,
+    icon: '<i class="fas fa-crown"></i>',
+    name: heroicName,
+    label: heroicName,
+    callback: (target) => applyHeroic(target),
+    onClick: (_event, target) => applyHeroic(target),
+  });
 
   damageOptions.forEach(opt => {
     options.push({
@@ -355,6 +380,16 @@ export function _addHealthButtons(html) {
     ev.stopPropagation();
     applyHealthDrop(total * -1);
   });
+
+  // Heroic damage (optional rule): the same roll read die by die, shown under the
+  // normal buttons with its own apply. Not for vehicle weapons, whose damage is
+  // on another scale.
+  if (isHeroicDamageEnabled() && html.closest(".chat-card").data("itemType") !== "shipWeapon") {
+    const heroic = heroicDamageFromRenderedRoll(html[0]);
+    if (heroic) {
+      totalDiv.parent().append(buildHeroicDamageRow(heroic, applyHealthDrop));
+    }
+  }
 }
 
 export async function showValueChange(
@@ -498,18 +533,13 @@ export async function applyHealthDrop(total) {
           (e) => e.id === CONFIG.specialStatusEffects.DEFEATED
         );
         if (!status) return;
-        const effect = actor && status ? status : CONFIG.controlIcons.defeated;
-        if (t.object) {
-          await t.object.toggleEffect(effect, {
-            overlay: true,
-            active: isDefeated,
-          });
-        } else {
-          await t.toggleEffect(effect, {
-            overlay: true,
-            active: isDefeated,
-          });
-        }
+        // Token#toggleEffect was deprecated in v13 and is gone in v14, where
+        // calling it threw and left the token unmarked. The actor method exists
+        // on both.
+        await actor.toggleStatusEffect(status.id, {
+          overlay: true,
+          active: isDefeated,
+        });
       }
     }
   }

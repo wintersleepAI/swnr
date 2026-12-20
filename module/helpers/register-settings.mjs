@@ -26,8 +26,66 @@ function getLanguagePresetList(preset) {
   }
 }
 
+/**
+ * Bring what is on screen in line with a setting that has just changed, so the GM
+ * does not have to reload, or close and reopen sheets, to see it take effect.
+ *
+ * World settings fire onChange on every connected client, so each client
+ * refreshes its own sheets and tokens.
+ *
+ * @param {object} [options]
+ * @param {boolean} [options.reprepare]  Re-run actor data preparation first. Needed
+ *   for a setting read in prepareDerivedData (AC, soak, trauma target, encumbrance),
+ *   where re-rendering alone would show the values computed under the old setting.
+ */
+function refreshAfterSettingChange({ reprepare = false } = {}) {
+  if (reprepare) {
+    for (const actor of game.actors ?? []) {
+      actor.reset();
+    }
+    for (const token of canvas?.tokens?.placeables ?? []) {
+      // An unlinked token has its own synthetic actor, which is not in game.actors.
+      if (!token.document.actorLink) token.actor?.reset();
+      token.renderFlags?.set({ refreshBars: true });
+    }
+  }
+  for (const app of foundry.applications.instances.values()) {
+    const documentName = app.document?.documentName;
+    if (documentName === "Actor" || documentName === "Item") {
+      // An open sheet may be for an actor the loops above do not reach: one in a
+      // compendium, or a token on another scene. Resetting twice is harmless.
+      if (reprepare && documentName === "Actor") app.document.reset();
+      app.render();
+    }
+  }
+}
+
+// Debounced: the settings form and the currency menu each save several settings
+// in one go, and one refresh covers them all.
+let pendingReprepare = false;
+const flushSettingRefresh = foundry.utils.debounce(() => {
+  const reprepare = pendingReprepare;
+  pendingReprepare = false;
+  refreshAfterSettingChange({ reprepare });
+}, 100);
+
+/** onChange for a setting that only changes what sheets display. */
+const refreshSheets = () => flushSettingRefresh();
+
+/** onChange for a setting that changes values worked out in data preparation. */
+const refreshPreparedData = () => {
+  pendingReprepare = true;
+  flushSettingRefresh();
+};
+
 export const registerSettings = function () {
   // Register any custom system settings here
+  //
+  // A setting whose change is visible on a sheet needs one of:
+  //   onChange: refreshSheets        - read when a sheet renders
+  //   onChange: refreshPreparedData  - read in prepareDerivedData
+  //   requiresReload: true           - read once, e.g. as a schema field's initial
+  // Settings read only at the moment of a roll need none of them.
 
   /**
    * Track the system version upon which point a migration was last applied
@@ -48,6 +106,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshSheets,
   });
 
   game.settings.register("swnr", "useRollNPCHD", {
@@ -122,6 +181,29 @@ export const registerSettings = function () {
     default: true,
   });
 
+  // Set once the GM has been told about the SWN Importer module; see
+  // helpers/sector-importer.mjs.
+  game.settings.register("swnr", "sectorImporterSuggested", {
+    name: "Sector Importer Suggested",
+    scope: "world",
+    config: false,
+    type: Boolean,
+    default: false,
+  });
+
+  // SWN Deluxe heroic rules. A feature flag: everything it switches on is in
+  // helpers/heroic.mjs. Chat cards already in the log were rendered without it,
+  // hence the reload.
+  game.settings.register("swnr", "useHeroicDamage", {
+    name: "swnr.settings.useHeroicDamage",
+    hint: "swnr.settings.useHeroicDamageHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    requiresReload: true,
+  });
+
   //CWN Settings
   game.settings.register("swnr", "useTrauma", {
     name: "swnr.settings.useTrauma",
@@ -130,6 +212,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshPreparedData,
   });
 
   game.settings.register("swnr", "useCWNArmor", {
@@ -139,6 +222,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshPreparedData,
   });
 
   game.settings.register("swnr", "useCWNCyber", {
@@ -148,6 +232,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: true,
+    onChange: refreshPreparedData,
   });
 
   game.settings.register("swnr", "showAccess", {
@@ -157,6 +242,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshSheets,
   });
 
   game.settings.register("swnr", "hideSpeciesHomeworld", {
@@ -166,14 +252,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
-    // Open character sheets were rendered with the old value.
-    onChange: () => {
-      for (const app of foundry.applications.instances.values()) {
-        if (app.document?.documentName === "Actor" && app.document.type === "character") {
-          app.render();
-        }
-      }
-    },
+    onChange: refreshSheets,
   });
 
   // game.settings.register("swnr", "search", {
@@ -202,15 +281,17 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshSheets,
   });
 
   game.settings.register("swnr", "useAWNVehicle", {
     name: "swnr.settings.useAWNVehicle",
-    hint: "swnr.settings.useAWNVehicle",
+    hint: "swnr.settings.useAWNVehicleHint",
     scope: "world",
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshSheets,
   });
 
   game.settings.register("swnr", "useAWNGearCondition", {
@@ -220,6 +301,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshSheets,
   });
 
   // Language Settings
@@ -258,7 +340,8 @@ export const registerSettings = function () {
     scope: "world",
     config: false,
     type: Array,
-    default: []
+    default: [],
+    onChange: refreshSheets,
   });
 
   game.settings.register("swnr", "showTempPoolModifiers", {
@@ -268,6 +351,7 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
+    onChange: refreshSheets,
   });
 
   game.settings.register("swnr", "defaultExtraLabel", {
@@ -291,6 +375,17 @@ export const registerSettings = function () {
     requiresReload: true,
   });
 
+  // On by default: a table that doesn't track encumbrance can turn it off.
+  game.settings.register("swnr", "encumbranceWarnings", {
+    name: "swnr.settings.encumbranceWarnings",
+    hint: "swnr.settings.encumbranceWarningsHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: refreshSheets,
+  });
+
   // Currency Settings----------------------------------------------------------
   // TO add a currency setting, you need to add:
   // Setting here
@@ -306,8 +401,9 @@ export const registerSettings = function () {
     // type: String,
     default: "Credits",
     type: String,
-    // Does not seem to work as is.
-    // requiresReload: true,
+    // requiresReload has no effect on a config: false setting (only the core
+    // settings form prompts for it), so the change is applied live instead.
+    onChange: refreshPreparedData,
   });
 
   game.settings.register("swnr", "baseCurrencyEnc", {
@@ -319,7 +415,7 @@ export const registerSettings = function () {
     // default: "Credits",
     type: Number,
     default: 0,        // can be used to set up the default structure
-    // requiresReload: true,
+    onChange: refreshPreparedData,
   });
 
 
@@ -331,6 +427,7 @@ export const registerSettings = function () {
       config: false, // restrict to menu
       type: String,
       default: "",
+      onChange: refreshPreparedData,
     });
 
     game.settings.register("swnr", `customCurrencyEnc${i}`, {
@@ -340,6 +437,7 @@ export const registerSettings = function () {
       config: false, // restrict to menu
       type: Number,
       default: 0,
+      onChange: refreshPreparedData,
     });
 
     game.settings.register("swnr", `customCurrencyConversionRate${i}`, {
@@ -349,6 +447,7 @@ export const registerSettings = function () {
       config: false, // restrict to menu
       type: Number,
       default: 0,
+      onChange: refreshPreparedData,
     });
   }
   game.settings.registerMenu("swnr", "currencySettingsMenu", {
@@ -374,9 +473,11 @@ export const getGameSettings = function () {
     attrRoll: game.settings.get("swnr", "attrRoll"),
     attackRoll: game.settings.get("swnr", "attackRoll"),
     damageRoll: game.settings.get("swnr", "damageRoll"),
+    useHeroicDamage: game.settings.get("swnr", "useHeroicDamage"),
     useTrauma: game.settings.get("swnr", "useTrauma"),
     useCWNArmor: game.settings.get("swnr", "useCWNArmor"),
     useCWNCyber: game.settings.get("swnr", "useCWNCyber"),
+    encumbranceWarnings: game.settings.get("swnr", "encumbranceWarnings"),
     useStress: game.settings.get("swnr", "useStress"),
     useAWNVehicle: game.settings.get("swnr", "useAWNVehicle"),
     useAWNGearCondition: game.settings.get("swnr", "useAWNGearCondition"),

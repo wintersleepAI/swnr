@@ -61,7 +61,7 @@
             <span class="duration">{{localize (concat 'swnr.effort.' duration 'Short') }}</span>
             <span class="effort-amount">{{amount}}</span>
             <button type="button" class="release-commitment" data-action="releaseCommitment" 
-                    data-pool-key="{{../key}}" data-power-id="{{powerId}}" 
+                    data-pool-key="{{../key}}" data-power-id="{{powerId}}" data-commitment-index="{{@index}}"
                     title="{{localize 'swnr.pools.commitment.release'}}">
               <i class="fas fa-times"></i>
             </button>

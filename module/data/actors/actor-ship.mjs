@@ -347,6 +347,51 @@ export default class SWNShip extends SWNVehicleBase {
     }
   }
   
+  /**
+   * Book price of each Drive-N upgrade fitting for a fighter hull, before the
+   * hull-class multiplier (SWN p. 97).
+   */
+  static DRIVE_UPGRADE_COSTS = { 2: 10000, 3: 20000, 4: 40000, 5: 100000, 6: 500000 };
+
+  /** Multiplier for fitting costs marked * in the book: 10 frigate, 25 cruiser, 100 capital (SWN p. 97). */
+  get classCostMultiplier() {
+    return { frigate: 10, cruiser: 25, capital: 100 }[this.shipClass] ?? 1;
+  }
+
+  /**
+   * Estimate the cost of fully repairing the spike drive. A full repair is a
+   * quarter of a system's original price (SWN p. 113), but the book gives the
+   * drive no price of its own: the standard drive-1 comes with the hull. Swapping
+   * it for a system drive takes 10% off the hull's cost (p. 100), so drive-1 is
+   * taken to be worth that, and a higher rating adds the price of its Drive-N
+   * upgrade (p. 97). The price is for the whole drive, however many ranks it lost.
+   * @returns {{cost: number|null, price: number, parts: string[], note: string}}
+   *   `parts` lists what the price is made of; `note` says what had to be left
+   *   out. `cost` is null when the hull type has no price to work from.
+   */
+  estimateDriveRepair() {
+    const hullCost = CONFIG.SWN.HullData[this.shipHullType]?.system?.cost;
+    if (!hullCost) {
+      return { cost: null, price: 0, parts: [], note: `There is no hull price for hull type "${this.shipHullType}".` };
+    }
+    const hullName = game.i18n.localize(CONFIG.SWN.shipHullTypes[this.shipHullType] ?? this.shipHullType);
+    let price = hullCost * 0.1;
+    const parts = [`drive-1 at 10% of the ${hullName} hull's ${hullCost} = ${price}`];
+    let note = "";
+    const rating = this.spikeDrive.max;
+    if (rating >= 2) {
+      const upgrade = SWNShip.DRIVE_UPGRADE_COSTS[rating];
+      if (upgrade === undefined) {
+        note = `The book lists no Drive-${rating} upgrade, so only drive-1 is priced.`;
+      } else {
+        const upgradeCost = upgrade * this.classCostMultiplier;
+        price += upgradeCost;
+        parts.push(`the Drive-${rating} upgrade at ${upgradeCost}`);
+      }
+    }
+    return { cost: price * 0.25, price, parts, note };
+  }
+
   async calcCost(maintenance) {
     const hull = this.shipHullType;
     const shipClass = this.shipClass;
@@ -456,27 +501,33 @@ export default class SWNShip extends SWNVehicleBase {
         return [null, "Engine Damaged"];
       }
     } else {
-      const item = this.getEmbeddedDocument("Item", id);
-      //console.log(item);
+      // `this` is the ship's data model, which has no embedded documents of its
+      // own; calling getEmbeddedDocument on it threw for anything but the drive.
+      const item = this.parent.items.get(id);
+      if (!item) {
+        throw new TypeError(`Ship has no item ${id}`);
+      }
+      // Updates go to `system`: the pre-v10 `data` key these used to write is
+      // no longer translated, so nothing was ever marked disabled or destroyed.
       if (
         forceDestroy ||
-        item?.system.broken ||
-        item?.system.juryRigged
+        item.system.broken ||
+        item.system.juryRigged
       ) {
         let msg = `${item.name} Destroyed`;
-        if (item?.system.juryRigged) {
+        if (item.system.juryRigged) {
           msg += " (item was jury-rigged)";
         }
         const eitem = {
           _id: id,
-          data: { destroyed: true, broken: false, juryRigged: false },
+          system: { destroyed: true, broken: false, juryRigged: false },
         };
         return [eitem, msg];
       } else {
         const msg = `${item.name} Disabled`;
         const eitem = {
           _id: id,
-          data: { destroyed: false, broken: true, juryRigged: false },
+          system: { destroyed: false, broken: true, juryRigged: false },
         };
         return [eitem, msg];
       }

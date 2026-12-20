@@ -1,0 +1,39 @@
+name: Unarmed Combatant
+type: feature
+_id: ayoPMcKUZlivs11c
+img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+folder: xHzLUIafYxVoFYbk
+system:
+  description: >-
+    <h3>Skill Bonus</h3><p>Punch</p><h3>Full Description</h3><p>Your empty hands are more dangerous
+    than knives in the grip of the less gifted. Your unarmed attacks are counted as melee weapons
+    when it comes to binding up opponents wielding pistols, rifles and similar ranged arms, though
+    you need at least one hand free to do so.</p><p><strong>Level 1:</strong> Gain Punch as a bonus
+    skill. Your unarmed attacks become more dangerous as your Punch skill increases. At level-0,
+    they do 1d6 damage. At level-1, they do 1d8 damage. At level-2 they do 1d10, level-3 does 1d12,
+    and level-4 does 1d12+1. At Punch-1 or better, they have the Shock quality equal to your Punch
+    skill against AC 15 or less. While you normally add your Punch skill level to any unarmed damage
+    you inflict, don’t add it twice to Shock damage. If using the optional Traumatic Hit rules, your
+    attacks have a Trauma Die of 1d6 and a Trauma Rating of x2.</p><p><strong>Level 2:</strong> Even
+    on a miss with a Punch attack, you do an unmodified 1d6 damage, plus any Shock that the blow
+    might inflict on the target. Your Trauma Die becomes 1d8 for lethal attacks.</p>
+  favorite: false
+  level: 1
+  type: focus
+  poolsGranted: []
+effects: []
+sort: 26000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!ayoPMcKUZlivs11c'

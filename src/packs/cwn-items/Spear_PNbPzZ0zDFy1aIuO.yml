@@ -57,7 +57,7 @@ system:
     capacity:
       max: 0
       value: 0
-  skill: ask
+  skill: stab
   skillBoostsDamage: false
   skillBoostsShock: false
   ab: 0
@@ -68,7 +68,7 @@ system:
     isNonLethal: false
   save: null
   isTwoHanded: false
-  isMelee: false
+  isMelee: true
 effects: []
 ownership:
   default: 0

@@ -1,0 +1,35 @@
+name: Heal
+type: skill
+_id: J6JsFEnc5lVZ9OaR
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>Employ medical and psychological treatment for the injured or disturbed. Roll it to cure
+    diseases, stabilize the critically injured, treat psychological disorders, or diagnose
+    illnesses.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 5000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!J6JsFEnc5lVZ9OaR'

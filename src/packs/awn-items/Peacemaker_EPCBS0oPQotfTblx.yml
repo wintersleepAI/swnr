@@ -1,0 +1,80 @@
+name: Peacemaker
+type: weapon
+_id: EPCBS0oPQotfTblx
+img: systems/swnr/assets/icons/game-icons.net/weapons-icons/revolver.svg
+folder: jBiFWBqNAVoidny7
+system:
+  description: >-
+    <h3>Description:</h3><p>Legendary weapons of the first cowboys, these Mandate-era pistols appear
+    as perfectly-maintained sixguns, often with pearl grips, golden inlay, or other elaborate
+    decoration. Their ammunition is autoforged by integral nanite microfactories and their gravitic
+    correction leaves them accurate out to a hundred meters. Nothing short of intentional vandalism
+    can damage a Peacemaker, and it requires no external power source or ammunition. Some special
+    models have even greater powers, though these guns of legend often have a will of their own and
+    a grim purpose to lay on their bearer.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 1
+  cost: 0
+  tl: 5
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  stat: dex
+  secondStat: null
+  skill: shoot
+  skillBoostsDamage: false
+  skillBoostsShock: false
+  shock:
+    dmg: '0'
+    ac: 10
+  ab: '0'
+  ammo:
+    longReload: false
+    suppress: false
+    type: infinite
+    max: 0
+    value: 0
+    burst: false
+    current: null
+  range:
+    normal: 100
+    max: 100
+  damage: 2d8
+  remember:
+    use: false
+    burst: false
+    modifier: 0
+    isNonLethal: false
+  save: null
+  trauma:
+    die: 1d8
+    rating: 3
+  isTwoHanded: false
+  isNonLethal: false
+  isMelee: false
+effects: []
+sort: 4000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!EPCBS0oPQotfTblx'

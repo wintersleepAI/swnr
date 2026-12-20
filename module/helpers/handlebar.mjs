@@ -22,6 +22,11 @@ export function headerFieldWidget(field, _groupConfig, inputConfig) {
     spanSep.classList.add("nested-sep");
     spanSep.innerHTML = "/";
     const fieldCount = Object.keys(field.fields).length;
+    // Three values and two separators do not fit one header column once any of
+    // them passes three digits (a ship's crew of 1000), so take two.
+    if (fieldCount >= 3) {
+      fg.classList.add("grid-span-2");
+    }
     input = document.createElement("div");
     input.classList.add("field", "resource-content", "flex", "flexrow");
     let count = 0;
@@ -279,7 +284,8 @@ export function registerHandlebarHelpers() {
           : 0;
       const untrainedPenalty = skillBonus === -1 ? -1 : 0;
       const stats = actor.system.stats;
-      const statsToCheck = [stats[weapon.system.stat].mod];
+      // "ask" and "none" name no attribute and add nothing.
+      const statsToCheck = [stats[weapon.system.stat]?.mod ?? 0];
       if (weapon.system.secondStat !== "none")
         statsToCheck.push(stats[weapon.system.secondStat]?.mod || 0);
       return Math.max(...statsToCheck) + skillBonus + untrainedPenalty;

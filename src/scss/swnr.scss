@@ -21,6 +21,11 @@
   @include meta.load-css("components/buttons");
   @include meta.load-css('components/consumption');
 
+  // The lock button on the Skills header puts .sheet-unlocked on the sheet.
+  &.sheet-unlocked .skill-list .skill-controls {
+    display: flex;
+  }
+
   /* Container drag and drop styling */
   .drop-target {
     background-color: rgba(var(--accent-color), 0.3);

@@ -1,0 +1,35 @@
+name: Work
+type: skill
+_id: 22hclYxaHsd8VZIr
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>This is a catch-all skill for professions not represented by other skills, such as farmers or
+    fine artists. Pick a profession; you have the technical skills associated with that role and can
+    roll Work as Connect when dealing with others associated with your line of work.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 18000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!22hclYxaHsd8VZIr'

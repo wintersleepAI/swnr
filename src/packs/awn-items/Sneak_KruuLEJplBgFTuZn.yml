@@ -1,0 +1,35 @@
+name: Sneak
+type: skill
+_id: KruuLEJplBgFTuZn
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>Move without drawing notice. Roll it for stealth, disguise, infiltration, manual legerdemain,
+    pickpocketing, and the physical defeating of security measures such as locks, including
+    electronic locks for PCs with some justification for being familiar with such things.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 13000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!KruuLEJplBgFTuZn'

@@ -138,6 +138,9 @@ export class SWNActorSheet extends SWNBaseSheet {
     },
     compactCarriedList: {
       template: 'systems/swnr/templates/actor/fragments/compact-carried-list.hbs',
+    },
+    encumbranceStatus: {
+      template: 'systems/swnr/templates/actor/fragments/encumbrance-status.hbs',
     }
   };
 
@@ -553,6 +556,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       });
 
     // Toggle lock related elements after render depending on the lock state
+    this.element?.classList.toggle("sheet-unlocked", this.#toggleLock);
     this.element?.querySelectorAll(".lock-icon").forEach((d) => {
       d.style.display = this.#toggleLock ? "none" : "inline";
     });
@@ -919,6 +923,8 @@ export class SWNActorSheet extends SWNBaseSheet {
   static async _toggleLock(event, _target) {
     event.preventDefault();
     this.#toggleLock = !this.#toggleLock;
+    // The skill rows' edit controls are shown by CSS from this class.
+    this.element.classList.toggle("sheet-unlocked", this.#toggleLock);
     this.element.querySelectorAll(".lock-icon").forEach((d) => {
       d.style.display = this.#toggleLock ? "none" : "inline";
     });
@@ -1430,10 +1436,16 @@ export class SWNActorSheet extends SWNBaseSheet {
     
     const actor = this.actor;
     const commitments = actor.system.effortCommitments || {};
-    const poolCommitments = commitments[poolKey] || [];
-    
-    // Find and remove the specific commitment
-    const commitmentIndex = poolCommitments.findIndex(c => c.powerId === powerId);
+    // Copied: the list is spliced below, and the original is prepared actor data.
+    const poolCommitments = [...(commitments[poolKey] || [])];
+
+    // Find and remove the specific commitment. A power can hold more than one
+    // in a pool (one from preparing it, one from using it), so go by the row
+    // clicked and fall back to the first for that power.
+    const rowIndex = Number(target.dataset.commitmentIndex);
+    const commitmentIndex = poolCommitments[rowIndex]?.powerId === powerId
+      ? rowIndex
+      : poolCommitments.findIndex(c => c.powerId === powerId);
     if (commitmentIndex === -1) {
       ui.notifications?.warn("Could not find commitment to release");
       return;
@@ -1474,6 +1486,22 @@ export class SWNActorSheet extends SWNBaseSheet {
       });
       
       ui.notifications?.info(`Released ${releasedCommitment.amount} effort from ${releasedCommitment.powerName}`);
+
+      // The effort was what held the power prepared, so releasing it ends the
+      // preparation, the same as un-preparing the power releases the effort.
+      const power = actor.items.get(powerId);
+      if (
+        power?.type === "power" &&
+        power.system.prepared &&
+        power.system.isPreparationCommitment(releasedCommitment, poolKey)
+      ) {
+        await power.system.unprepare({
+          alreadyReleased: { poolKey, commitment: releasedCommitment },
+        });
+        ui.notifications?.info(
+          game.i18n.format("swnr.pools.commitment.unprepared", { name: power.name })
+        );
+      }
     }
   }
 

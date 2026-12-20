@@ -1,0 +1,53 @@
+name: Mind Reader
+type: power
+_id: LskZfe6OhgQdR3dS
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: w6kmhYpMOPmaqz8Y
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Pseudo-Psychic (d6 roll 5, d10 roll 5)</p><h3>Full
+    Description</h3><p>As a Main Action, accept one System Strain and target a visible creature. The
+    target gets a Mental saving throw; if they succeed, you simply get a one-sentence description of
+    what they’re thinking about right now. If they fail, you get that description and can ask their
+    memories one question, getting a one or two-sentence answer if the question is one their
+    memories could answer. A creature can be targeted by this mutation only once per day, and will
+    not normally notice it even if they succeed in their save.</p>
+  favorite: false
+  subType: mutation
+  source: Pseudo-Psychic
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 4000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!LskZfe6OhgQdR3dS'

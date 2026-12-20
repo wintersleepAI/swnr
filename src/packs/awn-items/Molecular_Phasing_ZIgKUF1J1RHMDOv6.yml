@@ -1,0 +1,54 @@
+name: Molecular Phasing
+type: power
+_id: ZIgKUF1J1RHMDOv6
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: gFgamdPyay2Y4Zd5
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Exotic (d6 roll 6, d10 roll 6)</p><h3>Full
+    Description</h3><p>As a Main Action, accept 1 System Strain and alter your molecular composition
+    to be slightly out of tune with mundane reality. Until the start of your next turn, you can move
+    at your normal movement rate in any direction, passing through solid objects. You cannot affect
+    or be affected by mundane matter or energy while phased. If you re-materialize while fully or
+    partially embedded in something else, you are ejected into the nearest space that can contain
+    you. Both you and the object you intersected take 1d6 damage per character level you
+    possess.</p>
+  favorite: false
+  subType: mutation
+  source: Exotic
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 5000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!ZIgKUF1J1RHMDOv6'

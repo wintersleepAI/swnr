@@ -24,6 +24,23 @@
     margin-top: 4px;
   }
 
+  // Heroic damage (optional rule): a second reading of a damage roll, set off
+  // from the normal total and its buttons above it.
+  .heroic-damage {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dotted var(--color-border-light-tertiary, currentColor);
+    font-size: var(--font-size-12, 12px);
+
+    small {
+      opacity: 0.75;
+    }
+  }
+
   .flex-center {
     display: flex;
     justify-content: center; /* centers horizontally */

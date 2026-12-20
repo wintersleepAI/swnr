@@ -1,6 +1,7 @@
 // Import document classes.
 import { SWNActor } from './documents/actor.mjs';
 import { SWNItem } from './documents/item.mjs';
+import { SWNTokenDocument } from './documents/token.mjs';
 // Import sheet classes.
 import { SWNActorSheet } from './sheets/actor-sheet.mjs';
 import { SWNItemSheet } from './sheets/item-sheet.mjs';
@@ -16,6 +17,7 @@ import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './h
 import * as refreshHelpers from './helpers/refresh-helpers.mjs';
 import * as refreshOrchestrator from './helpers/refresh-orchestrator.mjs';
 import { addActorImportButton, importActorFromJSON } from './helpers/actor-import.mjs';
+import { suggestSectorImporter } from './helpers/sector-importer.mjs';
 
 // Import dialog classes
 
@@ -35,6 +37,7 @@ globalThis.swnr = {
   documents: {
     SWNActor,
     SWNItem,
+    SWNTokenDocument,
   },
   applications: {
     SWNActorSheet,
@@ -89,6 +92,7 @@ Hooks.once('init', function () {
     vehicle: models.SWNVehicle
   };
   CONFIG.Item.documentClass = SWNItem;
+  CONFIG.Token.documentClass = SWNTokenDocument;
   CONFIG.Item.dataModels = {
     item: models.SWNItemItem,
     feature: models.SWNFeature,
@@ -222,6 +226,10 @@ Hooks.once('ready', async function () {
 
   // Initialize language settings on first load
   initializeLanguageSettings();
+
+  // Tell the GM, once per world, about the separate sector importer module.
+  // Not awaited and never fatal: it is a courtesy note, not part of start-up.
+  suggestSectorImporter().catch((err) => console.warn("SWNR | Sector importer note failed", err));
 
   // Override initiative roll method (consolidated from duplicate hook)
   const originalGetInitiativeRoll = Combatant.prototype.getInitiativeRoll;

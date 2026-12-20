@@ -116,7 +116,41 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
    */
   async _onDropItemCreate(itemData, event) {
     itemData = itemData instanceof Array ? itemData : [itemData];
+    if (this.actor.type === "character") {
+      itemData = itemData.map((item) => SWNBaseSheet.#asNewCharacterGear(item));
+    }
     return this.actor.createEmbeddedDocuments('Item', itemData);
+  }
+
+  /** Item types that carry a Readied/Stowed location (SWNBaseGearItem). */
+  static #GEAR_TYPES = ["item", "weapon", "armor"];
+
+  /**
+   * Prepare gear dropped onto a character from somewhere else: a compendium, the
+   * Items directory, a folder, or another actor.
+   *
+   * It starts out Stowed, whatever location it had there. Compendium gear carries
+   * a stored location (the SWN pack's is "other"), and gear from another actor
+   * keeps the one it had there. Readying it is then the player's choice. The
+   * Combat tab's add buttons, which create items straight into a Readied list,
+   * don't come through here and are unaffected.
+   *
+   * It also leaves behind any container it was in: `containerId` named a
+   * container on the actor it came from, and the gear tab hides an item with a
+   * `containerId`, so it would arrive out of sight. A container arrives without
+   * its contents, so it starts empty.
+   *
+   * @param {Item|object} item  A dropped Item or its data.
+   * @returns {object}          Item data to create.
+   */
+  static #asNewCharacterGear(item) {
+    const data = item instanceof foundry.abstract.Document ? item.toObject() : foundry.utils.deepClone(item);
+    if (!SWNBaseSheet.#GEAR_TYPES.includes(data.type)) return data;
+    data.system ??= {};
+    data.system.location = "stowed";
+    data.system.containerId = "";
+    if (data.system.container?.capacity) data.system.container.capacity.value = 0;
+    return data;
   }
 
   /**
@@ -610,7 +644,8 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
           return;
         }
         ammoReloadDesc = ` using ${ammoItem.name} from your inventory`;
-        if (ammoItem.system.location != "readied") {
+        // Readied vs stowed is a character's encumbrance; NPCs don't track it.
+        if (this.actor.type === "character" && ammoItem.system.location != "readied") {
           extraMessage+=" Ammo source was not readied.";
         }
       }

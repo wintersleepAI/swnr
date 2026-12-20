@@ -1,0 +1,52 @@
+name: Pheromone Cloud
+type: power
+_id: LLREklLHmuBp1J7j
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: gFgamdPyay2Y4Zd5
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Exotic (d6 roll 6, d10 roll 8)</p><h3>Full
+    Description</h3><p>You emit subtle pheromones that tweak the reasoning of intelligent creatures
+    around you. As an On Turn action, accept one System Strain before making a request or suggestion
+    to someone else. They must make a Mental save; if it fails, they will agree unless the request
+    would bring them harm or be very contrary to their nature. A creature can be targeted by this
+    mutation only once per scene.</p>
+  favorite: false
+  subType: mutation
+  source: Exotic
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 7000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!LLREklLHmuBp1J7j'

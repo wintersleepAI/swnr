@@ -1,6 +1,7 @@
 import SWNBaseGearItem from './base-gear-item.mjs';
 import SWNShared from '../shared.mjs';
 import { applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
+import { isVehicleActor, promptVehicleAttack } from '../../helpers/vehicle-attack.mjs';
 
 export default class SWNWeapon extends SWNBaseGearItem {
   static LOCALIZATION_PREFIXES = [
@@ -11,7 +12,15 @@ export default class SWNWeapon extends SWNBaseGearItem {
   static defineSchema() {
     const fields = foundry.data.fields;
     const schema = super.defineSchema();
-    schema.stat = SWNShared.stats("dex", false, true);
+    // The attribute whose modifier is added to hit and damage. "ask" leaves it to
+    // the attack dialog; "none" adds nothing, for a weapon that works the same in
+    // anyone's hands (a land mine, a demo charge).
+    schema.stat = new fields.StringField({
+      required: true,
+      nullable: false,
+      initial: "dex",
+      choices: { ...CONFIG.SWN.stats, ask: "swnr.sheet.ask", none: "swnr.sheet.none" },
+    });
     schema.secondStat = SWNShared.stats(null, true, false);
     schema.skill = SWNShared.requiredString("ask");
     schema.skillBoostsDamage = new fields.BooleanField({ initial: false });
@@ -64,7 +73,12 @@ export default class SWNWeapon extends SWNBaseGearItem {
     // Only when `stat` is present. migrateData also runs on the partial diff of
     // every update, where an absent key means "unchanged" -- coercing it there
     // reset the weapon's stat to "ask" on any unrelated edit (e.g. spending ammo).
-    if (data.stat !== undefined && data.stat !== "ask" && !(data.stat in CONFIG.SWN.stats)) {
+    if (
+      data.stat !== undefined &&
+      data.stat !== "ask" &&
+      data.stat !== "none" &&
+      !(data.stat in CONFIG.SWN.stats)
+    ) {
       data.stat = "ask";
     }
 
@@ -115,7 +129,8 @@ export default class SWNWeapon extends SWNBaseGearItem {
     stat, // number
     skillMod, // number
     modifier, // number
-    useBurst // boolean
+    useBurst, // boolean
+    crew = null // { shooterName, abMod, weaponAb, crewSkill } when fired from a vehicle
   ) {
     let item = this.parent;
     const actor = item.actor;
@@ -168,6 +183,16 @@ export default class SWNWeapon extends SWNBaseGearItem {
       dieString =
         "@attackRollDie + @burstFire + @modifier + @actor.meleeAb + @weapon.ab + @stat + @effectiveSkillRank";
       hitExplainTip = "1d20 +burst +mod +CharMeleeAB +WpnAB +Stat +Skill";
+    }
+    // Fired from a vehicle: it has no attack bonus of its own, so the shooter's
+    // stands in for it, and an NPC crew's flat skill bonus is added on top.
+    if (crew) {
+      rollData.shooterAb = crew.abMod ?? 0;
+      rollData.weaponAb = crew.weaponAb ?? this.ab;
+      rollData.crewSkill = crew.crewSkill ?? 0;
+      dieString =
+        "@attackRollDie + @burstFire + @modifier + @shooterAb + @weaponAb + @stat + @effectiveSkillRank + @crewSkill";
+      hitExplainTip = "1d20 +burst +mod +ShooterAB +WpnAB +Stat +Skill +CrewBonus";
     }
     let hitRoll = new Roll(dieString, rollData);
     hitRoll = this.safeDamageRoll(hitRoll);
@@ -314,8 +339,12 @@ export default class SWNWeapon extends SWNBaseGearItem {
         ui.notifications?.warn(`Your ${item.name} is now out of ammo!`);
     }
     const chatContent = await foundry.applications.handlebars.renderTemplate(template, dialogData);
+    const speaker = ChatMessage.getSpeaker({ actor: actor ?? undefined });
+    if (crew?.shooterName) {
+      speaker.alias = `${crew.shooterName} (${actor.name})`;
+    }
     const chatData = {
-      speaker: ChatMessage.getSpeaker({ actor: actor ?? undefined }),
+      speaker,
       rolls: rollArray, // Added for dice so nice trigger. 
       content: chatContent
     };
@@ -351,6 +380,10 @@ export default class SWNWeapon extends SWNBaseGearItem {
     if (!this.hasAmmo) {
       ui.notifications?.error(`Your ${item.name} is out of ammo!`);
       return;
+    }
+
+    if (isVehicleActor(actor)) {
+      return this._rollFromVehicle();
     }
 
     const title = game.i18n.format("swnr.dialog.attackRoll", {
@@ -517,5 +550,46 @@ export default class SWNWeapon extends SWNBaseGearItem {
       ],
     });
 
+  }
+
+  /**
+   * Fire this weapon from a vehicle-type actor: a rifle on a drone's hardpoint, a
+   * gun carried aboard a car. The vehicle has no skills, attributes or attack
+   * bonus, so the roll prompts for a shooter from the crew exactly as a vehicle
+   * weapon does, where the personal-weapon dialog would find no skill and apply
+   * the untrained -2.
+   */
+  async _rollFromVehicle() {
+    const choice = await promptVehicleAttack(this.parent, {
+      // `skill` holds a name on compendium weapons; an id left over from a
+      // previous owner matches nothing and falls through to the second default.
+      defaultSkills: [this.skill, this.isMelee ? "Stab" : "Shoot"],
+      // "" selects the dialog's None option; a weapon still set to Ask starts on Dex.
+      defaultStat: this.stat === "none" ? "" : (this.stat in CONFIG.SWN.stats ? this.stat : "dex"),
+      weaponAb: this.ab,
+      abIsFormula: true,
+    });
+    if (!choice) return;
+
+    // The bonus is editable in the dialog and is substituted into the formula as
+    // written, so anything that does not parse falls back to the weapon's own.
+    const editedAb = String(choice.weaponAb ?? "").trim();
+    const weaponAb = editedAb && Roll.validate(editedAb) ? editedAb : this.ab;
+
+    const damageBonus = this.skillBoostsDamage ? (choice.skill?.system.rank ?? 0) : 0;
+
+    return this.rollAttack(
+      damageBonus,
+      choice.statMod,
+      choice.skillMod,
+      choice.modifier,
+      choice.burstFire,
+      {
+        shooterName: choice.shooterName,
+        abMod: choice.abMod,
+        weaponAb,
+        crewSkill: choice.npcSkill,
+      }
+    );
   }
 }
