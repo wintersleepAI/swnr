@@ -1,4 +1,5 @@
 import { SWNPartySheet } from '../apps/party-sheet.mjs';
+import { DEFAULT_XP_CUSTOM_LIST } from './level-progression.mjs';
 
 /**
  * Get predefined language lists based on preset selection
@@ -388,6 +389,37 @@ export const registerSettings = function () {
     type: Boolean,
     default: true,
     onChange: refreshSheets,
+  });
+
+  // Experience -----------------------------------------------------------------
+  // Read when a character changes level (helpers/level-progression.mjs), which
+  // writes the XP for the next level onto the sheet; changing the setting does
+  // not rewrite characters already in play.
+  game.settings.register("swnr", "xpProgression", {
+    name: "swnr.settings.xpProgression",
+    hint: "swnr.settings.xpProgressionHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      xpFast: "swnr.settings.xpProgressions.xpFast",
+      xpSlow: "swnr.settings.xpProgressions.xpSlow",
+      cashFast: "swnr.settings.xpProgressions.cashFast",
+      cashSlow: "swnr.settings.xpProgressions.cashSlow",
+      bxFighter: "swnr.settings.xpProgressions.bxFighter",
+      custom: "swnr.settings.xpProgressions.custom",
+      manual: "swnr.settings.xpProgressions.manual",
+    },
+    default: "xpFast",
+  });
+
+  game.settings.register("swnr", "xpCustomList", {
+    name: "swnr.settings.xpCustomList",
+    hint: "swnr.settings.xpCustomListHint",
+    scope: "world",
+    config: true,
+    type: String,
+    default: DEFAULT_XP_CUSTOM_LIST,
   });
 
   // Party --------------------------------------------------------------------

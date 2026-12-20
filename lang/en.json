@@ -2063,7 +2063,29 @@
       "partyTrackerName": "Party Tracker Name",
       "partyTrackerNameHint": "A score the whole party shares, shown in the party window where the GM can raise and lower it: Heat in Cities Without Number, or Renown, Supplies, Doom. Leave blank to hide it. Renaming it keeps the current value.",
       "partyPlayerAccess": "Share Party Window with Players",
-      "partyPlayerAccessHint": "Let players open the party window from the Actors sidebar and see every member's hit points, strain, AC, saves, XP and money, including members whose sheets they cannot open. Only the GM can change the party or hand out awards."
+      "partyPlayerAccessHint": "Let players open the party window from the Actors sidebar and see every member's hit points, strain, AC, saves, XP and money, including members whose sheets they cannot open. Only the GM can change the party or hand out awards.",
+      "xpProgression": "XP Progression",
+      "xpProgressionHint": "The XP table characters level by. When a character's level changes, the XP needed for the next level is filled in from this table. Changing it does not rewrite characters already in play until their level next changes.",
+      "xpProgressions": {
+        "xpFast": "Fast XP",
+        "xpSlow": "Slow XP",
+        "cashFast": "Fast Cash for Levels (CWN p. 177)",
+        "cashSlow": "Slow Cash for Levels (CWN p. 177)",
+        "bxFighter": "B/X Fighter",
+        "custom": "Custom (list below)",
+        "manual": "Manual (don't fill in XP)"
+      },
+      "xpCustomList": "Custom XP Table",
+      "xpCopyToCustom": "Copy into Custom",
+      "xpManualPlaceholder": "XP to level is not filled in automatically",
+      "xpCustomListHint": "Used when XP Progression is Custom; with a preset chosen it shows that preset's table, and Copy into Custom starts a custom table from it. Total XP for each level, starting with level 1 (usually 0), separated by commas or spaces: \"0, 2000, 4000\" or \"0 2,000 4,000\".",
+      "groups": {
+        "world": "World Settings",
+        "rules": "Rules Settings",
+        "attack": "Attack Settings",
+        "party": "Party Settings",
+        "other": "Other Settings"
+      }
     },
     "chat": {
       "dicepool": "Dice Pool",

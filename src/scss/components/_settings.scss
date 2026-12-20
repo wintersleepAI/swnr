@@ -1,0 +1,43 @@
+// Sections the system tab of core's Configure Settings window is grouped into
+// (module/helpers/settings-groups.mjs). Core's own window, so not under .swnr.
+#settings-config .swnr-settings-group {
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.25));
+  border-radius: 6px;
+
+  > legend {
+    padding: 0 0.4rem;
+    font-size: var(--font-size-16, 1rem);
+    font-weight: bold;
+  }
+
+  > .form-group:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// The Custom XP Table row (helpers/level-progression.mjs): a whole table does
+// not fit in half a row, so the label, field and button each take the full width.
+#settings-config .form-group.swnr-xp-table {
+  > label,
+  > .form-fields {
+    flex: 0 0 100%;
+  }
+
+  > .form-fields {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem;
+
+    > input {
+      flex: 1 1 100%;
+    }
+  }
+
+  .swnr-xp-copy {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+}

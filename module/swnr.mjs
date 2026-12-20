@@ -13,6 +13,8 @@ import { SWNPartySheet } from './apps/party-sheet.mjs';
 // Import helper/utility classes and constants.
 import { SWN } from './helpers/config.mjs';
 import { registerSettings, addLanguagePreset } from './helpers/register-settings.mjs';
+import { groupSystemSettings } from './helpers/settings-groups.mjs';
+import { previewXpSettings } from './helpers/level-progression.mjs';
 import { registerHandlebarHelpers } from './helpers/handlebar.mjs';
 import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './helpers/chat.mjs';
 import * as refreshHelpers from './helpers/refresh-helpers.mjs';
@@ -287,6 +289,9 @@ Hooks.on('renderActorDirectory', (app, html) => SWNPartySheet.addDirectoryButton
 /* -------------------------------------------- */
 /*  Settings Enhancement Hook                   */
 /* -------------------------------------------- */
+
+Hooks.on('renderSettingsConfig', groupSystemSettings);
+Hooks.on('renderSettingsConfig', previewXpSettings);
 
 Hooks.on('renderSettingsConfig', (app, html, data) => {
   // Add a delay to ensure DOM is fully rendered

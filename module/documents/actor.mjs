@@ -1,5 +1,6 @@
 import { isHeroicDamageEnabled, heroicHitPoints } from '../helpers/heroic.mjs';
 import { rememberEncumbrance, noticeEncumbranceChange } from '../helpers/encumbrance.mjs';
+import { applyLevelProgression } from '../helpers/level-progression.mjs';
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -43,10 +44,30 @@ export class SWNActor extends Actor {
   // Encumbrance can change through the actor (Strength, carried currency) or its
   // items and effects. Core re-prepares the actor before each of these runs.
 
+  /**
+   * @override
+   * A character changing level picks up what goes with the new level (the XP for
+   * the next one, and whatever swnr.preLevelChange listeners add) in the same
+   * update. See helpers/level-progression.mjs.
+   */
+  async _preUpdate(changes, options, user) {
+    const allowed = await super._preUpdate(changes, options, user);
+    if (allowed === false) return false;
+    if (this.type !== "character") return;
+    const to = foundry.utils.getProperty(changes, "system.level.value");
+    const from = this.system.level?.value;
+    if (to === undefined || to === null || Number(to) === Number(from)) return;
+    options.swnrLevelChange = { from, to: Number(to) };
+    if (!applyLevelProgression(this, changes, { from, to: Number(to), userId: user.id })) return false;
+  }
+
   /** @override */
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     noticeEncumbranceChange(this, userId);
+    if (options.swnrLevelChange) {
+      Hooks.callAll("swnr.levelChange", this, { ...options.swnrLevelChange, userId });
+    }
   }
 
   /** @override */
@@ -75,6 +96,13 @@ export class SWNActor extends Actor {
   async _preCreate(data, options, user) {
     const allowed = await super._preCreate(data, options, user);
     if (allowed === false) return false;
+    // A new character starts with the XP its level needs from the world's table,
+    // unless the data being created already says (an import, a duplicate).
+    if (this.type === "character" && !foundry.utils.hasProperty(data, "system.level.expToLevel")) {
+      const changes = {};
+      applyLevelProgression(this, changes, { from: null, to: this.system.level.value, userId: user.id });
+      if (!foundry.utils.isEmpty(changes)) this.updateSource(changes);
+    }
     if (options?.fromCompendium && this.type === "npc" && isHeroicDamageEnabled()) {
       const hitPoints = heroicHitPoints(String(this.system.hitDice ?? "").split("+")[0].trim());
       if (hitPoints !== null && hitPoints > 0) {
