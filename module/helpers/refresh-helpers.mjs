@@ -18,6 +18,8 @@ async function refreshActorPools(actor, cadenceLevel) {
   const sourceCommitments = foundry.utils.deepClone(actor.system.effortCommitments || {});
   const newCommitments = foundry.utils.deepClone(sourceCommitments);
   const effortReleased = [];
+  // The released records themselves, to find the powers they were holding prepared.
+  const releasedCommitments = [];
 
   // Build reverse cadence map from CONFIG (numeric level -> cadence name)
   const cadenceMap = {};
@@ -49,6 +51,7 @@ async function refreshActorPools(actor, cadenceLevel) {
           remaining.push(commitment);
         } else {
           effortReleased.push(`${commitment.powerName} (${commitment.amount} ${poolKey})`);
+          releasedCommitments.push({ poolKey, commitment });
         }
       }
       newCommitments[poolKey] = remaining;
@@ -157,6 +160,30 @@ async function refreshActorPools(actor, cadenceLevel) {
     await actor.update(updates);
   }
 
+  // A power prepared by committing effort stops being prepared when that effort
+  // comes back (a scene commitment at the end of the scene). Nothing is refunded
+  // here: the refresh has already returned what the cadence returns. A day
+  // refresh un-prepares everything below regardless.
+  const lapsedPowers = new Map();
+  if (cadenceLevel !== CONFIG.SWN.poolCadences.indexOf("day")) {
+    for (const { poolKey, commitment } of releasedCommitments) {
+      const power = actor.items.get(commitment.powerId);
+      if (
+        power?.type === "power" &&
+        power.system.prepared &&
+        power.system.isPreparationCommitment(commitment, poolKey)
+      ) {
+        lapsedPowers.set(power.id, { itemId: power.id, itemName: power.name });
+      }
+    }
+  }
+  if (lapsedPowers.size > 0) {
+    await actor.updateEmbeddedDocuments(
+      "Item",
+      Array.from(lapsedPowers.keys(), (id) => ({ _id: id, "system.prepared": false }))
+    );
+  }
+
   // Refresh consumption uses for powers
   const consumptionRefreshResults = await refreshConsumptionUses(actor, cadenceLevel);
 
@@ -170,8 +197,8 @@ async function refreshActorPools(actor, cadenceLevel) {
     effortReleased,
     consumptionUsesRefreshed: consumptionRefreshResults.refreshedCount,
     consumptionRefreshDetails: consumptionRefreshResults.refreshedItems,
-    preparedPowersUnprepared: preparedPowersResults.unpreparedCount,
-    preparedPowersDetails: preparedPowersResults.unpreparedPowers
+    preparedPowersUnprepared: preparedPowersResults.unpreparedCount + lapsedPowers.size,
+    preparedPowersDetails: [...preparedPowersResults.unpreparedPowers, ...lapsedPowers.values()]
   };
 }
 

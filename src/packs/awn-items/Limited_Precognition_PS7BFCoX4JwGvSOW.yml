@@ -1,0 +1,53 @@
+name: Limited Precognition
+type: power
+_id: PS7BFCoX4JwGvSOW
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: w6kmhYpMOPmaqz8Y
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Pseudo-Psychic (d6 roll 5, d10 roll 3)</p><h3>Full
+    Description</h3><p>As an Instant action, accept 1 System Strain before performing an action that
+    would take no more than a few seconds, such as pushing a button, drinking a liquid, or opening a
+    door. You immediately sense the next six seconds of consequences that the GM thinks most likely
+    to happen, observing them from your own perspective. If you wish, you may trigger this
+    precognitive ability just before an otherwise-successful ambush or Execution Attack, foiling
+    either.</p>
+  favorite: false
+  subType: mutation
+  source: Pseudo-Psychic
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 2000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!PS7BFCoX4JwGvSOW'

@@ -84,6 +84,66 @@ export default class SWNActorBase extends foundry.abstract
   }
 
   /**
+   * The armor whose soak counts toward `soakTotal`. Each actor type decides which
+   * of its armor that is; its prepareDerivedData sums the same items.
+   * @returns {Item[]}
+   */
+  get soakArmor() {
+    return [];
+  }
+
+  /**
+   * Set the soak total. It is a sum (the soak on each piece of armor, plus an
+   * NPC's own base soak), so the change is spread over what it is the sum of.
+   * Soak is lost from armor first and then the base, the order damage takes it
+   * in, and regained in the reverse order.
+   * @param {number} target  The total wanted; clamped to 0..max.
+   * @returns {Promise<void>}
+   */
+  async setSoakTotal(target) {
+    const total = this.soakTotal;
+    if (!total) return;
+    let remaining = Math.clamp(Math.round(Number(target) || 0), 0, total.max) - total.value;
+    if (!remaining) return;
+
+    // Move `current` toward its limit by as much of `remaining` as it can take.
+    const take = (current, max) => {
+      const next = Math.clamp(current + remaining, 0, max);
+      remaining -= next - current;
+      return next;
+    };
+
+    const armor = remaining < 0 ? this.soakArmor : [...this.soakArmor].reverse();
+    const base = this.baseSoakTotal ?? null; // NPCs only
+    let baseValue = base?.value ?? 0;
+    const itemUpdates = [];
+    const takeFromArmor = () => {
+      for (const a of armor) {
+        if (!remaining) break;
+        const soak = a.system.soak;
+        const next = take(soak.value, soak.max);
+        if (next !== soak.value) itemUpdates.push({ _id: a.id, "system.soak.value": next });
+      }
+    };
+
+    if (remaining < 0) {
+      takeFromArmor();
+      if (base && remaining) baseValue = take(base.value, base.max);
+    } else {
+      if (base) baseValue = take(base.value, base.max);
+      takeFromArmor();
+    }
+
+    const actor = this.parent;
+    if (itemUpdates.length > 0) {
+      await actor.updateEmbeddedDocuments("Item", itemUpdates);
+    }
+    if (base && baseValue !== base.value) {
+      await actor.update({ "system.baseSoakTotal.value": baseValue });
+    }
+  }
+
+  /**
    * Pool Helper: compute resource pools from feature items with poolsGranted
    * This consolidates shared logic used by Character and NPC data models.
    *

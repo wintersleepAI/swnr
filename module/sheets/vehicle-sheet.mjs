@@ -881,21 +881,16 @@ export class SWNVehicleSheet extends SWNBaseSheet {
         i.type === "shipFitting"
     );
 
+    // A full repair costs a quarter of the system's price (SWN p. 113). That
+    // covers disabled systems and jury-rigged ones, which work but are destroyed
+    // by the next hit. Destroyed systems are not repaired; they need replacing.
     const disabledParts = shipInventory.filter(
-      (i) => i.system.broken == true && i.system.destroyed == false
+      (i) => !i.system.destroyed && (i.system.broken || i.system.juryRigged)
     );
-    const shipClass = this.actor.system.shipClass;
-
-    let multiplier = 1;
-    if (shipClass == "frigate") {
-      multiplier = 10;
-    } else if (shipClass == "cruiser") {
-      multiplier = 25;
-    } else if (shipClass == "capital") {
-      multiplier = 100;
-    }
+    const multiplier = this.actor.system.classCostMultiplier ?? 1;
 
     let disabledCosts = 0;
+    let anyJuryRigged = false;
     const itemsToFix = [];
     const eitems = [];
     for (let i = 0; i < disabledParts.length; i++) {
@@ -904,22 +899,67 @@ export class SWNVehicleSheet extends SWNBaseSheet {
         ? item.system.cost * multiplier
         : item.system.cost;
       disabledCosts += itemCost;
-      itemsToFix.push(`${item.name} (${itemCost})`);
-      eitems.push({ _id: item.id, data: { broken: false } });
+      if (item.system.juryRigged) {
+        anyJuryRigged = true;
+        itemsToFix.push(`${item.name} (${itemCost}, was jury-rigged)`);
+      } else {
+        itemsToFix.push(`${item.name} (${itemCost})`);
+      }
+      // Written to `system`: the pre-v10 `data` key used here before is no longer
+      // translated, so repaired systems stayed disabled.
+      eitems.push({ _id: item.id, system: { broken: false, juryRigged: false } });
     }
     if (eitems.length > 0) {
       await this.actor.updateEmbeddedDocuments("Item", eitems);
     }
+
+    // A hit takes a rank off the spike drive rather than disabling it (#29), so
+    // repairing the drive means restoring its rating. A drive is never marked
+    // destroyed on its own: System Failure reports one at drive-0 as destroyed,
+    // where the rules only call it damaged until it goes below drive-0, so it is
+    // repaired here at any rating below its maximum, and the card says so.
+    const drive = this.actor.type === "ship" ? data.spikeDrive : null;
+    const driveFrom = drive && drive.value < drive.max ? drive.value : null;
+    // Read before the update below restores the drive; the estimate is priced on
+    // the full rating either way.
+    const driveEstimate = driveFrom !== null ? data.estimateDriveRepair() : null;
+
+    const actorUpdate = { "system.health.value": data.health.max };
+    if (driveFrom !== null) actorUpdate["system.spikeDrive.value"] = drive.max;
+    await this.actor.update(actorUpdate);
+
     const fullRepairCost = disabledCosts * 0.25;
-    const totalCost = hpCosts + fullRepairCost;
-    await this.actor.update({ "system.health.value": data.health.max });
-    if (totalCost > 0) {
-      const itemList = itemsToFix.join("<br>");
-      const content = `<h3>Ship Repaired</h3><b>Estimated Total Cost: ${totalCost}</b><br>HP points: ${hpToFix} cost: ${hpCosts}<br>Full Repair Costs: ${fullRepairCost} (25%/item cost). <br><br> Items Repaired (item full cost):<br> ${itemList} `;
-      const chatData = {
+    const driveCost = driveEstimate?.cost ?? 0;
+    const totalCost = hpCosts + fullRepairCost + driveCost;
+    if (hpToFix > 0 || itemsToFix.length > 0 || driveFrom !== null) {
+      let content = `<h3>Ship Repaired</h3><b>Estimated Total Cost: ${totalCost}</b><br>HP points: ${hpToFix} cost: ${hpCosts}<br>Full Repair Costs: ${fullRepairCost} (25%/item cost).`;
+      if (driveEstimate) {
+        content += driveEstimate.cost === null
+          ? `<br>Spike drive: not estimated.`
+          : `<br>Spike drive: ${driveCost} (estimate).`;
+      }
+      if (itemsToFix.length > 0) {
+        content += `<br><br> Items Repaired (item full cost):<br> ${itemsToFix.join("<br>")}`;
+      }
+      if (anyJuryRigged) {
+        content += `<br><br>Jury-rigged systems were given a full repair as well, at the same 25% of their cost, so the next hit no longer destroys them.`;
+      }
+      if (driveFrom !== null) {
+        content += `<br><br>Spike drive restored from drive-${driveFrom} to drive-${drive.max}.`;
+        if (driveEstimate.cost === null) {
+          content += ` Its repair cost could not be estimated. ${driveEstimate.note}`;
+        } else {
+          content += ` The book gives the drive no price of its own, so its repair is estimated at 25% of ${driveEstimate.price}: ${driveEstimate.parts.join(", plus ")} (SWN pp. 97, 100, 113).`;
+          if (driveEstimate.note) content += ` ${driveEstimate.note}`;
+        }
+        if (driveFrom === 0) {
+          content += `<br><br>The drive was at drive-0, which System Failure reports as destroyed; the rules only destroy a drive taken below drive-0, so it was repaired. If this drive was destroyed, set it back to 0 and replace it instead.`;
+        }
+      }
+      ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
         content: content,
-      };
-      ChatMessage.create(chatData);
+      });
     } else {
       ui.notifications.info("Nothing to repair");
     }

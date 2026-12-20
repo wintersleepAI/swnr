@@ -698,7 +698,10 @@ export default class SWNPower extends SWNItemBase {
         amount: consumes.usesCost,
         duration: consumes.cadence,
         timestamp: Date.now(),
-        consumption: true
+        consumption: true,
+        // "preparation" marks the commitment that holds the power prepared, so
+        // releasing it can end the preparation too.
+        timing: consumes.timing ?? null
       });
       
       await actor.update({ "system.effortCommitments": commitments });
@@ -1082,10 +1085,47 @@ export default class SWNPower extends SWNItemBase {
   }
 
   /**
+   * Whether a committed-effort record is the one this power spent to be prepared.
+   * @param {object} commitment  An entry from actor.system.effortCommitments[poolKey].
+   * @param {string} poolKey     The pool the entry sits in.
+   * @returns {boolean}
+   */
+  isPreparationCommitment(commitment, poolKey) {
+    if (!commitment || commitment.powerId !== this.parent.id) return false;
+    if (commitment.timing) return commitment.timing === "preparation";
+    // Recorded before commitments carried their timing: infer it from the
+    // power's own preparation costs.
+    return this.getConsumptions().some(
+      (c) => c.timing === "preparation" && this._commitmentMatchesConsumption(commitment, poolKey, c)
+    );
+  }
+
+  /**
+   * Whether `commitment`, held in `poolKey`, is what the pool cost `consumes`
+   * would have created. A specific pool's cost may have been paid from the
+   * generic pool (blank subtype), so either key matches.
+   */
+  _commitmentMatchesConsumption(commitment, poolKey, consumes) {
+    if (consumes.type !== "poolResource") return false;
+    if (!["commit", "scene", "day"].includes(consumes.cadence)) return false;
+    if (consumes.cadence !== commitment.duration) return false;
+    if (Number(consumes.usesCost) !== Number(commitment.amount)) return false;
+    const keys = [
+      this._getPoolKey(consumes.resourceName, consumes.subResource),
+      this._getPoolKey(consumes.resourceName, ""),
+    ];
+    return keys.includes(poolKey);
+  }
+
+  /**
    * Unprepare this power and restore resource cost
+   * @param {object} [options]
+   * @param {{poolKey: string, commitment: object}} [options.alreadyReleased]
+   *   A preparation commitment that has already been released (from the pool
+   *   display), so its cost is not restored a second time.
    * @returns {Promise<Object>} Unpreparation result
    */
-  async unprepare() {
+  async unprepare({ alreadyReleased = null } = {}) {
     const item = this.parent;
     const actor = item.actor;
     
@@ -1116,9 +1156,15 @@ export default class SWNPower extends SWNItemBase {
     const consumptions = this.getConsumptions();
     const restorationResults = [];
     
+    let released = alreadyReleased;
     for (const consumes of consumptions) {
       if (consumes.timing !== "preparation") continue; // Skip manual and immediate costs during unpreparation
-      
+
+      if (released && this._commitmentMatchesConsumption(released.commitment, released.poolKey, consumes)) {
+        released = null; // one commitment answers for one cost
+        continue;
+      }
+
       const result = await this._restoreConsumption(actor, consumes);
       if (result.success) {
         restorationResults.push(result);
@@ -1174,43 +1220,52 @@ export default class SWNPower extends SWNItemBase {
 
     const pools = actor.system.pools || {};
     const pool = pools[poolKey];
-    
-    if (!pool) {
-      return { 
-        success: false, 
-        reason: "pool-not-found",
-        message: `Pool ${poolKey} not found`
-      };
-    }
 
     // Handle committed resources differently
     if (["commit", "scene", "day"].includes(consumes.cadence)) {
       const commitments = foundry.utils.deepClone(actor.system.effortCommitments || {});
-      if (commitments[poolKey]) {
-        // Remove commitment for this power
-        const commitmentIndex = commitments[poolKey].findIndex(c => 
-          c.powerId === this.parent.id && c.consumption === true
+      // The cost may have been paid from the generic pool when the specific one
+      // ran short, so the commitment can sit under either key.
+      const candidateKeys = [...new Set([poolKey, this._getPoolKey(consumes.resourceName, "")])];
+      for (const key of candidateKeys) {
+        const list = commitments[key];
+        if (!list || !pools[key]) continue;
+        // Prefer the commitment made by preparing; one made by using the power
+        // (same power, same pool) is not this cost's to give back.
+        let commitmentIndex = list.findIndex(c =>
+          c.consumption === true && c.timing === "preparation" && this.isPreparationCommitment(c, key)
         );
-        
-        if (commitmentIndex >= 0) {
-          commitments[poolKey].splice(commitmentIndex, 1);
-          await actor.update({ "system.effortCommitments": commitments });
-          
-          // Recalculate pool value
-          const newValue = Math.max(0, pool.max - commitments[poolKey].reduce((sum, c) => sum + c.amount, 0));
-          await actor.update({ [`system.pools.${poolKey}.value`]: newValue });
-          
-          return { 
-            success: true, 
-            type: "poolResource",
-            poolKey,
-            resourceName: consumes.resourceName,
-            subResource: consumes.subResource,
-            restored: consumes.usesCost,
-            cadence: consumes.cadence
-          };
+        if (commitmentIndex < 0) {
+          commitmentIndex = list.findIndex(c =>
+            c.consumption === true && !c.timing && c.powerId === this.parent.id
+          );
         }
+        if (commitmentIndex < 0) continue;
+
+        list.splice(commitmentIndex, 1);
+        // Recalculate pool value
+        const newValue = Math.max(0, pools[key].max - list.reduce((sum, c) => sum + c.amount, 0));
+        await actor.update({
+          "system.effortCommitments": commitments,
+          [`system.pools.${key}.value`]: newValue,
+        });
+
+        return {
+          success: true,
+          type: "poolResource",
+          poolKey: key,
+          resourceName: consumes.resourceName,
+          subResource: consumes.subResource,
+          restored: consumes.usesCost,
+          cadence: consumes.cadence
+        };
       }
+    } else if (!pool) {
+      return {
+        success: false,
+        reason: "pool-not-found",
+        message: `Pool ${poolKey} not found`
+      };
     } else {
       // Direct restoration for other cadences
       const newValue = Math.min(pool.max, pool.value + consumes.usesCost);

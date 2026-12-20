@@ -1,0 +1,36 @@
+name: Healer
+type: feature
+_id: mmcMJDBgJj1ZuV21
+img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+folder: xHzLUIafYxVoFYbk
+system:
+  description: >-
+    <h3>Skill Bonus</h3><p>Heal</p><h3>Full Description</h3><p>Healing comes naturally to you, and
+    you’re particularly gifted at preventing the quick bleed-out of wounded allies and
+    comrades.</p><p><strong>Level 1:</strong> Gain Heal as a bonus skill. You may attempt to
+    stabilize one mortally-wounded adjacent person per round as an On Turn action. When rolling Heal
+    skill checks, roll 3d6 and drop the lowest die.</p><p><strong>Level 2:</strong> Pharmaceuticals
+    or other technological healing devices applied by you heal twice as many hit points as normal.
+    Using only basic medical supplies, you can heal 1d6+Heal skill hit points of damage to every
+    injured or wounded person in your group with ten minutes of first aid spread among them. Such
+    healing adds no System Strain, but can be used on a given target only once a day.</p>
+  favorite: false
+  level: 1
+  type: focus
+  poolsGranted: []
+effects: []
+sort: 9000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!mmcMJDBgJj1ZuV21'

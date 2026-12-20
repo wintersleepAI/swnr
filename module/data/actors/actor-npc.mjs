@@ -1,5 +1,6 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
+import { isHeroicDamageEnabled, heroicHitPoints } from '../../helpers/heroic.mjs';
 
 export default class SWNNPC extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
@@ -12,6 +13,18 @@ export default class SWNNPC extends SWNActorBase {
   static hitDiceD8Regex = /^\d+d$/;
   static hitDiceRegex = /^\d+[Dd]\d+$/;
   static hpRegex = /^\d+\s?[hH][pP]\s?$/;
+
+  // Soak total is derived (base soak plus armor soak), so it has no schema field
+  // for core to offer as a token bar. See SWNTokenDocument.
+  static derivedTokenBars = ["soakTotal"];
+
+  /** @override */
+  get soakArmor() {
+    if (!game.settings.get("swnr", "useCWNArmor")) return [];
+    return this.parent.items.filter(
+      (i) => i.type === "armor" && i.system.soak.max > 0
+    );
+  }
 
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -315,6 +328,18 @@ export default class SWNNPC extends SWNActorBase {
           );
           return;
         }
+      }
+    }
+    // Heroic damage comes off hit dice, so the NPC has one hit point per die and
+    // there is nothing to roll.
+    if (isHeroicDamageEnabled()) {
+      const hitPoints = heroicHitPoints(hitDice);
+      if (hitPoints !== null) {
+        await this.parent.update({
+          "system.health.max": hitPoints,
+          "system.health.value": hitPoints,
+        });
+        return;
       }
     }
     //For debug: console.log("rolling NPC hit dice", this);

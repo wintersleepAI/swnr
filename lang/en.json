@@ -1106,6 +1106,15 @@
   "swnr": {
     "title": "Stars Without Number: Revised",
     "CharacterActorSheet": "Basic Sheet",
+    "encumbrance": {
+      "light": "Lightly Encumbered",
+      "heavy": "Heavily Encumbered",
+      "over": "Over the Carrying Limit",
+      "move": "Move {move}m",
+      "overHint": "No more than two extra Readied or four extra Stowed items past Heavily Encumbered can be carried.",
+      "warn": "{name} is now {level}: Move {move}m (Readied {readied}, Stowed {stowed}).",
+      "warnOver": "{name} is carrying more than they can: Readied {readied}, Stowed {stowed}. Two extra Readied or four extra Stowed items past Heavily Encumbered is the limit."
+    },
     "stat": {
       "long": {
         "str": "Strength",
@@ -1909,6 +1918,7 @@
         "destroyed": "Is Destroyed?",
         "jury-rigged": "Is Jury-Rigged?",
         "shooter": "Shooting",
+        "no-crew-hint": "No crew aboard, so this rolls without a shooter's attack bonus, skill, or attribute. Drop a character or NPC on the sheet to crew it.",
         "travel": "Travel Days",
         "spike": "Spike Drill",
         "spike-drive": "Spike Drive",
@@ -2008,6 +2018,8 @@
       "attrRollUnderEqual": "Roll d20 under or equal",
       "attackRoll": "Attack Roll?",
       "attackRollHint": "What to roll for attacks?",
+      "useHeroicDamage": "Use Heroic Damage (SWN Deluxe)?",
+      "useHeroicDamageHint": "Optional rule from the SWN Deluxe Heroic Characters chapter. Damage rolls also show a heroic reading (per die: 1 does nothing, 2-5 one point, 6-9 two, 10+ four; any flat bonus goes on one die) with its own apply button, and NPCs get one hit point per hit die instead of rolled hit points. Normal damage and its buttons are unchanged.",
       "useTrauma": "Use CWN Trauma?",
       "useTraumaHint": "Use CWN trauma dice for rolling attacks?",
       "useStress": "Use AWN Stress?",
@@ -2041,7 +2053,9 @@
       "defaultExtraLabel": "Default Extra Location Label",
       "defaultExtraLabelHint": "The default label for the extra item location field on the character sheet.",
       "unskilledPenalty": "Unskilled Skill Roll Penalty",
-      "unskilledPenaltyHint": "The penalty for unskilled skill rolls. Default is -1."
+      "unskilledPenaltyHint": "The penalty for unskilled skill rolls. Default is -1.",
+      "encumbranceWarnings": "Encumbrance Warnings",
+      "encumbranceWarningsHint": "Warn a player when their character goes over the Readied or Stowed limit, and show on the character sheet whether they are lightly or heavily encumbered and their reduced Move."
     },
     "chat": {
       "dicepool": "Dice Pool",
@@ -2059,6 +2073,11 @@
       "savemoddesc": "(Positive makes easier, negative harder)",
       "rerollButton": "Reroll",
       "speedMod": "Speed Modifier",
+      "heroic": {
+        "label": "Heroic",
+        "apply": "Apply heroic damage to selected token(s)",
+        "explain": "Each die: 1 = 0, 2-5 = 1, 6-9 = 2, 10+ = 4. A flat bonus is added to one die."
+      },
       "healthButtons": {
         "fullDamage": "Apply damage to selected token(s)",
         "halfDamage": "Apply half damage to selected token(s)",
@@ -2192,9 +2211,20 @@
       },
       "commitment": {
         "release": "Release committed effort",
-        "released": "Effort Released"
+        "released": "Effort Released",
+        "unprepared": "{name} is no longer prepared."
       },
       "resetUses": "Reset power uses to maximum"
+    },
+    "sectorImporter": {
+      "speaker": "Systems Without Number",
+      "title": "Sector maps for Stars Without Number",
+      "about": "Running Stars Without Number? The separate SWN Importer module turns a sector exported from Sectors Without Number into a hex-map scene, with a journal entry and a map note for each system, planet and station.",
+      "install": "To install it, open Setup, choose Add-on Modules, then Install Module, and paste this manifest URL:",
+      "thenEnable": "Then enable it for this world under Game Settings, Manage Modules.",
+      "enable": "It is installed but not enabled in this world. Turn it on under Game Settings, Manage Modules.",
+      "update": "The copy installed is older than version 1.0.0, which is the first to run on Foundry v14. Update it first: in Setup, choose Add-on Modules, then Update.",
+      "once": "This note is shown once per world."
     },
     "dialog": {
       "attackRoll": "{actorName} attacking with {weaponName}?",

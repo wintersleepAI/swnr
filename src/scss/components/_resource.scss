@@ -240,3 +240,16 @@
     }
   }
 }
+// Encumbrance level under the Readied/Stowed bars, shown once a character is over
+// a limit. Red to match the over-filled bar.
+.encumbrance-status {
+  margin-top: 2px;
+  text-align: center;
+  font-size: var(--font-size-12);
+  font-weight: bold;
+  color: var(--swnr-c-warning);
+
+  i {
+    margin-right: 0.25em;
+  }
+}

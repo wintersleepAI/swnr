@@ -1,0 +1,61 @@
+name: Ballistic Calculator
+type: power
+_id: 7rYn8l0xXQMQFb2F
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: P3wxxt63iKBD3swV
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Cognition (d6 roll 4, d10 roll 2)</p><h3>Skill
+    Bonus</h3><p>Shoot</p><h3>Full Description</h3><p>You have an intuitive grasp of distances,
+    vectors, and other ballistic calculations. Gain Shoot as a bonus skill and ignore any penalty
+    for shooting at long range. Once per scene, accept one System Strain as an Instant action to
+    reroll a missed ranged attack.</p>
+  favorite: false
+  subType: mutation
+  source: Cognition
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: uses
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: scene
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 1000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!7rYn8l0xXQMQFb2F'

@@ -9,6 +9,7 @@
   --swnr-c-black: #000000;
   --swnr-c-groove: #eeede0;
   --border-color: rgb(170,170,170);
+  --swnr-c-warning: rgb(170, 40, 40);
 }
 
 .theme-dark {
@@ -20,6 +21,7 @@
   --swnr-c-black: #ffffff;
   --swnr-c-groove: #11121f;
   --border-color: rgb(100, 100, 100);
+  --swnr-c-warning: rgb(235, 120, 120);
 }
 
 .window-app {
@@ -220,6 +222,21 @@
   justify-content: flex-end;
   gap: 4px;
   margin-top: 4px;
+}
+
+.chat-message .heroic-damage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dotted var(--color-border-light-tertiary, currentColor);
+  font-size: var(--font-size-12, 12px);
+}
+
+.chat-message .heroic-damage small {
+  opacity: 0.75;
 }
 
 .chat-message .flex-center {
@@ -1292,6 +1309,16 @@
   background: var(--color-border-light-primary);
   color: var(--color-text-dark-primary);
 }
+.swnr .encumbrance-status {
+  margin-top: 2px;
+  text-align: center;
+  font-size: var(--font-size-12);
+  font-weight: bold;
+  color: var(--swnr-c-warning);
+}
+.swnr .encumbrance-status i {
+  margin-right: 0.25em;
+}
 .swnr .items-header {
   height: 28px;
   margin: 2px 0;
@@ -1501,6 +1528,25 @@
 }
 .swnr .skill-list .trained {
   color: var(--swnr-c-dark);
+}
+.swnr .skill-list .combat-skill {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 1px 0;
+}
+.swnr .skill-list .combat-skill > a:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.swnr .skill-list .skill-controls {
+  display: none;
+  flex: 0 0 auto;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
 }
 .swnr .asset-prop {
   font-size: 12px;
@@ -1933,6 +1979,9 @@
   background: var(--color-bg-dark);
   border-color: var(--color-border-dark);
   color: var(--color-text-light-secondary);
+}
+.swnr.sheet-unlocked .skill-list .skill-controls {
+  display: flex;
 }
 .swnr .drop-target {
   background-color: rgba(var(--accent-color), 0.3);

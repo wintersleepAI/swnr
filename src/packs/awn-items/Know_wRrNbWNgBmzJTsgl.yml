@@ -1,0 +1,35 @@
+name: Know
+type: skill
+_id: wRrNbWNgBmzJTsgl
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>Know facts about academic or scientific fields. Roll it to understand academic topics,
+    remember relevant history, solve science mysteries, and know the basic facts about rare or
+    esoteric topics. For tribal societies, it also covers tribal law, custom, and lore.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 6000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!wRrNbWNgBmzJTsgl'

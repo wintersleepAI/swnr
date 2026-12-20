@@ -1,5 +1,8 @@
 <form class="flex">
   <div class="flex flex-col  flex-grow">
+    {{#if noCrew}}
+    <p class="hint">{{localize 'swnr.sheet.ship.no-crew-hint'}}</p>
+    {{/if}}
     <div class="flex flexrow gap-2 flex-grow">
 
       <div class="flex flex-col">
@@ -37,6 +40,7 @@
         {{! stat}}
         <label for="stat">{{localize 'swnr.sheet.stats'}}: </label>
         <select name="stat">
+          <option value="">{{localize 'swnr.sheet.none'}}</option>
           {{selectOptions (getStatChoices gunner.system.stats) selected=defaultStat  localize=true}}
         </select>
       </div>
@@ -46,12 +50,16 @@
 
       <div class="flex flex-col">
         <label for="weaponAb">{{localize 'swnr.sheet.attack-bonus'}}: </label>
-        <input name="weaponAb" type="number" step="1" value="{{ weapon.ab }}"/>
+        {{#if abIsFormula}}
+        <input name="weaponAb" type="text" value="{{ weaponAb }}"/>
+        {{else}}
+        <input name="weaponAb" type="number" step="1" value="{{ weaponAb }}"/>
+        {{/if}}
       </div>
 
       <div class="flex flex-col">
         <label for="npcSkill">{{localize 'swnr.sheet.ship.crew-skill-bonus'}}: </label>
-        <input name="npcSkill" type="number" step="1" value="{{ actor.system.crewSkillBonus }}"/>
+        <input name="npcSkill" type="number" step="1" value="{{ crewSkillBonus }}"/>
       </div>
 
       <div class="flex flex-col">

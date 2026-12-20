@@ -1,0 +1,15 @@
+{{!-- Encumbrance level and the Move it leaves, shown once a character is over a
+     Readied or Stowed limit (#177). Pass encumbrance (actor.system.encumbrance)
+     and show (the Encumbrance Warnings setting). --}}
+{{#if (and show encumbrance.level)}}
+<div class="encumbrance-status" {{#if (eq encumbrance.level 3)}}data-tooltip="{{localize 'swnr.encumbrance.overHint'}}"{{/if}}>
+  <i class="fas fa-weight-hanging"></i>
+  {{#if (eq encumbrance.level 1)}}
+    {{localize 'swnr.encumbrance.light'}} &middot; {{localize 'swnr.encumbrance.move' move=encumbrance.move}}
+  {{else if (eq encumbrance.level 2)}}
+    {{localize 'swnr.encumbrance.heavy'}} &middot; {{localize 'swnr.encumbrance.move' move=encumbrance.move}}
+  {{else}}
+    {{localize 'swnr.encumbrance.over'}}
+  {{/if}}
+</div>
+{{/if}}

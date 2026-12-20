@@ -1,0 +1,53 @@
+name: Panic Wave
+type: power
+_id: 8XvUDJwMJW1a1zGV
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: w6kmhYpMOPmaqz8Y
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Pseudo-Psychic (d6 roll 5, d10 roll 7)</p><h3>Full
+    Description</h3><p>As a Main Action, emit a wave of psychic terror in a 10-meter radius. Your
+    allies can resist it, but all other living creatures must make a Morale check. A creature may
+    choose to continue fighting even if it fails the check, but it then takes 1d6 damage per 2
+    character levels you possess, rounded up. If reduced to zero hit points this way, it regains one
+    HP and flees. You may trigger this wave only once per scene. If used out of combat, this power
+    grants a +2 bonus to any social skill checks reliant on intimidation.</p>
+  favorite: false
+  subType: mutation
+  source: Pseudo-Psychic
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: uses
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: scene
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 6000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!8XvUDJwMJW1a1zGV'

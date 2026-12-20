@@ -610,7 +610,8 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
           return;
         }
         ammoReloadDesc = ` using ${ammoItem.name} from your inventory`;
-        if (ammoItem.system.location != "readied") {
+        // Readied vs stowed is a character's encumbrance; NPCs don't track it.
+        if (this.actor.type === "character" && ammoItem.system.location != "readied") {
           extraMessage+=" Ammo source was not readied.";
         }
       }

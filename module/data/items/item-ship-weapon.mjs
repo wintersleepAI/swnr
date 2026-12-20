@@ -1,6 +1,7 @@
 import SWNVehicleItemBase from './base-ship.mjs';
 import SWNShared from '../shared.mjs';
 import { applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
+import { isVehicleActor, promptVehicleAttack } from '../../helpers/vehicle-attack.mjs';
 
 export default class SWNShipWeapon extends SWNVehicleItemBase {
   static LOCALIZATION_PREFIXES = [
@@ -75,147 +76,28 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
       return;
     }
 
-    if (
-      actor.type == "ship" ||
-      actor.type == "mech" ||
-      actor.type == "drone" ||
-      actor.type == "vehicle"
-    ) {
-      let defaultGunnerId = null;
-      // if there is one crew member or there is a gunner
-      if (actor.system.crewMembers.length == 1) {
-        defaultGunnerId = actor.system.crewMembers[0];
-      } else if (actor.type == "ship") {
-        defaultGunnerId = actor.system.roles.gunner;
-      }
-      //get the gunner if exists
-      let defaultGunner = null;
-      if (defaultGunnerId) {
-        const _temp = game.actors?.get(defaultGunnerId);
-        if (_temp && (_temp.type == "character" || _temp.type == "npc")) {
-          defaultGunner = _temp;
-        }
-      }
-      const crewArray = [];
-      if (actor.system.crewMembers) {
-        for (let i = 0; i < actor.system.crewMembers.length; i++) {
-          const cId = actor.system.crewMembers[i];
-          const crewMember = game.actors?.get(cId);
-          if (
-            crewMember &&
-            (crewMember.type == "character" || crewMember.type == "npc")
-          ) {
-            crewArray.push(crewMember);
-          }
-        }
-      }
-
-      const title = game.i18n.format("swnr.dialog.attackRoll", {
-        actorName: actor?.name,
-        weaponName: this.name,
-      });
-
-      if (defaultGunner == null && crewArray.length > 0) {
-        //There is no gunner. Use first crew as default
-        defaultGunner = crewArray[0];
-        defaultGunnerId = crewArray[0].id;
-      }
-      if (defaultGunner?.type == "npc" && crewArray.length > 0) {
-        //See if we have a non NPC to set as gunner to get skills and attr
-        for (const char of crewArray) {
-          if (char.type == "character") {
-            defaultGunner = char;
-            defaultGunnerId = char.id;
-            break;
-          }
-        }
-      }
-
-      if (defaultGunnerId == null) {
-        defaultGunnerId = "";
-      }
-
-      const dialogData = {
-        actor: actor,
-        weapon: this,
-        defaultSkill1: "Shoot",
-        defaultSkill2: "Combat/Gunnery",
-        defaultStat: "int",
-        gunner: defaultGunner,
-        gunnerId: defaultGunnerId,
-        crewArray: crewArray,
-      };
-
-      const template = "systems/swnr/templates/dialogs/roll-ship-attack.hbs";
-      const html = await foundry.applications.handlebars.renderTemplate(template, dialogData);
-
-      const _rollForm = async (_event, button, html) => {
-        const mod = parseInt(button.form.elements.modifier.value);
-        const shooterId = button.form.elements.shooterId?.value;
-        const shooter = shooterId ? game.actors?.get(shooterId) : null;
-        const skillName = button.form.elements.skill?.value;
-        const statName = button.form.elements.stat?.value;
-        const burstFire = button.form.elements.burstFire?.checked ? true : false;
-
-        let skillMod = 0;
-        let statMod = 0;
-        let abMod = 0;
-        const weaponAbStr = button.form.elements.weaponAb?.value || "0";
-        const npcSkillStr = button.form.elements.npcSkill?.value || "0";
-        const weaponAb = parseInt(weaponAbStr);
-        const npcSkill = parseInt(npcSkillStr);
-        let shooterName = "";
-        if (shooter) {
-          if (skillName) {
-            // We need to look up by name
-            for (const skill of shooter.itemTypes.skill) {
-              if (skillName == skill.name) {
-                skillMod =
-                  skill.system["rank"] < 0 ? -2 : skill.system["rank"];
-              }
-            }
-          } //end skill
-          if (statName) {
-            const sm = shooter.system["stats"]?.[statName].mod;
-            if (sm) {
-              console.log("setting stat mod", sm);
-              statMod = sm;
-            }
-          }
-          if (shooter.type == "character" || shooter.type == "npc") {
-            abMod = shooter.system.ab;
-          }
-          shooterName = shooter.name;
-        }
-        this.rollAttack(
-          shooterName,
-          skillMod,
-          statMod,
-          abMod,
-          mod,
-          weaponAb,
-          npcSkill,
-          burstFire
-        );
-        // END roll form
-      };
-      const attackDialog = await foundry.applications.api.DialogV2.wait({
-        window: { title: title },
-        content: html,
-        modal: false,
-        rejectClose: false,
-        buttons: [
-          {
-            label: game.i18n.localize("swnr.chat.roll"),
-            callback: _rollForm,
-          },
-        ],
-      });
-    }
-    else {
+    if (!isVehicleActor(actor)) {
       ui.notifications?.error("Ship weapon roll called on non-ship/drone/mech/vehicle actor");
+      return;
     }
 
+    const choice = await promptVehicleAttack(item, {
+      defaultSkills: ["Shoot", "Combat/Gunnery"],
+      defaultStat: "int",
+      weaponAb: this.ab,
+    });
+    if (!choice) return;
+
+    return this.rollAttack(
+      choice.shooterName,
+      choice.skillMod,
+      choice.statMod,
+      choice.abMod,
+      choice.modifier,
+      parseInt(choice.weaponAb) || 0,
+      choice.npcSkill,
+      choice.burstFire
+    );
   }
 
   async rollAttack(
@@ -292,7 +174,7 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
         this.ammo.value < 3
       ) {
         ui.notifications?.error(
-          `Your ${this.name} is does not have enough ammo to burst!`
+          `Your ${this.parent.name} does not have enough ammo to burst!`
         );
         return;
       }
@@ -302,7 +184,7 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
         const newAmmoTotal = this.ammo.value - ammoUsed;
         await this.parent.update({ "system.ammo.value": newAmmoTotal }, {});
         if (newAmmoTotal === 0)
-          ui.notifications?.warn(`Your ${this.name} is now out of ammo!`);
+          ui.notifications?.warn(`Your ${this.parent.name} is now out of ammo!`);
       }
 
       const dialogData = {

@@ -72,7 +72,7 @@
                 
           {{/if}}
             <li data-item-id="{{item.id}}" data-action="rollSkill" data-drag='true' data-document-class='Item'
-              class="skill skillRoll combat-skill  flex-col
+              class="skill skillRoll combat-skill
               {{#if (mod2 @index) }}
                {{!-- alt-row --}}
               {{/if}}
@@ -90,7 +90,7 @@
                 {{numberFormat item.system.rank decimals=0 sign=true}}
               </a>
         
-              <div class="item-controls-small lock-toggle" style="display:none;">
+              <div class="skill-controls">
                 <a class='item-control item-edit' title='{{localize "DOCUMENT.Update" type=' Item'}}' data-action='viewDoc'>
                   <i class='fas fa-edit'></i>
                 </a>
@@ -195,6 +195,7 @@
             </div>
         </div>
       </div>
+      {{> "systems/swnr/templates/actor/fragments/encumbrance-status.hbs" encumbrance=actor.system.encumbrance show=@root.gameSettings.encumbranceWarnings }}
       {{!-- Readied Weapons --}}
       {{> "systems/swnr/templates/actor/fragments/compact-weapon-list.hbs" itemList=actor.system.readiedWeapons actorType=actor.type }}
 

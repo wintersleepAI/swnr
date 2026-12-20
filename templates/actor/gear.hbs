@@ -68,6 +68,7 @@
        </div>
     </div>
   </div>
+  {{> "systems/swnr/templates/actor/fragments/encumbrance-status.hbs" encumbrance=actor.system.encumbrance show=@root.gameSettings.encumbranceWarnings }}
   {{/if}}
 
   <div class="flex flex-col"> <!--items -->

@@ -1,0 +1,53 @@
+name: Intuitive Leap
+type: power
+_id: 38pwhLmezFei8EQ0
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: P3wxxt63iKBD3swV
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Cognition (d6 roll 4, d10 roll 5)</p><h3>Skill
+    Bonus</h3><p>Notice</p><h3>Full Description</h3><p>You are capable of drawing remarkable
+    insights from seemingly trivial observations. Your Wisdom modifier increases by +1 to a maximum
+    of +2 and you gain Notice as a bonus skill. Once per game session, you may accept one System
+    Strain as a Main Action and ask the GM a question. The GM then gives a one-sentence answer as if
+    the PC were Sherlock Holmes or some other hyper-capable literary detective, along with a brief
+    description of how the PC’s inhuman abilities of deduction produced the result.</p>
+  favorite: false
+  subType: mutation
+  source: Cognition
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 4000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!38pwhLmezFei8EQ0'

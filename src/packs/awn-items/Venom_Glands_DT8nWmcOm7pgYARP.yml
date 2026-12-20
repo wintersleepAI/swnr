@@ -1,0 +1,53 @@
+name: Venom Glands
+type: power
+_id: DT8nWmcOm7pgYARP
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: E1cMYUdnxDmsOWWU
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Hybrid (d6 roll 3, d10 roll 10)</p><h3>Full
+    Description</h3><p>You may exude venom as an On Turn action at the cost of one System Strain. If
+    imbibed or applied by a bladed weapon attack or body weaponry, it does 1d8 damage plus the
+    user’s level to subjects susceptible to poison for the rest of the scene. The user may make the
+    toxin non-lethal simply by lessening the dosage. Envenoming a weapon with this toxin takes a
+    Main Action and the toxin spoils after a scene, though it can last through multiple hits. A
+    given victim can be harmed by this poison only once per scene.</p>
+  favorite: false
+  subType: mutation
+  source: Hybrid
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 9000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!DT8nWmcOm7pgYARP'

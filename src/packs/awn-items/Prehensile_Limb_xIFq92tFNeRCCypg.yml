@@ -1,0 +1,61 @@
+name: Prehensile Limb
+type: power
+_id: xIFq92tFNeRCCypg
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: E1cMYUdnxDmsOWWU
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Hybrid (d6 roll 3, d10 roll 7)</p><h3>Full
+    Description</h3><p>You have one or more tails, tentacles, or other extremities that can
+    manipulate objects with your normal strength and manual dexterity. Once per scene, as an On Turn
+    action, accept one System Strain to have a prehensile limb do something that wouldn’t take more
+    than a Main Action to perform, such as make an attack or manipulate a device.</p>
+  favorite: false
+  subType: mutation
+  source: Hybrid
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions:
+    - type: uses
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: scene
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+    - type: systemStrain
+      resourceName: null
+      subResource: null
+      usesCost: 1
+      cadence: day
+      itemText: ''
+      uses:
+        value: 1
+        max: 1
+      timing: manual
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 6000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!xIFq92tFNeRCCypg'

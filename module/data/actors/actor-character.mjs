@@ -8,6 +8,21 @@ export default class SWNCharacter extends SWNActorBase {
   ];
 
 
+  // Soak total is derived (the sum of worn armor's soak), so it has no schema
+  // field for core to offer as a token bar. See SWNTokenDocument.
+  static derivedTokenBars = ["soakTotal"];
+
+  /** @override */
+  get soakArmor() {
+    return this.parent.items.filter(
+      (i) =>
+        i.type === "armor" &&
+        i.system.use &&
+        i.system.location === "readied" &&
+        i.system.soak.max > 0
+    );
+  }
+
   static defineSchema() {
     const fields = foundry.data.fields;
     const schema = super.defineSchema();
@@ -303,6 +318,19 @@ export default class SWNCharacter extends SWNActorBase {
 
     encumbrance.ready.percentage = Math.clamp((encumbrance.ready.value * 100) / encumbrance.ready.max, 0, 100);
     encumbrance.stowed.percentage = Math.clamp((encumbrance.stowed.value * 100) / encumbrance.stowed.max, 0, 100);
+
+    // Going over the limits slows a character (SWN p. 61, CWN p. 48). Up to two
+    // extra Readied or four extra Stowed items is Lightly Encumbered, Move cut by
+    // 30% (10m to 7m); two or four more is Heavily Encumbered, Move cut by 50%;
+    // more than that cannot be carried. The worse of the two limits counts.
+    // `move` is derived rather than written to `speed`, which is the stored base
+    // the Features tab edits.
+    // Level: 0 within limits, 1 lightly, 2 heavily encumbered, 3 over the limit.
+    const stepsOver = (part, step) => Math.ceil(Math.max(0, part.value - part.max) / step);
+    encumbrance.level = Math.min(3, Math.max(stepsOver(encumbrance.ready, 2), stepsOver(encumbrance.stowed, 4)));
+    const moveFactor = [1, 0.7, 0.5][encumbrance.level];
+    // The rules give no Move for a load past heavily encumbered.
+    encumbrance.move = moveFactor === undefined ? null : Math.floor(this.speed * moveFactor);
 
     const powers = this.parent.items.filter((i) => i.type == "power");
 

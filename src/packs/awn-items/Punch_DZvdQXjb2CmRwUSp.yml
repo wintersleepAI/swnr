@@ -1,0 +1,35 @@
+name: Punch
+type: skill
+_id: DZvdQXjb2CmRwUSp
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>Use it as a combat skill when fighting unarmed. If your PC means to make a habit of this
+    rather than as a recourse of desperation, you should take the <em>Unarmed Combatant</em> Focus
+    described later.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 11000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!DZvdQXjb2CmRwUSp'

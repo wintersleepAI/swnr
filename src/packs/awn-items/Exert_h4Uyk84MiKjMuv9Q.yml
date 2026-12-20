@@ -1,0 +1,35 @@
+name: Exert
+type: skill
+_id: h4Uyk84MiKjMuv9Q
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: caLidO2PdDBGlXEM
+system:
+  description: >-
+    <p>Apply trained speed, strength, or stamina in some feat of physical exertion. Roll it to run,
+    jump, lift, swim, climb, throw, and so forth. You can use it as a combat skill when throwing
+    things, though it doesn’t qualify as a combat skill for other uses.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: AWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 3000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!h4Uyk84MiKjMuv9Q'

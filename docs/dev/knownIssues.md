@@ -35,24 +35,128 @@ This document tracks known issues in the codebase that should be considered when
 - **Impact**: Could conflict with other modules that modify initiative
 - **Consider fixing when**: Working on initiative system or module compatibility
 
-## Active GitHub Issues (as of analysis)
+## GitHub Issues (checked 2026-12-19)
 
-### Bugs
-- **#134**: Soak for tokens
-- **#157**: Faction log fixes  
-- **#116**: Sheet title bars not adding elements from modules (help wanted)
-- **#29**: Ship repair all button not fixing drive
+Every open issue was checked against the code on the `dev-2.3.5` branch.
 
-### Enhancement Requests for v2.1.0
-- **#172**: Currency system overhaul
-- **#171**: Space Magic and High Magic
-- **#170**: Missing Compendium Items (help wanted)
-- **#158**: Faction sheet automation functionality
-- **#145**: NPC's do not pick up armour item AC when equipped
-- **#143**: Custom Saving Throws
-- **#125**: Weapon sheet should show summary of remembered settings
-- **#121**: Add description toggling for items
-- **#120**: Add a Languages Section
+### Fixed on `dev-2.3.5` (its PR closes them)
+#29, #134, #177, #179, #180, #195, #196, #201, #203, #209, #237.
+
+### Fixed in earlier releases but still open
+These can be closed now.
+- **#121** Description toggling: added in #174. Clicking an item name on the character sheet's gear tab, or on a vehicle sheet, expands the description.
+- **#52** Better reload: added in #173. Reload uses up the selected ammo item, shift-click forces a full reload, and the chat message notes a long reload.
+
+### Partly done
+- **#78** Compendium default weapon skill: since 2.3.4 a weapon whose `skill` is a name ("shoot") resolves to the character's matching skill. The WWN pack's weapons are set up that way. The SWN weapons (42, `skill: ''`), CWN (39, `ask`) and AWN (63, `ask`) are not. Setting their `skill` would close it; that's a data-only change.
+- **#66** Missing AWN features: stress and item quality, the two features it names, both exist. It's an open request thread, so closing it is a maintainer's call.
+- **#177** (fixed on `dev-2.3.5`) leaves open questions; see item 13 below.
+
+### Still open, with what was found in the code
+- **#76** Attribute roll setting: `attrRoll` has four of its five choices commented out, and nothing outside `register-settings.mjs` reads it.
+- **#145** NPC armor AC: an NPC's AC is `baseAc` only. Its armor items feed soak and trauma, not AC.
+- **#157** Faction logs: `templates/actor/faction/logs.hbs` renders `<p>{{log}}</p>`, so migrated HTML logs show as escaped text.
+- **#190** `@skills.x.rank` in rolls: neither the character's nor the NPC's `getRollData()` adds skills.
+- **#20** Compendium skills: `initCompendSkills` still returns straight after its TODO error (item 6 below).
+- **#25** Compendium search: the `.item-search` buttons in the item lists have no handler (item 7 below).
+- **#26** Extra header field: the `tweak.extraHeader` input is commented out in `features.hbs`.
+- **#51** YAML ids: `pack-compendium` still needs an `_id` in every file. `scripts/conversion/convert-yaml.mjs` already derives ids from a hash of the file path; the pack step could reuse that.
+- **#6** Symlink script: there is none; the `foundry/` links are made by hand.
+- **Feature requests nothing has started:** #236, #226, #194, #185, #172, #158, #143, #125, #85, #39, #37, #16, #15, #13.
+
+## Open Questions from 2.3.5
+
+Decisions made while fixing issues on `dev-2.3.5` that a maintainer may want to revisit. Each item gives what the code does now and the options.
+
+### 10. A drive at drive-0 is ambiguous (#29)
+**Location**: `module/data/actors/actor-ship.mjs` `_breakItem`, `module/sheets/vehicle-sheet.mjs` `_onRepair`
+- **Now**: System Failure takes one point off `spikeDrive.value` per hit and reports "Engine Destroyed" at 0. Under the rules, a drive is only destroyed when taken below drive-0 (SWN p. 116), so a drive-1 hit once is only damaged. Ships have no destroyed state for the drive, so Repair All restores any drive below its maximum, including 0, and its chat card says so.
+- **Options**:
+  - (a) Leave it. The GM sets a truly destroyed drive back by hand, as the card tells them to.
+  - (b) Add a `spikeDrive.destroyed` boolean. System Failure would set it when a drive at 0 is hit, Repair All would skip it, and the sheet would show it. This needs a schema field defaulting to `false`; no migration of values.
+  - (c) Let `value` reach -1 to mean destroyed. No schema change, but everything that reads `spikeDrive.value` would have to handle negatives.
+- **Leaning**: (b).
+
+### 11. Pricing the spike drive repair (#29)
+**Location**: `SWNShip#estimateDriveRepair` in `module/data/actors/actor-ship.mjs`
+- **Now**: the estimate is 25% of the drive's value. Drive-1 is valued at 10% of the base hull price, because a System Drive takes 10% off the hull for removing it (SWN p. 100). A higher rating adds the book price of its Drive-N upgrade, times the hull-class multiplier (p. 97). Full repair at 25% is from p. 113. The whole drive is charged however many ranks it lost.
+- **Questions**:
+  - Should a drive that lost one rank of three cost less than one knocked to 0?
+  - The estimate uses book upgrade prices, not the price of a Drive-N upgrade fitting on the ship. If that fitting is also disabled and repaired in the same click, its cost is counted twice.
+  - Drive-7 (from foci) has no book upgrade, so only drive-1 is priced.
+  - Ships with a System Drive fitting are priced as if they had a spike drive.
+- **Options**:
+  - (a) Charge in proportion to ranks lost (`price × lost / max`).
+  - (b) Use the ship's own Drive-N fitting price when one is present, and leave the upgrade out of the drive line if that fitting is in the same repair.
+  - (c) Settle item 12 first, which removes the double count.
+
+### 12. Drive upgrade fittings and System Failure (#29)
+**Location**: `SWNShip#rollSystemFailure`
+- **Now**: Drive-N upgrades are `shipFitting` items, so System Failure can pick one as a fitting and disable it without touching `spikeDrive`. Under the rules, an engine hit costs a drive rank instead. badgkat raised this on #29.
+- **Options**:
+  - (a) Leave drive upgrade fittings out of the fitting pool, so the drive is only hit as the drive.
+  - (b) Treat a hit on one as a drive-rank loss.
+
+  Either way, the code needs a way to recognise a drive upgrade. A new `isDriveUpgrade` flag on ship fittings, set in the SWN compendium, is sturdier than matching names (`/^Drive-\d upgrade$/`).
+
+### 13. Encumbrance rules and what reduced Move affects (#177)
+**Location**: `SWNCharacter#prepareDerivedData` (the `encumbrance.level` / `encumbrance.move` block), `module/helpers/encumbrance.mjs`
+- **Now**:
+  - The level is the worse of the two limits: each 2 Readied or 4 Stowed items over is one step, and anything past heavily encumbered counts as over the limit.
+  - Move is derived (`encumbrance.move`). It's shown on the sheet only and is never written to `system.speed`.
+  - The warning goes only to the user whose change raised the level.
+  - NPCs are not tracked.
+  - The world setting Encumbrance Warnings (on by default) hides both the sheet line and the warning.
+- **Questions**:
+  - Should overages on both limits combine? For example, 2 over Readied plus 4 over Stowed is Lightly Encumbered today. The book's wording ("up to two additional items can be carried Ready or four additional ones Stowed") doesn't settle it.
+  - Nothing reads `system.speed`, so the reduced Move has no effect anywhere. Options: feed it to the v13+ token movement ruler, or apply an "Encumbered" status effect to the token.
+  - A level change that doesn't come through an actor or item update goes unwarned: for example, changing a currency's encumbrance setting. The next change then compares against the old level and may warn late.
+- **Options**: decide the combining rule first. Any of these can then be added behind the existing setting.
+
+### 14. Heroic damage and NPCs already in the world (#203)
+**Location**: `SWNActor#_preCreate`, `module/helpers/heroic.mjs`
+- **Now**: with Use Heroic Damage on, an NPC gets 1 HP per hit die when dragged from a compendium, or when its hit dice are rolled. NPCs already in the world keep their rolled HP when the setting is turned on, and nothing is restored when it's turned off.
+- **Options**:
+  - (a) Document it.
+  - (b) Offer a GM-only "recalculate NPC HP" action when the setting changes.
+
+### 15. ~~SWN Importer note held back on v14~~ ✅ **RESOLVED 2.3.5**
+**Location**: `module/helpers/sector-importer.mjs`
+- **Resolution**: importer 1.0.0 (released 2026-12-20) runs on v13 and v14, so the note now shows on both. It gives the `releases/latest/download/module.json` manifest URL. A GM who has a copy older than 1.0.0 installed is told to update it before enabling it, because 0.9.1 calls the bare `mergeObject` global that v14 removed.
+- **Note for the importer repo**: the `module.json` packed inside the 1.0.0 zip gives `download` as `.../v1.0.0/module.zip`, which doesn't exist. The published manifest's `download` (`swn-importer-1.0.0.zip`) is correct, and it is what Foundry installs from.
+
+### 16. Invalid values in the WWN items compendium (Priority: Low)
+**Location**: `src/packs/wwn-items/`
+- **Problem**: 303 items have `save: None` and 19 have `cadence: active`. Neither is a valid choice: saves are `physical`, `mental`, `evasion`, `luck` or `null`, and cadences are `scene`, `day` or `commit`. Foundry drops them on load, so the effect is invisible but the source is wrong.
+- **Approach**: rewrite `save: None` as `save: null`. Map `cadence: active` (WWN's "committed while the art is active") to `commit`, after checking a few of the 19 against the WWN rules.
+
+### 17. Compendium generators and the link checker aren't in the repo (Priority: Low)
+**Location**: `scratch/` (gitignored): `scratch/sxn-tags/`, `scratch/wwn-tags/`, `scratch/awn-gen/`, `scratch/links/`
+- **Now**: the SWN, CWN, WWN and AWN tag entries, and the 388 dead-link repairs, were made with local scripts that aren't committed. Each folder has a README. The PDFs they read can't be committed.
+- **Options**:
+  - (a) Move `scratch/links/scan.mjs`, which resolves every `@UUID` and table result link against `src/packs`, into `scripts/` as `npm run check-links`, and run it in the release workflow. This also answers the "Compendium Data Integrity" note below.
+  - (b) Keep the PDF-based generators local, but record in `docs/dev/` that they exist and how to run them.
+
+### 18. Dark-mode CSS that never applies (Priority: Low)
+**Location**: `src/scss/components/_consumption.scss:229`
+- **Problem**: `@at-root .theme-dark .swnr { ... }` sits in a file loaded with `meta.load-css` inside `.swnr { }`. It compiles to `.swnr .theme-dark .swnr ...`, which matches nothing, so the consumption table's dark styling has never applied.
+- **Approach**: use theme variables in `src/scss/utils/_colors.scss` (`:root` and `.theme-dark`), as `.encumbrance-status` does with `--swnr-c-warning`. Alternatively, move the rules into a partial loaded at the top level.
+
+### 19. Hard-coded English in chat cards (Priority: Low, see #185)
+**Location**: `module/sheets/vehicle-sheet.mjs` `_onRepair`, `module/data/actors/actor-ship.mjs` `rollSystemFailure` / `_breakItem`, `module/sheets/base-sheet.mjs` `_onReload`
+- **Problem**: the ship repair and System Failure cards and the reload messages are built from English strings in code. The 2.3.5 additions (the jury-rigged note, the drive estimate, the drive-0 note) follow the existing card rather than mixing languages.
+- **Consider fixing when**: working on #185. The whole card should move to `lang/en.json` at once.
+
+### 20. 2.3.5 wasn't run on Foundry v13
+- **Now**: the 2.3.5 changes were tested live on v14.371 only. Some of the core APIs they rely on were compared against the v13.348 source, but nothing was run on v13.
+- **Worth a v13 pass**:
+  - The Soak Total token bar (`SWNTokenDocument`, #134).
+  - The encumbrance warnings (the actor's descendant-document callbacks, #177).
+  - The settings refresh (#201).
+
+### 21. Version number before release
+- **Now**: `system.json` says 2.3.5, but the `CHANGELOG.md` heading says `[2.4.0]`. `npm run compile-release-notes` builds the in-game release notes from `CHANGELOG.md`.
+- **To do**: pick one before tagging.
 
 ## Development Considerations
 

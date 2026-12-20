@@ -1,0 +1,44 @@
+name: Neural Lockdown
+type: power
+_id: mO2qJd8TqUWt9qgt
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: w6kmhYpMOPmaqz8Y
+system:
+  description: >-
+    <h3>Mutation Type</h3><p>Positive mutation: Pseudo-Psychic (d6 roll 5, d10 roll 6)</p><h3>Full
+    Description</h3><p>As a Main Action, focus on a living creature within 10 meters. They must make
+    a Mental save; on a success, nothing happens but they are unaware of your attempt. On a failure,
+    roll 1d6 per character level; if your total is equal or higher than their current hit points,
+    they become paralyzed and insensate until you release them or the scene ends. They remember
+    absolutely nothing that happened during the scene, filling in any blanks with their own natural
+    assumptions. This mutation can target a given creature only once per scene. After the first time
+    you use this mutation in a scene, additional uses add 1 System Strain.</p>
+  favorite: false
+  subType: mutation
+  source: Pseudo-Psychic
+  level: 0
+  prepared: false
+  resourceName: null
+  subResource: null
+  consumptions: []
+  roll: null
+  duration: null
+  save: null
+  range: null
+  skill: null
+effects: []
+sort: 5000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.0
+  createdTime: 1797638400000
+  modifiedTime: 1797638400000
+  lastModifiedBy: null
+_key: '!items!mO2qJd8TqUWt9qgt'
