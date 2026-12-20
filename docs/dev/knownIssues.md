@@ -61,7 +61,8 @@ These can be closed now.
 - **#26** Extra header field: the `tweak.extraHeader` input is commented out in `features.hbs`.
 - **#51** YAML ids: `pack-compendium` still needs an `_id` in every file. `scripts/conversion/convert-yaml.mjs` already derives ids from a hash of the file path; the pack step could reuse that.
 - **#6** Symlink script: there is none; the `foundry/` links are made by hand.
-- **Feature requests nothing has started:** #236, #226, #194, #185, #172, #158, #143, #125, #85, #39, #37, #16, #15, #13.
+- **#226** Effect-modified fields are locked: the system's base sheet greys out, and discards edits to, any field an Active Effect changes. See item 23 below for the code and the approaches.
+- **Feature requests nothing has started:** #236, #194, #185, #172, #158, #143, #125, #85, #39, #37, #16, #15, #13.
 
 ## Open Questions from 2.3.5
 
@@ -162,6 +163,24 @@ Decisions made while fixing issues on `dev-2.3.5` that a maintainer may want to 
 - **Now**: the weapon sheet shows its skill picker only when a character owns the weapon, and picking a skill stores that skill's id. A weapon in the world's item list or a compendium has no skill field at all, so its default can only be set in the YAML source. The SWN, CWN and AWN compendium weapons now name `shoot`, `stab` or `punch` that way, and `resolveSkill` matches the name to a character's skill.
 - **Option**: on a weapon no character owns, show a small select (Ask, Shoot, Stab, Punch, Exert) that stores the lowercase name. That would let GMs and contributors set defaults without editing YAML. Owned weapons keep the current select of the character's own skills.
 - **Related**: a skill picked on an owned weapon is stored as an id, so a copy given to another character doesn't match the new owner's skill and shows No Skill Set. Storing the skill's name when the weapon leaves its owner would carry the choice over.
+
+### 23. Fields changed by an Active Effect can't be adjusted by hand (#226)
+**Location**: `module/sheets/base-sheet.mjs`: `_disableOverrides()`, called from `_onRender()`; `_processSubmitData()`
+- **The request** (SirRolin): once an Active Effect changes a value, that value is locked on the sheet. To make a quick one-off change (a bonus or penalty that won't come up again soon), you either write another effect, or turn the effect off, edit the value, and turn it back on. They like that effects track where each bonus comes from, but at the table this slows play. They want to adjust such a value quickly without losing the tracking. A maintainer asked them on 2026-12-19 to say more; the issue doesn't yet say which values they mean.
+- **Why it happens**: the lock is the system's own code, not core's.
+  - `_disableOverrides()` disables every input whose `name` is in `actor.overrides`, the paths effects have changed, on each render of any sheet built on `SWNBaseSheet`: characters, NPCs, vehicles, cyberdecks and factions.
+  - `_processSubmitData()` drops those paths from the form data before saving, so even a re-enabled input couldn't save.
+  - The input shows the value after effects. Saving it would store the effect-boosted total as the base, so the effect would count twice. The lock prevents that.
+- **Existing patterns to build on**:
+  - Stats have a `temp` field (`system.stats.<stat>.temp`), edited on the Combat tab and added into `total` in `SWNCharacter#prepareDerivedData`.
+  - Resource pools have temporary modifier inputs behind the `showTempPoolModifiers` world setting.
+  - Both are values effects normally don't target, so they stay editable. (If an effect did target `temp`, that box would lock too.)
+- **Approaches**, roughly from least to most work:
+  1. **Temporary modifier inputs.** Add a "temp" box beside the values effects most often change, such as AC, saves and attack bonus, following the stat `temp` pattern. The effective value is base + effects + temp, and effects should never target the temp path. This is small and familiar, and fits a quick table adjustment. It adds a field per value, and the hand edit isn't tracked as a source.
+  2. **Turn a hand edit into an effect.** Leave the overridden input editable. On submit, rather than dropping the path, compare the typed value with the effective value, and create or update a single "Manual adjustment" effect on the actor that adds the difference (ADD mode). Everything stays tracked and can be removed in one place, which suits someone who likes the tracking. The work is handling non-numeric fields, effects that aren't ADD mode (Foundry applies OVERRIDE effects after ADD effects by default, so the adjustment needs a higher priority or it is lost), and clearing the adjustment when it's no longer wanted.
+  3. **A quick temporary-effect action.** Right-click or shift-click a value to open a small dialog ("+1, until end of scene"), which creates an Active Effect with that change and a duration. It stays within the effects model, expires by itself, and shows on the token. It takes more clicks than typing a number.
+  4. **Edit the base, show the total.** Make the input edit the stored value (`_source`) and show the effective value next to it, for example "13 (+1) = 14". The edit can't double-count. But every field the lock covers needs template work, and players have to understand which number to change.
+- **Leaning**: 1, with 2 as an option for players who want everything tracked. Before building any of them, get the reporter's answer on which values they adjust and where their effects come from: items such as armor and cyberware, or hand-made effects. That decides how many fields need it.
 
 ## Development Considerations
 
