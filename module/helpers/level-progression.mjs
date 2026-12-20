@@ -1,17 +1,14 @@
 /**
  * What changes when a character's level changes.
  *
- * Today that is the XP needed for the next level, taken from the world's XP
- * progression setting. Anything else that follows level (attack bonus, hit dice,
- * ...) can join it in two ways:
+ * The XP needed for the next level comes from the world's XP progression
+ * setting. Attack bonus and hit die come from the character's feature items
+ * (helpers/advancement.mjs), so a GM customises those by choosing items; the
+ * base save is derived from the same items. Anything else that follows level can
+ * join in two ways:
  *   - in the system: add to applyLevelProgression() below;
  *   - from a module or macro: listen to the `swnr.preLevelChange` hook, which
  *     runs at the same point and may add to the same update.
- *
- * Planned: hit dice, attack bonus and saves per level, read from the
- * character's feature/edge items (modelled on AWN edges, p. 32, and the SWN and
- * WWN classes) so a GM customises progression by choosing items. Only the XP
- * table stays a world setting.
  *
  * Hooks
  *   swnr.preLevelChange (actor, changes, { from, to, userId })
@@ -27,6 +24,8 @@
  * Total XP to reach each level, from level 1 (always 0) up. A character at level
  * L needs table[L] to reach L + 1.
  */
+import { applyFeatureAdvancement, changesValue } from './advancement.mjs';
+
 export const XP_PROGRESSIONS = {
   // Cities Without Number, p. 44 (the same tables as SWN and WWN).
   xpFast: [0, 3, 6, 12, 18, 27, 39, 54, 72, 93],
@@ -104,10 +103,15 @@ export function xpToNextLevel(level) {
 export function applyLevelProgression(actor, changes, { from, to, userId }) {
   // XP for the next level, unless the same update sets it explicitly.
   const expPath = "system.level.expToLevel";
-  if (!foundry.utils.hasProperty(changes, expPath)) {
+  if (!changesValue(actor, changes, expPath)) {
     const next = xpToNextLevel(to);
     if (next !== null) foundry.utils.setProperty(changes, expPath, next);
   }
+
+  // Attack bonus and hit die from the character's features at the new level.
+  // On create there is nothing to change: the features come in afterwards and
+  // offerFeatureAdvancement() handles them.
+  if (from !== null) applyFeatureAdvancement(actor, changes, to);
 
   return Hooks.call("swnr.preLevelChange", actor, changes, { from, to, userId }) !== false;
 }

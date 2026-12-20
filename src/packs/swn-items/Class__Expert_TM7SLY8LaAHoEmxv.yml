@@ -1,0 +1,31 @@
+name: 'Class: Expert'
+type: feature
+_id: TM7SLY8LaAHoEmxv
+img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+folder: XgOiko9RPjasD8h4
+system:
+  description: '<p><strong>Attack bonus:</strong> half your level, rounded down. <strong>Hit points:</strong> 1d6 per level.</p><p>Class abilities: an extra non-combat focus, a bonus non-combat skill point each level, and a reroll of a failed skill check once per scene.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Stars Without Number Revised, pp. 18–19.</p>'
+  favorite: false
+  level: null
+  type: class
+  advancement:
+    ab: 'floor(@level/2)'
+    hitDie: '1d6'
+    saves: ''
+  poolsGranted: []
+effects: []
+sort: 200000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: swnr
+  systemVersion: 2.3.5
+  createdTime: 1797787403139
+  modifiedTime: 1797787403139
+  lastModifiedBy: null
+_key: '!items!TM7SLY8LaAHoEmxv'

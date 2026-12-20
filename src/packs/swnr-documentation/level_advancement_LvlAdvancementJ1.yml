@@ -1,0 +1,157 @@
+name: 'Level Advancement'
+_id: LvlAdvancementJ1
+_key: '!journal!LvlAdvancementJ1'
+folder: null
+flags: {}
+ownership:
+  default: 0
+sort: 100000
+categories: []
+pages:
+  - sort: 100000
+    name: 'Overview'
+    type: text
+    _id: LvlAdvPage000000
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>A character's level drives four things: the XP needed for the next level, attack bonus, hit points and saving throws. SWNR fills these in from two places:</p> <ul> <li><strong>XP to level</strong> comes from the world's <em>XP Progression</em> setting.</li> <li><strong>Attack bonus, hit die and saves</strong> come from the character's <em>features</em> (classes, foci, edges). Each feature item has a <strong>Level Advancement</strong> section on its Attributes tab. The class items in the SWN and WWN compendiums, and edges such as On Target and Hard To Kill, already have it filled in.</li> </ul> <p>So you set a campaign's progression by choosing which features characters take. To change it, edit a feature or make your own. See the <strong>Examples</strong> page.</p> <p>When nothing sets a value, the character keeps what is on the sheet: attack bonus and hit die as stored, and the usual base save of 16 − level.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000000'
+  - sort: 200000
+    name: 'XP Progression'
+    type: text
+    _id: LvlAdvPage000001
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>In <strong>Configure Settings → SWNR → World Settings</strong>, <em>XP Progression</em> picks the table characters level by:</p> <ul> <li><strong>Fast XP</strong> and <strong>Slow XP</strong>: the standard tables (CWN p. 44, also SWN and WWN).</li> <li><strong>Fast</strong> and <strong>Slow Cash for Levels</strong>: the optional rule in CWN p. 177.</li> <li><strong>B/X Fighter</strong>: the classic table, to level 14.</li> <li><strong>Custom</strong>: your own table in <em>Custom XP Table</em>, total XP for each level starting with level 1 (usually 0), e.g. <code>0, 2000, 4000</code> or <code>0 2,000 4,000</code>.</li> <li><strong>Manual</strong>: nothing is filled in.</li> </ul> <p>With a preset chosen, the Custom XP Table field shows that preset's table; <strong>Copy into Custom</strong> starts a custom table from it.</p> <p>When a character's level changes, <em>XP to level</em> is filled in from the table. Past the end of the table it is left as it is, so set it by hand. Changing the setting does not rewrite characters already in play until their level next changes.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000001'
+  - sort: 300000
+    name: 'Advancement on Features'
+    type: text
+    _id: LvlAdvPage000002
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>A feature's Level Advancement fields each describe one value. Leave a field blank and the feature says nothing about it.</p> <h2>Formulas and lists</h2> <p>Attack bonus, base save and save bonuses take either:</p> <ul> <li><strong>a formula of @level</strong>: <code>@level</code>, <code>floor(@level/2)</code>, <code>16 - @level</code>. A comparison counts 1 when true and 0 when false, so <code>(@level &gt;= 5)</code> is +1 from level 5, and <code>floor(@level/2) + 1 + (@level &gt;= 5)</code> is the SWN partial warrior's attack bonus.</li> <li><strong>one value per level</strong>, starting at level 1: <code>0, 0, 0, 2, 2, 2, 5</code>. Past the end of the list the last value holds.</li> </ul> <h2>The fields</h2> <table> <thead><tr><th>Field</th><th>What it sets</th><th>When several features set it</th></tr></thead> <tbody> <tr><td>Attack Bonus</td><td>The character's attack bonus.</td><td>The highest counts.</td></tr> <tr><td>Hit Die (per level)</td><td>The hit die rolled for hit points. One formula, or a schedule; see <strong>Hit Die Schedules</strong>.</td><td>The one giving the most hit points on average at the character's level counts.</td></tr> <tr><td>Base Save</td><td>The saving throw before attribute modifiers. Lower is better.</td><td>The lowest counts.</td></tr> <tr><td>Save Bonuses</td><td>A bonus to the Physical, Evasion, Mental or Luck save. Positive is better: it lowers the number to roll.</td><td>They add up.</td></tr> </tbody> </table> <p>Base save and save bonuses are worked out every time the sheet is drawn, so they always follow the character's current features and level. Hover over a save's value on the Features tab to see the base save and feature bonus behind it.</p> <p>Two partial classes work the same way: each sets its own values and the better of each counts. For the WWN Duelist with Partial Warrior, whose hit die the rules give as 1d6, set the character's hit die by hand.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000002'
+  - sort: 400000
+    name: 'Hit Die Schedules'
+    type: text
+    _id: LvlAdvPage000003
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>The hit die can be one formula for every level, <code>1d6+2</code>, or a <strong>schedule</strong>: entries separated by <code>;</code>, where <code>N:</code> means \"from level N on\".</p> <table> <thead><tr><th>Hit die</th><th>Gives</th></tr></thead> <tbody> <tr><td><code>1d6+2</code></td><td>1d6+2 plus CON at every level.</td></tr> <tr><td><code>1d8; 10: 2</code></td><td>1d8 plus CON for levels 1–9, then a flat 2 per level with no roll and no CON (B/X style).</td></tr> <tr><td><code>1d6; 6: 1 + @con</code></td><td>1d6 plus CON for levels 1–5, then 1 plus CON per level with no roll.</td></tr> <tr><td><code>1d6; 5: 1d4</code></td><td>1d6 plus CON for levels 1–4, then 1d4 plus CON.</td></tr> </tbody> </table> <p>CON is added to each level that rolls dice, and each such level gives at least 1. A fixed number is taken as is. Write <code>@con</code> in an entry to place CON yourself; it is then not added again.</p> <p>The <strong>HP</strong> button on the portrait rolls hit points for every level the character has, as the rules reroll all hit dice at each level. The confirmation shows the full formula. Maximum HP becomes the result or the current maximum + 1, whichever is larger.</p> <p>The schedule can be set on a feature, or typed straight into the character's Hit Die field on the Features tab.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000003'
+  - sort: 500000
+    name: 'Leveling Up'
+    type: text
+    _id: LvlAdvPage000004
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<h2>The + button</h2> <p>Once a character's XP reaches the XP to level, a <strong>+</strong> appears beside their Level. Click it to go up a level. Typing a new level works the same way.</p> <h2>What a level change does</h2> <ul> <li>XP to level is filled in from the XP Progression setting.</li> <li>Attack bonus and hit die are set from the character's features at the new level. A value set by the same change, for example by a module, is kept.</li> <li>Base save and save bonuses follow on their own.</li> <li>Hit points are not rolled for you; use the HP button.</li> </ul> <p>An attack bonus or hit die typed by hand is replaced at the next level change if a feature sets that value.</p> <h2>Adding a feature</h2> <p>When a feature with Level Advancement is dropped on a character, the character is brought in line with it at their current level. If the values it would change are still the defaults (attack bonus +1, hit die d6), this happens straight away. If they have been changed by hand, you are asked first and can keep what you have. Only the values the new feature sets are considered.</p> <h2>Advancement Log</h2> <p>Under the saves on the Features tab, the <strong>Advancement Log</strong> records each change to level, XP to level, attack bonus, hit die, base save and save bonuses, with the date and what caused it. You can edit it like any text field.</p> <h2>Sheet lock</h2> <p>While the sheet is locked, Level, XP to level, Attack Bonus and the log are read-only, so they only change through leveling up and features. XP itself stays editable. Unlock the sheet to edit them by hand.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000004'
+  - sort: 600000
+    name: 'Examples'
+    type: text
+    _id: LvlAdvPage000005
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>These features in the <strong>SWNR Examples</strong> compendium show each part of the syntax. Drag one onto a character to try it, or import one and edit it as a starting point for your own.</p> <ul> <li>@UUID[Compendium.swnr.swnr-examples.Item.ExBxFighter00001]{Example: B/X Fighter}: an attack bonus given as one value per level, and the hit die schedule <code>1d8; 10: 2</code>.</li> <li>@UUID[Compendium.swnr.swnr-examples.Item.ExIronWill000001]{Example: Iron Will}: save bonuses, a flat +1 to Mental and a Physical bonus that grows at levels 5 and 9.</li> <li>@UUID[Compendium.swnr.swnr-examples.Item.ExSteadyVeteran1]{Example: Steady Veteran}: a half-level attack bonus formula, a base save list that improves every second level, and <code>@con</code> placed in a hit die schedule.</li> </ul> <p>For full classes, see the <em>Classes</em> folder in the SWN Items and WWN Items compendiums, and the AWN and CWN edges On Target and Hard To Kill.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000005'
+  - sort: 700000
+    name: 'For Module Developers'
+    type: text
+    _id: LvlAdvPage000006
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>Two hooks let a module or macro join in a level change.</p>\n<h3>swnr.preLevelChange (actor, changes, { from, to, userId })</h3>\n<p>Called before the update is written, on the client making it, after XP to level, attack bonus and hit die have been filled in. <code>changes</code> is the pending update in expanded form: write into it to save more with the same update, e.g. <code>foundry.utils.setProperty(changes, \"system.ab\", 2)</code>. Return <code>false</code> to stop the level change.</p>\n<h3>swnr.levelChange (actor, { from, to, userId })</h3>\n<p>Called on every client after the update.</p>\n<pre><code>Hooks.on(\"swnr.preLevelChange\", (actor, changes, { from, to }) =&gt; {\n  if (to &gt; 10) return false; // cap the campaign at level 10\n});</code></pre>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!LvlAdvancementJ1.LvlAdvPage000006'

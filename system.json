@@ -217,6 +217,14 @@
       "type": "JournalEntry",
 			"private": false,
 			"flags": {}
+    },
+    {
+      "name": "swnr-examples",
+      "label": "SWNR Examples",
+      "system": "swnr",
+      "type": "Item",
+      "private": false,
+      "flags": {}
     }
   ],
   "packFolders": [
@@ -269,7 +277,8 @@
       "sorting": "a",
       "color": "#2E3B4E",
       "packs": [
-        "swnr-documentation"
+        "swnr-documentation",
+        "swnr-examples"
       ]
     }
   ],

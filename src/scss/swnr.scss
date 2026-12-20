@@ -22,6 +22,7 @@
   @include meta.load-css('components/effects');
   @include meta.load-css("components/buttons");
   @include meta.load-css('components/consumption');
+  @include meta.load-css('components/advancement');
 
   // The lock button on the Skills header puts .sheet-unlocked on the sheet.
   &.sheet-unlocked .skill-list .skill-controls {

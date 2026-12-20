@@ -1,0 +1,36 @@
+name: 'Example: Iron Will'
+type: feature
+_id: ExIronWill000001
+img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+folder: null
+system:
+  description: '<p>An example focus showing save bonuses.</p><p><strong>Mental save:</strong> +1 at every level.<br><strong>Physical save:</strong> +1 from level 5, +2 from level 9 (<code>(@level &gt;= 5) + (@level &gt;= 9)</code>: each comparison counts 1 when true).</p><p>Save bonuses from several features add up, and add to the Modifier column on the Features tab.</p>'
+  favorite: false
+  level: null
+  type: focus
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    saveBonus:
+      physical: '(@level >= 5) + (@level >= 9)'
+      evasion: ''
+      mental: '1'
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: 'swnr'
+  systemVersion: '2.3.5'
+  createdTime: 1797800000000
+  modifiedTime: 1797800000000
+  lastModifiedBy: null
+_key: '!items!ExIronWill000001'

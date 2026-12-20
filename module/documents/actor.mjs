@@ -1,6 +1,7 @@
 import { isHeroicDamageEnabled, heroicHitPoints } from '../helpers/heroic.mjs';
 import { rememberEncumbrance, noticeEncumbranceChange } from '../helpers/encumbrance.mjs';
 import { applyLevelProgression } from '../helpers/level-progression.mjs';
+import { logChanges, offerFeatureAdvancement } from '../helpers/advancement.mjs';
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -56,9 +57,12 @@ export class SWNActor extends Actor {
     if (this.type !== "character") return;
     const to = foundry.utils.getProperty(changes, "system.level.value");
     const from = this.system.level?.value;
-    if (to === undefined || to === null || Number(to) === Number(from)) return;
-    options.swnrLevelChange = { from, to: Number(to) };
-    if (!applyLevelProgression(this, changes, { from, to: Number(to), userId: user.id })) return false;
+    if (to !== undefined && to !== null && Number(to) !== Number(from)) {
+      options.swnrLevelChange = { from, to: Number(to) };
+      if (!applyLevelProgression(this, changes, { from, to: Number(to), userId: user.id })) return false;
+    }
+    // Last, so it sees what the level change and its hook listeners added.
+    logChanges(this, changes, options);
   }
 
   /** @override */
@@ -74,6 +78,11 @@ export class SWNActor extends Actor {
   _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
     super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
     noticeEncumbranceChange(this, userId);
+    // A feature that sets attack bonus, hit die or saves: only the user who added
+    // it is asked about applying them.
+    if (collection === "items" && userId === game.user.id && parent === this) {
+      offerFeatureAdvancement(this, documents);
+    }
   }
 
   /** @override */

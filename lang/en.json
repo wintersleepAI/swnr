@@ -66,7 +66,8 @@
             "label": "Base AC"
           },
           "hitDie": {
-            "label": "Hit Die (per level)"
+            "label": "Hit Die (per level)",
+            "hint": "e.g. 1d6+2, or 1d8; 10: 2 to roll 1d8 to level 9, then add 2. CON is added to rolled levels only."
           },
           "initiative": {
             "label": "Initiative",
@@ -136,6 +137,9 @@
       },
       "Character": {
         "FIELDS": {
+          "advancementLog": {
+            "label": "Advancement Log"
+          },
           "ab": {
             "label": "Attack Bonus"
           },
@@ -710,6 +714,38 @@
       },
       "Feature": {
         "FIELDS": {
+          "advancement": {
+            "ab": {
+              "label": "Attack Bonus",
+              "hint": "Formula of @level, or one value per level."
+            },
+            "hitDie": {
+              "label": "Hit Die (per level)",
+              "hint": "Rolled once per level for hit points. One formula, or a schedule where N: applies from level N on, e.g. 1d8; 10: 2. CON is added to rolled levels, not to fixed numbers; write @con to place it yourself."
+            },
+            "saves": {
+              "label": "Base Save",
+              "hint": "Saving throw before attribute modifiers; lower is better. Formula of @level, or one value per level."
+            },
+            "saveBonus": {
+              "physical": {
+                "label": "Physical Save Bonus",
+                "hint": "Positive is better. Formula of @level, or one value per level. Bonuses from several features add up."
+              },
+              "evasion": {
+                "label": "Evasion Save Bonus",
+                "hint": "Positive is better. Formula of @level, or one value per level. Bonuses from several features add up."
+              },
+              "mental": {
+                "label": "Mental Save Bonus",
+                "hint": "Positive is better. Formula of @level, or one value per level. Bonuses from several features add up."
+              },
+              "luck": {
+                "label": "Luck Save Bonus",
+                "hint": "Positive is better. Formula of @level, or one value per level. Bonuses from several features add up."
+              }
+            }
+          },
           "level": {
             "label": "Level"
           },
@@ -2087,6 +2123,32 @@
         "other": "Other Settings"
       }
     },
+    "advancement": {
+      "legend": "Level Advancement",
+      "help": "What this feature sets on a character as they level. Leave a field blank to set nothing. Formulas use @level, e.g. @level or floor(@level/2); or give one value per level starting at level 1, e.g. 1, 2, 2, 3. If several features set the same value, the best one counts; save bonuses add up.",
+      "abPlaceholder": "e.g. @level",
+      "hitDiePlaceholder": "e.g. 1d6+2, or 1d8; 10: 2",
+      "saveBonusPlaceholder": "e.g. 1",
+      "saveBonusLabel": "Save Bonuses",
+      "saveTooltip": "Base save {base}, feature bonus {bonus}, less the attribute modifier and the Modifier column",
+      "saveBonusHint": "Bonus to each save; positive is better. Formula of @level, e.g. (@level >= 5) for +1 from level 5, or one value per level. Bonuses from several features add up.",
+      "savesPlaceholder": "e.g. 16 - @level",
+      "confirmTitle": "Apply Level Advancement?",
+      "confirmBody": "{features} changes {actor}'s advancement, which has been set by hand. Apply these changes?",
+      "noteAdded": "added {features}",
+      "applied": "{actor}: {changes}",
+      "levelUp": "Level up",
+      "lockedTooltip": "Unlock the sheet to edit",
+      "logPlaceholder": "Changes to level, XP, attack bonus, hit die and saves are recorded here.",
+      "log": {
+        "level": "Level",
+        "expToLevel": "XP to level",
+        "ab": "AB",
+        "hitDie": "HD",
+        "saves": "Base save",
+        "saveBonus": "{save} save bonus"
+      }
+    },
     "chat": {
       "dicepool": "Dice Pool",
       "difficulty": "Difficulty",
@@ -2292,7 +2354,7 @@
       },
       "hp": {
         "title": "Confirm rolling level hit dice for {actor}.",
-        "text": "Confirm rolling {level} level hit dice for {actor}. Each level HD (includes CON mod) is {formula}, where max means taking the higher of the roll with modifiers or 1 (note this is not a fractional number like 0.1). This action will set the HP to the roll results or the current HP + 1, whatever is larger. To change the hitdie see the stats tab.",
+        "text": "Confirm rolling {level} levels of hit dice for {actor}: {formula}. Each rolled level includes the CON mod, and max takes the higher of the roll or 1. This sets max HP to the result or the current max HP + 1, whichever is larger. To change the hit die, see the Features tab.",
         "revised": "Revised Expert/Psychic d6",
         "revised-war": "Revised Warrior/Partial Warrior d6+2",
         "codex-mage": "Arcanist / Magister d6-1",
@@ -2455,7 +2517,8 @@
     "featureTypes": {
       "focus": "Focus",
       "edge": "Edge",
-      "feature": "Feature"
+      "feature": "Feature",
+      "class": "Class"
     },
     "featureLabel": "Features (Edge/Focus)",
     "vehicleTypes": {

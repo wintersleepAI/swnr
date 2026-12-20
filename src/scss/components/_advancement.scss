@@ -1,0 +1,93 @@
+// Level advancement (helpers/advancement.mjs): the header's level-up button,
+// fields the sheet lock protects, and the log on the Features tab.
+
+// Sits right after the level number, as a badge, so it reads as part of Level
+// rather than of the XP cell beside it.
+.level-field {
+  justify-content: center;
+  gap: 4px;
+
+  input {
+    flex: 0 1 auto;
+    width: calc(2ch + 12px);
+    min-width: 0;
+    padding: 0 2px;
+    text-align: right;
+  }
+}
+
+.level-up-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: #fff;
+  background: var(--accent-color, #c9593f);
+
+  &:hover {
+    box-shadow: 0 0 6px var(--accent-color, #c9593f);
+  }
+}
+
+// XP / XP to level: two numbers that may run to seven digits (cash XP).
+.xp-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  input[type="text"].nested-field {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    text-align: left;
+
+    &:first-child {
+      text-align: right;
+    }
+  }
+}
+
+// Read-only while the sheet is locked. Kept legible: only the editing cues go.
+input.locked-field,
+textarea.locked-field {
+  cursor: default;
+
+  &:focus {
+    box-shadow: none;
+    outline: none;
+  }
+}
+
+textarea.advancement-log {
+  width: 100%;
+  min-height: 8em;
+  max-height: 16em;
+  overflow-y: auto;
+  resize: vertical;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8em;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.feature-advancement .help-text {
+  margin-top: 0;
+}
+
+.feature-advancement .save-bonus-group {
+  .grid-4col {
+    gap: 6px;
+  }
+
+  label.save-bonus {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--font-size-12, 0.85em);
+  }
+}

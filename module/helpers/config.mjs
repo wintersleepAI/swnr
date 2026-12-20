@@ -368,7 +368,9 @@ SWN.pool = {
 SWN.featureTypes = {
   focus: 'swnr.featureTypes.focus',
   edge: 'swnr.featureTypes.edge',
-  feature: 'swnr.featureTypes.feature'
+  feature: 'swnr.featureTypes.feature',
+  // A class or partial class; its level advancement sets AB and hit die.
+  class: 'swnr.featureTypes.class'
 };
 
 SWN.itemIconPath = "systems/swnr/assets/icons/game-icons.net/item-icons";

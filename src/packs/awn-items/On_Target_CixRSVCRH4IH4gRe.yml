@@ -54,6 +54,10 @@ system:
   favorite: false
   level: 0
   type: edge
+  advancement:
+    ab: '@level'
+    hitDie: ''
+    saves: ''
   poolsGranted: []
 effects: []
 sort: 0

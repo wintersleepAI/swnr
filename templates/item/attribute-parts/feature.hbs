@@ -1,6 +1,27 @@
 {{! Attributes Tab }}
 <section class='tab attributes sheet-body {{tab.cssClass}}' data-group='primary' data-tab='attributes'>
   
+  {{! Level Advancement (helpers/advancement.mjs) }}
+  <fieldset class="feature-advancement">
+    <legend>{{localize 'swnr.advancement.legend'}}</legend>
+    <p class="help-text">{{localize 'swnr.advancement.help'}}</p>
+    {{formGroup systemFields.advancement.fields.ab value=system.advancement.ab localize=true placeholder=(localize 'swnr.advancement.abPlaceholder')}}
+    {{formGroup systemFields.advancement.fields.hitDie value=system.advancement.hitDie localize=true placeholder=(localize 'swnr.advancement.hitDiePlaceholder')}}
+    {{formGroup systemFields.advancement.fields.saves value=system.advancement.saves localize=true placeholder=(localize 'swnr.advancement.savesPlaceholder')}}
+    <div class="form-group stacked save-bonus-group">
+      <label>{{localize 'swnr.advancement.saveBonusLabel'}}</label>
+      <div class="grid grid-4col">
+        {{#each systemFields.advancement.fields.saveBonus.fields as |field type|}}
+        <label class="save-bonus">
+          <span>{{localize (concat 'swnr.sheet.saves.' type)}}</span>
+          {{formInput field value=(lookup ../system.advancement.saveBonus type) placeholder=(localize 'swnr.advancement.saveBonusPlaceholder')}}
+        </label>
+        {{/each}}
+      </div>
+      <p class="hint">{{localize 'swnr.advancement.saveBonusHint'}}</p>
+    </div>
+  </fieldset>
+
   {{! Pool Configuration }}
   <fieldset>
     <legend>Resource Pool Grants</legend>

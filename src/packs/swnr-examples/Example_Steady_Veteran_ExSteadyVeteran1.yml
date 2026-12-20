@@ -1,0 +1,36 @@
+name: 'Example: Steady Veteran'
+type: feature
+_id: ExSteadyVeteran1
+img: systems/swnr/assets/icons/game-icons.net/item-icons/health-capsule.svg
+folder: null
+system:
+  description: '<p>An example class showing a formula attack bonus, a base save list and placing CON in a hit die schedule.</p><p><strong>Attack bonus:</strong> <code>floor(@level/2)</code>, half level rounded down.</p><p><strong>Hit die:</strong> <code>1d6; 6: 1 + @con</code> rolls 1d6 plus CON for levels 1–5, then from level 6 each level gives 1 plus CON with no roll.</p><p><strong>Base save:</strong> one value per level, improving every second level instead of every level. Where features disagree, the lowest (best) base save counts.</p>'
+  favorite: false
+  level: null
+  type: class
+  advancement:
+    ab: 'floor(@level/2)'
+    hitDie: '1d6; 6: 1 + @con'
+    saves: '15, 14, 14, 13, 13, 12, 12, 11, 11, 10'
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: 'swnr'
+  systemVersion: '2.3.5'
+  createdTime: 1797800000000
+  modifiedTime: 1797800000000
+  lastModifiedBy: null
+_key: '!items!ExSteadyVeteran1'

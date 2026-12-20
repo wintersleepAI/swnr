@@ -84,7 +84,7 @@
     <div class='header-fields'>
     <div class='resources grid grid-7col' style="gap: 4px;">
       
-      <div class='document-name grid-span-3 flex flexrow'><!-- Name -->
+      <div class='document-name {{#if (eq actor.type 'character')}}grid-span-2{{else}}grid-span-3{{/if}} flex flexrow'><!-- Name -->
         <input
           name='name'
           type='text'
@@ -101,8 +101,13 @@
       
       <div class="resource flex-group-center"><!-- Level / HD -->
         {{#if (eq actor.type 'character')}}
-          <div class='resource-content header short flexrow flex-center flex-between'>
+          <div class='resource-content header short flexrow flex-center flex-between level-field'>
             {{formInput systemFields.level.fields.value value=system.level.value localize=true}}
+            {{#if canLevelUp}}
+            <a class="level-up-button" data-action="levelUp" data-tooltip="{{localize 'swnr.advancement.levelUp'}}">
+              <i class="fas fa-plus" inert></i>
+            </a>
+            {{/if}}
           </div>
           <label class='resource-label'>
             {{localize 'SWN.Actor.Character.FIELDS.attributes.level.value.label'}}
@@ -124,11 +129,12 @@
         {{/if}}
       </div>
 
-      <div class="resource flex-group-center"><!-- XP / Morale -->
+      {{! A character's XP takes two columns (from the name) so cash-scale totals fit. }}
+      <div class="resource flex-group-center{{#if (eq actor.type 'character')}} grid-span-2{{/if}}"><!-- XP / Morale -->
         {{#if (eq actor.type 'character')}}
           {{!-- Not using form group on this one right now due to level mix in --}}
           {{!-- {{formGroup systemFields.level value=system.level localize=true widget=headerWidget}} --}}
-          <div class="field resource-content">         
+          <div class="field resource-content xp-field">
             <input
               type='text'
               name='system.level.exp'

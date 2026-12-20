@@ -54,6 +54,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       toggleArmor: this._toggleArmor,
       toggleContainer: this._toggleContainer,
       toggleLock: this._toggleLock,
+      levelUp: this._onLevelUp,
       toggleItemDescription: this._onToggleItemDescription,
       rollStats: this._onRollStats,
       toggleSection: this._toggleSection,
@@ -210,6 +211,10 @@ export class SWNActorSheet extends SWNBaseSheet {
       gameSettings: getGameSettings(),
       // An NPC in the party shows the XP it has been awarded.
       isPartyMember: isPartyMember(this.actor),
+      // The header's + button: a character with the XP for its next level.
+      canLevelUp: this.actor.type === "character" && this.isEditable
+        && this.actor.system.level.expToLevel > 0
+        && this.actor.system.level.exp >= this.actor.system.level.expToLevel,
       headerWidget: headerFieldWidget.bind(this),
       groupWidget: groupFieldWidget.bind(this),
       // Add expanded descriptions state for item description toggle functionality
@@ -567,6 +572,11 @@ export class SWNActorSheet extends SWNBaseSheet {
     this.element?.querySelectorAll(".lock-toggle").forEach((d) => {
       d.style.display = this.#toggleLock ? "inline" : "none";
     });
+    this._applyFieldLock();
+
+    // The advancement log reads newest-last: start it scrolled to the end.
+    const log = this.element?.querySelector("textarea.advancement-log");
+    if (log) log.scrollTop = log.scrollHeight;
 
     // Apply collapsed section states after render
     this._applySectionStates();
@@ -914,6 +924,43 @@ export class SWNActorSheet extends SWNBaseSheet {
     this.element.querySelectorAll(".lock-toggle").forEach((d) => {
       d.style.display = this.#toggleLock ? "inline" : "none";
     });
+    this._applyFieldLock();
+  }
+
+  /**
+   * Fields the lock protects on a character: level, XP to level, attack bonus
+   * and the advancement log are read-only until the sheet is unlocked. Levelling
+   * goes through the header's + button instead.
+   */
+  static LOCKED_FIELDS = [
+    "system.level.value",
+    "system.level.expToLevel",
+    "system.ab",
+    "system.advancementLog",
+  ];
+
+  _applyFieldLock() {
+    if (this.actor.type !== "character" || !this.element) return;
+    const locked = !this.#toggleLock;
+    for (const name of SWNActorSheet.LOCKED_FIELDS) {
+      this.element.querySelectorAll(`[name="${name}"]`).forEach((input) => {
+        input.readOnly = locked;
+        input.classList.toggle("locked-field", locked);
+        if (locked) input.dataset.tooltip = game.i18n.localize("swnr.advancement.lockedTooltip");
+        else delete input.dataset.tooltip;
+      });
+    }
+  }
+
+  /**
+   * The header's + button, shown once a character has the XP for its next
+   * level. The level change brings the rest with it (helpers/level-progression.mjs).
+   * @this SWNActorSheet
+   */
+  static async _onLevelUp(event, _target) {
+    event.preventDefault();
+    const level = Number(this.actor.system.level.value) || 0;
+    await this.actor.update({ "system.level.value": level + 1 });
   }
 
   static async _toggleSection(event, target) {

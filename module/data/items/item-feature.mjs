@@ -20,6 +20,20 @@ export default class SWNFeature extends SWNItemBase {
 
     schema.type = SWNShared.stringChoices("focus", CONFIG.SWN.featureTypes);
 
+    // Level advancement this feature sets on a character; blank sets nothing.
+    // See helpers/advancement.mjs for the syntax and how features combine.
+    schema.advancement = new fields.SchemaField({
+      ab: new fields.StringField({ required: true, blank: true, initial: "" }),
+      hitDie: new fields.StringField({ required: true, blank: true, initial: "" }),
+      saves: new fields.StringField({ required: true, blank: true, initial: "" }),
+      saveBonus: new fields.SchemaField({
+        physical: new fields.StringField({ required: true, blank: true, initial: "" }),
+        evasion: new fields.StringField({ required: true, blank: true, initial: "" }),
+        mental: new fields.StringField({ required: true, blank: true, initial: "" }),
+        luck: new fields.StringField({ required: true, blank: true, initial: "" }),
+      }),
+    });
+
     /**
      * Pool configuration for features that grant resource pools to characters.
      * 

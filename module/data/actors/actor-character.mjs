@@ -1,6 +1,7 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
 import { calcMod, applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
+import { hitPointFormula, isValidHitDie, savesAt } from '../../helpers/advancement.mjs';
 export default class SWNCharacter extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
@@ -54,6 +55,9 @@ export default class SWNCharacter extends SWNActorBase {
     schema.employer = SWNShared.requiredString("");
     schema.biography = SWNShared.requiredString("");
     schema.languages = new fields.ArrayField(SWNShared.requiredString(""));
+    // Plain-text record of level, XP, attack bonus, hit die and save changes,
+    // one dated line each (helpers/advancement.mjs). GMs may edit it.
+    schema.advancementLog = new fields.StringField({ required: true, blank: true, initial: "" });
     schema.unspentSkillPoints = SWNShared.requiredNumber(0);
     schema.unspentPsySkillPoints = SWNShared.requiredNumber(0);
     schema.extra = SWNShared.resourceField(0, 10);
@@ -142,24 +146,28 @@ export default class SWNCharacter extends SWNActorBase {
     this.systemStrain.percentage = Math.clamp((this.systemStrain.value * 100) / this.systemStrain.max, 0, 100);
 
     // Calculate saves
+    // Base save: the best a feature sets for this level, or 16 - level; bonus:
+    // the sum of the features' bonuses to each save (helpers/advancement.mjs).
     const save = {};
-    const base = 16 - this.level.value;
+    const { base, bonus } = savesAt(this.parent.items, this.level.value);
+    save.base = base;
+    save.bonus = bonus;
     save.physical = Math.max(
       1,
       base - Math.max(this.stats.str.mod, this.stats.con.mod) - 
-      this.tweak.modifiers.physicalSave
+      this.tweak.modifiers.physicalSave - bonus.physical
     );
     save.evasion = Math.max(
       1,
       base - Math.max(this.stats.dex.mod, this.stats.int.mod) - 
-      this.tweak.modifiers.evasionSave
+      this.tweak.modifiers.evasionSave - bonus.evasion
     );
     save.mental = Math.max(
       1,
       base - Math.max(this.stats.wis.mod, this.stats.cha.mod) - 
-      this.tweak.modifiers.mentalSave
+      this.tweak.modifiers.mentalSave - bonus.mental
     );
-    save.luck = Math.max(1, base - this.tweak.modifiers.luckSave);
+    save.luck = Math.max(1, base - this.tweak.modifiers.luckSave - bonus.luck);
     this.save = save;
 
     // Access calculation
@@ -455,15 +463,12 @@ export default class SWNCharacter extends SWNActorBase {
     // currentLevel === 1 ? 0 : this.parent.getFlag("swnr", "lastHpLevel");
     const health = this.health;
     const currentHp = health.max;
+    // The hit die may be a schedule ("1d8; 10: 2"): one term per level, CON on
+    // each rolled level (helpers/advancement.mjs).
     const hd = this.hitDie;
-
-    const constBonus = this.stats.con.mod;
-    const perLevel = `max(${hd} + ${constBonus}, 1)`;
+    const formula = hitPointFormula(hd, currentLevel, this.stats.con.mod);
 
     const _rollHP = async () => {
-      const hitArray = Array(currentLevel).fill(perLevel);
-      const formula = hitArray.join("+");
-
       let msg = `Rolling Level ${currentLevel} HP: ${formula}<br>(Rolling a hitdice per level, with adding the CON mod. Each roll cannot be less than 1)<br>`;
       const roll = new Roll(formula);
       await roll.roll();
@@ -494,20 +499,19 @@ export default class SWNCharacter extends SWNActorBase {
       }
     };
 
-    if (this.hitDie) {
-      const performHPRoll = await new Promise((resolve) => {
-        Dialog.confirm({
+    if (hd && isValidHitDie(hd) && formula) {
+      const performHPRoll = await foundry.applications.api.DialogV2.confirm({
+        window: {
           title: game.i18n.format("swnr.dialog.hp.title", {
             actor: this.parent.name,
           }),
-          yes: () => resolve(true),
-          no: () => resolve(false),
-          content: game.i18n.format("swnr.dialog.hp.text", {
-            actor: this.parent.name,
-            level: currentLevel,
-            formula: perLevel,
-          }),
-        });
+        },
+        content: `<p>${game.i18n.format("swnr.dialog.hp.text", {
+          actor: foundry.utils.escapeHTML(this.parent.name),
+          level: currentLevel,
+          formula: foundry.utils.escapeHTML(formula),
+        })}</p>`,
+        rejectClose: false,
       });
       if (performHPRoll) await _rollHP();
     } else {

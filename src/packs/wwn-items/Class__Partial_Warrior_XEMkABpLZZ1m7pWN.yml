@@ -1,0 +1,31 @@
+name: 'Class: Partial Warrior'
+type: feature
+_id: XEMkABpLZZ1m7pWN
+img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+folder: ZWo7sCX1KB8x1SC8
+system:
+  description: '<p><strong>Attack bonus:</strong> half your level, rounded down, +1 at 1st level and another +1 at 5th. <strong>Hit points:</strong> 1d6+2 per level.</p><p>Adventurer partial class. Combined with Duelist, the rules give 1d6 hit points per level; set the character''s hit die by hand.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
+  favorite: false
+  level: null
+  type: class
+  advancement:
+    ab: 'floor(@level/2) + 1 + (@level >= 5)'
+    hitDie: '1d6+2'
+    saves: ''
+  poolsGranted: []
+effects: []
+sort: 700000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: swnr
+  systemVersion: 2.3.5
+  createdTime: 1797787403139
+  modifiedTime: 1797787403139
+  lastModifiedBy: null
+_key: '!items!XEMkABpLZZ1m7pWN'

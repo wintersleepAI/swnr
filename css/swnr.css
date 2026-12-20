@@ -2457,6 +2457,79 @@
   border-color: var(--color-border-dark);
   color: var(--color-text-light-secondary);
 }
+.swnr .level-field {
+  justify-content: center;
+  gap: 4px;
+}
+.swnr .level-field input {
+  flex: 0 1 auto;
+  width: calc(2ch + 12px);
+  min-width: 0;
+  padding: 0 2px;
+  text-align: right;
+}
+.swnr .level-up-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: #fff;
+  background: var(--accent-color, #c9593f);
+}
+.swnr .level-up-button:hover {
+  box-shadow: 0 0 6px var(--accent-color, #c9593f);
+}
+.swnr .xp-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.swnr .xp-field input[type=text].nested-field {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+}
+.swnr .xp-field input[type=text].nested-field:first-child {
+  text-align: right;
+}
+.swnr input.locked-field,
+.swnr textarea.locked-field {
+  cursor: default;
+}
+.swnr input.locked-field:focus,
+.swnr textarea.locked-field:focus {
+  box-shadow: none;
+  outline: none;
+}
+.swnr textarea.advancement-log {
+  width: 100%;
+  min-height: 8em;
+  max-height: 16em;
+  overflow-y: auto;
+  resize: vertical;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8em;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.swnr .feature-advancement .help-text {
+  margin-top: 0;
+}
+.swnr .feature-advancement .save-bonus-group .grid-4col {
+  gap: 6px;
+}
+.swnr .feature-advancement .save-bonus-group label.save-bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-12, 0.85em);
+}
 .swnr.sheet-unlocked .skill-list .skill-controls {
   display: flex;
 }

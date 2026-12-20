@@ -187,7 +187,7 @@
               <div class="stat-bonus">
                 {{formInput systemFields.tweak.fields.modifiers.fields.physicalSave value=system.tweak.modifiers.physicalSave }}
               </div>
-              <div class="stat-bonus">
+              <div class="stat-bonus" data-tooltip="{{localize 'swnr.advancement.saveTooltip' base=system.save.base bonus=system.save.bonus.physical}}">
                 {{system.save.physical}}
               </div>
             </div>
@@ -199,7 +199,7 @@
               <div class="stat-bonus">
                 {{formInput systemFields.tweak.fields.modifiers.fields.evasionSave value=system.tweak.modifiers.evasionSave }}
               </div>
-              <div class="stat-bonus">
+              <div class="stat-bonus" data-tooltip="{{localize 'swnr.advancement.saveTooltip' base=system.save.base bonus=system.save.bonus.evasion}}">
                 {{system.save.evasion}}
               </div>
             </div>
@@ -211,7 +211,7 @@
               <div class="stat-bonus">
                 {{formInput systemFields.tweak.fields.modifiers.fields.mentalSave value=system.tweak.modifiers.mentalSave }}
               </div>
-              <div class="stat-bonus">
+              <div class="stat-bonus" data-tooltip="{{localize 'swnr.advancement.saveTooltip' base=system.save.base bonus=system.save.bonus.mental}}">
                 {{system.save.mental}}
               </div>
             </div>
@@ -223,11 +223,22 @@
               <div class="stat-bonus">
                 {{formInput systemFields.tweak.fields.modifiers.fields.luckSave value=system.tweak.modifiers.luckSave }}
               </div>
-              <div class="stat-bonus">
+              <div class="stat-bonus" data-tooltip="{{localize 'swnr.advancement.saveTooltip' base=system.save.base bonus=system.save.bonus.luck}}">
                 {{system.save.luck}}
               </div>
             </div>
           </div>
+          <!-- advancement log (helpers/advancement.mjs) -->
+          {{#if (eq actor.type "character")}}
+          <ol class="items-list">
+            <li class="flexrow items-header">
+              <div class="item-name">{{localize 'SWN.Actor.Character.FIELDS.advancementLog.label'}}</div>
+            </li>
+          </ol>
+          <textarea class="advancement-log" name="system.advancementLog" rows="8"
+            placeholder="{{localize 'swnr.advancement.logPlaceholder'}}">{{system.advancementLog}}</textarea>
+          {{/if}}
+
         </aside>
         {{/unless}}
 

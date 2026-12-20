@@ -1,0 +1,36 @@
+name: 'Example: B/X Fighter'
+type: feature
+_id: ExBxFighter00001
+img: systems/swnr/assets/icons/game-icons.net/item-icons/weapon.svg
+folder: null
+system:
+  description: '<p>An example class showing a per-level attack bonus list and a hit die schedule.</p><p><strong>Attack bonus:</strong> one value per level, approximating the classic B/X fighter attack table (+0 at levels 1–3, +2 at 4–6, +5 at 7–9, +7 at 10–12, +9 from 13). Past the end of the list the last value holds.</p><p><strong>Hit die:</strong> <code>1d8; 10: 2</code> rolls 1d8 plus CON for levels 1–9; from level 10 each level adds a flat 2 with no roll and no CON.</p><p>Pair it with the B/X Fighter XP Progression in the system settings.</p>'
+  favorite: false
+  level: null
+  type: class
+  advancement:
+    ab: '0, 0, 0, 2, 2, 2, 5, 5, 5, 7, 7, 7, 9'
+    hitDie: '1d8; 10: 2'
+    saves: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: 'swnr'
+  systemVersion: '2.3.5'
+  createdTime: 1797800000000
+  modifiedTime: 1797800000000
+  lastModifiedBy: null
+_key: '!items!ExBxFighter00001'
