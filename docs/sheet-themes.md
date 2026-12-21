@@ -249,5 +249,6 @@ set there would also override the base theme's dark values.
 - Every sheet and window of the system, and every dialog, including those opened
   by Foundry or by other modules while a theme is active. A few of the system's
   older prompts still use Foundry's previous dialog class and keep the stock look.
+- Active effect windows, which open from the system's sheets.
 - Not chat cards, the sidebar, or Foundry's other windows such as settings and
   journals.

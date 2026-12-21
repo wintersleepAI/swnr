@@ -18,6 +18,13 @@
  *   saveBonus.{physical, evasion, mental, luck}
  *           Bonus to one save; positive is better (lowers the target). Formula
  *           or list, as for ab, e.g. "(@level >= 5)" for +1 from level 5.
+ *   arts, spellLevel
+ *           Arts known in total, and the highest spell level castable. Formula
+ *           or list, as for ab. Reported, not applied: on a level up the user
+ *           is told of new arts to pick and a higher spell level (levelGains),
+ *           and the log records them; when the feature is added, of the arts
+ *           to pick and spell level at the current level (notifyFeatureGains).
+ *           Each feature reports its own.
  * When several features set the same value the best one counts: the highest
  * attack bonus, the lowest base save, the hit die giving the most hit points
  * on average at the character's level. Save bonuses add up.
@@ -233,6 +240,144 @@ export function advancementFromItems(items, level, { hitDie: chooseHitDie = true
   return result;
 }
 
+/**
+ * What each feature gives between two levels that the character must choose
+ * for themselves: new arts to pick and a higher spell level. These are only
+ * reported, never applied, and are per feature, since each class's arts and
+ * spells are its own.
+ * @param {Iterable<Item>} items
+ * @param {number} from
+ * @param {number} to
+ * @returns {{feature: string, arts: ?{from:number, to:number}, spellLevel: ?{from:number, to:number}}[]}
+ *   Only the features where something changed.
+ */
+export function levelGains(items, from, to) {
+  const gains = [];
+  for (const item of items ?? []) {
+    if (item.type !== "feature") continue;
+    const adv = item.system.advancement ?? {};
+    const entry = { feature: item.name, arts: null, spellLevel: null };
+    for (const key of ["arts", "spellLevel"]) {
+      const before = evaluateProgression(adv[key], from);
+      const after = evaluateProgression(adv[key], to);
+      if (before !== null && after !== null && before !== after) entry[key] = { from: before, to: after };
+    }
+    if (entry.arts || entry.spellLevel) gains.push(entry);
+  }
+  return gains;
+}
+
+/**
+ * Tell the user who levelled a character up what they now have to pick: new
+ * arts and spell levels from the character's features.
+ * @param {Actor} actor  After the update.
+ * @param {number} from
+ * @param {number} to
+ */
+export function notifyLevelGains(actor, from, to) {
+  if (!(Number(to) > Number(from))) return;
+  const lines = [];
+  for (const gain of levelGains(actor.items, from, to)) {
+    const feature = gain.feature;
+    const newArts = gain.arts ? gain.arts.to - gain.arts.from : 0;
+    if (newArts > 0) {
+      lines.push(game.i18n.format(`swnr.advancement.gains.${newArts === 1 ? "artsOne" : "artsMany"}`,
+        { feature, count: newArts, total: gain.arts.to }));
+    }
+    if (gain.spellLevel && gain.spellLevel.to > gain.spellLevel.from) {
+      lines.push(game.i18n.format("swnr.advancement.gains.spellLevel", { feature, level: gain.spellLevel.to }));
+    }
+  }
+  if (!lines.length) return;
+  ui.notifications.info(game.i18n.format("swnr.advancement.gains.notice", {
+    actor: actor.name, level: to, gains: lines.join(" "),
+  }), { permanent: true });
+}
+
+/**
+ * Tell the user who added features to a character what those features give at
+ * the character's current level: how many arts to pick and the highest spell
+ * level. The level-up notice (notifyLevelGains) covers later levels.
+ * @param {Actor} actor
+ * @param {Item[]} added  The new embedded items.
+ */
+export function notifyFeatureGains(actor, added) {
+  if (actor.type !== "character") return;
+  const level = Number(actor.system.level.value);
+  const lines = [];
+  for (const item of added ?? []) {
+    if (item.type !== "feature") continue;
+    const adv = item.system.advancement ?? {};
+    const parts = [];
+    const arts = evaluateProgression(adv.arts, level);
+    if (arts > 0) {
+      parts.push(game.i18n.format(`swnr.advancement.gains.${arts === 1 ? "artsStartOne" : "artsStartMany"}`,
+        { count: arts, level }));
+    }
+    const spellLevel = evaluateProgression(adv.spellLevel, level);
+    if (spellLevel > 0) {
+      parts.push(game.i18n.format("swnr.advancement.gains.spellLevelStart", { level: spellLevel }));
+    }
+    if (!parts.length) continue;
+    const joined = parts.length === 2
+      ? game.i18n.format("swnr.advancement.gains.and", { a: parts[0], b: parts[1] })
+      : parts[0];
+    lines.push(game.i18n.format("swnr.advancement.gains.featureLine", { feature: item.name, parts: joined }));
+  }
+  if (!lines.length) return;
+  ui.notifications.info(game.i18n.format("swnr.advancement.gains.addedNotice", {
+    actor: actor.name, gains: lines.join(" "),
+  }), { permanent: true });
+}
+
+/** An effect's changes: `system.changes` on v14, `changes` on v13. */
+function effectChanges(effect) {
+  const changes = effect.system?.changes ?? effect.changes;
+  return Array.isArray(changes) ? changes : [];
+}
+
+/**
+ * Which power types on the Powers tab a feature calls for: spells if it sets
+ * a spell level, arts if it sets arts, psychic powers if it grants psychic
+ * Effort or psychic skill points.
+ * @param {Item} item
+ * @returns {Set<"spell"|"art"|"psychic">}
+ */
+export function powerTypesOf(item) {
+  const types = new Set();
+  if (item?.type !== "feature") return types;
+  const adv = item.system.advancement ?? {};
+  if (String(adv.spellLevel ?? "").trim()) types.add("spell");
+  if (String(adv.arts ?? "").trim()) types.add("art");
+  const psychicPool = (item.system.poolsGranted ?? []).some((p) =>
+    p.resourceName === "Effort" && String(p.subResource ?? "").trim().toLowerCase() === "psychic");
+  const psychicPoints = item.effects.some((e) => !e.disabled && effectChanges(e).some((c) =>
+    c.key === "system.psySkillPointsPerLevel" && Number(c.value) > 0));
+  if (psychicPool || psychicPoints) types.add("psychic");
+  return types;
+}
+
+/** The character tweak that shows each power type on the Powers tab. */
+const POWER_TYPE_TWEAKS = { spell: "showSpells", art: "showArts", psychic: "showPsychic" };
+
+/**
+ * After features were added to a character, show the Powers tab sections they
+ * call for (see powerTypesOf). Only turns sections on, never off.
+ * @param {Actor} actor
+ * @param {Item[]} added  The new embedded items.
+ */
+export async function revealPowerTypes(actor, added) {
+  if (actor.type !== "character") return;
+  const changes = {};
+  for (const item of added ?? []) {
+    for (const type of powerTypesOf(item)) {
+      const tweak = POWER_TYPE_TWEAKS[type];
+      if (!actor.system.tweak?.[tweak]) changes[`system.tweak.${tweak}`] = true;
+    }
+  }
+  if (!foundry.utils.isEmpty(changes)) await actor.update(changes);
+}
+
 /** Whether a feature sets any advancement value. */
 export function hasAdvancement(item) {
   if (item?.type !== "feature") return false;
@@ -347,6 +492,13 @@ export function describeChanges(actor, changes, options = {}) {
       const before = Number(foundry.utils.getProperty(actor, path));
       const after = Number(get(path));
       if (before !== after) parts.push(`${L(key)} ${before} → ${after}`);
+    }
+    for (const gain of levelGains(actor.items, fromLevel, toLevel)) {
+      for (const key of ["arts", "spellLevel"]) {
+        if (!gain[key]) continue;
+        const label = game.i18n.format(`swnr.advancement.log.${key}`, { feature: gain.feature });
+        parts.push(`${label} ${gain[key].from} → ${gain[key].to}`);
+      }
     }
   }
   if (options.swnrHpRoll && has("system.health.max")) {

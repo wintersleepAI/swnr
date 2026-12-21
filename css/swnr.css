@@ -1234,6 +1234,68 @@
   white-space: nowrap;
 }
 
+.swnr-hp-roll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+
+.swnr-hp-roll p {
+  margin: 0;
+}
+
+.swnr-hp-roll .swnr-hp-roll-lead {
+  font-size: var(--font-size-16, 1rem);
+  font-weight: bold;
+}
+
+.swnr-hp-roll dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border, #7a7971);
+  border-radius: 4px;
+}
+
+.swnr-hp-roll dt {
+  font-weight: normal;
+  text-shadow: none;
+  color: var(--color-text-secondary, inherit);
+}
+
+.swnr-hp-roll dd {
+  margin: 0;
+}
+
+.swnr-hp-roll code {
+  font-family: var(--font-monospace, monospace);
+  font-size: 0.95em;
+}
+
+.swnr-hp-roll .swnr-hp-roll-note {
+  font-size: var(--font-size-13, 0.85rem);
+  color: var(--color-text-secondary, inherit);
+}
+
+.swnr-hp-roll details {
+  font-size: var(--font-size-13, 0.85rem);
+}
+
+.swnr-hp-roll details summary {
+  cursor: pointer;
+  color: var(--color-text-secondary, inherit);
+}
+
+.swnr-hp-roll details code {
+  display: block;
+  margin-top: 0.25rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* Styles limited to swnr sheets */
 .swnr {
   /* Consumption UI Styling */
@@ -2749,7 +2811,7 @@
   font-display: swap;
   src: url("../assets/fonts/cinzel/cinzel-latin.woff2") format("woff2");
 }
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) {
   --background: var(--swnr-t-window);
   --color-header-background: var(--swnr-t-titlebar);
   --color-border: var(--swnr-t-frame);
@@ -2820,12 +2882,12 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) {
   box-shadow: var(--swnr-t-frame-shadow);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .window-header {
   color: var(--swnr-t-titlebar-text);
   border-bottom: var(--swnr-t-titlebar-rule);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header .window-title {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .window-header .window-title {
   font-family: var(--swnr-t-font-title);
   font-weight: var(--swnr-t-title-weight);
   font-size: var(--swnr-t-title-size);
@@ -2833,17 +2895,17 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header
   text-transform: var(--swnr-t-display-case);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header button.header-control {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .window-header button.header-control {
   --button-text-color: var(--swnr-t-titlebar-text);
   --button-hover-text-color: var(--swnr-t-accent-bright);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) input,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) select,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) textarea,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) formula-input,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) string-tags,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) document-tags {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) input,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) select,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) textarea,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) formula-input,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) string-tags,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) document-tags {
   --input-background-color: var(--swnr-t-field);
   --input-border-color: var(--swnr-t-line);
   --input-text-color: var(--swnr-t-text);
@@ -2855,22 +2917,22 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) document-tags 
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) input:disabled,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) select:disabled,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) textarea:disabled,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) input[readonly] {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) input:disabled,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) select:disabled,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) textarea:disabled,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) input[readonly] {
   --input-background-color: var(--swnr-t-panel-soft);
   --input-text-color: var(--swnr-t-text-muted);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) input[type=checkbox],
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) input[type=radio] {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) input[type=checkbox],
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) input[type=radio] {
   --checkbox-checked-color: var(--swnr-t-accent);
   --checkbox-background-color: var(--swnr-t-line-strong);
   --checkbox-checkmark-color: var(--swnr-t-on-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) button:not(.header-control) {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) button:not(.header-control) {
   --button-background-color: var(--swnr-t-raise);
   --button-border-color: var(--swnr-t-line-strong);
   --button-text-color: var(--swnr-t-text);
@@ -2884,36 +2946,36 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) button:not(.he
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) fieldset > legend,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) h1,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) h2,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) h3,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) h4 {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) fieldset > legend,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) h1,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) h2,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) h3,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) h4 {
   font-family: var(--swnr-t-font-display);
   letter-spacing: var(--swnr-t-display-tracking);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) a.content-link,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) a.inline-roll {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) a.content-link,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) a.inline-roll {
   --content-link-background: var(--swnr-t-raise);
   --content-link-border-color: var(--swnr-t-line-strong);
   --content-link-icon-color: var(--swnr-t-accent);
   --content-link-text-color: var(--swnr-t-text);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .rollable:hover,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .rollable:focus {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .rollable:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .rollable:focus {
   color: var(--swnr-t-accent-2);
   text-shadow: none;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .fa-dice,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .fa-dice-d6,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .fa-dice-d20 {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .fa-dice,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .fa-dice-d6,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .fa-dice-d20 {
   color: var(--swnr-t-accent-2);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) nav.sheet-tabs {
   gap: 0;
   font-family: var(--swnr-t-font-display);
   font-weight: var(--swnr-t-display-weight);
@@ -2922,7 +2984,7 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs
   text-transform: var(--swnr-t-display-case);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs [data-tab] {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) nav.sheet-tabs [data-tab] {
   flex: 1;
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
@@ -2931,28 +2993,28 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs [data-tab]:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) nav.sheet-tabs [data-tab]:hover {
   color: var(--swnr-t-text-strong);
   background: var(--swnr-t-row-hover);
   text-shadow: none;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs [data-tab].active {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) nav.sheet-tabs [data-tab].active {
   color: var(--swnr-t-tab-active);
   border-bottom-color: var(--swnr-t-accent);
   background: var(--swnr-t-tab-active-bg);
   text-shadow: var(--swnr-t-glow);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header input[type=text],
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header input[type=number],
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header div.field {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header input[type=text],
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header input[type=number],
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header div.field {
   border-bottom-color: var(--swnr-t-line-strong);
   color: var(--swnr-t-text-strong);
   border-radius: 0;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .document-name input[name=name] {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .document-name input[name=name] {
   height: 30px;
   font-family: var(--swnr-t-font-title);
   font-weight: var(--swnr-t-title-weight);
@@ -2960,9 +3022,9 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header 
   border-bottom: 2px solid var(--swnr-t-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource-label,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .form-group label,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource label {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .resource-label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .form-group label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .resource label {
   font-family: var(--swnr-t-font-display);
   font-weight: var(--swnr-t-display-weight);
   font-size: calc(var(--swnr-t-label-size) - 1px);
@@ -2972,60 +3034,65 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header 
   color: var(--swnr-t-text-muted);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource-label a,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .form-group label a,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource label a {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .resource-label a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .form-group label a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .resource label a {
   color: inherit;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource-label a:hover,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .form-group label a:hover,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource label a:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .resource-label a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .form-group label a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .resource label a:hover {
   color: var(--swnr-t-accent);
   text-shadow: var(--swnr-t-glow);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .profile-img,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .item-img {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .profile-img,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .item-img {
   border-color: var(--swnr-t-portrait-ring);
   background-size: cover;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header div.profile-img,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header img.profile-img {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header div.profile-img,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header img.profile-img {
   border-radius: var(--swnr-t-portrait-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header div.profile-img {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header div.profile-img {
   box-shadow: var(--swnr-t-portrait-shadow);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .header-group {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .header-group {
   border-color: var(--swnr-t-line);
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .level-up-button {
-  color: var(--swnr-t-accent);
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .level-up-button {
+  color: var(--swnr-t-on-accent);
+  background: var(--swnr-t-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .portrait-button {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-header .level-up-button:hover {
+  box-shadow: 0 0 6px var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .portrait-button {
   border-color: var(--swnr-t-line-strong);
   background: var(--swnr-t-portrait-button);
   box-shadow: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .portrait-button:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .portrait-button:hover {
   border-color: var(--swnr-t-accent);
   background: var(--swnr-t-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .portrait-button:hover i {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .portrait-button:hover i {
   color: var(--swnr-t-on-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .save-throw-button {
   width: auto;
   min-width: 105px;
   height: 24px;
@@ -3042,27 +3109,27 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-bu
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button .difficulty {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .save-throw-button .difficulty {
   color: var(--swnr-t-text-strong);
   text-transform: none;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .save-throw-button:hover {
   border-color: var(--swnr-t-accent);
   background: var(--swnr-t-accent);
   color: var(--swnr-t-on-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button:hover i,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button:hover .difficulty {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .save-throw-button:hover i,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .save-throw-button:hover .difficulty {
   color: inherit;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .group-title {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .group-title {
   border-bottom-color: var(--swnr-t-line);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .resource-bar {
   border-color: var(--swnr-t-line-strong);
   background-color: var(--swnr-t-bar-track);
   box-shadow: none;
@@ -3070,7 +3137,7 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar 
   overflow: hidden;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar .text {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .resource-bar .text {
   font-family: var(--swnr-t-font-display);
   font-weight: var(--swnr-t-display-weight);
   font-size: calc(var(--swnr-t-label-size) + 1px);
@@ -3079,54 +3146,54 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar 
   text-shadow: var(--swnr-t-bar-text-shadow);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar .text input.nested-field {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .resource-bar .text input.nested-field {
   color: inherit;
   font-family: inherit;
   font-weight: inherit;
   text-shadow: inherit;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat-label,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .form-group label,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-label {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .stat-label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .form-group label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .resource-label {
   font-family: var(--swnr-t-font-display);
   letter-spacing: var(--swnr-t-display-tracking);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat.flexrow .stat-label {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .stat.flexrow .stat-label {
   font-weight: var(--swnr-t-display-weight);
   color: var(--swnr-t-text-strong);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat.flexrow .stat-mod {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .stat.flexrow .stat-mod {
   font-weight: 700;
   color: var(--swnr-t-accent-2);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat.flexrow span.stat-score-small {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .stat.flexrow span.stat-score-small {
   color: var(--swnr-t-text-muted);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-list .combat-skill {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .skill-list .combat-skill {
   padding: 2px 4px;
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-list .combat-skill:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .skill-list .combat-skill:hover {
   background: var(--swnr-t-row-hover);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-list .combat-skill.untrained > a:first-child i {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .skill-list .combat-skill.untrained > a:first-child i {
   color: var(--swnr-t-line-strong);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-load-button {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .skill-load-button {
   width: auto;
   padding: 0 12px;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header {
   border: var(--swnr-t-panel-border);
   border-radius: var(--swnr-t-panel-radius);
   clip-path: var(--swnr-t-panel-clip);
@@ -3141,113 +3208,113 @@ body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .i
   white-space: nowrap;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-name,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header .item-name {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header .item-name,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header .item-name {
   padding-left: 8px;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls-small:empty,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header .item-controls-small:empty {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header .item-controls-small:empty,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header .item-controls-small:empty {
   display: none;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header a,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header a {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header a {
   color: inherit;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header a:hover,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header a:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header a:hover {
   color: var(--swnr-t-panel-link-hover);
   text-shadow: none;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list {
   color: var(--swnr-t-text);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item {
   border-bottom-color: var(--swnr-t-line);
   transition: background-color 0.12s ease;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item:hover {
   background: var(--swnr-t-row-hover);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item .item-image img {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item .item-image img {
   background: var(--swnr-t-icon-bg);
   border-radius: 3px;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls a,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls-small a {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item-controls a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item-controls-small a {
   color: var(--swnr-t-text-muted);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls a:hover,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls-small a:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item-controls a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .item-controls-small a:hover {
   color: var(--swnr-t-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls a,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls-small a {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header .item-controls a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header .item-controls-small a {
   color: inherit;
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls a:hover,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls-small a:hover {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header .item-controls a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header .item-controls-small a:hover {
   color: var(--swnr-t-panel-link-hover);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .alt-row {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .alt-row {
   background: var(--swnr-t-row-hover);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .toggles {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .toggles {
   color: var(--swnr-t-line-strong);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .item-toggled {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .item-toggled {
   color: var(--swnr-t-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-body .resource-group {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .sheet-body .resource-group {
   border-color: var(--swnr-t-line);
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .pools-header h4,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .pool-group-header {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .pools-header h4,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .pool-group-header {
   font-family: var(--swnr-t-font-display);
   letter-spacing: var(--swnr-t-display-tracking);
   text-transform: var(--swnr-t-display-case);
   color: var(--swnr-t-text-muted);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .commitment-item .effort-amount {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .commitment-item .effort-amount {
   background: var(--swnr-t-raise);
   color: var(--swnr-t-accent);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .add-consumption,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .remove-consumption {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .add-consumption,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .remove-consumption {
   color: var(--swnr-t-on-accent);
   font-family: var(--swnr-t-font-display);
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) img.party-portrait,
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .party-pick img {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) img.party-portrait,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .party-pick img {
   background: var(--swnr-t-icon-bg);
 }
 
-body[data-swnr-theme] :is(.application.swnr, .application.dialog) .language-item {
+body[data-swnr-theme] :is(.application.swnr, .application.dialog, .application.active-effect-config) .language-item {
   border-color: var(--swnr-t-line);
   border-radius: var(--swnr-t-radius);
 }
 
-body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog) {
+body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog, .application.active-effect-config) {
   --swnr-t-font-body: "Exo 2", "Signika", ui-sans-serif, sans-serif;
   --swnr-t-font-display: "Exo 2", "Signika", ui-sans-serif, sans-serif;
   --swnr-t-font-title: "Exo 2", "Signika", ui-sans-serif, sans-serif;
@@ -3308,8 +3375,8 @@ body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog) {
   --swnr-t-bar-over: linear-gradient(90deg, #e06a5c, #f09488);
 }
 
-body.theme-dark[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog):not(.theme-light),
-body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog).theme-dark {
+body.theme-dark[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog, .application.active-effect-config):not(.theme-light),
+body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog, .application.active-effect-config).theme-dark {
   --swnr-t-window:
     radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.5) 50%, transparent 51%) 0 0 / 220px 220px,
     radial-gradient(1px 1px at 68% 42%, rgba(190, 230, 255, 0.45) 50%, transparent 51%) 0 0 / 170px 190px,
@@ -3359,7 +3426,7 @@ body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog).theme-dar
   --swnr-t-bar-over: linear-gradient(90deg, #933a32, #bc4b40);
 }
 
-body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) {
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config) {
   --swnr-t-font-body: "Lora", "Signika", ui-serif, serif;
   --swnr-t-font-display: "Lora", "Signika", ui-serif, serif;
   --swnr-t-font-title: "Cinzel", "Lora", ui-serif, serif;
@@ -3422,19 +3489,19 @@ body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) {
   --swnr-t-bar-over: linear-gradient(90deg, #dd6a5e, #ea9589);
 }
 
-body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-header,
-body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-list .items-header {
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header,
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header {
   font-family: var(--swnr-t-font-title);
   letter-spacing: 0;
 }
 
-body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-header > *,
-body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-list .items-header > * {
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header > *,
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header > * {
   font-size: 12px;
 }
 
-body.theme-dark[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog):not(.theme-light),
-body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog).theme-dark {
+body.theme-dark[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config):not(.theme-light),
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog, .application.active-effect-config).theme-dark {
   --swnr-t-window:
     radial-gradient(90% 60% at 50% 0%, rgba(216, 178, 92, 0.08), transparent 70%),
     linear-gradient(180deg, #1c1215, #120b0d);
@@ -3477,7 +3544,7 @@ body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog).theme-dar
   --swnr-t-bar-over: linear-gradient(90deg, #8a2f2a, #b03c35);
 }
 
-body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog) {
+body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog, .application.active-effect-config) {
   --swnr-t-font-body: "Oxanium", "Signika", ui-sans-serif, sans-serif;
   --swnr-t-font-display: "Oxanium", "Signika", ui-sans-serif, sans-serif;
   --swnr-t-font-title: "Oxanium", "Signika", ui-sans-serif, sans-serif;
@@ -3538,8 +3605,8 @@ body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog) {
   --swnr-t-bar-over: linear-gradient(90deg, #ff6b6b, #ff9c9c);
 }
 
-body.theme-dark[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog):not(.theme-light),
-body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog).theme-dark {
+body.theme-dark[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog, .application.active-effect-config):not(.theme-light),
+body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog, .application.active-effect-config).theme-dark {
   --swnr-t-window:
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
     radial-gradient(70% 50% at 100% 0%, rgba(255, 61, 139, 0.16), transparent 70%),
@@ -3583,7 +3650,7 @@ body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog).theme-dar
   --swnr-t-bar-over: linear-gradient(90deg, #a62e36, #d53b45);
 }
 
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) {
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config) {
   --swnr-t-font-body: "Signika", ui-sans-serif, sans-serif;
   --swnr-t-font-display: "Barlow Condensed", "Signika", ui-sans-serif, sans-serif;
   --swnr-t-font-title: "Big Shoulders Stencil", "Barlow Condensed", "Signika", sans-serif;
@@ -3647,7 +3714,7 @@ body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) {
   --swnr-t-bar-over: linear-gradient(90deg, #d6563e, #dd7c68);
 }
 
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .window-header::after {
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .window-header::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
@@ -3656,18 +3723,18 @@ body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .window-h
   pointer-events: none;
 }
 
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-header,
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-list .items-header {
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header,
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header {
   font-family: var(--swnr-t-font-title);
 }
 
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-header > *,
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-list .items-header > * {
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-header > *,
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config) .items-list .items-header > * {
   font-size: 14px;
 }
 
-body.theme-dark[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog):not(.theme-light),
-body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog).theme-dark {
+body.theme-dark[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config):not(.theme-light),
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog, .application.active-effect-config).theme-dark {
   --swnr-t-window:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
     radial-gradient(90% 60% at 50% 100%, rgba(229, 119, 42, 0.12), transparent 70%),

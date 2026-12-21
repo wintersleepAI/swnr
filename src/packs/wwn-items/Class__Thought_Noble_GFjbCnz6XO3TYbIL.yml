@@ -4,7 +4,7 @@ _id: GFjbCnz6XO3TYbIL
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: ZWo7sCX1KB8x1SC8
 system:
-  description: '<p><strong>Attack bonus:</strong> +1 at 5th level and +2 at 10th (one fifth of your level, rounded down). <strong>Hit points:</strong> 1d6 per level.</p><p>Adventurer partial class (mage tradition).</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
+  description: '<p><strong>Attack bonus:</strong> +1 at 5th level and +2 at 10th (one fifth of your level, rounded down). <strong>Hit points:</strong> 1d6 per level.</p><p>Adventurer partial class (mage tradition). This class grants its Effort pool itself: don''t also add the Thought Noble Effort item, or Effort counts twice.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
   favorite: false
   level: null
   type: class
@@ -12,7 +12,15 @@ system:
     ab: 'floor(@level/5)'
     hitDie: '1d6'
     saves: ''
-  poolsGranted: []
+    arts: '2, 3, 4, 5, 6, 7, 8, 9, 10, 11'
+  poolsGranted:
+    - resourceName: Effort
+      subResource: Thought Noble
+      formula: >-
+        Math.max(1, @skills.notice.rank + Math.max(@stats.int.mod,
+        @stats.wis.mod))
+      condition: ''
+      cadence: day
 effects: []
 sort: 1900000
 ownership:

@@ -26,6 +26,11 @@ export default class SWNFeature extends SWNItemBase {
       ab: new fields.StringField({ required: true, blank: true, initial: "" }),
       hitDie: new fields.StringField({ required: true, blank: true, initial: "" }),
       saves: new fields.StringField({ required: true, blank: true, initial: "" }),
+      // Not applied to the character: on a level up the user is told what was
+      // gained (helpers/advancement.mjs#levelGains). Arts known in total at
+      // each level, and the highest spell level the character can cast.
+      arts: new fields.StringField({ required: true, blank: true, initial: "" }),
+      spellLevel: new fields.StringField({ required: true, blank: true, initial: "" }),
       saveBonus: new fields.SchemaField({
         physical: new fields.StringField({ required: true, blank: true, initial: "" }),
         evasion: new fields.StringField({ required: true, blank: true, initial: "" }),

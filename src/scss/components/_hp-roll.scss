@@ -1,0 +1,65 @@
+// The hit point roll confirmation (SWNCharacter#_hitDiceDialogContent). A plain
+// DialogV2 has no .swnr class, so these rules are global, keyed to the content's
+// own class. Foundry's variables keep it readable in light and dark, themed or not.
+.swnr-hp-roll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 26rem;
+
+  p {
+    margin: 0;
+  }
+
+  .swnr-hp-roll-lead {
+    font-size: var(--font-size-16, 1rem);
+    font-weight: bold;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border, #7a7971);
+    border-radius: 4px;
+  }
+
+  // Core gives a dt a heading's weight and shadow.
+  dt {
+    font-weight: normal;
+    text-shadow: none;
+    color: var(--color-text-secondary, inherit);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  code {
+    font-family: var(--font-monospace, monospace);
+    font-size: 0.95em;
+  }
+
+  .swnr-hp-roll-note {
+    font-size: var(--font-size-13, 0.85rem);
+    color: var(--color-text-secondary, inherit);
+  }
+
+  details {
+    font-size: var(--font-size-13, 0.85rem);
+
+    summary {
+      cursor: pointer;
+      color: var(--color-text-secondary, inherit);
+    }
+
+    code {
+      display: block;
+      margin-top: 0.25rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}

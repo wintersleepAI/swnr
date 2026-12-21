@@ -39,7 +39,7 @@ const BUILT_IN = new Set(Object.keys(SHEET_THEMES).filter((id) => id !== "defaul
 const registered = new Map();
 
 /** The windows a theme paints. Keep in step with $window in themes/_mixins.scss. */
-const WINDOW = ":is(.application.swnr, .application.dialog)";
+const WINDOW = ":is(.application.swnr, .application.dialog, .application.active-effect-config)";
 
 /** The <style> element that holds the registered themes' tokens. */
 const STYLE_ID = "swnr-sheet-themes";

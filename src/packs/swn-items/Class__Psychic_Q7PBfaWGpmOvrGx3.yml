@@ -4,7 +4,7 @@ _id: Q7PBfaWGpmOvrGx3
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: XgOiko9RPjasD8h4
 system:
-  description: '<p><strong>Attack bonus:</strong> half your level, rounded down. <strong>Hit points:</strong> 1d6 per level.</p><p>Class abilities: two psychic skills and Effort (see the Psychic Effort feature).</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Stars Without Number Revised, pp. 18–19.</p>'
+  description: '<p><strong>Attack bonus:</strong> half your level, rounded down. <strong>Hit points:</strong> 1d6 per level.</p><p>Class abilities: two psychic skills and Effort. This class grants the Effort pool itself: don''t also add the Psychic Effort item, or Effort counts twice.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Stars Without Number Revised, pp. 18–19.</p>'
   favorite: false
   level: null
   type: class
@@ -12,7 +12,12 @@ system:
     ab: 'floor(@level/2)'
     hitDie: '1d6'
     saves: ''
-  poolsGranted: []
+  poolsGranted:
+    - resourceName: Effort
+      subResource: Psychic
+      formula: 1 + @skills.psychic.highest + Math.max(@stats.wis.mod, @stats.con.mod)
+      condition: ''
+      cadence: day
 effects:
   - _id: F5C1VqZxrO0slT0N
     name: Psychic Skill Point

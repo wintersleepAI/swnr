@@ -4,7 +4,7 @@ _id: QuyvuzJav48fZorm
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: ZWo7sCX1KB8x1SC8
 system:
-  description: '<p><strong>Attack bonus:</strong> +1 at 5th level and +2 at 10th (one fifth of your level, rounded down). <strong>Hit points:</strong> 1d6 per level.</p><p>Adventurer partial class. Spellcasting and Effort come from the matching class resource items.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
+  description: '<p><strong>Attack bonus:</strong> +1 at 5th level and +2 at 10th (one fifth of your level, rounded down). <strong>Hit points:</strong> 1d6 per level.</p><p>Adventurer partial class. This class grants its Effort pool itself: don''t also add the Elementalist Effort item, or Effort counts twice. Spellcasting comes from the matching class resource item.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
   favorite: false
   level: null
   type: class
@@ -12,7 +12,16 @@ system:
     ab: 'floor(@level/5)'
     hitDie: '1d6'
     saves: ''
-  poolsGranted: []
+    arts: '3, 3, 4, 4, 4, 5, 5, 5, 6, 6'
+    spellLevel: '1, 1, 1, 1, 2, 2, 2, 2, 3, 3'
+  poolsGranted:
+    - resourceName: Effort
+      subResource: Elementalist
+      cadence: day
+      formula: >-
+        Math.max(1, @skills.Magic.rank + Math.max(@stats.int.mod,
+        @stats.cha.mod))
+      condition: ''
 effects: []
 sort: 900000
 ownership:

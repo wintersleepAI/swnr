@@ -513,11 +513,7 @@ export default class SWNCharacter extends SWNActorBase {
             actor: this.parent.name,
           }),
         },
-        content: `<p>${game.i18n.format("swnr.dialog.hp.text", {
-          actor: foundry.utils.escapeHTML(this.parent.name),
-          level: currentLevel,
-          formula: foundry.utils.escapeHTML(formula),
-        })}</p>`,
+        content: this._hitDiceDialogContent({ hd, formula, level: currentLevel, currentHp }),
         rejectClose: false,
       });
       if (performHPRoll) await _rollHP();
@@ -529,6 +525,39 @@ export default class SWNCharacter extends SWNActorBase {
     this._calculateResourcePools();
 
     return;
+  }
+
+  /**
+   * The hit point roll confirmation: what is rolled, set out as a short list,
+   * with the full per-level formula folded away.
+   * @param {object} data
+   * @param {string} data.hd         Hit die or schedule.
+   * @param {string} data.formula    Per-level roll formula.
+   * @param {number} data.level
+   * @param {number} data.currentHp  Max HP before the roll.
+   * @returns {string}
+   */
+  _hitDiceDialogContent({ hd, formula, level, currentHp }) {
+    const L = (key, data) => data
+      ? game.i18n.format(`swnr.dialog.hp.${key}`, data)
+      : game.i18n.localize(`swnr.dialog.hp.${key}`);
+    const esc = foundry.utils.escapeHTML;
+    const con = Number(this.stats.con.mod) || 0;
+    const signedCon = con >= 0 ? `+${con}` : `${con}`;
+    const lvl = Number(level);
+    const rows = [
+      [L("hitDie"), `<code>${esc(hd)}</code>`],
+      [L("con"), esc(L("conValue", { con: signedCon }))],
+      [L("rolls"), esc(lvl > 1 ? L("rollsValue", { level: lvl }) : L("rollsValueOne"))],
+    ];
+    if (lvl > 1) rows.push([L("currentMax"), esc(String(currentHp))]);
+    const note = lvl > 1 ? L("noteLater", { min: Number(currentHp) + 1 }) : L("noteFirst");
+    return `<div class="swnr-hp-roll">
+      <p class="swnr-hp-roll-lead">${esc(L("lead", { actor: this.parent.name, level: lvl }))}</p>
+      <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
+      <p class="swnr-hp-roll-note">${esc(note)} ${esc(L("noteHitDie"))}</p>
+      <details><summary>${esc(L("formula"))}</summary><code>${esc(formula)}</code></details>
+    </div>`;
   }
 
   /**

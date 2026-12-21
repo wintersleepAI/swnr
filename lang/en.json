@@ -735,6 +735,14 @@
               "label": "Base Save",
               "hint": "Saving throw before attribute modifiers; lower is better. Formula of @level, or one value per level."
             },
+            "arts": {
+              "label": "Arts Known",
+              "hint": "Total arts known at each level, counting those from earlier levels. Formula of @level, or one value per level. Not tracked on the character: on a level up you are told how many new arts to pick."
+            },
+            "spellLevel": {
+              "label": "Max Spell Level",
+              "hint": "Highest spell level the character can cast. Formula of @level, or one value per level. On a level up you are told when it rises."
+            },
             "saveBonus": {
               "physical": {
                 "label": "Physical Save Bonus",
@@ -2150,6 +2158,20 @@
       "abPlaceholder": "e.g. @level",
       "hitDiePlaceholder": "e.g. 1d6+2, or 1d8; 10: 2",
       "saveBonusPlaceholder": "e.g. 1",
+      "artsPlaceholder": "e.g. 2, 3, 3, 4, 4, 5",
+      "spellLevelPlaceholder": "e.g. 1, 1, 2, 2, 3, 3",
+      "gains": {
+        "notice": "{actor} reached level {level}. {gains}",
+        "artsOne": "{feature}: pick 1 new art ({total} known).",
+        "artsMany": "{feature}: pick {count} new arts ({total} known).",
+        "spellLevel": "{feature}: can now cast level {level} spells.",
+        "addedNotice": "{actor}: {gains}",
+        "featureLine": "{feature}: {parts}.",
+        "artsStartOne": "pick 1 art for level {level}",
+        "artsStartMany": "pick {count} arts for level {level}",
+        "spellLevelStart": "cast spells up to level {level}",
+        "and": "{a}, and {b}"
+      },
       "saveBonusLabel": "Save Bonuses",
       "saveTooltip": "Base save {base}, feature bonus {bonus}, less the attribute modifier and the Modifier column",
       "saveBonusHint": "Bonus to each save; positive is better. Formula of @level, e.g. (@level >= 5) for +1 from level 5, or one value per level. Bonuses from several features add up.",
@@ -2171,7 +2193,9 @@
         "saveBonus": "{save} save bonus",
         "hp": "HP max",
         "skillPoints": "Skill points",
-        "psySkillPoints": "Psychic skill points"
+        "psySkillPoints": "Psychic skill points",
+        "arts": "Arts known ({feature})",
+        "spellLevel": "Max spell level ({feature})"
       },
       "perLevelEffective": "{value} with effects ({base} without)"
     },
@@ -2379,8 +2403,19 @@
         "show-resource-list": "On the combat tab, show optional resource tracking.  This allows you to add an arbitrary resource that tracks a value and max (just 2 numbers really) with  a customized name. You can delete these attributes  from the list."
       },
       "hp": {
-        "title": "Confirm rolling level hit dice for {actor}.",
-        "text": "Confirm rolling {level} levels of hit dice for {actor}: {formula}. Each rolled level includes the CON mod, and max takes the higher of the roll or 1. This sets max HP to the result or the current max HP + 1, whichever is larger. To change the hit die, see the Features tab.",
+        "title": "Roll Hit Points: {actor}",
+        "lead": "Roll hit points for {actor} at level {level}?",
+        "hitDie": "Hit die",
+        "con": "CON modifier",
+        "conValue": "{con} on each rolled level",
+        "rolls": "Rolls",
+        "rollsValue": "{level} levels, all rerolled",
+        "rollsValueOne": "1 level",
+        "currentMax": "Max HP now",
+        "noteFirst": "Max HP becomes the total. Each rolled level gives at least 1.",
+        "noteLater": "Max HP becomes the total or {min}, whichever is higher. Each rolled level gives at least 1.",
+        "noteHitDie": "The hit die is set on the Features tab.",
+        "formula": "Full formula",
         "revised": "Revised Expert/Psychic d6",
         "revised-war": "Revised Warrior/Partial Warrior d6+2",
         "codex-mage": "Arcanist / Magister d6-1",

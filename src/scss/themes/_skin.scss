@@ -288,8 +288,15 @@
       border-radius: var(--swnr-t-radius);
     }
 
+    // The base style fills the badge with --accent-color, which the skin sets
+    // to the theme accent: the icon takes the text colour for an accent fill.
     .level-up-button {
-      color: var(--swnr-t-accent);
+      color: var(--swnr-t-on-accent);
+      background: var(--swnr-t-accent);
+
+      &:hover {
+        box-shadow: 0 0 6px var(--swnr-t-accent);
+      }
     }
   }
 

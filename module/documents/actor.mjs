@@ -1,7 +1,7 @@
 import { isHeroicDamageEnabled, heroicHitPoints } from '../helpers/heroic.mjs';
 import { rememberEncumbrance, noticeEncumbranceChange } from '../helpers/encumbrance.mjs';
 import { applyLevelProgression } from '../helpers/level-progression.mjs';
-import { logChanges, offerFeatureAdvancement } from '../helpers/advancement.mjs';
+import { logChanges, notifyFeatureGains, notifyLevelGains, offerFeatureAdvancement, revealPowerTypes } from '../helpers/advancement.mjs';
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -74,6 +74,8 @@ export class SWNActor extends Actor {
       // Going up: offer the user who levelled the character a hit point roll.
       // rollHitDice asks first, and skips a level already rolled for.
       const { from, to } = options.swnrLevelChange;
+      // New arts and spell levels are the player's to pick: say what they are.
+      if (userId === game.user.id) notifyLevelGains(this, from, to);
       if (userId === game.user.id && Number(to) > Number(from) && !options.swnrSkipHpRoll) {
         this.system.rollHitDice?.(false);
       }
@@ -88,6 +90,10 @@ export class SWNActor extends Actor {
     // it is asked about applying them.
     if (collection === "items" && userId === game.user.id && parent === this) {
       offerFeatureAdvancement(this, documents);
+      // Arts to pick and spell level from a new class, at the current level.
+      notifyFeatureGains(this, documents);
+      // Show the spells, arts or psychic sections of the Powers tab they use.
+      revealPowerTypes(this, documents);
     }
   }
 

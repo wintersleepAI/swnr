@@ -4,7 +4,7 @@ _id: gZ7Zl67gbHRywwMw
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: ZWo7sCX1KB8x1SC8
 system:
-  description: '<p><strong>Attack bonus:</strong> equal to your level. <strong>Hit points:</strong> 1d6 per level.</p><p>Adventurer partial class.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
+  description: '<p><strong>Attack bonus:</strong> equal to your level. <strong>Hit points:</strong> 1d6 per level.</p><p>Adventurer partial class. This class grants its Effort pool itself: don''t also add the Mageslayer Effort item, or Effort counts twice.</p><p>Its Level Advancement sets the character''s attack bonus and hit die as they level. With two partial classes, the better of each counts. Source: Worlds Without Number.</p>'
   favorite: false
   level: null
   type: class
@@ -12,7 +12,14 @@ system:
     ab: '@level'
     hitDie: '1d6'
     saves: ''
-  poolsGranted: []
+  poolsGranted:
+    - resourceName: Effort
+      subResource: Mageslayer
+      formula: >-
+        Math.max(1, @skills.Magic.rank + Math.max(@stats.int.mod,
+        @stats.con.mod))
+      condition: ''
+      cadence: day
 effects: []
 sort: 2300000
 ownership:

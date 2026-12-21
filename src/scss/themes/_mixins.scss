@@ -6,8 +6,9 @@
 // window of the system is an .application.swnr. Dialogs are themed too,
 // whoever opened them: most of the system's roll prompts are plain DialogV2s with
 // no class of their own, and one in Foundry's stock look in front of a themed sheet
-// reads as a mistake. Other core windows (settings, journals, the sidebar) are
-// left alone.
+// reads as a mistake. Active effect windows are themed for the same reason: they
+// open from the system's sheets. Other core windows (settings, journals, the
+// sidebar) are left alone.
 //
 // Light or dark follows Foundry: <body> carries the user's colour scheme, and a
 // sheet given its own in Sheet Configuration carries .theme-light or .theme-dark
@@ -15,7 +16,7 @@
 
 // Keep in step with WINDOW in helpers/theme.mjs, which writes the same selectors
 // for registered themes.
-$window: ":is(.application.swnr, .application.dialog)";
+$window: ":is(.application.swnr, .application.dialog, .application.active-effect-config)";
 
 // Rules for every theme: where the skin reads the tokens.
 @mixin skin {
