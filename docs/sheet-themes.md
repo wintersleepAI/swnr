@@ -284,8 +284,9 @@ set there would also override the base theme's dark values.
 
 ## Checking a theme
 
-- Look at it in both colour schemes. The switch is the Color Scheme option in
-  Foundry's own interface settings.
+- Look at it in both colour schemes. Window Colour Scheme and Interface Colour
+  Scheme, next to the theme settings, are Foundry's own two switches: the same
+  ones found under Core, User Interface.
 - Open each tab of a character, an NPC and a ship. Long labels and six-column list
   headers are where a wide font shows.
 - Switch My Interface Theming on and look at the sidebar, a chat card, a
