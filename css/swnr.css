@@ -2696,3 +2696,1017 @@
 .swnr .resource-pools .pool-badge.has-toggle {
   padding-right: 1.25rem;
 }
+
+/* Sheet themes: tokens per theme, applied by the shared skin (themes/_skin.scss).
+   Last, so they follow the component styles they repaint. */
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/exo-2/exo-2-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/oxanium/oxanium-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed/barlow-condensed-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed/barlow-condensed-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Big Shoulders Stencil";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../assets/fonts/big-shoulders-stencil/big-shoulders-stencil-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 93%;
+  src: url("../assets/fonts/lora/lora-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/cinzel/cinzel-latin.woff2") format("woff2");
+}
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) {
+  --background: var(--swnr-t-window);
+  --color-header-background: var(--swnr-t-titlebar);
+  --color-border: var(--swnr-t-frame);
+  --color-text-primary: var(--swnr-t-text);
+  --color-text-emphatic: var(--swnr-t-text-strong);
+  --color-text-secondary: var(--swnr-t-text-muted);
+  --color-text-subtle: var(--swnr-t-text-muted);
+  --color-tabs-border: var(--swnr-t-line);
+  --color-fieldset-border: var(--swnr-t-line);
+  --color-form-label: var(--swnr-t-text);
+  --color-form-label-hover: var(--swnr-t-text-strong);
+  --color-form-hint: var(--swnr-t-text-muted);
+  --color-form-hint-hover: var(--swnr-t-text);
+  --color-shadow-primary: var(--swnr-t-accent);
+  --color-scrollbar: var(--swnr-t-line-strong);
+  --color-border-light-tertiary: var(--swnr-t-line);
+  --color-border-dark-tertiary: var(--swnr-t-line);
+  --color-text-dark-primary: var(--swnr-t-text);
+  --color-text-dark-secondary: var(--swnr-t-text-muted);
+  --color-text-dark-inactive: var(--swnr-t-text-muted);
+  --color-text-light-6: var(--swnr-t-text-muted);
+  --color-form-disabled: var(--swnr-t-panel-soft);
+  --color-bg-option: var(--swnr-t-panel-soft);
+  --color-primary: var(--swnr-t-accent);
+  --color-primary-hover: var(--swnr-t-accent);
+  --color-bg-btn: var(--swnr-t-raise);
+  --color-bg-light: var(--swnr-t-panel-soft);
+  --color-bg-dark: var(--swnr-t-panel-soft);
+  --color-bg-input: var(--swnr-t-field);
+  --color-form-field: var(--swnr-t-field);
+  --color-border-light: var(--swnr-t-line);
+  --color-border-dark: var(--swnr-t-line);
+  --color-border-light-primary: var(--swnr-t-line-strong);
+  --color-border-highlight: var(--swnr-t-accent);
+  --color-shadow-highlight: var(--swnr-t-accent);
+  --color-text-light-primary: var(--swnr-t-text);
+  --color-text-light-secondary: var(--swnr-t-text-muted);
+  --color-text-light-highlight: var(--swnr-t-accent);
+  --color-text-dark-header: var(--swnr-t-text-strong);
+  --color-delete: var(--swnr-t-warning);
+  --color-delete-hover: var(--swnr-t-warning);
+  --color-control-delete-hover: var(--swnr-t-warning);
+  --hr-border: 0;
+  --hr-gradient: linear-gradient(90deg, transparent, var(--swnr-t-line-strong), transparent);
+  --swnr-c-dark: var(--swnr-t-text);
+  --swnr-c-black: var(--swnr-t-text-strong);
+  --swnr-c-tan: var(--swnr-t-text);
+  --swnr-c-beige: var(--swnr-t-text-muted);
+  --swnr-c-faint: var(--swnr-t-line);
+  --swnr-c-faded: var(--swnr-t-text-muted);
+  --swnr-c-groove: var(--swnr-t-line);
+  --swnr-c-white: var(--swnr-t-field);
+  --swnr-c-warning: var(--swnr-t-warning);
+  --border-color: var(--swnr-t-line);
+  --accent-color: var(--swnr-t-accent);
+  --font-color: var(--swnr-t-bar-text);
+  --active-font-color: var(--swnr-t-accent);
+  --input-focus-color: var(--swnr-t-accent);
+  --portrait-icon-color: var(--swnr-t-text-muted);
+  --background-portrait-image: var(--swnr-t-portrait);
+  --health-bar-color: var(--swnr-t-bar-health);
+  --strain-bar-color: var(--swnr-t-bar-strain);
+  --ready-bar-color: var(--swnr-t-bar-ready);
+  --stowed-bar-color: var(--swnr-t-bar-stowed);
+  --effort-bar-color: var(--swnr-t-bar-effort);
+  --over-filled-bar-color: var(--swnr-t-bar-over);
+  font-family: var(--swnr-t-font-body);
+  box-shadow: var(--swnr-t-frame-shadow);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header {
+  color: var(--swnr-t-titlebar-text);
+  border-bottom: var(--swnr-t-titlebar-rule);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header .window-title {
+  font-family: var(--swnr-t-font-title);
+  font-weight: var(--swnr-t-title-weight);
+  font-size: var(--swnr-t-title-size);
+  letter-spacing: var(--swnr-t-display-tracking);
+  text-transform: var(--swnr-t-display-case);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .window-header button.header-control {
+  --button-text-color: var(--swnr-t-titlebar-text);
+  --button-hover-text-color: var(--swnr-t-accent-bright);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) input,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) select,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) textarea,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) formula-input,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) string-tags,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) document-tags {
+  --input-background-color: var(--swnr-t-field);
+  --input-border-color: var(--swnr-t-line);
+  --input-text-color: var(--swnr-t-text);
+  --input-focus-text-color: var(--swnr-t-text-strong);
+  --input-focus-outline-color: var(--swnr-t-accent);
+  --input-placeholder-color: var(--swnr-t-text-muted);
+  --input-box-shadow: none;
+  font-family: inherit;
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) input:disabled,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) select:disabled,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) textarea:disabled,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) input[readonly] {
+  --input-background-color: var(--swnr-t-panel-soft);
+  --input-text-color: var(--swnr-t-text-muted);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) input[type=checkbox],
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) input[type=radio] {
+  --checkbox-checked-color: var(--swnr-t-accent);
+  --checkbox-background-color: var(--swnr-t-line-strong);
+  --checkbox-checkmark-color: var(--swnr-t-on-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) button:not(.header-control) {
+  --button-background-color: var(--swnr-t-raise);
+  --button-border-color: var(--swnr-t-line-strong);
+  --button-text-color: var(--swnr-t-text);
+  --button-hover-background-color: var(--swnr-t-accent);
+  --button-hover-border-color: var(--swnr-t-accent);
+  --button-hover-text-color: var(--swnr-t-on-accent);
+  --button-focus-outline-color: var(--swnr-t-accent);
+  font-family: var(--swnr-t-font-display);
+  letter-spacing: var(--swnr-t-display-tracking);
+  text-transform: var(--swnr-t-display-case);
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) fieldset > legend,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) h1,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) h2,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) h3,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) h4 {
+  font-family: var(--swnr-t-font-display);
+  letter-spacing: var(--swnr-t-display-tracking);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) a.content-link,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) a.inline-roll {
+  --content-link-background: var(--swnr-t-raise);
+  --content-link-border-color: var(--swnr-t-line-strong);
+  --content-link-icon-color: var(--swnr-t-accent);
+  --content-link-text-color: var(--swnr-t-text);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .rollable:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .rollable:focus {
+  color: var(--swnr-t-accent-2);
+  text-shadow: none;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .fa-dice,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .fa-dice-d6,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .fa-dice-d20 {
+  color: var(--swnr-t-accent-2);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs {
+  gap: 0;
+  font-family: var(--swnr-t-font-display);
+  font-weight: var(--swnr-t-display-weight);
+  font-size: var(--swnr-t-label-size);
+  letter-spacing: var(--swnr-t-display-tracking);
+  text-transform: var(--swnr-t-display-case);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs [data-tab] {
+  flex: 1;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--swnr-t-text-muted);
+  text-shadow: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs [data-tab]:hover {
+  color: var(--swnr-t-text-strong);
+  background: var(--swnr-t-row-hover);
+  text-shadow: none;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) nav.sheet-tabs [data-tab].active {
+  color: var(--swnr-t-tab-active);
+  border-bottom-color: var(--swnr-t-accent);
+  background: var(--swnr-t-tab-active-bg);
+  text-shadow: var(--swnr-t-glow);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header input[type=text],
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header input[type=number],
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header div.field {
+  border-bottom-color: var(--swnr-t-line-strong);
+  color: var(--swnr-t-text-strong);
+  border-radius: 0;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .document-name input[name=name] {
+  height: 30px;
+  font-family: var(--swnr-t-font-title);
+  font-weight: var(--swnr-t-title-weight);
+  font-size: var(--swnr-t-name-size);
+  border-bottom: 2px solid var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource-label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .form-group label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource label {
+  font-family: var(--swnr-t-font-display);
+  font-weight: var(--swnr-t-display-weight);
+  font-size: calc(var(--swnr-t-label-size) - 1px);
+  letter-spacing: calc(var(--swnr-t-display-tracking) / 2);
+  line-height: 1.2;
+  text-transform: var(--swnr-t-display-case);
+  color: var(--swnr-t-text-muted);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource-label a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .form-group label a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource label a {
+  color: inherit;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource-label a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .form-group label a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .resource label a:hover {
+  color: var(--swnr-t-accent);
+  text-shadow: var(--swnr-t-glow);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .profile-img,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .item-img {
+  border-color: var(--swnr-t-portrait-ring);
+  background-size: cover;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header div.profile-img,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header img.profile-img {
+  border-radius: var(--swnr-t-portrait-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header div.profile-img {
+  box-shadow: var(--swnr-t-portrait-shadow);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .header-group {
+  border-color: var(--swnr-t-line);
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-header .level-up-button {
+  color: var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .portrait-button {
+  border-color: var(--swnr-t-line-strong);
+  background: var(--swnr-t-portrait-button);
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .portrait-button:hover {
+  border-color: var(--swnr-t-accent);
+  background: var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .portrait-button:hover i {
+  color: var(--swnr-t-on-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button {
+  width: auto;
+  min-width: 105px;
+  height: 24px;
+  padding: 0 8px;
+  border-color: var(--swnr-t-line-strong);
+  border-radius: var(--swnr-t-chip-radius);
+  clip-path: var(--swnr-t-chip-clip);
+  background: var(--swnr-t-raise);
+  font-family: var(--swnr-t-font-display);
+  font-weight: var(--swnr-t-display-weight);
+  font-size: var(--swnr-t-label-size);
+  letter-spacing: var(--swnr-t-display-tracking);
+  text-transform: var(--swnr-t-display-case);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button .difficulty {
+  color: var(--swnr-t-text-strong);
+  text-transform: none;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button:hover {
+  border-color: var(--swnr-t-accent);
+  background: var(--swnr-t-accent);
+  color: var(--swnr-t-on-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button:hover i,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .save-throw-button:hover .difficulty {
+  color: inherit;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .group-title {
+  border-bottom-color: var(--swnr-t-line);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar {
+  border-color: var(--swnr-t-line-strong);
+  background-color: var(--swnr-t-bar-track);
+  box-shadow: none;
+  border-radius: var(--swnr-t-radius);
+  overflow: hidden;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar .text {
+  font-family: var(--swnr-t-font-display);
+  font-weight: var(--swnr-t-display-weight);
+  font-size: calc(var(--swnr-t-label-size) + 1px);
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  text-shadow: var(--swnr-t-bar-text-shadow);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-bar .text input.nested-field {
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  text-shadow: inherit;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat-label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .form-group label,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .resource-label {
+  font-family: var(--swnr-t-font-display);
+  letter-spacing: var(--swnr-t-display-tracking);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat.flexrow .stat-label {
+  font-weight: var(--swnr-t-display-weight);
+  color: var(--swnr-t-text-strong);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat.flexrow .stat-mod {
+  font-weight: 700;
+  color: var(--swnr-t-accent-2);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .stat.flexrow span.stat-score-small {
+  color: var(--swnr-t-text-muted);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-list .combat-skill {
+  padding: 2px 4px;
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-list .combat-skill:hover {
+  background: var(--swnr-t-row-hover);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-list .combat-skill.untrained > a:first-child i {
+  color: var(--swnr-t-line-strong);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .skill-load-button {
+  width: auto;
+  padding: 0 12px;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header {
+  border: var(--swnr-t-panel-border);
+  border-radius: var(--swnr-t-panel-radius);
+  clip-path: var(--swnr-t-panel-clip);
+  box-shadow: var(--swnr-t-panel-edge);
+  background: var(--swnr-t-panel);
+  color: var(--swnr-t-panel-text);
+  font-family: var(--swnr-t-font-display);
+  font-weight: var(--swnr-t-display-weight);
+  letter-spacing: calc(var(--swnr-t-display-tracking) / 2);
+  text-transform: var(--swnr-t-display-case);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-name,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header .item-name {
+  padding-left: 8px;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls-small:empty,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header .item-controls-small:empty {
+  display: none;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header a {
+  color: inherit;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .items-header a:hover {
+  color: var(--swnr-t-panel-link-hover);
+  text-shadow: none;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list {
+  color: var(--swnr-t-text);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item {
+  border-bottom-color: var(--swnr-t-line);
+  transition: background-color 0.12s ease;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item:hover {
+  background: var(--swnr-t-row-hover);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item .item-image img {
+  background: var(--swnr-t-icon-bg);
+  border-radius: 3px;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls-small a {
+  color: var(--swnr-t-text-muted);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-list .item-controls-small a:hover {
+  color: var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls a,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls-small a {
+  color: inherit;
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls a:hover,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .items-header .item-controls-small a:hover {
+  color: var(--swnr-t-panel-link-hover);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .alt-row {
+  background: var(--swnr-t-row-hover);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .toggles {
+  color: var(--swnr-t-line-strong);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .item-toggled {
+  color: var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .sheet-body .resource-group {
+  border-color: var(--swnr-t-line);
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .pools-header h4,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .pool-group-header {
+  font-family: var(--swnr-t-font-display);
+  letter-spacing: var(--swnr-t-display-tracking);
+  text-transform: var(--swnr-t-display-case);
+  color: var(--swnr-t-text-muted);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .commitment-item .effort-amount {
+  background: var(--swnr-t-raise);
+  color: var(--swnr-t-accent);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .add-consumption,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .remove-consumption {
+  color: var(--swnr-t-on-accent);
+  font-family: var(--swnr-t-font-display);
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) img.party-portrait,
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .party-pick img {
+  background: var(--swnr-t-icon-bg);
+}
+
+body[data-swnr-theme] :is(.application.swnr, .application.dialog) .language-item {
+  border-color: var(--swnr-t-line);
+  border-radius: var(--swnr-t-radius);
+}
+
+body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog) {
+  --swnr-t-font-body: "Exo 2", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-display: "Exo 2", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-title: "Exo 2", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-display-weight: 600;
+  --swnr-t-display-tracking: 0.06em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 11px;
+  --swnr-t-title-weight: 700;
+  --swnr-t-title-size: 13px;
+  --swnr-t-name-size: 17px;
+  --swnr-t-window: linear-gradient(180deg, #f3f7fa, #e4ecf2);
+  --swnr-t-frame: #14405c;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: linear-gradient(90deg, #0d2238, #14506a);
+  --swnr-t-titlebar-text: #e8f6ff;
+  --swnr-t-titlebar-rule: 2px solid #2aa5b8;
+  --swnr-t-text: #15212e;
+  --swnr-t-text-strong: #08121c;
+  --swnr-t-text-muted: #4c5d70;
+  --swnr-t-accent: #0a6c80;
+  --swnr-t-accent-2: #a8480f;
+  --swnr-t-accent-bright: #5fd6e6;
+  --swnr-t-on-accent: #ffffff;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #a82828;
+  --swnr-t-line: #bccad6;
+  --swnr-t-line-strong: #8fa3b5;
+  --swnr-t-radius: 6px;
+  --swnr-t-field: rgba(255, 255, 255, 0.75);
+  --swnr-t-raise: rgba(255, 255, 255, 0.6);
+  --swnr-t-row-hover: rgba(10, 108, 128, 0.08);
+  --swnr-t-panel-soft: rgba(20, 64, 92, 0.07);
+  --swnr-t-icon-bg: #1d3347;
+  --swnr-t-panel: linear-gradient(90deg, #cfdfea, #e3ecf3);
+  --swnr-t-panel-text: #12283a;
+  --swnr-t-panel-link-hover: #0a6c80;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: inset 0 -2px 0 #2aa5b8;
+  --swnr-t-panel-radius: 8px 8px 0 0;
+  --swnr-t-panel-clip: none;
+  --swnr-t-chip-radius: 12px;
+  --swnr-t-chip-clip: none;
+  --swnr-t-tab-active: #0a6c80;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(10, 108, 128, 0.1));
+  --swnr-t-portrait: radial-gradient(circle, #6f8ba3, #2c4459);
+  --swnr-t-portrait-button: #eef3f7;
+  --swnr-t-portrait-ring: #2aa5b8;
+  --swnr-t-portrait-radius: 50%;
+  --swnr-t-portrait-shadow: 0 0 0 3px rgba(42, 165, 184, 0.2);
+  --swnr-t-bar-track: #dbe4ec;
+  --swnr-t-bar-text: #08121c;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #4fb878, #7fd49b);
+  --swnr-t-bar-strain: linear-gradient(90deg, #4aa8d8, #7cc8ec);
+  --swnr-t-bar-ready: linear-gradient(90deg, #45b3a4, #7bd3c6);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #e0a53c, #f0c36c);
+  --swnr-t-bar-effort: linear-gradient(90deg, #9a86e0, #b9a9f0);
+  --swnr-t-bar-over: linear-gradient(90deg, #e06a5c, #f09488);
+}
+
+body.theme-dark[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog):not(.theme-light),
+body[data-swnr-theme~=swn] :is(.application.swnr, .application.dialog).theme-dark {
+  --swnr-t-window:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.5) 50%, transparent 51%) 0 0 / 220px 220px,
+    radial-gradient(1px 1px at 68% 42%, rgba(190, 230, 255, 0.45) 50%, transparent 51%) 0 0 / 170px 190px,
+    radial-gradient(1.5px 1.5px at 35% 78%, rgba(255, 255, 255, 0.3) 50%, transparent 51%) 0 0 / 260px 240px,
+    radial-gradient(1px 1px at 85% 85%, rgba(255, 240, 200, 0.35) 50%, transparent 51%) 0 0 / 130px 150px,
+    radial-gradient(120% 80% at 100% 0%, rgba(40, 110, 150, 0.3), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(90, 60, 140, 0.2), transparent 60%),
+    #080e18;
+  --swnr-t-frame: #1f4a5e;
+  --swnr-t-frame-shadow: 0 0 10px #000, 0 0 24px rgba(79, 209, 224, 0.12);
+  --swnr-t-titlebar: linear-gradient(90deg, #04070d, #0c2a3c);
+  --swnr-t-titlebar-text: #dff6fb;
+  --swnr-t-titlebar-rule: 2px solid #2b93a3;
+  --swnr-t-text: #d3e0ec;
+  --swnr-t-text-strong: #f2f8ff;
+  --swnr-t-text-muted: #8196ab;
+  --swnr-t-accent: #4fd1e0;
+  --swnr-t-accent-2: #f2a444;
+  --swnr-t-on-accent: #04131a;
+  --swnr-t-glow: 0 0 8px rgba(79, 209, 224, 0.7);
+  --swnr-t-warning: #ff8f8f;
+  --swnr-t-line: #1f3042;
+  --swnr-t-line-strong: #34506a;
+  --swnr-t-field: rgba(15, 26, 40, 0.85);
+  --swnr-t-raise: rgba(79, 209, 224, 0.08);
+  --swnr-t-row-hover: rgba(79, 209, 224, 0.08);
+  --swnr-t-panel-soft: rgba(129, 150, 171, 0.1);
+  --swnr-t-icon-bg: transparent;
+  --swnr-t-panel: linear-gradient(90deg, rgba(79, 209, 224, 0.2), rgba(79, 209, 224, 0.04));
+  --swnr-t-panel-text: #d6f3f8;
+  --swnr-t-panel-link-hover: #ffffff;
+  --swnr-t-panel-edge: inset 0 -2px 0 #2b93a3;
+  --swnr-t-tab-active: #4fd1e0;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(79, 209, 224, 0.12));
+  --swnr-t-portrait: radial-gradient(circle, #16283a, #0a121c);
+  --swnr-t-portrait-button: #0f1a28;
+  --swnr-t-portrait-ring: #2b93a3;
+  --swnr-t-portrait-shadow: 0 0 0 3px rgba(79, 209, 224, 0.15), 0 0 18px rgba(79, 209, 224, 0.25);
+  --swnr-t-bar-track: #0f1a28;
+  --swnr-t-bar-text: #f2f8ff;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #1c643c, #24804d);
+  --swnr-t-bar-strain: linear-gradient(90deg, #1b5d81, #2377a6);
+  --swnr-t-bar-ready: linear-gradient(90deg, #196259, #207d72);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #735014, #936719);
+  --swnr-t-bar-effort: linear-gradient(90deg, #5e4b99, #7860c4);
+  --swnr-t-bar-over: linear-gradient(90deg, #933a32, #bc4b40);
+}
+
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) {
+  --swnr-t-font-body: "Lora", "Signika", ui-serif, serif;
+  --swnr-t-font-display: "Lora", "Signika", ui-serif, serif;
+  --swnr-t-font-title: "Cinzel", "Lora", ui-serif, serif;
+  --swnr-t-display-weight: 700;
+  --swnr-t-display-tracking: 0.05em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 11px;
+  --swnr-t-title-weight: 700;
+  --swnr-t-title-size: 13px;
+  --swnr-t-name-size: 16px;
+  --swnr-t-window:
+    radial-gradient(130% 100% at 50% 35%, transparent 60%, rgba(120, 84, 40, 0.1)),
+    linear-gradient(180deg, #f4ebd6, #eadcbd);
+  --swnr-t-frame: #2a1a12;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: linear-gradient(90deg, #3a0f14, #5c1a1f);
+  --swnr-t-titlebar-text: #f3e6c8;
+  --swnr-t-titlebar-rule: 2px solid #b8923a;
+  --swnr-t-text: #2a1e16;
+  --swnr-t-text-strong: #170f0a;
+  --swnr-t-text-muted: #5c4a3a;
+  --swnr-t-accent: #7a1a24;
+  --swnr-t-accent-2: #1c4a80;
+  --swnr-t-accent-bright: #e2bd62;
+  --swnr-t-on-accent: #fbf3df;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #a32a12;
+  --swnr-t-line: #cdbb94;
+  --swnr-t-line-strong: #a08a5e;
+  --swnr-t-radius: 3px;
+  --swnr-t-field: rgba(255, 252, 240, 0.6);
+  --swnr-t-raise: rgba(255, 252, 240, 0.5);
+  --swnr-t-row-hover: rgba(122, 26, 36, 0.07);
+  --swnr-t-panel-soft: rgba(60, 40, 20, 0.07);
+  --swnr-t-icon-bg: #3a2a1e;
+  --swnr-t-panel: linear-gradient(180deg, rgba(122, 26, 36, 0.03), rgba(122, 26, 36, 0.1));
+  --swnr-t-panel-text: #5e121b;
+  --swnr-t-panel-link-hover: #1c4a80;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: inset 0 -1px 0 #7a1a24, inset 0 -2px 0 #efe2c4, inset 0 -3px 0 #7a1a24;
+  --swnr-t-panel-radius: 0;
+  --swnr-t-panel-clip: none;
+  --swnr-t-chip-radius: 3px;
+  --swnr-t-chip-clip: none;
+  --swnr-t-tab-active: #7a1a24;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(122, 26, 36, 0.08));
+  --swnr-t-portrait: radial-gradient(circle, #8a6f52, #3a2a1e);
+  --swnr-t-portrait-button: #f4ebd6;
+  --swnr-t-portrait-ring: #b8923a;
+  --swnr-t-portrait-radius: 4px;
+  --swnr-t-portrait-shadow: 0 0 0 3px #f1e3c0, 0 0 0 4px #b8923a, 2px 4px 8px rgba(0, 0, 0, 0.35);
+  --swnr-t-bar-track: #dccdaa;
+  --swnr-t-bar-text: #170f0a;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 250, 235, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #63b37a, #93d0a3);
+  --swnr-t-bar-strain: linear-gradient(90deg, #6aa3dc, #9cc3ea);
+  --swnr-t-bar-ready: linear-gradient(90deg, #63b37a, #93d0a3);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #d9a93a, #ecc96e);
+  --swnr-t-bar-effort: linear-gradient(90deg, #a987d6, #c6afe6);
+  --swnr-t-bar-over: linear-gradient(90deg, #dd6a5e, #ea9589);
+}
+
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-header,
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-list .items-header {
+  font-family: var(--swnr-t-font-title);
+  letter-spacing: 0;
+}
+
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-header > *,
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog) .items-list .items-header > * {
+  font-size: 12px;
+}
+
+body.theme-dark[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog):not(.theme-light),
+body[data-swnr-theme~=wwn] :is(.application.swnr, .application.dialog).theme-dark {
+  --swnr-t-window:
+    radial-gradient(90% 60% at 50% 0%, rgba(216, 178, 92, 0.08), transparent 70%),
+    linear-gradient(180deg, #1c1215, #120b0d);
+  --swnr-t-frame: #4d3a1c;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: linear-gradient(90deg, #1a0709, #3a0f14);
+  --swnr-t-titlebar-rule: 2px solid #a8842f;
+  --swnr-t-text: #e6dcc8;
+  --swnr-t-text-strong: #fbf3e0;
+  --swnr-t-text-muted: #a59781;
+  --swnr-t-accent: #d8b25c;
+  --swnr-t-accent-2: #86b6ee;
+  --swnr-t-on-accent: #20160a;
+  --swnr-t-warning: #ff9480;
+  --swnr-t-line: #3a2a2c;
+  --swnr-t-line-strong: #5e4749;
+  --swnr-t-field: rgba(34, 22, 25, 0.85);
+  --swnr-t-raise: rgba(216, 178, 92, 0.07);
+  --swnr-t-row-hover: rgba(216, 178, 92, 0.08);
+  --swnr-t-panel-soft: rgba(165, 151, 129, 0.1);
+  --swnr-t-icon-bg: transparent;
+  --swnr-t-panel: linear-gradient(90deg, #4a141b, #2e1015);
+  --swnr-t-panel-text: #f0dca0;
+  --swnr-t-panel-link-hover: #ffffff;
+  --swnr-t-panel-edge: inset 0 -1px 0 #a8842f, inset 0 -2px 0 #2e1015, inset 0 -3px 0 #a8842f;
+  --swnr-t-tab-active: #d8b25c;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(216, 178, 92, 0.1));
+  --swnr-t-portrait: radial-gradient(circle, #3a2a2c, #150d0f);
+  --swnr-t-portrait-button: #221619;
+  --swnr-t-portrait-ring: #a8842f;
+  --swnr-t-portrait-shadow: 0 0 0 3px #1c1215, 0 0 0 4px #a8842f, 2px 4px 10px rgba(0, 0, 0, 0.6);
+  --swnr-t-bar-track: #221619;
+  --swnr-t-bar-text: #fbf3e0;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+  --swnr-t-bar-health: linear-gradient(90deg, #1d5e3a, #257a4a);
+  --swnr-t-bar-strain: linear-gradient(90deg, #1f4f85, #2865a8);
+  --swnr-t-bar-ready: linear-gradient(90deg, #1d5e3a, #257a4a);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #6e4f12, #8c6618);
+  --swnr-t-bar-effort: linear-gradient(90deg, #59407f, #7253a3);
+  --swnr-t-bar-over: linear-gradient(90deg, #8a2f2a, #b03c35);
+}
+
+body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog) {
+  --swnr-t-font-body: "Oxanium", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-display: "Oxanium", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-title: "Oxanium", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-display-weight: 700;
+  --swnr-t-display-tracking: 0.08em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 11px;
+  --swnr-t-title-weight: 800;
+  --swnr-t-title-size: 13px;
+  --swnr-t-name-size: 17px;
+  --swnr-t-window: linear-gradient(160deg, #f4f3f7, #e6e4ec);
+  --swnr-t-frame: #0c0c10;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: #0c0c10;
+  --swnr-t-titlebar-text: #ffffff;
+  --swnr-t-titlebar-rule: 2px solid #ff3d8b;
+  --swnr-t-text: #16151c;
+  --swnr-t-text-strong: #000000;
+  --swnr-t-text-muted: #56556a;
+  --swnr-t-accent: #c2125f;
+  --swnr-t-accent-2: #006b76;
+  --swnr-t-accent-bright: #ff3d8b;
+  --swnr-t-on-accent: #ffffff;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #b3261e;
+  --swnr-t-line: #c9c7d3;
+  --swnr-t-line-strong: #8f8da1;
+  --swnr-t-radius: 0;
+  --swnr-t-field: rgba(255, 255, 255, 0.8);
+  --swnr-t-raise: rgba(255, 255, 255, 0.65);
+  --swnr-t-row-hover: rgba(194, 18, 95, 0.07);
+  --swnr-t-panel-soft: rgba(22, 21, 28, 0.06);
+  --swnr-t-icon-bg: #16151c;
+  --swnr-t-panel: #16151c;
+  --swnr-t-panel-text: #f4f4f8;
+  --swnr-t-panel-link-hover: #ff3d8b;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: inset 4px 0 0 #ff3d8b;
+  --swnr-t-panel-radius: 0;
+  --swnr-t-panel-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  --swnr-t-chip-radius: 0;
+  --swnr-t-chip-clip: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  --swnr-t-tab-active: #c2125f;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(194, 18, 95, 0.1));
+  --swnr-t-portrait: linear-gradient(135deg, #3a3948, #16151c);
+  --swnr-t-portrait-button: #f4f3f7;
+  --swnr-t-portrait-ring: #16151c;
+  --swnr-t-portrait-radius: 2px;
+  --swnr-t-portrait-shadow: 4px 4px 0 #ff3d8b;
+  --swnr-t-bar-track: #dcdae3;
+  --swnr-t-bar-text: #000000;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #3fd08a, #7be6b2);
+  --swnr-t-bar-strain: linear-gradient(90deg, #35c9e0, #7fe0ee);
+  --swnr-t-bar-ready: linear-gradient(90deg, #3fd08a, #7be6b2);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #f0b429, #f7d06a);
+  --swnr-t-bar-effort: linear-gradient(90deg, #b08cf5, #cbb3fa);
+  --swnr-t-bar-over: linear-gradient(90deg, #ff6b6b, #ff9c9c);
+}
+
+body.theme-dark[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog):not(.theme-light),
+body[data-swnr-theme~=cwn] :is(.application.swnr, .application.dialog).theme-dark {
+  --swnr-t-window:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    radial-gradient(70% 50% at 100% 0%, rgba(255, 61, 139, 0.16), transparent 70%),
+    radial-gradient(70% 50% at 0% 100%, rgba(45, 226, 230, 0.12), transparent 70%),
+    #0a0a0e;
+  --swnr-t-frame: #4a1c36;
+  --swnr-t-frame-shadow: 0 0 10px #000, 0 0 22px rgba(255, 61, 139, 0.22);
+  --swnr-t-titlebar: #000000;
+  --swnr-t-text: #e6e6ee;
+  --swnr-t-text-strong: #ffffff;
+  --swnr-t-text-muted: #9090a6;
+  --swnr-t-accent: #ff3d8b;
+  --swnr-t-accent-2: #2de2e6;
+  --swnr-t-on-accent: #14000a;
+  --swnr-t-glow: 0 0 8px rgba(255, 61, 139, 0.75);
+  --swnr-t-warning: #ff7a7a;
+  --swnr-t-line: #2a2a38;
+  --swnr-t-line-strong: #4b4b62;
+  --swnr-t-field: rgba(20, 20, 28, 0.9);
+  --swnr-t-raise: rgba(255, 255, 255, 0.05);
+  --swnr-t-row-hover: rgba(255, 61, 139, 0.09);
+  --swnr-t-panel-soft: rgba(144, 144, 166, 0.1);
+  --swnr-t-icon-bg: transparent;
+  --swnr-t-panel: linear-gradient(90deg, rgba(255, 61, 139, 0.28), rgba(255, 61, 139, 0.04) 75%);
+  --swnr-t-panel-text: #ffffff;
+  --swnr-t-panel-link-hover: #2de2e6;
+  --swnr-t-tab-active: #ff3d8b;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(255, 61, 139, 0.14));
+  --swnr-t-portrait: linear-gradient(135deg, #1c1c26, #0a0a0e);
+  --swnr-t-portrait-button: #14141c;
+  --swnr-t-portrait-ring: #ff3d8b;
+  --swnr-t-portrait-shadow: 4px 4px 0 rgba(45, 226, 230, 0.55), 0 0 18px rgba(255, 61, 139, 0.3);
+  --swnr-t-bar-track: #14141c;
+  --swnr-t-bar-text: #ffffff;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+  --swnr-t-bar-health: linear-gradient(90deg, #0e6940, #128652);
+  --swnr-t-bar-strain: linear-gradient(90deg, #0c6471, #0f8091);
+  --swnr-t-bar-ready: linear-gradient(90deg, #0e6940, #128652);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #74570b, #956f0e);
+  --swnr-t-bar-effort: linear-gradient(90deg, #6948a9, #865cd9);
+  --swnr-t-bar-over: linear-gradient(90deg, #a62e36, #d53b45);
+}
+
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) {
+  --swnr-t-font-body: "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-display: "Barlow Condensed", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-title: "Big Shoulders Stencil", "Barlow Condensed", "Signika", sans-serif;
+  --swnr-t-display-weight: 700;
+  --swnr-t-display-tracking: 0.06em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 13px;
+  --swnr-t-title-weight: 700;
+  --swnr-t-title-size: 16px;
+  --swnr-t-name-size: 22px;
+  --swnr-t-window:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(74, 52, 24, 0.12)),
+    linear-gradient(175deg, #e9dfc9, #dccfb4);
+  --swnr-t-frame: #1d1812;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: #1d1812;
+  --swnr-t-titlebar-text: #eadfc8;
+  --swnr-t-titlebar-rule: 0;
+  --swnr-t-text: #2b241a;
+  --swnr-t-text-strong: #17130d;
+  --swnr-t-text-muted: #544a37;
+  --swnr-t-accent: #86310c;
+  --swnr-t-accent-2: #454f1d;
+  --swnr-t-accent-bright: #f0a23c;
+  --swnr-t-on-accent: #f5ecd9;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #931a1a;
+  --swnr-t-line: #b5a584;
+  --swnr-t-line-strong: #86775b;
+  --swnr-t-radius: 2px;
+  --swnr-t-field: rgba(255, 250, 235, 0.55);
+  --swnr-t-raise: rgba(255, 250, 235, 0.45);
+  --swnr-t-row-hover: rgba(134, 49, 12, 0.09);
+  --swnr-t-panel-soft: rgba(43, 36, 26, 0.08);
+  --swnr-t-icon-bg: #2b241a;
+  --swnr-t-panel: #2b241a;
+  --swnr-t-panel-text: #eadfc8;
+  --swnr-t-panel-link-hover: #f0a23c;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: none;
+  --swnr-t-panel-radius: 0;
+  --swnr-t-panel-clip: polygon(0 3px, 4px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 4px) 100%, 0 100%);
+  --swnr-t-chip-radius: 2px;
+  --swnr-t-chip-clip: none;
+  --swnr-t-tab-active: #86310c;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(134, 49, 12, 0.1));
+  --swnr-t-portrait: linear-gradient(160deg, #6b5d47, #2b241a);
+  --swnr-t-portrait-button: #e9dfc9;
+  --swnr-t-portrait-ring: #86775b;
+  --swnr-t-portrait-radius: 3px;
+  --swnr-t-portrait-shadow: 0 0 0 4px #f1e8d5, 2px 4px 8px rgba(0, 0, 0, 0.45);
+  --swnr-t-bar-track: #cfc2a5;
+  --swnr-t-bar-text: #17130d;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 248, 230, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #7d9a3c, #a3bd5e);
+  --swnr-t-bar-strain: linear-gradient(90deg, #5d9aa8, #8dbfca);
+  --swnr-t-bar-ready: linear-gradient(90deg, #7d9a3c, #a3bd5e);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #cf9230, #e3b45e);
+  --swnr-t-bar-effort: linear-gradient(90deg, #a07ab8, #bd9dd0);
+  --swnr-t-bar-over: linear-gradient(90deg, #d6563e, #dd7c68);
+}
+
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .window-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: repeating-linear-gradient(-45deg, #e3a81c 0 8px, #1d1812 8px 16px);
+  pointer-events: none;
+}
+
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-header,
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-list .items-header {
+  font-family: var(--swnr-t-font-title);
+}
+
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-header > *,
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog) .items-list .items-header > * {
+  font-size: 14px;
+}
+
+body.theme-dark[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog):not(.theme-light),
+body[data-swnr-theme~=awn] :is(.application.swnr, .application.dialog).theme-dark {
+  --swnr-t-window:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
+    radial-gradient(90% 60% at 50% 100%, rgba(229, 119, 42, 0.12), transparent 70%),
+    linear-gradient(175deg, #1c1a16, #151310);
+  --swnr-t-frame: #3b352c;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: #0e0d0b;
+  --swnr-t-titlebar-text: #eadfc8;
+  --swnr-t-text: #dcd2be;
+  --swnr-t-text-strong: #f3ead8;
+  --swnr-t-text-muted: #9a8e78;
+  --swnr-t-accent: #e5772a;
+  --swnr-t-accent-2: #a9b468;
+  --swnr-t-on-accent: #1a0f06;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #f08a7a;
+  --swnr-t-line: #3b352c;
+  --swnr-t-line-strong: #5e5547;
+  --swnr-t-field: rgba(34, 31, 27, 0.85);
+  --swnr-t-raise: rgba(234, 223, 200, 0.06);
+  --swnr-t-row-hover: rgba(229, 119, 42, 0.09);
+  --swnr-t-panel-soft: rgba(154, 142, 120, 0.1);
+  --swnr-t-icon-bg: transparent;
+  --swnr-t-panel: #332c24;
+  --swnr-t-panel-text: #f0d2a8;
+  --swnr-t-panel-link-hover: #e5772a;
+  --swnr-t-tab-active: #e5772a;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(229, 119, 42, 0.12));
+  --swnr-t-portrait: linear-gradient(160deg, #3a332a, #151310);
+  --swnr-t-portrait-button: #221f1b;
+  --swnr-t-portrait-ring: #5e5547;
+  --swnr-t-portrait-shadow: 0 0 0 4px #2c2620, 2px 4px 8px rgba(0, 0, 0, 0.6);
+  --swnr-t-bar-track: #221f1b;
+  --swnr-t-bar-text: #f3ead8;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+  --swnr-t-bar-health: linear-gradient(90deg, #42581e, #557126);
+  --swnr-t-bar-strain: linear-gradient(90deg, #2a5761, #36707c);
+  --swnr-t-bar-ready: linear-gradient(90deg, #42581e, #557126);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #6c4b17, #8a601d);
+  --swnr-t-bar-effort: linear-gradient(90deg, #624675, #7d5a96);
+  --swnr-t-bar-over: linear-gradient(90deg, #8c3626, #b34531);
+}

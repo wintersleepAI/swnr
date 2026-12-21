@@ -1,0 +1,63 @@
+// Display fonts for the sheet themes, shipped with the system so a server with no
+// internet access still gets them. All are under the SIL Open Font License; each
+// folder has its OFL.txt. Latin subset only: other scripts fall back to the next
+// font in the stack. The browser fetches a file only once a theme uses it.
+
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/exo-2/exo-2-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/oxanium/oxanium-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed/barlow-condensed-600-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed/barlow-condensed-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Big Shoulders Stencil";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../assets/fonts/big-shoulders-stencil/big-shoulders-stencil-latin.woff2") format("woff2");
+}
+
+// Lora is drawn wide: size-adjust brings it down to Signika's width, so text set in
+// it takes the same room and the layout does not move.
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 93%;
+  src: url("../assets/fonts/lora/lora-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/cinzel/cinzel-latin.woff2") format("woff2");
+}

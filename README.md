@@ -59,6 +59,7 @@ This is a complete re-write of the Stars Without Number Revised system for Found
 - The UI is designed to be modular to allow for customization across different game types (SWN, CWN, AWN, WWN)
 - Characters have a lock button/toggle that is needed to edit skills. Other attributes may go under locks in the future
 - **Important**: Old game worlds should NOT be migrated unless a backup is made first
+- Sheet themes are CSS only, and modules can add their own with `swnr.registerSheetTheme()`. See [docs/sheet-themes.md](docs/sheet-themes.md)
 
 ### Getting Started with Development
 

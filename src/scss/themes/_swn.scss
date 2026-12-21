@@ -1,0 +1,147 @@
+@use "mixins" as theme;
+
+// Stars Without Number: a ship's console. Cool paper by day, deep space by night,
+// teal instrument lines, rounded panels.
+//
+// This file is also the reference list of tokens. A theme gives every one a value
+// in its light block; the dark block repeats only those that change.
+
+@include theme.theme("swn") {
+  // Type
+  --swnr-t-font-body: "Exo 2", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-display: "Exo 2", "Signika", ui-sans-serif, sans-serif; // labels, tabs, section headers
+  --swnr-t-font-title: "Exo 2", "Signika", ui-sans-serif, sans-serif; // window title, document name
+  --swnr-t-display-weight: 600;
+  --swnr-t-display-tracking: 0.06em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 11px;
+  --swnr-t-title-weight: 700;
+  --swnr-t-title-size: 13px;
+  --swnr-t-name-size: 17px; // the document name in the sheet header
+
+  // Window
+  --swnr-t-window: linear-gradient(180deg, #f3f7fa, #e4ecf2);
+  --swnr-t-frame: #14405c; // window border
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: linear-gradient(90deg, #0d2238, #14506a);
+  --swnr-t-titlebar-text: #e8f6ff;
+  --swnr-t-titlebar-rule: 2px solid #2aa5b8;
+
+  // Text
+  --swnr-t-text: #15212e;
+  --swnr-t-text-strong: #08121c;
+  --swnr-t-text-muted: #4c5d70;
+
+  // Accent
+  --swnr-t-accent: #0a6c80; // structure: rules, tabs, focus
+  --swnr-t-accent-2: #a8480f; // anything you can roll
+  --swnr-t-accent-bright: #5fd6e6; // the accent where it sits on the title bar
+  --swnr-t-on-accent: #ffffff; // text on an accent fill
+  --swnr-t-glow: none; // text-shadow of active and hovered controls
+  --swnr-t-warning: #a82828;
+
+  // Lines and shape
+  --swnr-t-line: #bccad6;
+  --swnr-t-line-strong: #8fa3b5;
+  --swnr-t-radius: 6px;
+
+  // Surfaces
+  --swnr-t-field: rgba(255, 255, 255, 0.75); // inputs
+  --swnr-t-raise: rgba(255, 255, 255, 0.6); // buttons and chips
+  --swnr-t-row-hover: rgba(10, 108, 128, 0.08);
+  --swnr-t-panel-soft: rgba(20, 64, 92, 0.07); // disabled fields, quiet boxes
+  --swnr-t-icon-bg: #1d3347; // behind item icons, most of which are drawn in white
+
+  // Section headers (the bar above each item list)
+  --swnr-t-panel: linear-gradient(90deg, #cfdfea, #e3ecf3);
+  --swnr-t-panel-text: #12283a;
+  --swnr-t-panel-link-hover: #0a6c80;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: inset 0 -2px 0 #2aa5b8; // box-shadow
+  --swnr-t-panel-radius: 8px 8px 0 0;
+  --swnr-t-panel-clip: none; // clip-path
+
+  // Chips (the save buttons)
+  --swnr-t-chip-radius: 12px;
+  --swnr-t-chip-clip: none;
+
+  // Tabs
+  --swnr-t-tab-active: #0a6c80;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(10, 108, 128, 0.1));
+
+  // Portrait
+  --swnr-t-portrait: radial-gradient(circle, #6f8ba3, #2c4459); // behind the image
+  --swnr-t-portrait-button: #eef3f7; // the round buttons on it
+  --swnr-t-portrait-ring: #2aa5b8;
+  --swnr-t-portrait-radius: 50%;
+  --swnr-t-portrait-shadow: 0 0 0 3px rgba(42, 165, 184, 0.2);
+
+  // Resource bars
+  --swnr-t-bar-track: #dbe4ec;
+  --swnr-t-bar-text: #08121c;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #4fb878, #7fd49b);
+  --swnr-t-bar-strain: linear-gradient(90deg, #4aa8d8, #7cc8ec);
+  --swnr-t-bar-ready: linear-gradient(90deg, #45b3a4, #7bd3c6);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #e0a53c, #f0c36c);
+  --swnr-t-bar-effort: linear-gradient(90deg, #9a86e0, #b9a9f0);
+  --swnr-t-bar-over: linear-gradient(90deg, #e06a5c, #f09488);
+}
+
+@include theme.theme-dark("swn") {
+  --swnr-t-window:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.5) 50%, transparent 51%) 0 0 / 220px 220px,
+    radial-gradient(1px 1px at 68% 42%, rgba(190, 230, 255, 0.45) 50%, transparent 51%) 0 0 / 170px 190px,
+    radial-gradient(1.5px 1.5px at 35% 78%, rgba(255, 255, 255, 0.3) 50%, transparent 51%) 0 0 / 260px 240px,
+    radial-gradient(1px 1px at 85% 85%, rgba(255, 240, 200, 0.35) 50%, transparent 51%) 0 0 / 130px 150px,
+    radial-gradient(120% 80% at 100% 0%, rgba(40, 110, 150, 0.3), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(90, 60, 140, 0.2), transparent 60%),
+    #080e18;
+  --swnr-t-frame: #1f4a5e;
+  --swnr-t-frame-shadow: 0 0 10px #000, 0 0 24px rgba(79, 209, 224, 0.12);
+  --swnr-t-titlebar: linear-gradient(90deg, #04070d, #0c2a3c);
+  --swnr-t-titlebar-text: #dff6fb;
+  --swnr-t-titlebar-rule: 2px solid #2b93a3;
+
+  --swnr-t-text: #d3e0ec;
+  --swnr-t-text-strong: #f2f8ff;
+  --swnr-t-text-muted: #8196ab;
+
+  --swnr-t-accent: #4fd1e0;
+  --swnr-t-accent-2: #f2a444;
+  --swnr-t-on-accent: #04131a;
+  --swnr-t-glow: 0 0 8px rgba(79, 209, 224, 0.7);
+  --swnr-t-warning: #ff8f8f;
+
+  --swnr-t-line: #1f3042;
+  --swnr-t-line-strong: #34506a;
+
+  --swnr-t-field: rgba(15, 26, 40, 0.85);
+  --swnr-t-raise: rgba(79, 209, 224, 0.08);
+  --swnr-t-row-hover: rgba(79, 209, 224, 0.08);
+  --swnr-t-panel-soft: rgba(129, 150, 171, 0.1);
+  --swnr-t-icon-bg: transparent;
+
+  --swnr-t-panel: linear-gradient(90deg, rgba(79, 209, 224, 0.2), rgba(79, 209, 224, 0.04));
+  --swnr-t-panel-text: #d6f3f8;
+  --swnr-t-panel-link-hover: #ffffff;
+  --swnr-t-panel-edge: inset 0 -2px 0 #2b93a3;
+
+  --swnr-t-tab-active: #4fd1e0;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(79, 209, 224, 0.12));
+
+  --swnr-t-portrait: radial-gradient(circle, #16283a, #0a121c);
+  --swnr-t-portrait-button: #0f1a28;
+  --swnr-t-portrait-ring: #2b93a3;
+  --swnr-t-portrait-shadow: 0 0 0 3px rgba(79, 209, 224, 0.15), 0 0 18px rgba(79, 209, 224, 0.25);
+
+  --swnr-t-bar-track: #0f1a28;
+  --swnr-t-bar-text: #f2f8ff;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #1c643c, #24804d);
+  --swnr-t-bar-strain: linear-gradient(90deg, #1b5d81, #2377a6);
+  --swnr-t-bar-ready: linear-gradient(90deg, #196259, #207d72);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #735014, #936719);
+  --swnr-t-bar-effort: linear-gradient(90deg, #5e4b99, #7860c4);
+  --swnr-t-bar-over: linear-gradient(90deg, #933a32, #bc4b40);
+}

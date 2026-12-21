@@ -1,0 +1,157 @@
+@use "mixins" as theme;
+
+// Ashes Without Number: salvage and dust. Worn paper, stencilled crate labels,
+// rust for structure and olive for anything you can roll, a hazard stripe under
+// the title bar. The dark version is the same kit by firelight.
+//
+// See _swn.scss for what each token paints.
+
+// Paper grain: fractal noise drawn by an inline SVG, so there is no image to ship.
+$grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+
+@include theme.theme("awn") {
+  --swnr-t-font-body: "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-display: "Barlow Condensed", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-title: "Big Shoulders Stencil", "Barlow Condensed", "Signika", sans-serif;
+  --swnr-t-display-weight: 700;
+  --swnr-t-display-tracking: 0.06em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 13px;
+  --swnr-t-title-weight: 700;
+  --swnr-t-title-size: 16px;
+  --swnr-t-name-size: 22px; // the stencil face is narrow
+
+  --swnr-t-window:
+    #{$grain},
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(74, 52, 24, 0.12)),
+    linear-gradient(175deg, #e9dfc9, #dccfb4);
+  --swnr-t-frame: #1d1812;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: #1d1812;
+  --swnr-t-titlebar-text: #eadfc8;
+  --swnr-t-titlebar-rule: 0;
+
+  --swnr-t-text: #2b241a;
+  --swnr-t-text-strong: #17130d;
+  --swnr-t-text-muted: #544a37;
+
+  --swnr-t-accent: #86310c;
+  --swnr-t-accent-2: #454f1d;
+  --swnr-t-accent-bright: #f0a23c;
+  --swnr-t-on-accent: #f5ecd9;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #931a1a;
+
+  --swnr-t-line: #b5a584;
+  --swnr-t-line-strong: #86775b;
+  --swnr-t-radius: 2px;
+
+  --swnr-t-field: rgba(255, 250, 235, 0.55);
+  --swnr-t-raise: rgba(255, 250, 235, 0.45);
+  --swnr-t-row-hover: rgba(134, 49, 12, 0.09);
+  --swnr-t-panel-soft: rgba(43, 36, 26, 0.08);
+  --swnr-t-icon-bg: #2b241a;
+
+  --swnr-t-panel: #2b241a;
+  --swnr-t-panel-text: #eadfc8;
+  --swnr-t-panel-link-hover: #f0a23c;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: none;
+  --swnr-t-panel-radius: 0;
+  // A strip of tape, torn a little at two corners.
+  --swnr-t-panel-clip: polygon(0 3px, 4px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 4px) 100%, 0 100%);
+
+  --swnr-t-chip-radius: 2px;
+  --swnr-t-chip-clip: none;
+
+  --swnr-t-tab-active: #86310c;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(134, 49, 12, 0.1));
+
+  --swnr-t-portrait: linear-gradient(160deg, #6b5d47, #2b241a);
+  --swnr-t-portrait-button: #e9dfc9;
+  --swnr-t-portrait-ring: #86775b;
+  --swnr-t-portrait-radius: 3px;
+  --swnr-t-portrait-shadow: 0 0 0 4px #f1e8d5, 2px 4px 8px rgba(0, 0, 0, 0.45);
+
+  --swnr-t-bar-track: #cfc2a5;
+  --swnr-t-bar-text: #17130d;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 248, 230, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #7d9a3c, #a3bd5e);
+  --swnr-t-bar-strain: linear-gradient(90deg, #5d9aa8, #8dbfca);
+  --swnr-t-bar-ready: linear-gradient(90deg, #7d9a3c, #a3bd5e);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #cf9230, #e3b45e);
+  --swnr-t-bar-effort: linear-gradient(90deg, #a07ab8, #bd9dd0);
+  --swnr-t-bar-over: linear-gradient(90deg, #d6563e, #dd7c68);
+
+  // Hazard tape along the bottom of the title bar.
+  .window-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 4px;
+    background: repeating-linear-gradient(-45deg, #e3a81c 0 8px, #1d1812 8px 16px);
+    pointer-events: none;
+  }
+
+  // Section headers read as stencilled labels.
+  .items-header,
+  .items-list .items-header {
+    font-family: var(--swnr-t-font-title);
+
+    > * {
+      font-size: 14px;
+    }
+  }
+}
+
+@include theme.theme-dark("awn") {
+  --swnr-t-window:
+    #{$grain},
+    radial-gradient(90% 60% at 50% 100%, rgba(229, 119, 42, 0.12), transparent 70%),
+    linear-gradient(175deg, #1c1a16, #151310);
+  --swnr-t-frame: #3b352c;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: #0e0d0b;
+  --swnr-t-titlebar-text: #eadfc8;
+
+  --swnr-t-text: #dcd2be;
+  --swnr-t-text-strong: #f3ead8;
+  --swnr-t-text-muted: #9a8e78;
+
+  --swnr-t-accent: #e5772a;
+  --swnr-t-accent-2: #a9b468;
+  --swnr-t-on-accent: #1a0f06;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #f08a7a;
+
+  --swnr-t-line: #3b352c;
+  --swnr-t-line-strong: #5e5547;
+
+  --swnr-t-field: rgba(34, 31, 27, 0.85);
+  --swnr-t-raise: rgba(234, 223, 200, 0.06);
+  --swnr-t-row-hover: rgba(229, 119, 42, 0.09);
+  --swnr-t-panel-soft: rgba(154, 142, 120, 0.1);
+  --swnr-t-icon-bg: transparent;
+
+  --swnr-t-panel: #332c24;
+  --swnr-t-panel-text: #f0d2a8;
+  --swnr-t-panel-link-hover: #e5772a;
+
+  --swnr-t-tab-active: #e5772a;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(229, 119, 42, 0.12));
+
+  --swnr-t-portrait: linear-gradient(160deg, #3a332a, #151310);
+  --swnr-t-portrait-button: #221f1b;
+  --swnr-t-portrait-ring: #5e5547;
+  --swnr-t-portrait-shadow: 0 0 0 4px #2c2620, 2px 4px 8px rgba(0, 0, 0, 0.6);
+
+  --swnr-t-bar-track: #221f1b;
+  --swnr-t-bar-text: #f3ead8;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+  --swnr-t-bar-health: linear-gradient(90deg, #42581e, #557126);
+  --swnr-t-bar-strain: linear-gradient(90deg, #2a5761, #36707c);
+  --swnr-t-bar-ready: linear-gradient(90deg, #42581e, #557126);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #6c4b17, #8a601d);
+  --swnr-t-bar-effort: linear-gradient(90deg, #624675, #7d5a96);
+  --swnr-t-bar-over: linear-gradient(90deg, #8c3626, #b34531);
+}

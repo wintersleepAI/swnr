@@ -1,5 +1,6 @@
 import { SWNPartySheet } from '../apps/party-sheet.mjs';
 import { DEFAULT_XP_CUSTOM_LIST } from './level-progression.mjs';
+import { SHEET_THEMES, USE_WORLD_THEME, applySheetTheme } from './theme.mjs';
 
 /**
  * Get predefined language lists based on preset selection
@@ -468,6 +469,36 @@ export const registerSettings = function () {
       // The sidebar button comes and goes with access.
       ui.actors?.render();
     },
+  });
+
+  // Appearance ---------------------------------------------------------------
+
+  // The theme is named on <body> and applied by the stylesheet alone
+  // (helpers/theme.mjs), so a change needs no re-render.
+  game.settings.register("swnr", "sheetTheme", {
+    name: "swnr.settings.sheetTheme",
+    hint: "swnr.settings.sheetThemeHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: SHEET_THEMES,
+    default: "default",
+    onChange: applySheetTheme,
+  });
+
+  // A player's own choice, which wins over the world's.
+  game.settings.register("swnr", "sheetThemeClient", {
+    name: "swnr.settings.sheetThemeClient",
+    hint: "swnr.settings.sheetThemeClientHint",
+    scope: "client",
+    config: true,
+    type: String,
+    choices: {
+      [USE_WORLD_THEME]: "swnr.settings.sheetThemes.world",
+      ...SHEET_THEMES,
+    },
+    default: USE_WORLD_THEME,
+    onChange: applySheetTheme,
   });
 
   // Currency Settings----------------------------------------------------------

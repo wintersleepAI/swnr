@@ -2115,11 +2115,24 @@
       "xpCopyToCustom": "Copy into Custom",
       "xpManualPlaceholder": "XP to level is not filled in automatically",
       "xpCustomListHint": "Used when XP Progression is Custom; with a preset chosen it shows that preset's table, and Copy into Custom starts a custom table from it. Total XP for each level, starting with level 1 (usually 0), separated by commas or spaces: \"0, 2000, 4000\" or \"0 2,000 4,000\".",
+      "sheetTheme": "Sheet Theme",
+      "sheetThemeHint": "The look of this system's sheets and windows for everyone in the world: colours, fonts and background. Each theme has a light and a dark version, which follow each user's Foundry colour scheme. Players can pick a different theme for themselves below.",
+      "sheetThemeClient": "My Sheet Theme",
+      "sheetThemeClientHint": "Your own choice of sheet theme on this device. World Default follows the theme the GM chose.",
+      "sheetThemes": {
+        "world": "World Default",
+        "default": "Foundry Default",
+        "swn": "Stars Without Number",
+        "wwn": "Worlds Without Number",
+        "cwn": "Cities Without Number",
+        "awn": "Ashes Without Number"
+      },
       "groups": {
         "world": "World Settings",
         "rules": "Rules Settings",
         "attack": "Attack Settings",
         "party": "Party Settings",
+        "appearance": "Appearance",
         "other": "Other Settings"
       }
     },

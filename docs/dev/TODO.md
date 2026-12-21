@@ -6,3 +6,4 @@
 [ ] Track Attribute Boosts
 [ ] party screen give money from cwn p176
 [X] party heat score p179
+[ ] Turn based init

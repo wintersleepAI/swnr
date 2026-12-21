@@ -47,6 +47,10 @@ export const SETTING_GROUPS = [
     legend: "swnr.settings.groups.party",
     keys: ["partyTrackerName", "partyPlayerAccess"],
   },
+  {
+    legend: "swnr.settings.groups.appearance",
+    keys: ["sheetTheme", "sheetThemeClient"],
+  },
 ];
 
 /**

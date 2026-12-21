@@ -1,0 +1,145 @@
+@use "mixins" as theme;
+
+// Worlds Without Number: an illuminated manuscript. Clean parchment, headings in
+// rubric red over a double rule, lapis for anything you can roll, gilt for the
+// ornament. The dark version is the tome itself: wine leather and gold leaf.
+//
+// See _swn.scss for what each token paints.
+
+@include theme.theme("wwn") {
+  --swnr-t-font-body: "Lora", "Signika", ui-serif, serif;
+  --swnr-t-font-display: "Lora", "Signika", ui-serif, serif;
+  --swnr-t-font-title: "Cinzel", "Lora", ui-serif, serif;
+  --swnr-t-display-weight: 700;
+  --swnr-t-display-tracking: 0.05em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 11px;
+  --swnr-t-title-weight: 700;
+  --swnr-t-title-size: 13px;
+  --swnr-t-name-size: 16px; // Cinzel is all capitals, and wide
+
+  --swnr-t-window:
+    radial-gradient(130% 100% at 50% 35%, transparent 60%, rgba(120, 84, 40, 0.1)),
+    linear-gradient(180deg, #f4ebd6, #eadcbd);
+  --swnr-t-frame: #2a1a12;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: linear-gradient(90deg, #3a0f14, #5c1a1f);
+  --swnr-t-titlebar-text: #f3e6c8;
+  --swnr-t-titlebar-rule: 2px solid #b8923a;
+
+  --swnr-t-text: #2a1e16;
+  --swnr-t-text-strong: #170f0a;
+  --swnr-t-text-muted: #5c4a3a;
+
+  --swnr-t-accent: #7a1a24;
+  --swnr-t-accent-2: #1c4a80;
+  --swnr-t-accent-bright: #e2bd62;
+  --swnr-t-on-accent: #fbf3df;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #a32a12;
+
+  --swnr-t-line: #cdbb94;
+  --swnr-t-line-strong: #a08a5e;
+  --swnr-t-radius: 3px;
+
+  --swnr-t-field: rgba(255, 252, 240, 0.6);
+  --swnr-t-raise: rgba(255, 252, 240, 0.5);
+  --swnr-t-row-hover: rgba(122, 26, 36, 0.07);
+  --swnr-t-panel-soft: rgba(60, 40, 20, 0.07);
+  --swnr-t-icon-bg: #3a2a1e;
+
+  // A rubric: red lettering on the page, over a double rule.
+  --swnr-t-panel: linear-gradient(180deg, rgba(122, 26, 36, 0.03), rgba(122, 26, 36, 0.1));
+  --swnr-t-panel-text: #5e121b;
+  --swnr-t-panel-link-hover: #1c4a80;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: inset 0 -1px 0 #7a1a24, inset 0 -2px 0 #efe2c4, inset 0 -3px 0 #7a1a24;
+  --swnr-t-panel-radius: 0;
+  --swnr-t-panel-clip: none;
+
+  --swnr-t-chip-radius: 3px;
+  --swnr-t-chip-clip: none;
+
+  --swnr-t-tab-active: #7a1a24;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(122, 26, 36, 0.08));
+
+  --swnr-t-portrait: radial-gradient(circle, #8a6f52, #3a2a1e);
+  --swnr-t-portrait-button: #f4ebd6;
+  --swnr-t-portrait-ring: #b8923a;
+  --swnr-t-portrait-radius: 4px;
+  // A gilt frame: the ring, a band of the page, and a second fine line.
+  --swnr-t-portrait-shadow: 0 0 0 3px #f1e3c0, 0 0 0 4px #b8923a, 2px 4px 8px rgba(0, 0, 0, 0.35);
+
+  --swnr-t-bar-track: #dccdaa;
+  --swnr-t-bar-text: #170f0a;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 250, 235, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #63b37a, #93d0a3);
+  --swnr-t-bar-strain: linear-gradient(90deg, #6aa3dc, #9cc3ea);
+  --swnr-t-bar-ready: linear-gradient(90deg, #63b37a, #93d0a3);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #d9a93a, #ecc96e);
+  --swnr-t-bar-effort: linear-gradient(90deg, #a987d6, #c6afe6);
+  --swnr-t-bar-over: linear-gradient(90deg, #dd6a5e, #ea9589);
+
+  // Section headers are set in the title face, as a chapter heading would be.
+  // Cinzel is wide, so it is set a size down and without extra tracking.
+  .items-header,
+  .items-list .items-header {
+    font-family: var(--swnr-t-font-title);
+    letter-spacing: 0;
+
+    > * {
+      font-size: 12px;
+    }
+  }
+}
+
+@include theme.theme-dark("wwn") {
+  --swnr-t-window:
+    radial-gradient(90% 60% at 50% 0%, rgba(216, 178, 92, 0.08), transparent 70%),
+    linear-gradient(180deg, #1c1215, #120b0d);
+  --swnr-t-frame: #4d3a1c;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: linear-gradient(90deg, #1a0709, #3a0f14);
+  --swnr-t-titlebar-rule: 2px solid #a8842f;
+
+  --swnr-t-text: #e6dcc8;
+  --swnr-t-text-strong: #fbf3e0;
+  --swnr-t-text-muted: #a59781;
+
+  --swnr-t-accent: #d8b25c;
+  --swnr-t-accent-2: #86b6ee;
+  --swnr-t-on-accent: #20160a;
+  --swnr-t-warning: #ff9480;
+
+  --swnr-t-line: #3a2a2c;
+  --swnr-t-line-strong: #5e4749;
+
+  --swnr-t-field: rgba(34, 22, 25, 0.85);
+  --swnr-t-raise: rgba(216, 178, 92, 0.07);
+  --swnr-t-row-hover: rgba(216, 178, 92, 0.08);
+  --swnr-t-panel-soft: rgba(165, 151, 129, 0.1);
+  --swnr-t-icon-bg: transparent;
+
+  --swnr-t-panel: linear-gradient(90deg, #4a141b, #2e1015);
+  --swnr-t-panel-text: #f0dca0;
+  --swnr-t-panel-link-hover: #ffffff;
+  --swnr-t-panel-edge: inset 0 -1px 0 #a8842f, inset 0 -2px 0 #2e1015, inset 0 -3px 0 #a8842f;
+
+  --swnr-t-tab-active: #d8b25c;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(216, 178, 92, 0.1));
+
+  --swnr-t-portrait: radial-gradient(circle, #3a2a2c, #150d0f);
+  --swnr-t-portrait-button: #221619;
+  --swnr-t-portrait-ring: #a8842f;
+  --swnr-t-portrait-shadow: 0 0 0 3px #1c1215, 0 0 0 4px #a8842f, 2px 4px 10px rgba(0, 0, 0, 0.6);
+
+  --swnr-t-bar-track: #221619;
+  --swnr-t-bar-text: #fbf3e0;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+  --swnr-t-bar-health: linear-gradient(90deg, #1d5e3a, #257a4a);
+  --swnr-t-bar-strain: linear-gradient(90deg, #1f4f85, #2865a8);
+  --swnr-t-bar-ready: linear-gradient(90deg, #1d5e3a, #257a4a);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #6e4f12, #8c6618);
+  --swnr-t-bar-effort: linear-gradient(90deg, #59407f, #7253a3);
+  --swnr-t-bar-over: linear-gradient(90deg, #8a2f2a, #b03c35);
+}

@@ -78,6 +78,10 @@ Consumable dialog
 
 ## Theming
 - Don’t toggle dark classes in JS. Style with `.swnr ...` and `.theme-dark .swnr ...`.
+- Sheet themes (SWN, WWN, CWN, AWN) are CSS only. `helpers/theme.mjs` names the active one on `<body>` as `data-swnr-theme`; each theme is a file of `--swnr-t-*` tokens in `src/scss/themes/` (`_swn.scss` lists them all), and `themes/_skin.scss` is the one place that applies tokens to components. Don't add per-theme templates or sheet classes.
+- With no theme chosen (the default) none of `themes/` applies, so base component styles must still stand on their own. New components that use Foundry's variables or `--swnr-c-*` are themed for free; add a rule to `_skin.scss` only where one hardcodes a colour.
+- Modules add themes with `swnr.registerSheetTheme()` (`helpers/theme.mjs`), which writes tokens to a `<style>` in the `system` cascade layer using the selectors from `themes/_mixins.scss`. A registered theme extends a built-in one and `<body>` then lists both (`data-swnr-theme="wwn ember"`), so match the attribute with `~=`, never `=`. When a token is added, renamed or removed, update the tables in `docs/sheet-themes.md`.
+- Every theme needs a light block and a dark block, and text/background pairs should stay at 4.5:1 or better.
 
 ## Refresh
 - Internal `uses` may auto‑refresh by cadence (scene/day). Ensure chats reflect persisted changes.

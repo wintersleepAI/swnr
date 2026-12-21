@@ -14,6 +14,7 @@ import { SWNPartySheet } from './apps/party-sheet.mjs';
 import { SWN } from './helpers/config.mjs';
 import { registerSettings, addLanguagePreset } from './helpers/register-settings.mjs';
 import { groupSystemSettings } from './helpers/settings-groups.mjs';
+import { applySheetTheme, registerSheetTheme } from './helpers/theme.mjs';
 import { previewXpSettings } from './helpers/level-progression.mjs';
 import { registerHandlebarHelpers } from './helpers/handlebar.mjs';
 import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './helpers/chat.mjs';
@@ -63,6 +64,8 @@ globalThis.swnr = {
   refreshScene: () => refreshOrchestrator.refreshMany({ cadence: 'scene' }),
   refreshDay: () => refreshOrchestrator.refreshMany({ cadence: 'day' }),
   getRefreshStatus: refreshHelpers.getRefreshStatus,
+  // Add a sheet theme from a module or world script. See docs/sheet-themes.md.
+  registerSheetTheme,
   models,
 };
 
@@ -75,6 +78,8 @@ Hooks.once('init', function () {
   CONFIG.SWN.poolResourceNames = ["Effort", "Slots", "Points", "Strain", "Uses"];
 
   registerSettings();
+  // Before any window renders, so none opens in the default look and then changes.
+  applySheetTheme();
 
   /**
    * Set an initiative formula for the system

@@ -1,0 +1,130 @@
+@use "mixins" as theme;
+
+// Cities Without Number: neon on black. Hard corners, clipped panels, magenta for
+// structure and cyan for anything you can roll. The light version is the same
+// street at noon: grey concrete with black signage.
+//
+// See _swn.scss for what each token paints.
+
+@include theme.theme("cwn") {
+  --swnr-t-font-body: "Oxanium", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-display: "Oxanium", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-font-title: "Oxanium", "Signika", ui-sans-serif, sans-serif;
+  --swnr-t-display-weight: 700;
+  --swnr-t-display-tracking: 0.08em;
+  --swnr-t-display-case: uppercase;
+  --swnr-t-label-size: 11px;
+  --swnr-t-title-weight: 800;
+  --swnr-t-title-size: 13px;
+  --swnr-t-name-size: 17px;
+
+  --swnr-t-window: linear-gradient(160deg, #f4f3f7, #e6e4ec);
+  --swnr-t-frame: #0c0c10;
+  --swnr-t-frame-shadow: 0 0 10px #000;
+  --swnr-t-titlebar: #0c0c10;
+  --swnr-t-titlebar-text: #ffffff;
+  --swnr-t-titlebar-rule: 2px solid #ff3d8b;
+
+  --swnr-t-text: #16151c;
+  --swnr-t-text-strong: #000000;
+  --swnr-t-text-muted: #56556a;
+
+  --swnr-t-accent: #c2125f;
+  --swnr-t-accent-2: #006b76;
+  --swnr-t-accent-bright: #ff3d8b;
+  --swnr-t-on-accent: #ffffff;
+  --swnr-t-glow: none;
+  --swnr-t-warning: #b3261e;
+
+  --swnr-t-line: #c9c7d3;
+  --swnr-t-line-strong: #8f8da1;
+  --swnr-t-radius: 0;
+
+  --swnr-t-field: rgba(255, 255, 255, 0.8);
+  --swnr-t-raise: rgba(255, 255, 255, 0.65);
+  --swnr-t-row-hover: rgba(194, 18, 95, 0.07);
+  --swnr-t-panel-soft: rgba(22, 21, 28, 0.06);
+  --swnr-t-icon-bg: #16151c;
+
+  --swnr-t-panel: #16151c;
+  --swnr-t-panel-text: #f4f4f8;
+  --swnr-t-panel-link-hover: #ff3d8b;
+  --swnr-t-panel-border: 0;
+  --swnr-t-panel-edge: inset 4px 0 0 #ff3d8b;
+  --swnr-t-panel-radius: 0;
+  --swnr-t-panel-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+  --swnr-t-chip-radius: 0;
+  --swnr-t-chip-clip: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+
+  --swnr-t-tab-active: #c2125f;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(194, 18, 95, 0.1));
+
+  --swnr-t-portrait: linear-gradient(135deg, #3a3948, #16151c);
+  --swnr-t-portrait-button: #f4f3f7;
+  --swnr-t-portrait-ring: #16151c;
+  --swnr-t-portrait-radius: 2px;
+  --swnr-t-portrait-shadow: 4px 4px 0 #ff3d8b;
+
+  --swnr-t-bar-track: #dcdae3;
+  --swnr-t-bar-text: #000000;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  --swnr-t-bar-health: linear-gradient(90deg, #3fd08a, #7be6b2);
+  --swnr-t-bar-strain: linear-gradient(90deg, #35c9e0, #7fe0ee);
+  --swnr-t-bar-ready: linear-gradient(90deg, #3fd08a, #7be6b2);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #f0b429, #f7d06a);
+  --swnr-t-bar-effort: linear-gradient(90deg, #b08cf5, #cbb3fa);
+  --swnr-t-bar-over: linear-gradient(90deg, #ff6b6b, #ff9c9c);
+}
+
+@include theme.theme-dark("cwn") {
+  --swnr-t-window:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    radial-gradient(70% 50% at 100% 0%, rgba(255, 61, 139, 0.16), transparent 70%),
+    radial-gradient(70% 50% at 0% 100%, rgba(45, 226, 230, 0.12), transparent 70%),
+    #0a0a0e;
+  --swnr-t-frame: #4a1c36;
+  --swnr-t-frame-shadow: 0 0 10px #000, 0 0 22px rgba(255, 61, 139, 0.22);
+  --swnr-t-titlebar: #000000;
+
+  --swnr-t-text: #e6e6ee;
+  --swnr-t-text-strong: #ffffff;
+  --swnr-t-text-muted: #9090a6;
+
+  --swnr-t-accent: #ff3d8b;
+  --swnr-t-accent-2: #2de2e6;
+  --swnr-t-on-accent: #14000a;
+  --swnr-t-glow: 0 0 8px rgba(255, 61, 139, 0.75);
+  --swnr-t-warning: #ff7a7a;
+
+  --swnr-t-line: #2a2a38;
+  --swnr-t-line-strong: #4b4b62;
+
+  --swnr-t-field: rgba(20, 20, 28, 0.9);
+  --swnr-t-raise: rgba(255, 255, 255, 0.05);
+  --swnr-t-row-hover: rgba(255, 61, 139, 0.09);
+  --swnr-t-panel-soft: rgba(144, 144, 166, 0.1);
+  --swnr-t-icon-bg: transparent;
+
+  --swnr-t-panel: linear-gradient(90deg, rgba(255, 61, 139, 0.28), rgba(255, 61, 139, 0.04) 75%);
+  --swnr-t-panel-text: #ffffff;
+  --swnr-t-panel-link-hover: #2de2e6;
+
+  --swnr-t-tab-active: #ff3d8b;
+  --swnr-t-tab-active-bg: linear-gradient(180deg, transparent, rgba(255, 61, 139, 0.14));
+
+  --swnr-t-portrait: linear-gradient(135deg, #1c1c26, #0a0a0e);
+  --swnr-t-portrait-button: #14141c;
+  --swnr-t-portrait-ring: #ff3d8b;
+  --swnr-t-portrait-shadow: 4px 4px 0 rgba(45, 226, 230, 0.55), 0 0 18px rgba(255, 61, 139, 0.3);
+
+  --swnr-t-bar-track: #14141c;
+  --swnr-t-bar-text: #ffffff;
+  --swnr-t-bar-text-shadow: 0 0 3px rgba(0, 0, 0, 0.95);
+  --swnr-t-bar-health: linear-gradient(90deg, #0e6940, #128652);
+  --swnr-t-bar-strain: linear-gradient(90deg, #0c6471, #0f8091);
+  --swnr-t-bar-ready: linear-gradient(90deg, #0e6940, #128652);
+  --swnr-t-bar-stowed: linear-gradient(90deg, #74570b, #956f0e);
+  --swnr-t-bar-effort: linear-gradient(90deg, #6948a9, #865cd9);
+  --swnr-t-bar-over: linear-gradient(90deg, #a62e36, #d53b45);
+}

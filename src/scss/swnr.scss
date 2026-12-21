@@ -239,3 +239,12 @@
     padding-right: 1.25rem; // ~20px for 16px icon + spacing
   }
 }
+
+/* Sheet themes: tokens per theme, applied by the shared skin (themes/_skin.scss).
+   Last, so they follow the component styles they repaint. */
+@include meta.load-css('themes/fonts');
+@include meta.load-css('themes/skin');
+@include meta.load-css('themes/swn');
+@include meta.load-css('themes/wwn');
+@include meta.load-css('themes/cwn');
+@include meta.load-css('themes/awn');
