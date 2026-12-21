@@ -14,6 +14,9 @@ export default class SWNActorBase extends foundry.abstract
 
     schema.access = SWNShared.resourceField(1,1); // CWN
     schema.traumaTarget = SWNShared.requiredNumber(6); // CWN
+    // Flat bonus on every Trauma Die this actor rolls (CWN/AWN Killing Blow +1,
+    // the AWN Lethal Aim NPC edge +2).
+    schema.traumaDieMod = SWNShared.requiredNumber(0, -20);
     schema.baseAc = SWNShared.requiredNumber(10);
     // schema.ac = SWNShared.requiredString("");
     schema.meleeAc = SWNShared.requiredNumber(10);

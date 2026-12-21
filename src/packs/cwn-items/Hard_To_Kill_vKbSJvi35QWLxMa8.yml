@@ -25,7 +25,43 @@ system:
     hitDie: 1d6+2
     saves: ''
   poolsGranted: []
-effects: []
+effects:
+  - _id: IwZ1t3o20NNVotrm
+    name: Trauma Target +1
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+    type: base
+    changes:
+      - key: system.traumaTarget
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Base Trauma Target +1. Applies when the world uses Traumatic Hits.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!vKbSJvi35QWLxMa8.IwZ1t3o20NNVotrm'
 ownership:
   default: 0
   lKC5x4Yf023Bizof: 3

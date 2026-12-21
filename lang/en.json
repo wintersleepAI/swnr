@@ -78,6 +78,10 @@
           "traumaTarget": {
             "label": "Trauma Target"
           },
+          "traumaDieMod": {
+            "label": "Trauma Die Mod",
+            "hint": "Added to every Trauma Die this actor rolls (Killing Blow +1, Lethal Aim +2)."
+          },
           "systemStrain": {
             "permanent": {
               "label": "Permanent Strain"
@@ -2250,6 +2254,19 @@
         "label": "Heroic",
         "apply": "Apply heroic damage to selected token(s)",
         "explain": "Each die: 1 = 0, 2-5 = 1, 6-9 = 2, 10+ = 4. A flat bonus is added to one die."
+      },
+      "trauma": {
+        "hit": "TT {tt}: Traumatic Hit, x{rating}",
+        "miss": "TT {tt}: not traumatic",
+        "immune": "Immune to Traumatic Hits",
+        "untargeted": "Traumatic against Trauma Target {total} or lower: x{rating} = {damage}",
+        "applyTo": "Apply {damage} damage to {name}",
+        "confirmTitle": "Traumatic Hit",
+        "confirmIntro": "The Trauma Die rolled {total}, a Traumatic Hit (x{rating} damage) on:",
+        "apply": "Apply Damage",
+        "targetGone": "{name} is not in the current scene.",
+        "notOwner": "You do not have permission to damage {name}.",
+        "noHealth": "{name} has no hit points to damage."
       },
       "healthButtons": {
         "fullDamage": "Apply damage to selected token(s)",

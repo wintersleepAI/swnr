@@ -2,6 +2,7 @@ import SWNVehicleItemBase from './base-ship.mjs';
 import SWNShared from '../shared.mjs';
 import { applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
 import { isVehicleActor, promptVehicleAttack } from '../../helpers/vehicle-attack.mjs';
+import { currentTargetUuids, hasTraumaDie, isTraumaEnabled, rollTrauma } from '../../helpers/trauma.mjs';
 
 export default class SWNShipWeapon extends SWNVehicleItemBase {
   static LOCALIZATION_PREFIXES = [
@@ -134,30 +135,19 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
       await damageRoll.roll();
 
       let traumaRollRender = null;
-      let traumaDamage = null;
-      let useTrauma = (game.settings.get("swnr", "useTrauma") ? true : false);
-
-      if (
-        useTrauma &&
-        this.trauma.die != null &&
-        this.trauma.die !== "none" &&
-        this.trauma.rating != null
-      ) {
-        const traumaRoll = new Roll(this.trauma.die);
-        await traumaRoll.roll();
-        traumaRollRender = await traumaRoll.render();
-        if (
-          traumaRoll &&
-          traumaRoll.total &&
-          traumaRoll.total >= 6 &&
-          damageRoll?.total
-        ) {
-          const traumaDamageRoll = new Roll(
-            `${damageRoll.total} * ${this.trauma.rating}`
-          );
-          await traumaDamageRoll.roll();
-          traumaDamage = await traumaDamageRoll.render();
-        }
+      let traumaFlag = null;
+      const traumaRolls = [];
+      if (isTraumaEnabled() && hasTraumaDie(this)) {
+        const trauma = await rollTrauma({
+          formula: this.trauma.die,
+          rating: this.trauma.rating,
+          damage: damageRoll.total,
+          vehicle: this.trauma.vehicle,
+          targetUuids: currentTargetUuids(),
+        });
+        traumaRollRender = trauma.render;
+        traumaFlag = trauma.flag;
+        traumaRolls.push(trauma.roll);
       }
 
       const diceTooltip = {
@@ -192,8 +182,8 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
         hitRoll,
         damageRoll,
         diceTooltip,
-        traumaDamage,
         traumaRollRender,
+        traumaEligible: !!traumaFlag,
       };
 
       const rollMode = getChatMessageMode();
@@ -201,7 +191,7 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
       // const formula = dice.map(d => (<any>d).formula).join(' + ');
       // const results = dice.reduce((a, b) => a.concat(b.results), [])
       const diceData = Roll.fromTerms([
-        foundry.dice.terms.PoolTerm.fromRolls([hitRoll, damageRoll]),
+        foundry.dice.terms.PoolTerm.fromRolls([hitRoll, damageRoll, ...traumaRolls]),
       ]);
 
       const chatContent = await foundry.applications.handlebars.renderTemplate(template, dialogData);
@@ -210,6 +200,7 @@ export default class SWNShipWeapon extends SWNVehicleItemBase {
         rolls: [diceData],
         content: chatContent
       };
+      if (traumaFlag) chatData.flags = { swnr: { trauma: traumaFlag } };
       applyChatMessageMode(chatData, rollMode);
       getDocumentClass("ChatMessage").create(chatData);
     }

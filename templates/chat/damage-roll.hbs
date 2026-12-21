@@ -1,26 +1,17 @@
 <div class="chat-card item-card" data-actor-id="{{actor._id}}" data-item-id="{{weapon._id}}" data-item-type="{{weapon.type}}">
 
   <span>{{localize 'swnr.weapon.damage'}}:</span>
-  <span title="{{ damageExplain }}" class="roll roll-damage">{{{ damage }}}</span>
+  <span title="{{ damageExplain }}" class="roll roll-damage"{{#if traumaEligible}} data-trauma{{/if}}>{{{ damage }}}</span>
 
   {{#if weapon.system.qualities}}
   <div>{{localize 'swnr.sheet.ship.qualities'}}: {{ weapon.system.qualities }}</div>
   {{/if}}
 
   {{#if traumaRollRender}}
-    <span>{{localize 'swnr.weapon.trauma.label'}}:</span>
-    {{#if traumaRollRender}}
-    <span class="roll">
-      {{{traumaRollRender}}}
-    </span>
-    {{/if}}
-
-    {{#if traumaDamage}}
-      <span>{{localize 'swnr.weapon.trauma.damage'}}:</span>
-      <span class="roll roll-damage">
-        {{{traumaDamage}}}
-      </span>
-    {{/if}}
+    <div class="trauma-section">
+      <span>{{localize 'swnr.weapon.trauma.label'}}:</span>
+      <span class="roll roll-trauma">{{{traumaRollRender}}}</span>
+    </div>
   {{/if}}
 
   {{#if weapon.system.save}}

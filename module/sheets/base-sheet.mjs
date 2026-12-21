@@ -1,6 +1,7 @@
 const { api, sheets } = foundry.applications;
 import { ContainerHelper } from '../helpers/container-helper.mjs';
 import { getChatMessageMode } from '../helpers/utils.mjs';
+import { applyHealthDropToActor, applyTraumaDamage } from '../helpers/chat.mjs';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -819,7 +820,25 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
         return this._onDropItem(event, data);
       case 'Folder':
         return this._onDropFolder(event, data);
+      case 'swnrDamage':
+        return this._onDropDamage(event, data);
     }
+  }
+
+  /**
+   * Handle a damage roll dragged from a chat card: apply it to this actor, with
+   * the card's Traumatic Hit check if it has a Trauma Die. Shift halves it.
+   * @param {DragEvent} event
+   * @param {{amount: number, messageId: string|null, trauma: boolean}} data
+   * @protected
+   */
+  async _onDropDamage(event, data) {
+    const amount = Number(data.amount);
+    if (!this.actor.isOwner || !Number.isFinite(amount)) return false;
+    const half = event.shiftKey;
+    const trauma = data.trauma ? game.messages.get(data.messageId)?.getFlag("swnr", "trauma") : null;
+    if (trauma) return applyTraumaDamage(amount, trauma, { half, actors: [this.actor] });
+    return applyHealthDropToActor(this.actor, half ? Math.floor(amount * 0.5) : amount);
   }
 
   /**

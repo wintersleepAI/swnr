@@ -6,7 +6,7 @@
   
   {{# if diceTooltip.damage}}
   <span>{{localize 'swnr.weapon.damage'}}:</span>
-  <span title="{{ diceTooltip.damageExplain }}" class="roll roll-damage">{{{ diceTooltip.damage }}}</span>
+  <span title="{{ diceTooltip.damageExplain }}" class="roll roll-damage"{{#if traumaEligible}} data-trauma{{/if}}>{{{ diceTooltip.damage }}}</span>
   {{else}}
   <div class="flex-center" data-tooltip="{{diceTooltip.damageExplain}}">
     <button class="dmgroll" data-flagns="swnr" data-flagkey="damageRoll">Roll Damage: {{diceTooltip.damageFormula}}</button>
@@ -30,19 +30,10 @@
   {{/if}}
 
   {{#if traumaRollRender}}
-    <span>{{localize 'swnr.weapon.trauma.label'}}:</span>
-    {{#if traumaRollRender}}
-    <span class="roll">
-      {{{traumaRollRender}}}
-    </span>
-    {{/if}}
-
-    {{#if traumaDamage}}
-      <span>{{localize 'swnr.weapon.trauma.damage'}}:</span>
-      <span class="roll roll-damage">
-        {{{traumaDamage}}}
-      </span>
-    {{/if}}
+    <div class="trauma-section">
+      <span>{{localize 'swnr.weapon.trauma.label'}}:</span>
+      <span class="roll roll-trauma">{{{traumaRollRender}}}</span>
+    </div>
   {{/if}}
 
   {{#if weapon.system.save}}

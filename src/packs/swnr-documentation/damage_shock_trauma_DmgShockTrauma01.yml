@@ -1,0 +1,157 @@
+name: 'Damage, Shock and Trauma'
+_id: DmgShockTrauma01
+_key: '!journal!DmgShockTrauma01'
+folder: null
+flags: {}
+ownership:
+  default: 0
+sort: 200000
+categories: []
+pages:
+  - sort: 100000
+    name: 'Overview'
+    type: text
+    _id: DmgShockPage0000
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>A weapon attack in SWNR goes in three steps:</p> <ol> <li><strong>Roll the attack</strong> from the weapon on the sheet. The dialog picks the skill, attribute, modifier and burst fire; <em>Remember</em> skips the dialog next time.</li> <li><strong>Read the chat card.</strong> It shows the hit roll and, depending on the settings, the damage, Shock damage and the Trauma Die. The card does not compare the hit roll with the target's Armor Class: the GM or player does, and decides which of the results apply.</li> <li><strong>Apply the damage</strong> with the buttons under the damage total, a target's row under the Trauma Die, or by dragging the damage onto an actor sheet. Damage comes off armor Damage Reduction and Soak before hit points.</li> </ol> <p>Which of these appear depends on world settings under <strong>Configure Settings → SWNR</strong>; see <strong>Settings</strong>. The other pages cover each part:</p> <ul> <li><strong>Damage Rolls</strong>: what is added to damage, and rolling it later.</li> <li><strong>Shock</strong>: damage on a miss for melee weapons.</li> <li><strong>Traumatic Hits</strong>: the CWN and AWN Trauma Die.</li> <li><strong>Applying Damage</strong>: the buttons, dragging to a sheet, and the order damage is taken in.</li> <li><strong>Damaging a PC</strong>: step by step, for the GM.</li> </ul>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0000'
+  - sort: 200000
+    name: 'Settings'
+    type: text
+    _id: DmgShockPage0001
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>All are world settings, set by the GM in <strong>Configure Settings → SWNR</strong>.</p> <table> <thead><tr><th>Setting</th><th>Section</th><th>Default</th><th>What it does</th></tr></thead> <tbody> <tr><td>Attack Roll?</td><td>Attack</td><td>d20</td><td>The die rolled to hit.</td></tr> <tr><td>Auto Damage Roll</td><td>Attack</td><td>On</td><td>On: the attack card rolls damage (and the Trauma Die) with the hit roll. Off: the card has a <em>Roll Damage</em> button instead, to roll once you know the attack hit.</td></tr> <tr><td>Add Shock Damage Message?</td><td>Attack</td><td>On</td><td>Adds a Shock damage roll to the attack card for weapons that have Shock.</td></tr> <tr><td>NPC Shock Only for Weapons with Shock?</td><td>Attack</td><td>Off</td><td>Off: an NPC with Shock Damage on its sheet uses it for every weapon. On: only for weapons that have Shock of their own, so its guns show none.</td></tr> <tr><td>Use CWN Trauma?</td><td>Rules</td><td>Off</td><td>Turns on Traumatic Hits: the Trauma Die on attacks, Trauma Targets on actors, and the Traumatic Hit check when damage is applied.</td></tr> <tr><td>Use CWN Armor?</td><td>Rules</td><td>Off</td><td>Turns on Soak: armor and NPC Base Soak absorb damage before hit points, and refill with the Scene and Rest buttons.</td></tr> <tr><td>Use Heroic Damage (SWN Deluxe)?</td><td>Rules</td><td>Off</td><td>Adds a heroic reading under each damage roll, with its own apply button, and gives NPCs one hit point per hit die. Normal damage is unchanged.</td></tr> <tr><td>Use NPC HD on token create?</td><td>Rules</td><td>On</td><td>Rolls an NPC's hit points from its hit dice when its token is placed. Each unlinked token then has hit points of its own.</td></tr> <tr><td>Use AWN Gear Condition?</td><td>Rules</td><td>Off</td><td>Shows the weapon's condition on the attack card. Its modifiers are not applied.</td></tr> </tbody> </table>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0001'
+  - sort: 300000
+    name: 'Damage Rolls'
+    type: text
+    _id: DmgShockPage0002
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<h2>What is added</h2> <p>A weapon's damage is its <em>Damage</em> formula plus:</p> <ul> <li>the attribute modifier used for the attack (none if the weapon's attribute is <em>None</em>);</li> <li>+2 for burst fire;</li> <li>the skill level, if the weapon has <em>Skill Boosts Damage</em> (an NPC's skill bonus);</li> <li>an NPC's <em>Damage Bonus</em>.</li> </ul> <p>Hover over the damage roll for a reminder of the parts.</p> <h2>Auto Damage Roll off</h2> <p>The attack card shows a <strong>Roll Damage</strong> button. Pressing it posts a damage card with the same buttons as below. With Traumatic Hits on, the Trauma Die is rolled then too, and checked against the tokens that were targeted when the attack was made.</p> <h2>Buttons on a roll</h2> <p>Under every roll total is a reroll button. Under a damage total are also the apply buttons; see <strong>Applying Damage</strong>.</p> <p>A weapon with a saving throw adds a <em>Save</em> button for the target to roll.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0002'
+  - sort: 400000
+    name: 'Shock'
+    type: text
+    _id: DmgShockPage0003
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<h2>The rule</h2> <p>Shock is damage a melee attack does even when it misses. If the attack misses but the weapon's Shock AC is equal to or higher than the target's Armor Class, the target takes the Shock damage. A hit does normal damage instead. Shock is the weapon's Shock damage plus the attack's attribute modifier, and never causes a Traumatic Hit (CWN p. 36).</p> <h2>On the card</h2> <p>With <em>Add Shock Damage Message?</em> on, an attack with a Shock weapon adds a line such as <em>Shock Damage AC 15</em> and a Shock roll. The roll is made on every attack, hit or miss; use it only on a miss against a low enough AC. It has the same apply buttons as damage, and never goes through the Traumatic Hit check.</p> <h2>Weapon fields</h2> <ul> <li><strong>Shock Damage</strong> and <strong>Shock AC</strong>: e.g. 2 and 15. A Shock Damage of 0 means the weapon has none.</li> <li><strong>Skill Boosts Shock</strong>: adds the weapon's damage bonus to Shock as well: the skill level when <em>Skill Boosts Damage</em> is on, and an NPC's Damage Bonus.</li> </ul> <h2>NPCs</h2> <p>An NPC's sheet has its own <strong>Shock Damage</strong> and <strong>Shock AC Override</strong>. When set, they replace the weapon's Shock. With <em>NPC Shock Only for Weapons with Shock?</em> off, that applies to every weapon the NPC uses, guns included. Turn it on to give the NPC's Shock only to weapons that have Shock of their own.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0003'
+  - sort: 500000
+    name: 'Traumatic Hits'
+    type: text
+    _id: DmgShockPage0004
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>Behind the <em>Use CWN Trauma?</em> setting, from Cities Without Number (p. 37) and the optional rule in Ashes Without Number (p. 45).</p> <h2>The rule</h2> <p>When a lethal attack hits, roll the weapon's Trauma Die, plus bonuses such as Killing Blow. If it equals or beats the target's Trauma Target, it is a Traumatic Hit: the blow's total damage is multiplied by the weapon's Trauma Rating, and the multiplied damage is then taken from Soak and hit points as usual. Shock never causes one. Non-lethal weapons do not roll the Trauma Die. Drones and vehicles are immune unless the weapon could plausibly hurt them.</p> <h2>On the card</h2> <p>The Trauma Die is rolled with the damage and shown under it. Below it:</p> <ul> <li><strong>With targets</strong> (tokens targeted with <kbd>T</kbd> before attacking): one row per target with its Trauma Target, whether the hit is Traumatic, the damage it takes (multiplied when it is), and a button to apply that damage to that token. Drones and vehicles show as immune, except to a vehicle weapon with its vehicle trauma option set.</li> <li><strong>Without targets</strong>: the highest Trauma Target the roll beats, and the multiplied damage. The check is made against each token when the damage is applied.</li> </ul> <p>Whichever way the damage is applied, the Traumatic Hit check comes with it; see <strong>Applying Damage</strong>.</p> <h2>Trauma Target</h2> <p>Every character and NPC starts at 6 (the <em>Trauma Target</em> field: Features tab for characters, main tab for NPCs). On top of it:</p> <ul> <li><strong>Armor</strong>: a readied suit's <em>Trauma Die Penalty</em> field, despite its name, is added to the wearer's Trauma Target. A character counts only the suit giving their AC.</li> <li><strong>Active effects</strong> that add to <code>system.traumaTarget</code>. The compendium has them on Hard To Kill (CWN and AWN, +1), Redundant Organs (AWN, +1), Dermal Armor I, II and III (CWN, +1, +1, +2), Dermal Armor/Trauma Shielding (+1) and Full Body Conversion (+6). Items added to a world before these effects existed need adding again.</li> </ul> <p>The armor list on the sheet shows the total.</p> <h2>Trauma Die bonus</h2> <p>An actor's <em>Trauma Die Mod</em> is added to every Trauma Die they roll. Killing Blow (CWN and AWN) gives +1 through an active effect; for an NPC with the AWN Lethal Aim edge, type +2.</p> <h2>Weapons</h2> <p>A weapon needs both a <em>Trauma Die</em> (e.g. <code>1d8</code>) and a <em>Trauma Rating</em> (e.g. 3) to roll it. A weapon marked <em>Non-Lethal</em> rolls neither.</p> <h2>Not automated</h2> <ul> <li>Major Injuries: someone brought to 0 HP in a fight in which they took a Traumatic Hit risks one (CWN p. 41). Track it yourself.</li> <li>Execution attacks, which always count as Traumatic Hits.</li> <li>Abilities that turn a Traumatic Hit into a normal one (Tough as Rawhide, the AWN cyborg's Backup Organs): untick the target in the popup.</li> <li>Boneshaker's +2 to Trauma Dice rolled against the user, and trauma dice granted to unarmed or natural attacks: set these on the weapon or by hand.</li> <li>The CWN Kill program, which shows its own 1d8/x3 roll without checking a target.</li> </ul>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0004'
+  - sort: 600000
+    name: 'Applying Damage'
+    type: text
+    _id: DmgShockPage0005
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<h2>The buttons</h2> <p>Under a damage total (weapon damage, Shock, or any damage card):</p> <table> <thead><tr><th>Button</th><th>Does</th></tr></thead> <tbody> <tr><td><i class=\"fas fa-user-minus\"></i> Apply damage</td><td>The total, to each selected token.</td></tr> <tr><td><i class=\"fas fa-user-edit\"></i> Apply modified damage</td><td>Asks for a modifier to add to the total first.</td></tr> <tr><td><i class=\"fas fa-user-shield\"></i> Apply half damage</td><td>Half, rounded down.</td></tr> <tr><td><i class=\"fas fa-user-plus\"></i> Apply healing</td><td>The total, as healing, up to maximum HP.</td></tr> <tr><td><i class=\"fas fa-crown\"></i> Heroic damage</td><td>With heroic damage on: the heroic reading, to each selected token.</td></tr> </tbody> </table> <p>The buttons work on <strong>selected</strong> tokens (click a token, Shift-click for more), not targeted ones.</p> <h2>With a Trauma Die</h2> <p>On a weapon's damage, the apply buttons check the card's Trauma Die against each selected token's current Trauma Target. If it beats any of them, a popup lists those tokens, ticked, before anything is applied. Untick a token to give it normal damage; <em>Cancel</em> applies nothing. Modified damage adds the modifier before multiplying; half damage halves the multiplied total.</p> <p>The buttons in the target rows under the Trauma Die apply that row's damage, already multiplied or not, straight to that token, with no popup.</p> <h2>Dragging to a sheet</h2> <p>Drag a damage total from the chat card onto an open actor sheet to apply it to that actor, with the same Traumatic Hit popup. Hold <kbd>Shift</kbd> as you drop for half damage. This needs no token on the scene.</p> <h2>Right-click menu</h2> <p>Right-clicking a plain roll in chat (for example one typed as <code>/r 2d6</code>) offers the same apply options for selected tokens.</p> <h2>What the damage comes off</h2> <ol> <li>Damage Reduction on readied, worn armor.</li> <li>With <em>Use CWN Armor?</em> on, the Soak of readied, worn armor, then an NPC's Base Soak. Orange numbers over the token show Soak lost.</li> <li>Hit points. Red numbers show damage, green healing.</li> </ol> <p>At 0 HP the token is marked defeated, in the combat tracker too. Healing back above 0 clears it. Soak refills with the sheet's Scene and Rest buttons and the Party window's End Scene and Sleep.</p> <p>A cyberdeck takes damage on its shielding first and passes the rest to its hacker.</p> <h2>Permissions and tokens</h2> <p>Only the GM and an actor's owners can damage it, so the GM usually applies damage. An unlinked token (most NPCs) has hit points of its own: damage from the buttons goes to the token, and damage dropped on the sidebar actor's sheet goes to that actor, not to its tokens. Open the token's sheet (double-click the token) to drop on a token.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0005'
+  - sort: 700000
+    name: 'Damaging a PC'
+    type: text
+    _id: DmgShockPage0006
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: "<p>The usual way, as GM, when an NPC attacks a player character:</p> <ol> <li>Target the PC's token (hover it and press <kbd>T</kbd>), so the Trauma Die is checked against them.</li> <li>Roll the NPC's weapon from its sheet.</li> <li>Compare the hit roll with the PC's AC, melee or ranged as shown on their sheet. <ul> <li><strong>Hit</strong>: in the PC's row under the Trauma Die, press the button. It applies the damage, multiplied if the hit was Traumatic. Or select the PC's token and press <em>Apply damage</em> under the damage total.</li> <li><strong>Miss</strong>: if there is a Shock line and its AC is at least the PC's AC, select the PC's token and press <em>Apply damage</em> under the Shock roll.</li> </ul></li> <li>If the PC drops to 0 HP after a Traumatic Hit in this fight, check for a Major Injury.</li> </ol> <p>No token on the scene? Open the PC's sheet and drag the damage total onto it.</p> <p>Damage a PC takes is first absorbed by their readied armor's Damage Reduction and, with CWN armor on, its Soak. Their armor's Trauma Target mod, and effects such as Hard To Kill and Dermal Armor, are counted in the Trauma Target the card shows.</p>"
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!DmgShockTrauma01.DmgShockPage0006'

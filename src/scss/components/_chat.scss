@@ -41,6 +41,43 @@
     }
   }
 
+  // A damage roll can be dragged onto an actor sheet to apply it.
+  .roll-damage[draggable="true"] {
+    cursor: grab;
+  }
+
+  // Traumatic Hits: what the Trauma Die did to each target, under the die.
+  .trauma-outcomes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+    font-size: var(--font-size-12, 12px);
+  }
+
+  .trauma-outcome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .trauma-target-name {
+      flex: 1;
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .trauma-result {
+      opacity: 0.8;
+    }
+
+    &.traumatic .trauma-result {
+      opacity: 1;
+      font-weight: bold;
+    }
+  }
+
   .flex-center {
     display: flex;
     justify-content: center; /* centers horizontally */

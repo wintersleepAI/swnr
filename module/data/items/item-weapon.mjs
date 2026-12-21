@@ -2,6 +2,7 @@ import SWNBaseGearItem from './base-gear-item.mjs';
 import SWNShared from '../shared.mjs';
 import { applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
 import { isVehicleActor, promptVehicleAttack } from '../../helpers/vehicle-attack.mjs';
+import { currentTargetUuids, hasTraumaDie, isTraumaEnabled, rollTrauma, traumaDieFormula } from '../../helpers/trauma.mjs';
 
 export default class SWNWeapon extends SWNBaseGearItem {
   static LOCALIZATION_PREFIXES = [
@@ -205,11 +206,12 @@ export default class SWNWeapon extends SWNBaseGearItem {
     await hitRoll.roll();
     rollData.hitRoll = +(hitRoll.dice[0].total?.toString() ?? 0);
 
+    // Non-lethal attacks don't roll the Trauma Die (CWN p. 37).
+    const useTrauma = isTraumaEnabled() && hasTraumaDie(this) && !this.isNonLethal;
+    const traumaFormula = useTrauma ? traumaDieFormula(this.trauma.die, actor) : null;
+    const traumaTargets = useTrauma ? currentTargetUuids() : [];
     let traumaRollRender = null;
-    let traumaDamage = null;
-    let traumaRoll = null;
-    let traumaRating = null;
-    let useTrauma = (game.settings.get("swnr", "useTrauma") ? true : false);
+    let traumaFlag = null;
     let damageRoll = null;
 
     const rollArray = [hitRoll];
@@ -237,40 +239,18 @@ export default class SWNWeapon extends SWNBaseGearItem {
       await damageRoll.roll();
       diceTooltip.damage = await damageRoll.render();
 
-      if (
-        useTrauma &&
-        this.trauma.die != null &&
-        this.trauma.die !== "none" &&
-        this.trauma.rating != null
-      ) {
-        traumaRoll = new Roll(this.trauma.die);
-        await traumaRoll.roll();
-        traumaRollRender = await traumaRoll.render();
-        if (
-          traumaRoll &&
-          traumaRoll.total &&
-          traumaRoll.total >= 6 &&
-          damageRoll?.total
-        ) {
-          const traumaDamageRoll = new Roll(
-            `${damageRoll.total} * ${this.trauma.rating}`
-          );
-          await traumaDamageRoll.roll();
-          traumaDamage = await traumaDamageRoll.render();
-        }
+      if (useTrauma) {
+        const trauma = await rollTrauma({
+          formula: traumaFormula,
+          rating: this.trauma.rating,
+          damage: damageRoll.total,
+          targetUuids: traumaTargets,
+        });
+        traumaRollRender = trauma.render;
+        traumaFlag = trauma.flag;
+        rollArray.push(trauma.roll);
       }
     } // End of Damage Roll if setting is enabled
-    else {
-      if (
-        useTrauma &&
-        this.trauma.die != null &&
-        this.trauma.die !== "none" &&
-        this.trauma.rating != null
-      ) {
-        traumaRoll = new Roll(this.trauma.die);
-        traumaRating = this.trauma.rating;
-      }
-    } // end of no damage roll setting
     // Placeholder for shock damage
     let shock_content = null;
     let shock_roll = null;
@@ -325,8 +305,8 @@ export default class SWNWeapon extends SWNBaseGearItem {
       ),
       shock_roll,
       shock_content,
-      traumaDamage,
       traumaRollRender,
+      traumaEligible: !!traumaFlag,
       gearCondition,
     };
     const rollMode = getChatMessageMode();
@@ -363,11 +343,16 @@ export default class SWNWeapon extends SWNBaseGearItem {
             "actorId": actor.id,
             "flavor": `Damage roll for ${dialogData.weapon.name}`,
             "weaponId": this.id,
-            "traumaFormula": traumaRoll?.formula || null,
-            "traumaRating": traumaRating,
+            "traumaFormula": traumaFormula,
+            "traumaRating": useTrauma ? this.trauma.rating : null,
+            // The tokens targeted at the attack, so the Trauma Die rolled with
+            // the damage later is checked against them.
+            "traumaTargets": traumaTargets,
           },
         }
       };
+    } else if (traumaFlag) {
+      chatData.flags = { swnr: { trauma: traumaFlag } };
     }
     applyChatMessageMode(chatData, rollMode);
     getDocumentClass("ChatMessage").create(chatData);

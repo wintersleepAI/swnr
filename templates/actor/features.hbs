@@ -290,6 +290,9 @@
               {{formGroup systemFields.skillPointsPerLevel value=skillPointsPerLevel.skillPointsPerLevel.base hint=skillPointsPerLevel.skillPointsPerLevel.hint localize=true}}
               {{formGroup systemFields.psySkillPointsPerLevel value=skillPointsPerLevel.psySkillPointsPerLevel.base hint=skillPointsPerLevel.psySkillPointsPerLevel.hint localize=true}}
               {{formGroup systemFields.traumaTarget value=system.traumaTarget localize=true}}
+              {{#if gameSettings.useTrauma}}
+              {{formGroup systemFields.traumaDieMod value=system.traumaDieMod localize=true}}
+              {{/if}}
               {{formGroup systemFields.speed value=system.speed localize=true}}
               {{formGroup systemFields.systemStrain.fields.permanent value=system.systemStrain.permanent localize=true}}
               <div class="form-group">

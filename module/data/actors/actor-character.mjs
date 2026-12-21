@@ -217,9 +217,6 @@ export default class SWNCharacter extends SWNActorBase {
         baseAc = a.system.ac;
         if (a.system.meleeAc) {
           baseMeleeAc = a.system.meleeAc;
-          if (useTrauma) {
-            this.modifiedTraumaTarget += a.system.traumaDiePenalty;
-          }
         }
         if (a.id) {
           armorId = a.id;
@@ -229,6 +226,12 @@ export default class SWNCharacter extends SWNActorBase {
         this.soakTotal.max += a.system.soak.max;
         this.soakTotal.value += a.system.soak.value;
       }
+    }
+    // Only one suit of armor is worn at a time, so only the one giving the AC
+    // raises the Trauma Target. This was added inside the melee AC check above,
+    // which skipped armor without a melee AC and could count several suits.
+    if (useTrauma && armorId) {
+      this.modifiedTraumaTarget += this.parent.items.get(armorId)?.system.traumaDiePenalty ?? 0;
     }
     for (const shield of shields) {
       if (shield.system.shieldACBonus && shield.id != armorId) {
