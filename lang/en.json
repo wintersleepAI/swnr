@@ -2143,6 +2143,14 @@
         "cwn": "Cities Without Number",
         "awn": "Ashes Without Number"
       },
+      "sheetThemeInterface": "Theme the Foundry Interface",
+      "sheetThemeInterfaceHint": "Carry the sheet theme to the rest of Foundry for everyone in the world: the sidebar, chat, menus, other windows and the controls around the map. Light or dark follows each user's Foundry colour scheme for the interface. Does nothing while the theme is Foundry Default. Players can choose differently for themselves below.",
+      "sheetThemeInterfaceClient": "My Interface Theming",
+      "sheetThemeInterfaceClientHint": "Whether your sheet theme also covers the Foundry interface on this device. World Default follows what the GM chose.",
+      "sheetThemeInterfaceChoices": {
+        "on": "On",
+        "off": "Off"
+      },
       "groups": {
         "world": "World Settings",
         "rules": "Rules Settings",

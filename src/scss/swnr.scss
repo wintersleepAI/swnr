@@ -245,6 +245,7 @@
    Last, so they follow the component styles they repaint. */
 @include meta.load-css('themes/fonts');
 @include meta.load-css('themes/skin');
+@include meta.load-css('themes/interface');
 @include meta.load-css('themes/swn');
 @include meta.load-css('themes/wwn');
 @include meta.load-css('themes/cwn');

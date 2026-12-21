@@ -501,6 +501,33 @@ export const registerSettings = function () {
     onChange: applySheetTheme,
   });
 
+  // Whether the theme also covers the rest of Foundry: the sidebar, chat, menus.
+  game.settings.register("swnr", "sheetThemeInterface", {
+    name: "swnr.settings.sheetThemeInterface",
+    hint: "swnr.settings.sheetThemeInterfaceHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: applySheetTheme,
+  });
+
+  // A player's own choice, which wins over the world's.
+  game.settings.register("swnr", "sheetThemeInterfaceClient", {
+    name: "swnr.settings.sheetThemeInterfaceClient",
+    hint: "swnr.settings.sheetThemeInterfaceClientHint",
+    scope: "client",
+    config: true,
+    type: String,
+    choices: {
+      [USE_WORLD_THEME]: "swnr.settings.sheetThemes.world",
+      on: "swnr.settings.sheetThemeInterfaceChoices.on",
+      off: "swnr.settings.sheetThemeInterfaceChoices.off",
+    },
+    default: USE_WORLD_THEME,
+    onChange: applySheetTheme,
+  });
+
   // Currency Settings----------------------------------------------------------
   // TO add a currency setting, you need to add:
   // Setting here

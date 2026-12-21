@@ -3,15 +3,22 @@
 // The theme skin: where the tokens meet the sheets.
 //
 // A theme file (_swn.scss, _cwn.scss, _awn.scss) only gives values to the
-// --swnr-t-* tokens. This file is the one place that says what each token paints,
-// first by feeding Foundry's own variables and the system's older ones, then with
-// rules for the system's components. The templates and the component styles are
-// untouched, and with no theme chosen none of this applies.
+// --swnr-t-* tokens. This file is the one place that says what each token paints
+// in a window, in three parts with three scopes (see _mixins.scss):
+//
+//   chrome  Foundry's own variables, the system's older ones, and form controls.
+//   frame   The window's border and title bar.
+//   skin    The system's components.
+//
+// Chrome and frame also reach the rest of Foundry when the interface is themed;
+// _interface.scss has the rules for the parts that are not windows. The templates
+// and the component styles are untouched, and with no theme chosen none of this
+// applies.
 //
 // A new component usually needs nothing here if it uses Foundry's variables or the
 // --swnr-c-* ones. Add a rule only where it hardcodes a colour.
 
-@include theme.skin {
+@include theme.chrome {
   // -----------------------------------------
   // Foundry's variables
   // -----------------------------------------
@@ -90,28 +97,6 @@
   --over-filled-bar-color: var(--swnr-t-bar-over);
 
   font-family: var(--swnr-t-font-body);
-  box-shadow: var(--swnr-t-frame-shadow);
-
-  // -----------------------------------------
-  // Window
-  // -----------------------------------------
-  .window-header {
-    color: var(--swnr-t-titlebar-text);
-    border-bottom: var(--swnr-t-titlebar-rule);
-
-    .window-title {
-      font-family: var(--swnr-t-font-title);
-      font-weight: var(--swnr-t-title-weight);
-      font-size: var(--swnr-t-title-size);
-      letter-spacing: var(--swnr-t-display-tracking);
-      text-transform: var(--swnr-t-display-case);
-    }
-
-    button.header-control {
-      --button-text-color: var(--swnr-t-titlebar-text);
-      --button-hover-text-color: var(--swnr-t-accent-bright);
-    }
-  }
 
   // -----------------------------------------
   // Form controls
@@ -148,7 +133,8 @@
     --checkbox-checkmark-color: var(--swnr-t-on-accent);
   }
 
-  button:not(.header-control) {
+  button:not(.header-control),
+  a.button {
     --button-background-color: var(--swnr-t-raise);
     --button-border-color: var(--swnr-t-line-strong);
     --button-text-color: var(--swnr-t-text);
@@ -156,10 +142,15 @@
     --button-hover-border-color: var(--swnr-t-accent);
     --button-hover-text-color: var(--swnr-t-on-accent);
     --button-focus-outline-color: var(--swnr-t-accent);
+    border-radius: var(--swnr-t-radius);
+  }
+
+  // Not a button that is itself an icon: its font is the icon.
+  button:not(.header-control, .icon, [class*="fa-"]),
+  a.button {
     font-family: var(--swnr-t-font-display);
     letter-spacing: var(--swnr-t-display-tracking);
     text-transform: var(--swnr-t-display-case);
-    border-radius: var(--swnr-t-radius);
   }
 
   fieldset > legend,
@@ -178,7 +169,34 @@
     --content-link-icon-color: var(--swnr-t-accent);
     --content-link-text-color: var(--swnr-t-text);
   }
+}
 
+// -----------------------------------------
+// Window
+// -----------------------------------------
+@include theme.frame {
+  box-shadow: var(--swnr-t-frame-shadow);
+
+  .window-header {
+    color: var(--swnr-t-titlebar-text);
+    border-bottom: var(--swnr-t-titlebar-rule);
+
+    .window-title {
+      font-family: var(--swnr-t-font-title);
+      font-weight: var(--swnr-t-title-weight);
+      font-size: var(--swnr-t-title-size);
+      letter-spacing: var(--swnr-t-display-tracking);
+      text-transform: var(--swnr-t-display-case);
+    }
+
+    button.header-control {
+      --button-text-color: var(--swnr-t-titlebar-text);
+      --button-hover-text-color: var(--swnr-t-accent-bright);
+    }
+  }
+}
+
+@include theme.skin {
   .rollable:hover,
   .rollable:focus {
     color: var(--swnr-t-accent-2);

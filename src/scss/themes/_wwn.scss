@@ -79,7 +79,9 @@
   --swnr-t-bar-stowed: linear-gradient(90deg, #d9a93a, #ecc96e);
   --swnr-t-bar-effort: linear-gradient(90deg, #a987d6, #c6afe6);
   --swnr-t-bar-over: linear-gradient(90deg, #dd6a5e, #ea9589);
+}
 
+@include theme.theme-rules("wwn") {
   // Section headers are set in the title face, as a chapter heading would be.
   // Cinzel is wide, so it is set a size down and without extra tracking.
   .items-header,

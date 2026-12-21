@@ -9,6 +9,10 @@
  * "default" sets no attribute at all, which leaves the sheets exactly as they are
  * without the theme layer.
  *
+ * A second attribute, `data-swnr-theme-ui`, carries the theme to the rest of
+ * Foundry (src/scss/themes/_interface.scss): the sidebar, chat, menus, other
+ * windows. It is only ever set alongside a theme.
+ *
  * To add a built-in theme: add its id here, a label under swnr.settings.sheetThemes
  * in lang/en.json, and a token file next to the others (see _swn.scss for the list).
  *
@@ -38,9 +42,6 @@ const BUILT_IN = new Set(Object.keys(SHEET_THEMES).filter((id) => id !== "defaul
  */
 const registered = new Map();
 
-/** The windows a theme paints. Keep in step with $window in themes/_mixins.scss. */
-const WINDOW = ":is(.application.swnr, .application.dialog, .application.active-effect-config)";
-
 /** The <style> element that holds the registered themes' tokens. */
 const STYLE_ID = "swnr-sheet-themes";
 
@@ -61,13 +62,32 @@ export function getSheetTheme() {
 }
 
 /**
- * Name the active theme on <body>. The stylesheet does the rest, so open windows
- * change at once and nothing needs to re-render.
+ * Whether this client carries its sheet theme to the rest of Foundry: its own
+ * choice, or the world's.
+ * @returns {boolean}
+ */
+export function getInterfaceTheme() {
+  try {
+    const own = game.settings.get("swnr", "sheetThemeInterfaceClient");
+    if (own === "on") return true;
+    if (own === "off") return false;
+    return game.settings.get("swnr", "sheetThemeInterface") === true;
+  } catch (_err) {
+    return false; // Settings not registered yet.
+  }
+}
+
+/**
+ * Name the active theme on <body>, and whether it reaches past the sheets. The
+ * stylesheet does the rest, so open windows change at once and nothing needs to
+ * re-render.
  */
 export function applySheetTheme() {
   const theme = getSheetTheme();
-  if (theme === "default") delete document.body.dataset.swnrTheme;
-  else document.body.dataset.swnrTheme = [registered.get(theme)?.base, theme].filter(Boolean).join(" ");
+  const body = document.body;
+  if (theme === "default") delete body.dataset.swnrTheme;
+  else body.dataset.swnrTheme = [registered.get(theme)?.base, theme].filter(Boolean).join(" ");
+  body.toggleAttribute("data-swnr-theme-ui", theme !== "default" && getInterfaceTheme());
 }
 
 /**
@@ -210,10 +230,11 @@ function knownTokens() {
 /**
  * Write every registered theme's tokens to one <style> element.
  *
- * The rules use the selectors of the built-in themes (themes/_mixins.scss) and go
- * in the cascade layer Foundry loads system stylesheets into. Coming later, a
- * theme's values win over its base theme's at equal specificity, while the base's
- * dark rule, which is more specific, still wins over the theme's light one.
+ * The rules use the selectors of the built-in themes (the theme and theme-dark
+ * mixins in themes/_mixins.scss: keep the two in step) and go in the cascade layer
+ * Foundry loads system stylesheets into. Coming later, a theme's values win over
+ * its base theme's at equal specificity, while the base's dark rule, which is more
+ * specific, still wins over the theme's light one.
  */
 function writeRegisteredThemes() {
   let style = document.getElementById(STYLE_ID);
@@ -228,12 +249,9 @@ function writeRegisteredThemes() {
   };
   let css = "";
   for (const [id, { light, dark }] of registered) {
-    const themed = `body[data-swnr-theme~="${id}"] ${WINDOW}`;
-    css += block(themed, light);
-    css += block(
-      `body.theme-dark[data-swnr-theme~="${id}"] ${WINDOW}:not(.theme-light),\n${themed}.theme-dark`,
-      dark,
-    );
+    const themed = `body[data-swnr-theme~="${id}"]`;
+    css += block(`${themed},\n${themed} .themed.theme-light`, light);
+    css += block(`body.theme-dark[data-swnr-theme~="${id}"],\n${themed} .themed.theme-dark`, dark);
   }
   style.textContent = css ? `@layer system {\n${css}}\n` : "";
 }

@@ -82,7 +82,9 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
   --swnr-t-bar-stowed: linear-gradient(90deg, #cf9230, #e3b45e);
   --swnr-t-bar-effort: linear-gradient(90deg, #a07ab8, #bd9dd0);
   --swnr-t-bar-over: linear-gradient(90deg, #d6563e, #dd7c68);
+}
 
+@include theme.theme-rules("awn") {
   // Hazard tape along the bottom of the title bar.
   .window-header::after {
     content: "";

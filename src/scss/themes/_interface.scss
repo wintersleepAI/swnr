@@ -1,0 +1,318 @@
+@use "mixins" as theme;
+
+// The theme, carried to the rest of Foundry: the sidebar, chat, context menus, the
+// main menu and the controls around the canvas. Windows are covered by the chrome
+// and frame parts of _skin.scss.
+//
+// All of it sits behind the Theme the Foundry Interface settings (<body> carries
+// data-swnr-theme-ui), and it reads the same tokens as the sheets: there are none
+// of its own, so a theme never has to say anything about the interface.
+//
+// Core draws nearly all of this from variables, so most of the file gives those
+// variables a token. Light or dark is Foundry's choice, part by part: the
+// interface has a colour scheme of its own in Configure Settings, and core always
+// draws the chat log light. The tokens follow (see _mixins.scss).
+
+@include theme.interface-roots {
+  --sidebar-background: var(--swnr-t-window);
+  --sidebar-separator: 1px solid var(--swnr-t-line);
+  --sidebar-entry-hover-bg: var(--swnr-t-row-hover);
+  --sidebar-folder-color: var(--swnr-t-frame);
+
+  --table-background-color: transparent;
+  --table-header-bg-color: var(--swnr-t-panel-soft);
+  --table-header-border-color: var(--swnr-t-line-strong);
+  --table-header-text-color: var(--swnr-t-text-strong);
+  --table-row-color-even: var(--swnr-t-panel-soft);
+  --table-row-color-odd: transparent;
+  --table-row-color-highlight: var(--swnr-t-row-hover);
+
+  --color-text-selection: var(--swnr-t-on-accent);
+  --color-text-selection-bg: var(--swnr-t-accent);
+  --color-text-hyperlink: var(--swnr-t-accent);
+  --color-underline-header: var(--swnr-t-accent);
+  --color-underline-active: var(--swnr-t-accent);
+  --color-underline-inactive: var(--swnr-t-line-strong);
+}
+
+@include theme.interface {
+  // -----------------------------------------
+  // Controls: the sidebar's tab buttons, the scene tools, anything round the canvas
+  // -----------------------------------------
+  // The portrait button colour is the theme's one opaque surface for a small
+  // control, which is what these are: they sit on the map, not on a window.
+  .ui-control {
+    --control-bg-color: var(--swnr-t-portrait-button);
+    --control-border-color: var(--swnr-t-line-strong);
+    --control-icon-color: var(--swnr-t-text);
+    --control-hover-bg-color: var(--swnr-t-portrait-button);
+    --control-hover-border-color: var(--swnr-t-accent);
+    --control-hover-icon-color: var(--swnr-t-accent);
+    --control-active-bg-color: var(--swnr-t-accent);
+    --control-active-border-color: var(--swnr-t-accent);
+    --control-active-icon-color: var(--swnr-t-on-accent);
+    --control-button-border-color: var(--swnr-t-accent);
+    --control-button-hover-bg-color: var(--swnr-t-accent);
+    --control-button-hover-border-color: var(--swnr-t-accent);
+    // A toggle is a switch, not a tool: it takes the second accent.
+    --toggle-bg-color: var(--swnr-t-portrait-button);
+    --toggle-border-color: var(--swnr-t-accent-2);
+    --toggle-active-bg-color: var(--swnr-t-accent-2);
+    --toggle-active-border-color: var(--swnr-t-accent-2);
+    border-radius: var(--swnr-t-radius);
+  }
+
+  .ui-control.button:hover {
+    --control-hover-icon-color: var(--swnr-t-on-accent);
+  }
+
+  .ui-control:disabled,
+  .ui-control.disabled {
+    --control-hover-bg-color: var(--control-bg-color);
+    --control-hover-border-color: var(--control-border-color);
+    --control-hover-icon-color: var(--control-icon-color);
+  }
+
+  // -----------------------------------------
+  // Older windows
+  // -----------------------------------------
+  // Core paints a parchment image straight onto these. It always draws them
+  // light, so they take the theme's light values.
+  .app.window-app .window-content {
+    background: var(--swnr-t-window);
+    color: var(--swnr-t-text);
+  }
+
+  // -----------------------------------------
+  // Sidebar
+  // -----------------------------------------
+  .sidebar-tab {
+    color: var(--swnr-t-text);
+
+    // Docked, and not the chat tab, which core leaves see-through unless the
+    // user gives it a background.
+    &:not(.sidebar-popout):is(:not(.chat-sidebar), .with-background) {
+      border: 1px solid var(--swnr-t-frame);
+      border-right: 0;
+      border-radius: var(--swnr-t-radius) 0 0 var(--swnr-t-radius);
+    }
+  }
+
+  // Core sets these one-line dividers large, in a condensed face. A theme's display
+  // face is wider, so they come down a size and lose their tracking to fit.
+  .sidebar-tab h4.divider {
+    font-size: var(--font-size-18);
+    letter-spacing: normal;
+  }
+
+  // Most of the stock actor and item art is drawn in white.
+  .directory .directory-item img {
+    background: var(--swnr-t-icon-bg);
+  }
+
+  .directory .directory-item {
+    &.folder,
+    &.folder .directory-item,
+    .subdirectory > .directory-item:first-child {
+      border-color: var(--swnr-t-line);
+    }
+
+    &:is(.context, .active)::after {
+      border-color: var(--swnr-t-accent);
+    }
+  }
+
+  // A folder's bar is the frame colour, or the folder's own: both take light text.
+  li.folder > .folder-header {
+    font-family: var(--swnr-t-font-display);
+    letter-spacing: var(--swnr-t-display-tracking);
+
+    .folder-name {
+      font-size: var(--font-size-14);
+    }
+  }
+
+  // -----------------------------------------
+  // Chat
+  // -----------------------------------------
+  // Core draws the chat log light whatever the interface is doing, and marks it so:
+  // the messages take the theme's light values.
+  .chat-message {
+    --chat-message-background: var(--swnr-t-window);
+    --chat-message-border-color: var(--swnr-t-line-strong);
+    // A whisper, a blind roll and an emote are told apart by their edge, not by a
+    // tinted card: a tint costs the small grey text its contrast.
+    --color-whisper-background: var(--swnr-t-window);
+    --color-whisper-border: var(--swnr-t-accent-2);
+    --color-blind-background: var(--swnr-t-window);
+    --color-blind-border: var(--swnr-t-warning);
+    --color-emote-background: var(--swnr-t-window);
+    --color-emote-border: var(--swnr-t-accent);
+    color: var(--swnr-t-text);
+    border-width: 1px;
+    border-radius: var(--swnr-t-radius);
+
+    &.whisper {
+      box-shadow: inset 4px 0 0 var(--swnr-t-accent-2);
+    }
+
+    &.blind {
+      box-shadow: inset 4px 0 0 var(--swnr-t-warning);
+    }
+
+    &.emote {
+      box-shadow: inset 4px 0 0 var(--swnr-t-accent);
+    }
+
+    .message-header {
+      color: var(--swnr-t-text-muted);
+    }
+
+    .message-sender {
+      font-family: var(--swnr-t-font-display);
+      font-weight: var(--swnr-t-display-weight);
+      letter-spacing: var(--swnr-t-display-tracking);
+      color: var(--swnr-t-accent);
+    }
+
+    .dice-roll .dice-formula,
+    .dice-roll .dice-total {
+      border-color: var(--swnr-t-line-strong);
+      border-radius: var(--swnr-t-radius);
+      background: var(--swnr-t-panel-soft);
+      box-shadow: none;
+    }
+
+    .dice-roll .dice-total {
+      font-family: var(--swnr-t-font-display);
+      color: var(--swnr-t-text-strong);
+    }
+
+    .table-draw .table-description,
+    .table-draw ul.table-results li {
+      border-color: var(--swnr-t-line);
+    }
+  }
+
+  // The editor toolbar and its menus. Opaque: text scrolls underneath it.
+  .prosemirror,
+  prose-mirror,
+  #prosemirror-dropdown,
+  .menu-dialog.prosemirror {
+    --menu-background: var(--swnr-t-portrait-button);
+    --dropdown-background: var(--swnr-t-portrait-button);
+    --dropdown-border: var(--swnr-t-line-strong);
+    --dialog-background: var(--swnr-t-portrait-button);
+    --dialog-border: var(--swnr-t-line-strong);
+    --color-control-hover: var(--swnr-t-row-hover);
+    --color-form-label-hover: var(--swnr-t-text-strong);
+    --button-text-color: var(--swnr-t-text);
+  }
+
+  // The message box.
+  #chat-message {
+    --text-color: var(--swnr-t-text);
+    --placeholder-color: var(--swnr-t-text-muted);
+    --background-color: var(--swnr-t-field);
+    --border-color: var(--swnr-t-line-strong);
+  }
+
+  // -----------------------------------------
+  // Combat tracker
+  // -----------------------------------------
+  .combat-tracker {
+    --active-input-bg-color: var(--swnr-t-field);
+    --entry-hover-bg: var(--swnr-t-row-hover);
+    --entry-active-bg: color-mix(in srgb, var(--swnr-t-accent) 18%, transparent);
+  }
+
+  // -----------------------------------------
+  // Menus
+  // -----------------------------------------
+  #context-menu {
+    --background-color: var(--swnr-t-window);
+    --border-color: var(--swnr-t-line-strong);
+    --text-color: var(--swnr-t-text);
+    --hover-text-color: var(--swnr-t-on-accent);
+    --group-separator: var(--swnr-t-line);
+    --hover-entry-border: var(--swnr-t-accent);
+    --hover-entry-background: var(--swnr-t-accent);
+    border-radius: var(--swnr-t-radius);
+  }
+
+  #autocomplete {
+    --background-color: var(--swnr-t-portrait-button);
+    --border-color: var(--swnr-t-line-strong);
+    --active-background-color: var(--swnr-t-accent);
+    --active-color: var(--swnr-t-on-accent);
+  }
+
+  // The main menu (Esc).
+  #menu {
+    background: var(--swnr-t-window);
+    border: 1px solid var(--swnr-t-frame);
+    border-radius: var(--swnr-t-radius);
+    box-shadow: var(--swnr-t-frame-shadow);
+
+    #main-menu-items li {
+      color: var(--swnr-t-text);
+
+      &:hover {
+        color: var(--swnr-t-accent);
+        text-shadow: var(--swnr-t-glow);
+      }
+    }
+
+    button[data-action="close"] {
+      --button-text-color: var(--swnr-t-text-muted);
+      --button-background-color: transparent;
+      --button-hover-background-color: transparent;
+      --button-hover-text-color: var(--swnr-t-accent);
+    }
+  }
+
+  // -----------------------------------------
+  // Players
+  // -----------------------------------------
+  #players {
+    --background-color: var(--swnr-t-window);
+    --border-color: var(--swnr-t-frame);
+    --text-color: var(--swnr-t-text-muted);
+    --player-name-color: var(--swnr-t-text);
+    --player-name-idle-color: var(--swnr-t-text-muted);
+    --player-name-self-color: var(--swnr-t-accent);
+
+    #players-active,
+    #players-inactive {
+      border-radius: var(--swnr-t-radius);
+    }
+  }
+
+  // -----------------------------------------
+  // Hotbar
+  // -----------------------------------------
+  #hotbar {
+    --slot-color: var(--swnr-t-portrait-button);
+    --key-bg-color-empty: var(--swnr-t-bar-track);
+    --key-bg-color-full: var(--swnr-t-bar-track);
+    --key-text-color: var(--swnr-t-text);
+
+    #action-bar .slot {
+      border-color: var(--swnr-t-line-strong);
+      border-radius: var(--swnr-t-radius);
+
+      .key {
+        border-radius: var(--swnr-t-radius) 0 var(--swnr-t-radius) 0;
+      }
+
+      .slot-icon {
+        border-radius: var(--swnr-t-radius);
+      }
+
+      &:hover,
+      &.drop-target {
+        border-color: var(--swnr-t-accent);
+      }
+    }
+  }
+}

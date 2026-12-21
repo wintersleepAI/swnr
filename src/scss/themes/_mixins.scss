@@ -2,40 +2,99 @@
 //
 // The active theme is named on <body> as data-swnr-theme (helpers/theme.mjs). A theme
 // registered by a module extends a built-in one, and the attribute then lists both
-// ("wwn ember"), which is why the themes match with ~= and not =. Every sheet and
-// window of the system is an .application.swnr. Dialogs are themed too,
-// whoever opened them: most of the system's roll prompts are plain DialogV2s with
-// no class of their own, and one in Foundry's stock look in front of a themed sheet
-// reads as a mistake. Active effect windows are themed for the same reason: they
-// open from the system's sheets. Other core windows (settings, journals, the
-// sidebar) are left alone.
+// ("wwn ember"), which is why the themes match with ~= and not =.
 //
-// Light or dark follows Foundry: <body> carries the user's colour scheme, and a
-// sheet given its own in Sheet Configuration carries .theme-light or .theme-dark
-// itself.
+// Tokens and rules are scoped separately.
+//
+// The tokens sit on whatever carries Foundry's colour scheme: <body> for the user's
+// own choice, and any element Foundry marks .themed with a scheme of its own (a sheet
+// given one in Sheet Configuration, the interface, the chat log, a context menu).
+// Everything else inherits them, so each part of the page gets the light or dark
+// values that match the scheme Foundry is drawing it in. A token does nothing until
+// a rule reads it.
+//
+// The rules that read them have two scopes:
+//  - The system's windows, whenever a theme is chosen. Every sheet and window of
+//    the system is an .application.swnr. Dialogs are themed too, whoever opened
+//    them: most of the system's roll prompts are plain DialogV2s with no class of
+//    their own, and one in Foundry's stock look in front of a themed sheet reads
+//    as a mistake. Active effect windows are themed for the same reason: they
+//    open from the system's sheets.
+//  - The rest of Foundry (every other window, the sidebar, chat, menus and the
+//    controls around the canvas), only when <body> also carries
+//    data-swnr-theme-ui: the Theme the Foundry Interface settings.
 
-// Keep in step with WINDOW in helpers/theme.mjs, which writes the same selectors
-// for registered themes.
 $window: ":is(.application.swnr, .application.dialog, .application.active-effect-config)";
+$ui: "body[data-swnr-theme][data-swnr-theme-ui]";
 
-// Rules for every theme: where the skin reads the tokens.
-@mixin skin {
-  body[data-swnr-theme] #{$window} {
-    @content;
-  }
-}
+// Where Foundry's own variables have to be given again for the interface: the
+// elements core sets them on. A .themed element inside one of those starts over
+// with Foundry's values, so it is listed as well.
+//
+// The ids are written as attributes on purpose. :is() takes the weight of its
+// heaviest argument, so one #id here would lift every chrome rule above the skin's
+// rules for the same control whenever the interface is themed.
+$ui-roots: ':is(.application, .window-app, [id="interface"], [id="context-menu"], [id="menu"])';
 
-// One theme's tokens, and any rules of its own. These are its light values.
+// One theme's tokens. These are its light values.
 @mixin theme($id) {
-  body[data-swnr-theme~="#{$id}"] #{$window} {
+  body[data-swnr-theme~="#{$id}"],
+  body[data-swnr-theme~="#{$id}"] .themed.theme-light {
     @content;
   }
 }
 
 // The tokens that differ in that theme's dark version.
 @mixin theme-dark($id) {
-  body.theme-dark[data-swnr-theme~="#{$id}"] #{$window}:not(.theme-light),
-  body[data-swnr-theme~="#{$id}"] #{$window}.theme-dark {
+  body.theme-dark[data-swnr-theme~="#{$id}"],
+  body[data-swnr-theme~="#{$id}"] .themed.theme-dark {
+    @content;
+  }
+}
+
+// Rules of one theme's own, for its windows.
+@mixin theme-rules($id) {
+  body[data-swnr-theme~="#{$id}"] #{$window},
+  body[data-swnr-theme~="#{$id}"][data-swnr-theme-ui] .application {
+    @content;
+  }
+}
+
+// Rules for every theme: the variables and form controls every themed surface shares.
+@mixin chrome {
+  body[data-swnr-theme] #{$window},
+  #{$ui} #{$ui-roots},
+  #{$ui} #{$ui-roots} .themed {
+    @content;
+  }
+}
+
+// Rules for every theme: the frame of a window.
+@mixin frame {
+  body[data-swnr-theme] #{$window},
+  #{$ui} :is(.application, .window-app) {
+    @content;
+  }
+}
+
+// Rules for every theme: the system's own components.
+@mixin skin {
+  body[data-swnr-theme] #{$window} {
+    @content;
+  }
+}
+
+// Rules for every theme, for the parts of Foundry outside the system's windows.
+@mixin interface {
+  #{$ui} {
+    @content;
+  }
+}
+
+// Foundry's variables for the interface, on the elements core sets them on.
+@mixin interface-roots {
+  #{$ui} #{$ui-roots},
+  #{$ui} #{$ui-roots} .themed {
     @content;
   }
 }
