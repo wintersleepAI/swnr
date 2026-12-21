@@ -1,7 +1,7 @@
 import { prepareActiveEffectCategories } from '../helpers/effects.mjs';
 import { getGameSettings } from '../helpers/register-settings.mjs';
 import { headerFieldWidget, groupFieldWidget } from '../helpers/handlebar.mjs';
-import { initSkills, initCompendSkills, calcMod, chatMode } from '../helpers/utils.mjs';
+import { initSkills, initCompendSkills, calcMod } from '../helpers/utils.mjs';
 import { SWNBaseSheet } from './base-sheet.mjs';
 import { resetActorSoak } from '../helpers/refresh-orchestrator.mjs';
 import { isPartyMember } from '../helpers/party.mjs';
@@ -1147,57 +1147,22 @@ export class SWNActorSheet extends SWNBaseSheet {
     if (this.actor.type !== "npc") {
       return;
     }
+    let modifier;
     try {
-      const modifier = await foundry.applications.api.DialogV2.prompt({
-        window: { title: "NPC Reaction Roll (Private)" },
-        content: "Modifier: <input name='modifier' type='number' value='0' step='1' />",
-        ok: { 
-          label: "Roll",
+      modifier = await foundry.applications.api.DialogV2.prompt({
+        window: { title: "swnr.npc.reaction.rollTitle" },
+        content: `<label>${game.i18n.localize("swnr.npc.reaction.modifier")} <input name="modifier" type="number" value="0" step="1" autofocus /></label>`,
+        ok: {
+          label: "swnr.npc.reaction.roll",
           callback: (event, button, dialog) => button.form.elements.modifier.value
         },
-        reject: true
-      });
-      function defineResult(
-        text,
-        range
-      ) {
-        return {
-          text: game.i18n.localize("swnr.npc.reaction." + text),
-          type: 0,
-          range,
-          flags: { swnr: { type: text.toLocaleLowerCase() } },
-          weight: 1 + range[1] - range[0],
-          _id: text.toLocaleLowerCase().padEnd(16, "0"),
-        };
-      }
-      const tableResults = [
-        defineResult("hostile", [-99, 2]),
-        defineResult("negative", [3, 5]),
-        defineResult("neutral", [6, 8]),
-        defineResult("positive", [9, 11]),
-        defineResult("friendly", [12, 99]),
-      ];
-  
-      const rollTable = (await RollTable.create(
-        {
-          name: "NPC Reaction",
-          description: " ", //todo: spice this up
-          formula: `2d6 + ${modifier}`,
-          results: tableResults,
-        },
-        { temporary: true }
-      ));
-  
-      // CONST.DICE_ROLL_MODES is deprecated since v14 (removed in v16).
-      const { results } = await rollTable.draw({ rollMode: chatMode("gm") });
-  
-      await this.actor.update({
-        "system.reaction": results[0].id?.split("0")[0],
+        rejectClose: true
       });
     } catch {
-      // User cancelled
+      // The dialog was closed without rolling.
       return;
     }
+    await this.actor.system.rollReaction(modifier);
   }
 
   static async _onMoraleRoll(event, _target) {

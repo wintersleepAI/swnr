@@ -1,6 +1,7 @@
 import { SWNPartySheet } from '../apps/party-sheet.mjs';
 import { DEFAULT_XP_CUSTOM_LIST } from './level-progression.mjs';
 import { SHEET_THEMES, USE_WORLD_THEME, applySheetTheme } from './theme.mjs';
+import { refreshCombatOrder } from '../documents/combat.mjs';
 
 /**
  * Get predefined language lists based on preset selection
@@ -392,6 +393,33 @@ export const registerSettings = function () {
     onChange: refreshSheets,
   });
 
+  // Combat ---------------------------------------------------------------------
+  // Read by SWNCombat (documents/combat.mjs) when initiative is rolled and when
+  // a round ends.
+  game.settings.register("swnr", "initiativeMode", {
+    name: "swnr.settings.initiativeMode",
+    hint: "swnr.settings.initiativeModeHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      individual: "swnr.settings.initiativeModes.individual",
+      side: "swnr.settings.initiativeModes.side",
+    },
+    default: "individual",
+    // The modes break ties differently, so a combat under way is put in order.
+    onChange: refreshCombatOrder,
+  });
+
+  game.settings.register("swnr", "initiativeReroll", {
+    name: "swnr.settings.initiativeReroll",
+    hint: "swnr.settings.initiativeRerollHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
   // Experience -----------------------------------------------------------------
   // Read when a character changes level (helpers/level-progression.mjs), which
   // writes the XP for the next level onto the sheet; changing the setting does
@@ -642,6 +670,8 @@ export const getGameSettings = function () {
     availableLanguages: game.settings.get("swnr", "availableLanguages"),
     parsedLanguageList: game.settings.get("swnr", "parsedLanguageList"),
     showTempPoolModifiers: game.settings.get("swnr", "showTempPoolModifiers"),
+    initiativeMode: game.settings.get("swnr", "initiativeMode"),
+    initiativeReroll: game.settings.get("swnr", "initiativeReroll"),
     currency: {
       baseCurrencyName: game.settings.get("swnr", "baseCurrencyName"),
       baseCurrencyEnc: game.settings.get("swnr", "baseCurrencyEnc"),

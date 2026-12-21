@@ -2110,6 +2110,14 @@
       "defaultExtraLabelHint": "The default label for the extra item location field on the character sheet.",
       "unskilledPenalty": "Unskilled Skill Roll Penalty",
       "unskilledPenaltyHint": "The penalty for unskilled skill rolls. Default is -1.",
+      "initiativeMode": "Initiative",
+      "initiativeModeHint": "Individual: every combatant rolls 1d8 plus their Dexterity modifier, as in Stars Without Number. By Side: each side rolls 1d8 once, adding the best modifier among its members, and the whole side acts together, as in Worlds, Cities and Ashes Without Number. Everything a player owns and every Friendly token is one side; other tokens are grouped by their disposition. A character with 'Advantage' on Init. lets their side roll twice and keep the better. PCs win ties.",
+      "initiativeModes": {
+        "individual": "Individual",
+        "side": "By Side"
+      },
+      "initiativeReroll": "Reroll Initiative Each Round",
+      "initiativeRerollHint": "When a round ends, everyone still in the fight rolls initiative again, so the order changes from round to round. A house rule: by the book, initiative is rolled once.",
       "encumbranceWarnings": "Encumbrance Warnings",
       "encumbranceWarningsHint": "Warn a player when their character goes over the Readied or Stowed limit, and show on the character sheet whether they are lightly or heavily encumbered and their reduced Move.",
       "partyTrackerName": "Party Tracker Name",
@@ -2160,11 +2168,18 @@
       "groups": {
         "world": "World Settings",
         "rules": "Rules Settings",
+        "combat": "Combat Settings",
         "attack": "Attack Settings",
         "party": "Party Settings",
         "appearance": "Appearance",
         "other": "Other Settings"
       }
+    },
+    "combat": {
+      "side": "{side} side",
+      "sideRollsInitiative": "{side} rolls for Initiative!",
+      "sideBestModifier": "(best modifier: {name})",
+      "sideNeedsGM": "Your combatants have the roll, but with no Gamemaster connected the rest of your side does not. They will need it set by hand."
     },
     "advancement": {
       "legend": "Level Advancement",
@@ -2470,7 +2485,11 @@
         "negative": "Negative",
         "neutral": "Neutral",
         "positive": "Positive",
-        "friendly": "Friendly"
+        "friendly": "Friendly",
+        "table": "NPC Reaction",
+        "rollTitle": "NPC Reaction Roll (Private)",
+        "modifier": "Modifier:",
+        "roll": "Roll"
       },
       "morale-check": "Morale Check",
       "trained-skill": "Trained Skill",

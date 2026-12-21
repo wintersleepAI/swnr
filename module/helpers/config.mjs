@@ -204,6 +204,26 @@ SWN.reactionTypes = {
   friendly: 'swnr.npc.reaction.friendly',
 };
 
+// The token disposition a new actor of each type starts with, where core's own
+// default is Hostile. A type not listed keeps core's. An NPC is Secret, core's
+// word for unknown, until a reaction roll says otherwise.
+SWN.defaultDispositions = {
+  character: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
+  npc: CONST.TOKEN_DISPOSITIONS.SECRET,
+};
+
+// The token disposition a reaction roll gives an NPC. Only the two ends of the
+// table move a token off Neutral: a Negative NPC is unhelpful but no enemy, and a
+// Positive one is cooperative but no ally. A reaction not listed (unknown) leaves
+// the token as it is.
+SWN.reactionDispositions = {
+  hostile: CONST.TOKEN_DISPOSITIONS.HOSTILE,
+  negative: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+  neutral: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+  positive: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+  friendly: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
+};
+
 SWN.vehicleTypes = {
   ship: 'TYPES.Actor.ship',
   vehicle: 'TYPES.Actor.vehicle',

@@ -2,6 +2,7 @@
 import { SWNActor } from './documents/actor.mjs';
 import { SWNItem } from './documents/item.mjs';
 import { SWNTokenDocument } from './documents/token.mjs';
+import { SWNCombat, SWNCombatant, registerCombatQueries } from './documents/combat.mjs';
 // Import sheet classes.
 import { SWNActorSheet } from './sheets/actor-sheet.mjs';
 import { SWNItemSheet } from './sheets/item-sheet.mjs';
@@ -43,6 +44,8 @@ globalThis.swnr = {
     SWNActor,
     SWNItem,
     SWNTokenDocument,
+    SWNCombat,
+    SWNCombatant,
   },
   applications: {
     SWNActorSheet,
@@ -82,13 +85,18 @@ Hooks.once('init', function () {
   applySheetTheme();
 
   /**
-   * Set an initiative formula for the system
+   * Set an initiative formula for the system. A fallback: SWNCombatant asks the
+   * actor for its roll, and SWNCombat rolls for a whole side when the world uses
+   * side initiative.
    * @type {String}
    */
   CONFIG.Combat.initiative = {
     formula: '1d8 + @stats.dex.mod',
     decimals: 2,
   };
+  CONFIG.Combat.documentClass = SWNCombat;
+  CONFIG.Combatant.documentClass = SWNCombatant;
+  registerCombatQueries();
 
   // Define custom Document and DataModel classes
   CONFIG.Actor.documentClass = SWNActor;
@@ -245,15 +253,6 @@ Hooks.once('ready', async function () {
   // Tell the GM, once per world, about the separate sector importer module.
   // Not awaited and never fatal: it is a courtesy note, not part of start-up.
   suggestSectorImporter().catch((err) => console.warn("SWNR | Sector importer note failed", err));
-
-  // Override initiative roll method (consolidated from duplicate hook)
-  const originalGetInitiativeRoll = Combatant.prototype.getInitiativeRoll;
-  Combatant.prototype.getInitiativeRoll = function () {
-    if (this.actor?.rollInitiative) {
-      return this.actor.rollInitiative();
-    }
-    return originalGetInitiativeRoll.call(this);
-  };
 
   // Migration runs last: it awaits, and nothing above should wait on it.
   const storedVersion = game.settings.get('swnr', 'systemMigrationVersion');

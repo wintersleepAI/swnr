@@ -42,6 +42,10 @@ export const SETTING_GROUPS = [
     ],
   },
   {
+    legend: "swnr.settings.groups.combat",
+    keys: ["initiativeMode", "initiativeReroll"],
+  },
+  {
     legend: "swnr.settings.groups.attack",
     keys: ["attackRoll", "damageRoll", "addShockMessage"],
   },

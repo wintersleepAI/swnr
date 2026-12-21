@@ -65,6 +65,16 @@ export function chatMode(mode) {
 }
 
 /**
+ * A visibility as the option that Roll#toMessage and RollTable#draw take, which
+ * v13 calls `rollMode` and v14 `messageMode`. Spread it into their options.
+ * @param {"public"|"gm"|"blind"|"self"} mode
+ * @returns {{messageMode: string}|{rollMode: string}}
+ */
+export function chatModeOption(mode) {
+  return { [usesMessageMode() ? "messageMode" : "rollMode"]: chatMode(mode) };
+}
+
+/**
  * Apply the configured visibility to outgoing chat data, on either core version.
  * Replaces direct calls to the deprecated ChatMessage.applyRollMode().
  * @param {object} chatData  Chat data to be mutated in place.

@@ -124,6 +124,12 @@ export class SWNActor extends Actor {
       applyLevelProgression(this, changes, { from: null, to: this.system.level.value, userId: user.id });
       if (!foundry.utils.isEmpty(changes)) this.updateSource(changes);
     }
+    // Core starts every token Hostile. A copy, an import, or anything else that
+    // arrives with a disposition keeps it.
+    const disposition = CONFIG.SWN.defaultDispositions[this.type];
+    if (disposition !== undefined && !foundry.utils.hasProperty(data, "prototypeToken.disposition")) {
+      this.updateSource({ "prototypeToken.disposition": disposition });
+    }
     if (options?.fromCompendium && this.type === "npc" && isHeroicDamageEnabled()) {
       const hitPoints = heroicHitPoints(String(this.system.hitDice ?? "").split("+")[0].trim());
       if (hitPoints !== null && hitPoints > 0) {
@@ -163,55 +169,65 @@ export class SWNActor extends Actor {
   }
 
   /**
-  * @override
-  * Override the standard permission test for an Item.
-  * Determine default artwork based on the provided item data.
-  * @param {ItemData} itemData  The source item data.
-  * @returns {{img: string}}    Candidate item image.
-  */
-  rollInitiative(options = {}) {
-    // Render a flat modifier as a formula suffix. A negative becomes ` - n` rather
-    // than ` + -n`, which the roll parser rejects; zero or unset contributes
-    // nothing, so the formula stays clean when no modifier applies.
-    const signed = (value) => {
-      const n = Number(value);
-      if (!n) {
-        return '';
-      }
-      return n < 0 ? ` - ${Math.abs(n)}` : ` + ${n}`;
-    };
+   * What this actor brings to an initiative roll, apart from the die itself.
+   * Side initiative (documents/combat.mjs) compares these across a side.
+   * @returns {{adv: boolean, mods: number[], total: number, data: object}}
+   *   `adv`: roll twice and keep the better; `mods`: the flat modifiers, in the
+   *   order they are added; `total`: their sum; `data`: roll data to roll with.
+   */
+  getInitiativeParts() {
+    const num = (value) => Number(value) || 0;
     // Flat initiative modifier, e.g. CWN reflex cyberware. Lives on the base actor
     // (and on ships), so characters, npcs, and ships can all carry one.
-    const initMod = (actor) => signed(actor.system.initiative?.mod);
-    const die = (adv) => (adv ? "2d8kh1" : "1d8");
+    const initMod = (actor) => num(actor.system.initiative?.mod);
+    const parts = (adv, mods, actor) => ({
+      adv: Boolean(adv),
+      mods,
+      total: mods.reduce((sum, mod) => sum + mod, 0),
+      data: actor.getRollData(),
+    });
 
     // For starship actors, use the pilot's initiative. The ship's own modifier
     // applies either way -- it belongs to the hull, not to whoever is in the chair.
     if (this.type === "ship") {
       const shipMod = initMod(this);
       const pilotId = this.system.roles.bridge;
-      if (pilotId && pilotId !== "") {
-        const pilot = game.actors?.get(pilotId);
-        if (pilot && pilot.type === "character") {
-          const intMod = pilot.system.stats.int.mod;
-          const dexMod = pilot.system.stats.dex.mod;
-          const statMod = signed(intMod >= dexMod ? intMod : dexMod);
-          // Use pilot's advInit flag if set.
-          const adv = pilot.system?.tweak?.advInit || false;
-          const formula = `${die(adv)}${statMod}${initMod(pilot)}${shipMod}`;
-          return new Roll(formula, pilot.getRollData());
-        }
+      const pilot = pilotId ? game.actors?.get(pilotId) : null;
+      if (pilot && pilot.type === "character") {
+        const statMod = Math.max(num(pilot.system.stats.int.mod), num(pilot.system.stats.dex.mod));
+        // Use pilot's advInit flag if set.
+        return parts(pilot.system?.tweak?.advInit, [statMod, initMod(pilot), shipMod], pilot);
       }
       // No pilot assigned: the ship rolls on its own, with no stat to draw on.
-      return new Roll(`${die(false)}${shipMod}`, this.getRollData());
+      return parts(false, [shipMod], this);
     }
-  
-    // Regular initiative roll.
-    const adv = this.system?.tweak?.advInit || false;
-    const formula = `${die(adv)} + @stats.dex.mod${initMod(this)}`;
-    return new Roll(formula, this.getRollData());
+
+    // Everyone else: Dexterity, which an NPC does not have.
+    return parts(this.system?.tweak?.advInit, [num(this.system.stats?.dex?.mod), initMod(this)], this);
   }
-  
+
+  /**
+   * The initiative roll for this actor, unevaluated.
+   *
+   * NOTE: this shadows core's Actor#rollInitiative, which rolls for the actor's
+   * combatants in the active combat. SWNCombatant#getInitiativeRoll relies on it.
+   * @returns {Roll}
+   */
+  rollInitiative(options = {}) {
+    // Render a flat modifier as a formula suffix. A negative becomes ` - n` rather
+    // than ` + -n`, which the roll parser rejects; zero or unset contributes
+    // nothing, so the formula stays clean when no modifier applies.
+    const signed = (n) => {
+      if (!n) {
+        return '';
+      }
+      return n < 0 ? ` - ${Math.abs(n)}` : ` + ${n}`;
+    };
+    const { adv, mods, data } = this.getInitiativeParts();
+    const formula = `${adv ? "2d8kh1" : "1d8"}${mods.map(signed).join('')}`;
+    return new Roll(formula, data);
+  }
+
   static getDefaultArtwork(itemData) {
     let itemType = itemData.type;
     if (itemType in CONFIG.SWN.defaultImg) {

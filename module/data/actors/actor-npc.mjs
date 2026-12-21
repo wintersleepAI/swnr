@@ -1,6 +1,7 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
 import { isHeroicDamageEnabled, heroicHitPoints } from '../../helpers/heroic.mjs';
+import { chatModeOption } from '../../helpers/utils.mjs';
 
 export default class SWNNPC extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
@@ -293,6 +294,84 @@ export default class SWNNPC extends SWNActorBase {
         ? game.i18n.localize("swnr.npc.morale.failure")
         : game.i18n.localize("swnr.npc.morale.success");
     roll.toMessage({ flavor, speaker: { actor: this.id } });
+  }
+
+  /**
+   * Roll on the reaction table, privately, and record the result as the NPC's
+   * reaction and as its token disposition (CONFIG.SWN.reactionDispositions).
+   * @param {number} [modifier=0]  Added to the 2d6.
+   * @returns {Promise<string|null>} The reaction rolled, a key of CONFIG.SWN.reactionTypes.
+   */
+  async rollReaction(modifier = 0) {
+    modifier = Math.trunc(Number(modifier)) || 0;
+    const result = (reaction, range) => ({
+      type: CONST.TABLE_RESULT_TYPES.TEXT,
+      description: game.i18n.localize(CONFIG.SWN.reactionTypes[reaction]),
+      range,
+      weight: 1 + range[1] - range[0],
+      flags: { swnr: { type: reaction } },
+      _id: reaction.padEnd(16, "0"),
+    });
+    const sign = modifier < 0 ? "-" : "+";
+    // Built in memory and never saved: the table exists only to be drawn from.
+    const table = new (getDocumentClass("RollTable"))({
+      name: game.i18n.localize("swnr.npc.reaction.table"),
+      formula: modifier ? `2d6 ${sign} ${Math.abs(modifier)}` : "2d6",
+      results: [
+        result("hostile", [-99, 2]),
+        result("negative", [3, 5]),
+        result("neutral", [6, 8]),
+        result("positive", [9, 11]),
+        result("friendly", [12, 99]),
+      ],
+    });
+    const { results } = await table.draw(chatModeOption("gm"));
+    const reaction = results[0]?.flags?.swnr?.type;
+    if (!reaction) return null;
+    await this.setReaction(reaction);
+    return reaction;
+  }
+
+  /**
+   * Record a reaction, and give the NPC's tokens the disposition that goes with it.
+   *
+   * For one token's own actor that is the token. For an actor in the sidebar it
+   * is the prototype token and every token placed from it, apart from those that
+   * have a reaction of their own.
+   * @param {string} reaction  A key of CONFIG.SWN.reactionTypes.
+   */
+  async setReaction(reaction) {
+    const actor = this.parent;
+    const disposition = CONFIG.SWN.reactionDispositions[reaction];
+    const changes = { "system.reaction": reaction };
+    if (disposition === undefined) {
+      await actor.update(changes);
+      return;
+    }
+
+    if (actor.isToken) {
+      await actor.update(changes);
+      await actor.token.update({ disposition });
+      return;
+    }
+
+    changes["prototypeToken.disposition"] = disposition;
+    await actor.update(changes);
+    const byScene = new Map();
+    for (const token of actor.getDependentTokens()) {
+      // The list can hold tokens that were never saved, such as the one core
+      // builds while an actor is dragged onto a scene.
+      if (!token.parent?.tokens?.has(token.id)) continue;
+      if (token.disposition === disposition) continue;
+      const ownReaction = !token.actorLink
+        && foundry.utils.hasProperty(token.delta?._source ?? {}, "system.reaction");
+      if (ownReaction) continue;
+      if (!byScene.has(token.parent)) byScene.set(token.parent, []);
+      byScene.get(token.parent).push({ _id: token.id, disposition });
+    }
+    for (const [scene, updates] of byScene) {
+      await scene.updateEmbeddedDocuments("Token", updates);
+    }
   }
 
   // Set the max/value health based on D8 hit dice
