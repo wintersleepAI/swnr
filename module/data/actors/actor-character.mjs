@@ -60,6 +60,12 @@ export default class SWNCharacter extends SWNActorBase {
     schema.advancementLog = new fields.StringField({ required: true, blank: true, initial: "" });
     schema.unspentSkillPoints = SWNShared.requiredNumber(0);
     schema.unspentPsySkillPoints = SWNShared.requiredNumber(0);
+    // Added to the unspent points above on each level gained
+    // (helpers/advancement.mjs#applySkillPointsPerLevel). Active effects on
+    // class and edge items adjust these: Expert or Educated +1 general, a
+    // psychic class -1 general and +1 psychic.
+    schema.skillPointsPerLevel = SWNShared.requiredNumber(3);
+    schema.psySkillPointsPerLevel = SWNShared.requiredNumber(0);
     schema.extra = SWNShared.resourceField(0, 10);
     schema.stress = SWNShared.requiredNumber(0);
     schema.breakdowns = SWNShared.requiredNumber(0);

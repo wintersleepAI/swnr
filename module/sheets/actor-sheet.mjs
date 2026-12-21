@@ -231,11 +231,35 @@ export class SWNActorSheet extends SWNBaseSheet {
 
     // Offloading context prep to a helper function
     this._prepareItems(context);
-    
+
+    if (this.actor.type === "character") context.skillPointsPerLevel = this._prepareSkillPointsPerLevel();
+
     // Prepare pool data for display
     this._preparePools(context);
 
     return context;
+  }
+
+  /**
+   * Skill points per level for the sheet. Active effects change these (Expert,
+   * Educated, psychic classes), so the inputs hold the stored value -- showing
+   * the effective one would save the effect's change into the stored value on
+   * the next submit -- and the hint gives the effective value when it differs.
+   * @returns {Record<string, {base:number, hint:string}>}
+   */
+  _prepareSkillPointsPerLevel() {
+    const result = {};
+    for (const key of ["skillPointsPerLevel", "psySkillPointsPerLevel"]) {
+      const base = Number(this.actor._source.system[key]) || 0;
+      const value = Number(this.actor.system[key]) || 0;
+      result[key] = {
+        base,
+        hint: value === base
+          ? game.i18n.localize(`SWN.Actor.Character.FIELDS.${key}.hint`)
+          : game.i18n.format("swnr.advancement.perLevelEffective", { value, base }),
+      };
+    }
+    return result;
   }
 
   /** @override */

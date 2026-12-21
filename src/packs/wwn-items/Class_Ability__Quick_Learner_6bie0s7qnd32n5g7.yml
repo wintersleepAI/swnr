@@ -23,7 +23,43 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: GrlQ2elBlQLA9HQj
+    name: Bonus Skill Point
+    img: icons/svg/upgrade.svg
+    type: base
+    changes:
+      - key: system.skillPointsPerLevel
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>One more skill point each time the character gains a level.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.3.5
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!6bie0s7qnd32n5g7.GrlQ2elBlQLA9HQj'
 ownership:
   default: 0
 _key: '!items!6bie0s7qnd32n5g7'

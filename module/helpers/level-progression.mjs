@@ -24,7 +24,7 @@
  * Total XP to reach each level, from level 1 (always 0) up. A character at level
  * L needs table[L] to reach L + 1.
  */
-import { applyFeatureAdvancement, changesValue } from './advancement.mjs';
+import { applyFeatureAdvancement, applySkillPointsPerLevel, changesValue } from './advancement.mjs';
 
 export const XP_PROGRESSIONS = {
   // Cities Without Number, p. 44 (the same tables as SWN and WWN).
@@ -111,7 +111,11 @@ export function applyLevelProgression(actor, changes, { from, to, userId }) {
   // Attack bonus and hit die from the character's features at the new level.
   // On create there is nothing to change: the features come in afterwards and
   // offerFeatureAdvancement() handles them.
-  if (from !== null) applyFeatureAdvancement(actor, changes, to);
+  if (from !== null) {
+    applyFeatureAdvancement(actor, changes, to);
+    // Skill points for each level gained, from the character's per-level values.
+    applySkillPointsPerLevel(actor, changes, from, to);
+  }
 
   return Hooks.call("swnr.preLevelChange", actor, changes, { from, to, userId }) !== false;
 }

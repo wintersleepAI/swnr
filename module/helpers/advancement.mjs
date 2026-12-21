@@ -340,6 +340,14 @@ export function describeChanges(actor, changes, options = {}) {
   }
   if (toLevel !== fromLevel) {
     parts.push(...describeSaves(savesAt(actor.items, fromLevel), savesAt(actor.items, toLevel)));
+    // Unspent skill points only with a level change: editing them by hand is
+    // not advancement.
+    for (const [path, key] of [["system.unspentSkillPoints", "skillPoints"], ["system.unspentPsySkillPoints", "psySkillPoints"]]) {
+      if (!has(path)) continue;
+      const before = Number(foundry.utils.getProperty(actor, path));
+      const after = Number(get(path));
+      if (before !== after) parts.push(`${L(key)} ${before} → ${after}`);
+    }
   }
   if (options.swnrHpRoll && has("system.health.max")) {
     parts.push(`${L("hp")} ${Number(system.health.max)} → ${Number(get("system.health.max"))}`);
@@ -387,6 +395,32 @@ export function applyFeatureAdvancement(actor, changes, level) {
   }
   if (adv.hitDie && !changesValue(actor, changes, "system.hitDie")) {
     foundry.utils.setProperty(changes, "system.hitDie", adv.hitDie.value);
+  }
+}
+
+/**
+ * Skill points for the levels gained, added to the unspent points in a pending
+ * update. The per-level amounts are the character's prepared values, so active
+ * effects count (Expert or Educated +1; a psychic class -1 general and +1
+ * psychic). Nothing is taken back on a level down; a value the update sets
+ * itself is left alone.
+ * @param {Actor} actor
+ * @param {object} changes
+ * @param {number} from
+ * @param {number} to
+ */
+export function applySkillPointsPerLevel(actor, changes, from, to) {
+  const gained = Math.floor(Number(to)) - Math.floor(Number(from));
+  if (!(gained > 0)) return;
+  const pools = [
+    ["system.unspentSkillPoints", actor.system.skillPointsPerLevel],
+    ["system.unspentPsySkillPoints", actor.system.psySkillPointsPerLevel],
+  ];
+  for (const [path, perLevel] of pools) {
+    const points = Math.max(0, Math.floor(Number(perLevel) || 0)) * gained;
+    if (!points || changesValue(actor, changes, path)) continue;
+    const current = Number(foundry.utils.getProperty(actor._source, path)) || 0;
+    foundry.utils.setProperty(changes, path, current + points);
   }
 }
 

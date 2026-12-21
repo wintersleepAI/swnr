@@ -13,7 +13,47 @@ system:
     hitDie: '1d6'
     saves: ''
   poolsGranted: []
-effects: []
+effects:
+  - _id: Vt3Sy4AIKEMZlR3l
+    name: Psychic Skill Point
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.skillPointsPerLevel
+        mode: 2
+        value: '-1'
+        priority: null
+      - key: system.psySkillPointsPerLevel
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Of the skill points gained each level, one is a psychic skill point.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.3.5
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!ofArzRGHfekfOwOU.Vt3Sy4AIKEMZlR3l'
 sort: 600000
 ownership:
   default: 0

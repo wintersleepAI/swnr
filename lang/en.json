@@ -140,6 +140,14 @@
           "advancementLog": {
             "label": "Advancement Log"
           },
+          "skillPointsPerLevel": {
+            "label": "Skill Points per Level",
+            "hint": "Added to unspent skill points on each level gained. Active effects add to this, e.g. Expert or Educated +1."
+          },
+          "psySkillPointsPerLevel": {
+            "label": "Psychic Skill Points per Level",
+            "hint": "Added to unspent psychic skill points on each level gained. Active effects add to this, e.g. a psychic class +1."
+          },
           "ab": {
             "label": "Attack Bonus"
           },
@@ -2153,7 +2161,7 @@
       "applied": "{actor}: {changes}",
       "levelUp": "Level up",
       "lockedTooltip": "Unlock the sheet to edit",
-      "logPlaceholder": "Changes to level, XP, attack bonus, hit die and saves are recorded here.",
+      "logPlaceholder": "Changes to level, XP, attack bonus, hit die, saves and skill points are recorded here.",
       "log": {
         "level": "Level",
         "expToLevel": "XP to level",
@@ -2161,8 +2169,11 @@
         "hitDie": "HD",
         "saves": "Base save",
         "saveBonus": "{save} save bonus",
-        "hp": "HP max"
-      }
+        "hp": "HP max",
+        "skillPoints": "Skill points",
+        "psySkillPoints": "Psychic skill points"
+      },
+      "perLevelEffective": "{value} with effects ({base} without)"
     },
     "chat": {
       "dicepool": "Dice Pool",
