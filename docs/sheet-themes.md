@@ -99,6 +99,9 @@ controls around the map follow their *Interface* colour scheme, and the chat log
 always light. Each part takes the matching half of the theme, so a dark sidebar
 with light chat cards in it is expected.
 
+A player can change that last part with **Dark Chat Cards**, which gives chat
+cards the theme's dark values whenever their Interface colour scheme is dark.
+
 ## Tokens
 
 Each value is ordinary CSS of the kind noted. For a worked example of every token,
@@ -217,6 +220,9 @@ Theming** (each player's own: World Default, On or Off) carry the active theme
 past the system's sheets. Both are off to begin with, and neither does anything
 while the theme is Foundry Default.
 
+**Dark Chat Cards** (each player's own, off to begin with) applies only while the
+interface is themed.
+
 There are no tokens for the interface. It is painted from the ones above:
 
 | Part of Foundry | Painted from |
@@ -225,7 +231,7 @@ There are no tokens for the interface. It is painted from the ones above:
 | Sidebar panels, the players list, context menus, the main menu | `window` behind, `frame` or `line-strong` round the edge, `text`. A hovered menu entry is `accent` under `on-accent`. |
 | Sidebar folders | `frame` under light text. A folder given its own colour keeps it. |
 | Control buttons: sidebar tabs, scene tools, hotbar slots, the editor toolbar | `portrait-button` behind, `line-strong` border, `text` icon. The active one is `accent` under `on-accent`; an on/off toggle uses `accent-2`. |
-| Chat cards | `window` behind, `line-strong` border, `text`, the sender in `accent`. A whisper has an `accent-2` edge, a blind roll a `warning` edge, an emote an `accent` edge. Always the light values. |
+| Chat cards | `window` behind, `line-strong` border, `text`, the sender in `accent`. A whisper has an `accent-2` edge, a blind roll a `warning` edge, an emote an `accent` edge. The light values, or the dark ones with Dark Chat Cards under a dark interface. |
 | Hovered rows, the combat tracker | `row-hover`; the active combatant is a wash of `accent`. |
 | Hotbar key labels | `bar-track` under `text`. |
 
@@ -261,9 +267,10 @@ body[data-swnr-theme~="mymodule-ember"] .application.swnr .window-header {
 Use `~=` in that selector. While your theme is active the attribute holds two
 names, the base theme's and yours (`"wwn mymodule-ember"`).
 
-`<body>` also carries `data-swnr-theme-ui` while the interface is themed. Require
-it in any rule that reaches outside the system's windows, so the rule goes when
-the user turns interface theming off:
+`<body>` also carries `data-swnr-theme-ui` while the interface is themed, and
+`data-swnr-theme-chat` while the player has Dark Chat Cards on. Require the first
+in any rule that reaches outside the system's windows, so the rule goes when the
+user turns interface theming off:
 
 ```css
 body[data-swnr-theme~="mymodule-ember"][data-swnr-theme-ui] #sidebar .folder-header {
@@ -284,6 +291,8 @@ set there would also override the base theme's dark values.
 - Switch My Interface Theming on and look at the sidebar, a chat card, a
   right-click menu and Configure Settings. Try the Interface colour scheme both
   ways, since it can differ from the one the sheets use.
+- With a dark interface, switch Dark Chat Cards on and roll something: a chat card
+  is then drawn from your `dark` values.
 - Keep text at a contrast of 4.5:1 or better against what is behind it, including
   `on-accent` on `accent`, `panel-text` on `panel` and `bar-text` on each bar.
 - Watch the console when registering: skipped values and mistyped token names are

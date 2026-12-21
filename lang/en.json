@@ -2151,6 +2151,12 @@
         "on": "On",
         "off": "Off"
       },
+      "colorSchemeApplications": "Window Colour Scheme",
+      "colorSchemeApplicationsHint": "Light or dark for sheets and other windows on this device. This is Foundry's own Applications colour scheme, the same one found under Core, User Interface, shown here because each sheet theme has a light and a dark version that follow it.",
+      "colorSchemeInterface": "Interface Colour Scheme",
+      "colorSchemeInterfaceHint": "Light or dark for the sidebar and the controls around the map on this device. This is Foundry's own Interface colour scheme. A themed interface follows it, and so does Dark Chat Cards.",
+      "sheetThemeDarkChat": "Dark Chat Cards",
+      "sheetThemeDarkChatHint": "Draw chat cards in the theme's dark colours when your Interface colour scheme is dark. Foundry otherwise keeps chat cards light. Needs the interface to be themed. A card from another module that sets its own dark text colour may be hard to read.",
       "groups": {
         "world": "World Settings",
         "rules": "Rules Settings",

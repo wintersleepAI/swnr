@@ -3523,6 +3523,10 @@ body[data-swnr-theme][data-swnr-theme-ui] .chat-message .table-draw ul.table-res
   border-color: var(--swnr-t-line);
 }
 
+body[data-swnr-theme][data-swnr-theme-ui] .chat-message .table-draw .table-description {
+  color: var(--swnr-t-text-muted);
+}
+
 body[data-swnr-theme][data-swnr-theme-ui] .prosemirror,
 body[data-swnr-theme][data-swnr-theme-ui] prose-mirror,
 body[data-swnr-theme][data-swnr-theme-ui] #prosemirror-dropdown,
@@ -3629,6 +3633,36 @@ body[data-swnr-theme][data-swnr-theme-ui] #hotbar #action-bar .slot:hover, body[
   border-color: var(--swnr-t-accent);
 }
 
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log {
+  color-scheme: dark;
+}
+
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log code {
+  --color-code-bg: var(--swnr-t-panel-soft);
+  --color-code-border: var(--swnr-t-line);
+}
+
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log .dice-tooltip .part-header,
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log .dice-tooltip .part-header .part-total {
+  border-color: var(--swnr-t-line-strong);
+}
+
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log .dice-tooltip .part-header .part-flavor {
+  color: var(--swnr-t-text-muted);
+}
+
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log .dice-roll .dice-total.success,
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log [style*="color:green"],
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log [style*="color: green"] {
+  color: #6fd08c !important;
+}
+
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log .dice-roll .dice-total.failure,
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log [style*="color:red"],
+body[data-swnr-theme][data-swnr-theme-ui][data-swnr-theme-chat] .themed.theme-dark .chat-log [style*="color: red"] {
+  color: var(--swnr-t-warning) !important;
+}
+
 body[data-swnr-theme~=swn],
 body[data-swnr-theme~=swn] .themed.theme-light {
   --swnr-t-font-body: "Exo 2", "Signika", ui-sans-serif, sans-serif;
@@ -3692,7 +3726,8 @@ body[data-swnr-theme~=swn] .themed.theme-light {
 }
 
 body.theme-dark[data-swnr-theme~=swn],
-body[data-swnr-theme~=swn] .themed.theme-dark {
+body[data-swnr-theme~=swn] .themed.theme-dark,
+body[data-swnr-theme~=swn][data-swnr-theme-chat] .themed.theme-dark .chat-log {
   --swnr-t-window:
     radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.5) 50%, transparent 51%) 0 0 / 220px 220px,
     radial-gradient(1px 1px at 68% 42%, rgba(190, 230, 255, 0.45) 50%, transparent 51%) 0 0 / 170px 190px,
@@ -3822,7 +3857,8 @@ body[data-swnr-theme~=wwn][data-swnr-theme-ui] .application .items-list .items-h
 }
 
 body.theme-dark[data-swnr-theme~=wwn],
-body[data-swnr-theme~=wwn] .themed.theme-dark {
+body[data-swnr-theme~=wwn] .themed.theme-dark,
+body[data-swnr-theme~=wwn][data-swnr-theme-chat] .themed.theme-dark .chat-log {
   --swnr-t-window:
     radial-gradient(90% 60% at 50% 0%, rgba(216, 178, 92, 0.08), transparent 70%),
     linear-gradient(180deg, #1c1215, #120b0d);
@@ -3928,7 +3964,8 @@ body[data-swnr-theme~=cwn] .themed.theme-light {
 }
 
 body.theme-dark[data-swnr-theme~=cwn],
-body[data-swnr-theme~=cwn] .themed.theme-dark {
+body[data-swnr-theme~=cwn] .themed.theme-dark,
+body[data-swnr-theme~=cwn][data-swnr-theme-chat] .themed.theme-dark .chat-log {
   --swnr-t-window:
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
     radial-gradient(70% 50% at 100% 0%, rgba(255, 61, 139, 0.16), transparent 70%),
@@ -4062,7 +4099,8 @@ body[data-swnr-theme~=awn][data-swnr-theme-ui] .application .items-list .items-h
 }
 
 body.theme-dark[data-swnr-theme~=awn],
-body[data-swnr-theme~=awn] .themed.theme-dark {
+body[data-swnr-theme~=awn] .themed.theme-dark,
+body[data-swnr-theme~=awn][data-swnr-theme-chat] .themed.theme-dark .chat-log {
   --swnr-t-window:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
     radial-gradient(90% 60% at 50% 100%, rgba(229, 119, 42, 0.12), transparent 70%),

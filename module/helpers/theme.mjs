@@ -11,7 +11,9 @@
  *
  * A second attribute, `data-swnr-theme-ui`, carries the theme to the rest of
  * Foundry (src/scss/themes/_interface.scss): the sidebar, chat, menus, other
- * windows. It is only ever set alongside a theme.
+ * windows. It is only ever set alongside a theme. A third, `data-swnr-theme-chat`,
+ * lets chat cards go dark with a dark interface, and is only ever set alongside
+ * the second.
  *
  * To add a built-in theme: add its id here, a label under swnr.settings.sheetThemes
  * in lang/en.json, and a token file next to the others (see _swn.scss for the list).
@@ -78,6 +80,19 @@ export function getInterfaceTheme() {
 }
 
 /**
+ * Whether this client wants chat cards dark when its interface is. Core draws them
+ * light regardless, so this is a preference and not something to read off Foundry.
+ * @returns {boolean}
+ */
+function getDarkChat() {
+  try {
+    return game.settings.get("swnr", "sheetThemeDarkChat") === true;
+  } catch (_err) {
+    return false; // Settings not registered yet.
+  }
+}
+
+/**
  * Name the active theme on <body>, and whether it reaches past the sheets. The
  * stylesheet does the rest, so open windows change at once and nothing needs to
  * re-render.
@@ -87,7 +102,9 @@ export function applySheetTheme() {
   const body = document.body;
   if (theme === "default") delete body.dataset.swnrTheme;
   else body.dataset.swnrTheme = [registered.get(theme)?.base, theme].filter(Boolean).join(" ");
-  body.toggleAttribute("data-swnr-theme-ui", theme !== "default" && getInterfaceTheme());
+  const ui = theme !== "default" && getInterfaceTheme();
+  body.toggleAttribute("data-swnr-theme-ui", ui);
+  body.toggleAttribute("data-swnr-theme-chat", ui && getDarkChat());
 }
 
 /**
@@ -251,7 +268,11 @@ function writeRegisteredThemes() {
   for (const [id, { light, dark }] of registered) {
     const themed = `body[data-swnr-theme~="${id}"]`;
     css += block(`${themed},\n${themed} .themed.theme-light`, light);
-    css += block(`body.theme-dark[data-swnr-theme~="${id}"],\n${themed} .themed.theme-dark`, dark);
+    css += block(
+      `body.theme-dark[data-swnr-theme~="${id}"],\n${themed} .themed.theme-dark,\n` +
+        `body[data-swnr-theme~="${id}"][data-swnr-theme-chat] .themed.theme-dark .chat-log`,
+      dark,
+    );
   }
   style.textContent = css ? `@layer system {\n${css}}\n` : "";
 }

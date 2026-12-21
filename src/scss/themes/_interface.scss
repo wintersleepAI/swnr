@@ -192,6 +192,10 @@
     .table-draw ul.table-results li {
       border-color: var(--swnr-t-line);
     }
+
+    .table-draw .table-description {
+      color: var(--swnr-t-text-muted);
+    }
   }
 
   // The editor toolbar and its menus. Opaque: text scrolls underneath it.
@@ -314,5 +318,43 @@
         border-color: var(--swnr-t-accent);
       }
     }
+  }
+}
+
+// -----------------------------------------
+// Dark chat cards
+// -----------------------------------------
+// The cards themselves need nothing: the chat log now holds the dark tokens and
+// the rules above read them. This is for colours that were chosen against a light
+// card, by core or by a card's own markup.
+@include theme.dark-chat {
+  color-scheme: dark;
+
+  code {
+    --color-code-bg: var(--swnr-t-panel-soft);
+    --color-code-border: var(--swnr-t-line);
+  }
+
+  .dice-tooltip .part-header,
+  .dice-tooltip .part-header .part-total {
+    border-color: var(--swnr-t-line-strong);
+  }
+
+  .dice-tooltip .part-header .part-flavor {
+    color: var(--swnr-t-text-muted);
+  }
+
+  // Core's plain green and red, and the same written into a card's own markup
+  // (the save card does), are too dim on a dark card.
+  .dice-roll .dice-total.success,
+  [style*="color:green"],
+  [style*="color: green"] {
+    color: #6fd08c !important;
+  }
+
+  .dice-roll .dice-total.failure,
+  [style*="color:red"],
+  [style*="color: red"] {
+    color: var(--swnr-t-warning) !important;
   }
 }

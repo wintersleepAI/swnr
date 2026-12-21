@@ -23,6 +23,12 @@
 //  - The rest of Foundry (every other window, the sidebar, chat, menus and the
 //    controls around the canvas), only when <body> also carries
 //    data-swnr-theme-ui: the Theme the Foundry Interface settings.
+//
+// Chat is the one place the tokens do not follow Foundry. Core marks the chat log
+// light whatever the interface is doing. With data-swnr-theme-chat on <body> (the
+// Dark Chat Cards setting) a chat log inside something dark takes the dark values
+// instead. <body> is never .themed, so the Applications scheme does not count:
+// only the interface's own, or a popped-out chat window's.
 
 $window: ":is(.application.swnr, .application.dialog, .application.active-effect-config)";
 $ui: "body[data-swnr-theme][data-swnr-theme-ui]";
@@ -47,7 +53,8 @@ $ui-roots: ':is(.application, .window-app, [id="interface"], [id="context-menu"]
 // The tokens that differ in that theme's dark version.
 @mixin theme-dark($id) {
   body.theme-dark[data-swnr-theme~="#{$id}"],
-  body[data-swnr-theme~="#{$id}"] .themed.theme-dark {
+  body[data-swnr-theme~="#{$id}"] .themed.theme-dark,
+  body[data-swnr-theme~="#{$id}"][data-swnr-theme-chat] .themed.theme-dark .chat-log {
     @content;
   }
 }
@@ -87,6 +94,13 @@ $ui-roots: ':is(.application, .window-app, [id="interface"], [id="context-menu"]
 // Rules for every theme, for the parts of Foundry outside the system's windows.
 @mixin interface {
   #{$ui} {
+    @content;
+  }
+}
+
+// Rules for chat cards drawn dark: what core, or a card, colours for a light card.
+@mixin dark-chat {
+  #{$ui}[data-swnr-theme-chat] .themed.theme-dark .chat-log {
     @content;
   }
 }

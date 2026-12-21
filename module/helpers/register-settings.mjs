@@ -528,6 +528,18 @@ export const registerSettings = function () {
     onChange: applySheetTheme,
   });
 
+  // Core draws chat cards light whatever the colour scheme. This is each
+  // player's own call, like the colour scheme it goes with.
+  game.settings.register("swnr", "sheetThemeDarkChat", {
+    name: "swnr.settings.sheetThemeDarkChat",
+    hint: "swnr.settings.sheetThemeDarkChatHint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: applySheetTheme,
+  });
+
   // Currency Settings----------------------------------------------------------
   // TO add a currency setting, you need to add:
   // Setting here

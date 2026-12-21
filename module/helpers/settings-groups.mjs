@@ -1,3 +1,5 @@
+import { COLOR_SCHEME_KEYS, addColorSchemeRows } from "./color-scheme-settings.mjs";
+
 /**
  * Group the system's tab of the core Configure Settings window into labelled
  * sections. Core lists a system's settings flat, in registration order; this
@@ -49,7 +51,16 @@ export const SETTING_GROUPS = [
   },
   {
     legend: "swnr.settings.groups.appearance",
-    keys: ["sheetTheme", "sheetThemeClient", "sheetThemeInterface", "sheetThemeInterfaceClient"],
+    keys: [
+      "sheetTheme",
+      "sheetThemeClient",
+      "sheetThemeInterface",
+      "sheetThemeInterfaceClient",
+      // Not settings of the system: Foundry's own colour schemes, which the themes
+      // follow (helpers/color-scheme-settings.mjs).
+      ...COLOR_SCHEME_KEYS,
+      "sheetThemeDarkChat",
+    ],
   },
 ];
 
@@ -73,6 +84,9 @@ export function groupSystemSettings(_app, html) {
   const root = html instanceof HTMLElement ? html : html?.[0];
   const section = root?.querySelector(`section[data-category="system"]`);
   if (!section || section.querySelector(".swnr-settings-group")) return;
+
+  // Before grouping, so the rows are placed like any other.
+  addColorSchemeRows(section);
 
   const ns = game.system.id;
   const fieldsets = [];
