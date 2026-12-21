@@ -109,6 +109,12 @@ export default class SWNWeapon extends SWNBaseGearItem {
     );
   }
 
+  /** Whether this weapon deals shock damage of its own. */
+  get hasShock() {
+    const dmg = String(this.shock?.dmg ?? "").trim();
+    return dmg !== "" && dmg !== "0";
+  }
+
   get hasAmmo() {
     return (
       this.ammo.type === "none" ||
@@ -272,15 +278,15 @@ export default class SWNWeapon extends SWNBaseGearItem {
     if (game.settings.get("swnr", "addShockMessage")) {
       let shockFormula = null;
 
+      // The shock on an NPC's stat block stands in for the weapon's. With the
+      // setting on it only does so for a weapon that deals shock itself, so the
+      // NPC's ranged weapons show none.
       const npcShock = actor?.type === "npc" ? actor.system.attacks.shock : null;
-      if (npcShock?.dmg && npcShock.dmg !== "0") {
+      const npcShockApplies =
+        this.hasShock || !game.settings.get("swnr", "npcShockNeedsWeaponShock");
+      if (npcShockApplies && npcShock?.dmg && npcShock.dmg !== "0") {
         shockFormula = `${npcShock.dmg}`;
-      } else if (
-        this.shock &&
-        this.shock.dmg != null &&
-        this.shock.dmg != "" &&
-        this.shock.dmg != "0"
-      ) {
+      } else if (this.hasShock) {
         shockFormula =
           this.shock.dmg +
           " + @stat " +

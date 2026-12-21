@@ -47,7 +47,7 @@ export const SETTING_GROUPS = [
   },
   {
     legend: "swnr.settings.groups.attack",
-    keys: ["attackRoll", "damageRoll", "addShockMessage"],
+    keys: ["attackRoll", "damageRoll", "addShockMessage", "npcShockNeedsWeaponShock"],
   },
   {
     legend: "swnr.settings.groups.party",

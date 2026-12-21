@@ -134,6 +134,17 @@ export const registerSettings = function () {
     default: true,
   });
 
+  // Off keeps the behaviour from before the setting existed: an NPC's stat-block
+  // shock applies to every weapon it attacks with.
+  game.settings.register("swnr", "npcShockNeedsWeaponShock", {
+    name: "swnr.settings.npcShockNeedsWeaponShock",
+    hint: "swnr.settings.npcShockNeedsWeaponShockHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
   // TODO wsAI : not used currently
   // game.settings.register("swnr", "showTempAttrMod", {
   //   name: "swnr.settings.showTempAttrMod",
