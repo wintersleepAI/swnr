@@ -25,6 +25,9 @@ import * as refreshHelpers from './helpers/refresh-helpers.mjs';
 import * as refreshOrchestrator from './helpers/refresh-orchestrator.mjs';
 import { addActorImportButton, importActorFromJSON } from './helpers/actor-import.mjs';
 import { suggestSectorImporter } from './helpers/sector-importer.mjs';
+import { maybeShowWhatsNew, openWhatsNew } from './apps/whats-new.mjs';
+import { RulesPresetApp } from './apps/rules-preset.mjs';
+import { getLanguagePresetList } from './helpers/rules-presets.mjs';
 import * as party from './helpers/party.mjs';
 import * as radiation from './helpers/radiation.mjs';
 
@@ -56,6 +59,10 @@ globalThis.swnr = {
     SWNItemSheet,
     SWNPartySheet,
   },
+  // The summary of the release, shown once per user (apps/whats-new.mjs).
+  whatsNew: () => openWhatsNew(),
+  // The Game Rules Preset window (helpers/rules-presets.mjs), for the GM.
+  rulesPreset: () => new RulesPresetApp().render({ force: true }),
   // The party: members, awards, and `swnr.party.open()` for a macro.
   party: {
     ...party,
@@ -206,30 +213,6 @@ function initializeLanguageSettings() {
   if (!availableLanguages || availableLanguages.trim() === "") {
     const presetValue = game.settings.get("swnr", "languagePresetSelector");
     
-    // Get predefined language lists
-    function getLanguagePresetList(preset) {
-      const earthLanguages = [
-        "English", "Mandarin Chinese", "Hindi", "Spanish", "French", 
-        "Standard Arabic", "Bengali", "Portuguese", "Russian", "Japanese"
-      ];
-      
-      const wwnLanguages = [
-        "Trade Cant", "Old Vothian", "Brass Speech", "Emedian", 
-        "Thurian", "Anak Speech", "Predecessant", "Preterite"
-      ];
-      
-      switch (preset) {
-        case "earth":
-          return earthLanguages;
-        case "wwn":
-          return wwnLanguages;
-        case "both":
-          return [...earthLanguages, ...wwnLanguages];
-        default:
-          return [];
-      }
-    }
-    
     // Set initial languages from preset
     const presetLanguages = getLanguagePresetList(presetValue);
     const languageString = presetLanguages.join(", ");
@@ -256,6 +239,10 @@ Hooks.once('ready', async function () {
 
     return true;
   });
+
+  // Every user, GM or player, until they tick "Don't show this again". Not
+  // awaited and never fatal.
+  maybeShowWhatsNew().catch((err) => console.warn("SWNR | What's New window failed", err));
 
   if (!game.user.isGM) {
     return;

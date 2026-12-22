@@ -2243,6 +2243,7 @@
       "sheetThemeDarkChat": "Dark Chat Cards",
       "sheetThemeDarkChatHint": "Draw chat cards in the theme's dark colours when your Interface colour scheme is dark. Foundry otherwise keeps chat cards light. Needs the interface to be themed. A card from another module that sets its own dark text colour may be hard to read.",
       "groups": {
+        "setup": "Getting Started",
         "world": "World Settings",
         "rules": "Rules Settings",
         "lethality": "Injury and Lethality",
@@ -2592,6 +2593,93 @@
         "unprepared": "{name} is no longer prepared."
       },
       "resetUses": "Reset power uses to maximum"
+    },
+    "rulesPreset": {
+      "menuName": "Game Rules Preset",
+      "menuLabel": "Apply Game Rules",
+      "menuHint": "Set the rules settings for Stars, Worlds, Cities or Ashes Without Number in one go. Shows which settings will be overwritten first, and the optional rules left for you to decide.",
+      "title": "Game Rules Preset",
+      "intro": "Pick the game this world plays. Its rules settings are overwritten with the book's defaults; optional rules keep their current values unless you change them below.",
+      "game": "Game",
+      "overwriteTitle": "Will be overwritten",
+      "overwriteWarning": "Applying this preset overwrites these settings. There is no undo.",
+      "nothingToOverwrite": "The rules settings already match this game.",
+      "alreadyMatch": "{count} more already match",
+      "extrasTitle": "Also set (untick to leave as is)",
+      "alreadySet": "Already set",
+      "optionalTitle": "Optional rules",
+      "optionalHint": "Not part of the preset. Shown at their current values: change any you want here, or leave them.",
+      "untouched": "Not changed by any preset: attack and damage rolls, Shock messages, who sees attack results, encumbrance warnings, the unskilled penalty, and appearance settings other than the sheet theme.",
+      "apply": "Apply and Overwrite",
+      "applied": "{game} rules applied: {count} setting(s) changed ({settings}).",
+      "nothingChanged": "Nothing to change: this world already uses the {game} settings chosen.",
+      "failed": "The {game} preset could not be applied completely. See the console for details.",
+      "on": "On",
+      "off": "Off",
+      "extras": {
+        "currency": "Currency",
+        "currencyHint": "Load the {preset} currency preset. Overwrites every custom currency.",
+        "theme": "Sheet theme",
+        "themeHint": "Set the world's Sheet Theme to {theme}. Players who chose their own theme keep it.",
+        "xp": "XP progression",
+        "xpHint": "Set XP Progression to {table}. Characters already in play keep their XP to level until their level next changes.",
+        "languages": "Languages",
+        "languagesHint": "Add {languages} to Available Languages. Languages already listed stay."
+      }
+    },
+    "whatsNew": {
+      "menuName": "What's New",
+      "menuLabel": "Show What's New",
+      "menuHint": "Reopen the summary of what changed in this release of the system.",
+      "title": "What's New in Systems Without Number Redux",
+      "dismiss": "Don't show this again",
+      "close": "Close",
+      "intro": {
+        "gm": "<p>Version {version} is a big release. Much of what you used to do by hand at the table is now automated: attack results against each target, damage and Shock, Traumatic Hits, injuries, leveling up, initiative. This is a summary; the full list is in the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.Gq9tLm4ZRxv8pAy2]{Release Notes}.</p>",
+        "player": "<p>Version {version} of the system automates a lot more of play: attack results against your targets, damage, leveling up and initiative. Here is what to look for.</p>"
+      },
+      "backup": {
+        "title": "Back up your world first",
+        "body": "<p><strong>Now is a good time to back up your world</strong> (Setup, Worlds, Back Up) before you explore the new features. Applying a rules preset, re-adding items from the compendiums and leveling characters all change your data, and a backup lets you go back.</p>"
+      },
+      "automated": {
+        "title": "What is automated now",
+        "items": {
+          "attacks": "<strong>Attack results per target.</strong> Target tokens before attacking and the chat card shows hit or miss against each target's AC, with the damage or Shock that follows and a button to apply it. Nothing is applied until someone presses it.",
+          "damage": "<strong>Damage, Shock and Traumatic Hits</strong> are checked against the target, armor and Trauma Target included, with Snap Attacks and Swarm Attacks in the attack dialog.",
+          "lethality": "<strong>Dropping to 0 HP</strong> posts a Mortally Wounded card, with optional Major Injuries, Glass PCs and Fragile or Sturdy PCs.",
+          "totalDefense": "<strong>Total Defense</strong> is a status (the shield beside AC) that adds +2 AC and Shock immunity until your next turn.",
+          "radiation": "<strong>Radiation saves</strong> (AWN): a button beside the saves rolls the save and applies System Strain or Constitution loss.",
+          "leveling": "<strong>Level advancement.</strong> Classes, foci and edges set attack bonus, hit die and saves by level, and going up a level adds skill points and offers a hit point roll.",
+          "initiative": "<strong>Initiative by side</strong> (WWN, CWN, AWN) or individual, with an option to reroll each round. PCs win ties.",
+          "effects": "<strong>Active effects</strong> on about 120 compendium items: attribute bonuses, AC, Shock immunity, hit points, skill points and more apply as soon as the item is on the sheet."
+        }
+      },
+      "compendium": {
+        "title": "Re-add items from the compendiums",
+        "body": "<p>Items already on your characters are copies made before these features existed, so they do not carry the new effects or level advancement. To pick them up:</p>",
+        "items": {
+          "features": "Replace foci, edges, origin foci, mutations and cyberware with fresh copies from the compendiums. Note any changes you made to the old copies first.",
+          "classes": "Add a Class (SWN and WWN classes are in the SWN and WWN Items compendiums) to set attack bonus, hit die and saves from level, or build your own from the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.LvlAdvancementJ1]{Level Advancement} guide.",
+          "options": "Items that ask you to choose (Developed Attribute, origin foci) carry switched-off \"Option: …\" effects: switch on the one you picked on the item's Effects tab."
+        }
+      },
+      "explore": {
+        "title": "Where to look",
+        "items": {
+          "party": "<strong>Party window:</strong> the Party button in the Actors sidebar shows everyone's HP, AC, saves and XP side by side, and lets the GM award XP and money and end the scene for everyone.",
+          "dragDamage": "<strong>Applying damage:</strong> use the buttons on an attack card, or drag a damage roll from chat onto a sheet to check it against that character first.",
+          "themesGM": "<strong>Sheet themes:</strong> Configure Settings, Appearance has SWN, WWN, CWN and AWN looks for the sheets, and can theme the whole Foundry interface.",
+          "themesPlayer": "<strong>Sheet themes:</strong> pick your own look under Configure Settings, Appearance, My Sheet Theme.",
+          "levelUp": "<strong>Leveling:</strong> once XP reaches XP to level, a + button beside Level takes the character up. Every change is recorded in the Advancement Log on the Features tab.",
+          "combat": "<strong>Combat:</strong> Configure Settings, Combat chooses individual or side initiative and rerolling each round.",
+          "preset": "<strong>Game Rules Preset:</strong> the Apply Game Rules button at the top of the system settings (or below) sets this world up for SWN, WWN, CWN or AWN and reminds you of the optional rules."
+        }
+      },
+      "docs": {
+        "title": "Read more",
+        "body": "<p>The SWNR Documentation compendium explains it all: @UUID[Compendium.swnr.swnr-documentation.JournalEntry.DmgShockTrauma01]{Damage, Shock and Trauma}, @UUID[Compendium.swnr.swnr-documentation.JournalEntry.LvlAdvancementJ1]{Level Advancement}, @UUID[Compendium.swnr.swnr-documentation.JournalEntry.ActiveEffectsJ01]{Active Effects} and the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.Gq9tLm4ZRxv8pAy2]{Release Notes}. Report problems on <a href=\"https://github.com/wintersleepAI/swnr/issues\" target=\"_blank\" rel=\"noopener\">GitHub</a>. Reopen this window from Configure Settings, Show What's New.</p>"
+      }
     },
     "sectorImporter": {
       "speaker": "Systems Without Number",

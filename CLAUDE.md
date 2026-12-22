@@ -77,6 +77,11 @@ Bare globals still work on v14 but are removed in v15. Always use the namespaced
 - Radiation saves are `helpers/radiation.mjs` (`swnr.radiationSave()`); Fragile/Sturdy PCs are the `hitPointRule` setting in `rollHitDice` / `hitPointFormula`.
 - With the result rows on a card, the Trauma Die's own target rows are left off; the result rows apply damage through `applyTraumaDamage`.
 
+## Rules Preset & What's New
+- The Game Rules Preset (`apps/rules-preset.mjs`, data in `helpers/rules-presets.mjs`) sets a world up for one game. A new rules setting that differs between the games gets a place in `RULES_PRESETS`: `core` when the book makes it part of the game (overwritten), `optional` when the book calls it optional or it is a house rule (shown at its current value, written only if changed). Currency and language presets live in the same file and are shared with the currency menu and the language setting.
+- The What's New window (`apps/whats-new.mjs`) shows to every user until they tick "Don't show this again", stored as the user flag `swnr.whatsNewDismissed`. For the next release worth a window, bump `WHATS_NEW_VERSION` and rewrite `swnr.whatsNew.*` in `lang/en.json`; a patch release leaves both alone. Its strings are enriched, so `@UUID[...]{label}` links work; don't run them through `game.i18n.format` (it eats the `{label}`).
+- Both menus sit in the first settings group (`settings-groups.mjs`, "Getting Started").
+
 ## Consumption Types & UX
 - `poolResource`: spends from pools; supports cadence and commitments. Falls back to generic pools (blank subtype) when specific subtypes unavailable.
 - `systemStrain`: adjusts `actor.system.systemStrain.value`.

@@ -2,34 +2,13 @@ import { SWNPartySheet } from '../apps/party-sheet.mjs';
 import { DEFAULT_XP_CUSTOM_LIST } from './level-progression.mjs';
 import { SHEET_THEMES, USE_WORLD_THEME, applySheetTheme } from './theme.mjs';
 import { refreshCombatOrder } from '../documents/combat.mjs';
+import { CURRENCY_PRESETS, applyCurrencyPreset } from './rules-presets.mjs';
+import { RulesPresetApp } from '../apps/rules-preset.mjs';
+import { WhatsNewApp } from '../apps/whats-new.mjs';
 
-/**
- * Get predefined language lists based on preset selection
- * @param {string} preset - The preset type ("none", "earth", "wwn", "both")
- * @returns {Array<string>} Array of language names
- */
-function getLanguagePresetList(preset) {
-  const earthLanguages = [
-    "English", "Mandarin Chinese", "Hindi", "Spanish", "French",
-    "Standard Arabic", "Bengali", "Portuguese", "Russian", "Japanese"
-  ];
-
-  const wwnLanguages = [
-    "Trade Cant", "Old Vothian", "Brass Speech", "Emedian",
-    "Thurian", "Anak Speech", "Predecessant", "Preterite"
-  ];
-
-  switch (preset) {
-    case "earth":
-      return earthLanguages;
-    case "wwn":
-      return wwnLanguages;
-    case "both":
-      return [...earthLanguages, ...wwnLanguages];
-    default:
-      return [];
-  }
-}
+// Moved to rules-presets.mjs, which the Game Rules Preset shares; kept here for
+// existing importers.
+export { addLanguagePreset } from './rules-presets.mjs';
 
 /**
  * Bring what is on screen in line with a setting that has just changed, so the GM
@@ -103,6 +82,29 @@ export const registerSettings = function () {
     config: false,
     type: String,
     default: "0.0",
+  });
+
+  // Getting started ------------------------------------------------------------
+  // Placed at the top of the system tab by helpers/settings-groups.mjs.
+
+  // Sets the rules settings for one of the four games (helpers/rules-presets.mjs).
+  game.settings.registerMenu("swnr", "rulesPresetMenu", {
+    name: "swnr.rulesPreset.menuName",
+    label: "swnr.rulesPreset.menuLabel",
+    hint: "swnr.rulesPreset.menuHint",
+    icon: "fas fa-dice-d20",
+    type: RulesPresetApp,
+    restricted: true,
+  });
+
+  // Reopens the What's New window, for players too.
+  game.settings.registerMenu("swnr", "whatsNewMenu", {
+    name: "swnr.whatsNew.menuName",
+    label: "swnr.whatsNew.menuLabel",
+    hint: "swnr.whatsNew.menuHint",
+    icon: "fas fa-star",
+    type: WhatsNewApp,
+    restricted: false,
   });
 
 
@@ -786,36 +788,6 @@ export const getGameSettings = function () {
 };
 
 /**
- * Add a language preset to the available languages list
- * @param {string} preset - The preset type to add
- */
-export function addLanguagePreset(preset) {
-  const presetLanguages = getLanguagePresetList(preset);
-
-  if (presetLanguages.length === 0) {
-    ui.notifications.warn("No languages to add from this preset.");
-    return;
-  }
-
-  const currentLanguages = game.settings.get("swnr", "availableLanguages");
-  const currentList = currentLanguages ? currentLanguages.split(",").map(lang => lang.trim()).filter(lang => lang) : [];
-
-  // Add new languages (avoiding duplicates)
-  const newLanguages = presetLanguages.filter(lang => !currentList.includes(lang));
-
-  if (newLanguages.length === 0) {
-    ui.notifications.info("All languages from this preset are already in your list.");
-    return;
-  }
-
-  const updatedList = [...currentList, ...newLanguages];
-  const languageString = updatedList.join(", ");
-
-  game.settings.set("swnr", "availableLanguages", languageString);
-  ui.notifications.info(`Added ${newLanguages.length} language(s): ${newLanguages.join(", ")}`);
-}
-
-/**
  * For more information about FormApplications, see:
  * https://foundryvtt.wiki/en/development/guides/understanding-form-applications
  * https://foundryvtt.wiki/en/development/guides/applicationV2-conversion-guide
@@ -905,77 +877,17 @@ class CurrencySubmenuApplicationClass extends HandlebarsApplicationMixin(Applica
     if (value === "none") {
       return;
     }
-    const confirmed = await Dialog.confirm({
-      title: "Confirm Delete",
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "Load Currency Preset" },
       content: `<p>Are you sure you want to load presets for currency? Existing currency settings will be overwritten and there is no undo.</p>`,
-      yes: () => true,
-      no: () => false,
-      defaultYes: false
+      rejectClose: false,
+      modal: true,
     });
-    if (!confirmed) {
+    if (!confirmed || !CURRENCY_PRESETS[value]) {
       event.target.value = "none";
       return;
     }
-    // - Set the base currency name and encumbrance
-    if (value === "swn") {
-      game.settings.set("swnr", "baseCurrencyName", "Credits");
-      game.settings.set("swnr", "baseCurrencyEnc", 0);
-      game.settings.set("swnr", "customCurrencyName0", "");
-      game.settings.set("swnr", "customCurrencyName1", "");
-      game.settings.set("swnr", "customCurrencyName2", "");
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "cwn") {
-      game.settings.set("swnr", "baseCurrencyName", "Dollars");
-      game.settings.set("swnr", "baseCurrencyEnc", 0);
-      game.settings.set("swnr", "customCurrencyName0", "");
-      game.settings.set("swnr", "customCurrencyName1", "");
-      game.settings.set("swnr", "customCurrencyName2", "");
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "awn") {
-      game.settings.set("swnr", "baseCurrencyName", "Gold Escudo");
-      game.settings.set("swnr", "baseCurrencyEnc", 100);
-      game.settings.set("swnr", "customCurrencyName0", "Silver Peso");
-      game.settings.set("swnr", "customCurrencyEnc0", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate0", 10);
-      game.settings.set("swnr", "customCurrencyName1", "Mandate Credit");
-      game.settings.set("swnr", "customCurrencyEnc1", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate1", 10);
-      game.settings.set("swnr", "customCurrencyName2", "Ration");
-      game.settings.set("swnr", "customCurrencyEnc2", 1);
-      game.settings.set("swnr", "customCurrencyConversionRate2", 10);
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "wwn") {
-      game.settings.set("swnr", "baseCurrencyName", "Silver");
-      game.settings.set("swnr", "baseCurrencyEnc", 100);
-      game.settings.set("swnr", "customCurrencyName0", "Gold");
-      game.settings.set("swnr", "customCurrencyEnc0", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate0", -10);
-      game.settings.set("swnr", "customCurrencyName1", "Copper");
-      game.settings.set("swnr", "customCurrencyEnc1", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate1", 0);
-      game.settings.set("swnr", "customCurrencyName2", "");
-      game.settings.set("swnr", "customCurrencyName3", "");
-      game.settings.set("swnr", "customCurrencyName4", "");
-    } else if (value === "ose") {
-      game.settings.set("swnr", "baseCurrencyName", "Gold");
-      game.settings.set("swnr", "baseCurrencyEnc", 100);
-      game.settings.set("swnr", "customCurrencyName0", "Silver");
-      game.settings.set("swnr", "customCurrencyEnc0", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate0", 10);
-      game.settings.set("swnr", "customCurrencyName1", "Copper");
-      game.settings.set("swnr", "customCurrencyEnc1", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate1", 100);
-      game.settings.set("swnr", "customCurrencyName2", "Platinum");
-      game.settings.set("swnr", "customCurrencyEnc2", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate2", -5);
-      game.settings.set("swnr", "customCurrencyName3", "Electrum");
-      game.settings.set("swnr", "customCurrencyEnc3", 100);
-      game.settings.set("swnr", "customCurrencyConversionRate3", 2);
-      game.settings.set("swnr", "customCurrencyName4", "");
-    }
+    await applyCurrencyPreset(value);
     foundry.utils.debouncedReload();        
   }
 

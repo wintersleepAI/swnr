@@ -5,7 +5,7 @@ All notable changes to the Systems Without Number Redux (SWNR) system for Foundr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.4.1] Party window and level advancement
+## [2.5.0.beta1] Party window and level advancement
 - New Party window, opened with the Party button in the Actors sidebar, shows the party side by side: each member's HP, System Strain, AC, saves, XP and money, with a marker on anyone who has the XP for their next level. It updates as the characters change. The GM builds the party by dragging characters, NPCs, or a folder of them onto the window, or with Choose Members, and can drag rows to reorder them or onto a scene to place a token.
 - The GM's Award XP button gives XP to the party, and Share Money divides a sum among the members, in the base currency or any custom one. Either can give each full share the amount or split the amount by share, to all members or only those ticked. Each member's share can be changed in the dialog: characters start at a full share and NPCs at half. A split that does not divide evenly reports what is left over, and a negative amount takes away, for a shared expense. The result is announced in chat unless that is unticked.
 - NPCs can be awarded XP. It is a tally only, with no levels to spend it on and no cap, and it keeps the fraction of a half share. The NPC sheet shows it, under Hit Dice, while the NPC is in the party.
@@ -88,6 +88,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed: cancelling the Traumatic Hit popup could apply the damage anyway on Foundry v14.
 - For modules: the effect class is `swnr.documents.SWNActiveEffect`. `actor.system.health.max` is now the total including `system.bonus.hp` and `system.bonus.hpPerLevel`; the stored figure is `actor._source.system.health.max`.
 - New default health for PC is 1/1.
+- New Game Rules Preset, the Apply Game Rules button at the top of the system settings, sets a world up for Stars, Worlds, Cities or Ashes Without Number in one go. It lists every setting it will overwrite with its current and new value before anything changes, and the optional rules (Traumatic Hits and Stress in AWN, Major Injuries, Glass PCs, Fragile or Sturdy PCs, Rad Mutation, Heroic Damage, rerolled initiative) at their current values, to change there or leave. It can also load the game's currency, sheet theme, XP progression and languages, each with a box to untick.
+- A What's New window opens for everyone, GM and players, on loading a world: what is automated now, where to find the Party window, damage application, sheet themes, leveling and the initiative options, and for the GM a reminder to back up the world and to re-add foci, edges, cyberware and classes from the compendiums so their effects and level advancement apply. It comes back at each load until Don't show this again is ticked, and Show What's New in the system settings, or `swnr.whatsNew()`, opens it again.
+- The currency menu's Load Preset confirmation uses Foundry's current dialog.
+- For maintainers: a release tag with a hyphen or with alpha, beta or rc in it (`v2.5.0-beta.1`, `v2.5.0beta1`) is published as a GitHub prerelease that is never marked latest, and is not sent to foundryvtt.com at all.
 
 ## [2.4.0] Heroic damage option, vehicle weapon attacks, token soak, and AWN content
 - A personal weapon fired from a drone, vehicle, mech, or ship now asks who is shooting, with which skill and attribute, the way a vehicle weapon does, and rolls with that crew member's attack bonus. It was rolling as if the vehicle were the attacker, which found no skill and applied a flat -2. Weapons already on vehicles need no conversion. (#209)

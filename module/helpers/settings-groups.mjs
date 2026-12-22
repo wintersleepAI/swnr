@@ -11,6 +11,11 @@ import { COLOR_SCHEME_KEYS, addColorSchemeRows } from "./color-scheme-settings.m
  */
 export const SETTING_GROUPS = [
   {
+    // First, so the Game Rules Preset is the first thing a GM setting up sees.
+    legend: "swnr.settings.groups.setup",
+    keys: ["rulesPresetMenu", "whatsNewMenu"],
+  },
+  {
     legend: "swnr.settings.groups.world",
     keys: [
       "currencySettingsMenu",

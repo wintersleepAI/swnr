@@ -15,15 +15,43 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Works out what kind of release the tag is, once, for every later step.
+      #   version     the tag without its "v" (2.5.0-beta.1)
+      #   base        its leading X.Y.Z (2.5.0), which names the CHANGELOG entry
+      #   prerelease  "true" for a tag with a hyphen or alpha, beta or rc in it
+      #               (v2.5.0-beta.1, v2.5.0beta1, v2.5.0-rc1). A prerelease is a
+      #               GitHub prerelease, never marked latest, and never sent to
+      #               foundryvtt.com.
+      - name: Classify the tag
+        id: tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          BASE="$(printf '%s' "$VERSION" | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+' || true)"
+          if [ -z "$BASE" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not start with vX.Y.Z"
+            exit 1
+          fi
+          if printf '%s' "$VERSION" | grep -qiE -- '-|alpha|beta|rc'; then
+            PRERELEASE=true
+          else
+            PRERELEASE=false
+          fi
+          {
+            echo "version=$VERSION"
+            echo "base=$BASE"
+            echo "prerelease=$PRERELEASE"
+          } >> "$GITHUB_OUTPUT"
+          echo "Tag ${GITHUB_REF_NAME}: version $VERSION, base $BASE, prerelease $PRERELEASE"
+
       # The in-app release notes journal is generated from CHANGELOG.md, so a tag
       # that runs ahead of the changelog ships the wrong notes -- and a Foundry
       # release cannot be withdrawn once filed, only superseded. Fail before we
       # build anything. Prerelease tags compare on their base version, so
       # v2.3.2-rc.1 matches a "## [2.3.2]" entry.
       - name: Verify the tag matches the top CHANGELOG entry
+        env:
+          BASE: ${{ steps.tag.outputs.base }}
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          BASE="${VERSION%%-*}"
           TOP="$(grep -m1 -oE '^## \[[0-9][^]]*\]' CHANGELOG.md | tr -d '#[] ')"
           if [ "$BASE" != "$TOP" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} (version $BASE) does not match the top CHANGELOG entry [$TOP]"
@@ -62,8 +90,9 @@ jobs:
       # package matches the one attached to the release. Previously the download
       # field was set after zipping, leaving every installed copy with "".
       - name: Modify system.json with version and download URL
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
         run: |
-          VERSION="${GITHUB_REF/refs\/tags\/v/}"
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/swnr-${VERSION}.zip"
           echo "Updating system.json with version $VERSION and download URL $DOWNLOAD_URL"
           jq --arg version "$VERSION" --arg download_url "$DOWNLOAD_URL" \
@@ -74,9 +103,9 @@ jobs:
       # give it a real body: this version's CHANGELOG section. Written to the
       # runner temp dir so it stays out of the zip.
       - name: Extract release notes for this version
+        env:
+          BASE: ${{ steps.tag.outputs.base }}
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          BASE="${VERSION%%-*}"
           awk -v v="$BASE" '
             /^## \[/ { if (p) exit; if ($0 ~ "^## \\[" v "\\]") p = 1 }
             p { print }
@@ -90,8 +119,9 @@ jobs:
       # Ship only what Foundry loads. README/CHANGELOG/LICENSE stay because
       # system.json points at them for the setup UI links.
       - name: Create zip package
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
         run: |
-          VERSION="${GITHUB_REF/refs\/tags\/v/}"
           mkdir -p release
           zip -r "release/swnr-${VERSION}.zip" * \
             -x "*.git*" "*.github*" "release/*" "node_modules/*" "foundry/*" \
@@ -99,11 +129,11 @@ jobs:
                "package.json" "package-lock.json" "eslint.config.mjs" "jsconfig.json" \
                "test-release-notes.mjs" "CLAUDE.md" "AGENTS.md" "GEMINI.md" "CONTRIBUTING.md"
 
-      # Any tag with a hyphen (v2.3.1-rc1, -beta, -test) is published as a
-      # prerelease. GitHub excludes prereleases from /releases/latest, which is
-      # what system.json's manifest URL points at -- without this, tagging a
-      # release candidate would offer it as an update to every existing install.
-      # A plain vX.Y.Z tag is unaffected.
+      # A prerelease tag (see "Classify the tag") is published as a GitHub
+      # prerelease and explicitly not marked latest. /releases/latest is what
+      # system.json's manifest URL points at -- without this, tagging an alpha or
+      # beta would offer it as an update to every existing install. A plain
+      # vX.Y.Z tag is published and marked latest.
       - name: Create GitHub release with the zip and manifest
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
@@ -111,13 +141,15 @@ jobs:
             release/*.zip
             system.json
           body_path: ${{ runner.temp }}/release-notes.md
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: ${{ steps.tag.outputs.prerelease }}
+          make_latest: ${{ steps.tag.outputs.prerelease == 'true' && 'false' || 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # The publish action fetches the manifest URL itself, and GitHub's asset
       # CDN can lag release creation by a few seconds. Poll rather than flake.
       - name: Wait for the release manifest to be downloadable
+        if: steps.tag.outputs.prerelease != 'true'
         run: |
           MANIFEST="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/system.json"
           for i in $(seq 1 10); do
@@ -139,21 +171,22 @@ jobs:
       # to the manifest's `changelog` entry, which is the relative path
       # "CHANGELOG.md" and would be rejected by the API.
       #
-      # Prerelease tags only dry-run -- the API validates the submission and
-      # reports back, but nothing is filed.
+      # Prerelease tags skip this step altogether: nothing is sent to
+      # foundryvtt.com, not even a dry run.
       - name: Publish to the Foundry VTT package registry
         id: foundry-release
+        if: steps.tag.outputs.prerelease != 'true'
         uses: cs96and/FoundryVTT-release-package@e27cef796b4dd34493c1bc29e00fc772b89715d6 # v1.0.3
         with:
           package-token: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}
           manifest-url: https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/system.json
           notes-url: https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}
-          dry-run: ${{ contains(github.ref_name, '-') && 'true' || 'false' }}
+          dry-run: 'false'
 
       - name: Report Foundry release result
         if: always() && steps.foundry-release.outcome != 'skipped'
         env:
-          MODE: ${{ contains(github.ref_name, '-') && 'dry-run (prerelease)' || 'published' }}
+          MODE: published
           CODE: ${{ steps.foundry-release.outputs.response-code }}
           BODY: ${{ steps.foundry-release.outputs.response-json }}
         run: |
@@ -166,6 +199,15 @@ jobs:
             echo '```json'
             echo "${BODY}"
             echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report skipped Foundry release
+        if: steps.tag.outputs.prerelease == 'true'
+        run: |
+          {
+            echo "### Foundry package release"
+            echo ""
+            echo "- Skipped: \`${GITHUB_REF_NAME}\` is a prerelease (GitHub prerelease, not marked latest)."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Clean up

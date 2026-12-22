@@ -1,0 +1,87 @@
+<div class="swnr-rules-preset">
+  <p class="hint">{{localize "swnr.rulesPreset.intro"}}</p>
+
+  <div class="form-group">
+    <label for="swnr-rules-preset-game">{{localize "swnr.rulesPreset.game"}}</label>
+    <div class="form-fields">
+      <select name="game" id="swnr-rules-preset-game">
+        {{#each games}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  <fieldset class="rules-preset-changes">
+    <legend>{{localize "swnr.rulesPreset.overwriteTitle"}}</legend>
+    {{#if changes.length}}
+    <p class="rules-preset-warning">
+      <i class="fas fa-triangle-exclamation" inert></i>
+      {{localize "swnr.rulesPreset.overwriteWarning"}}
+    </p>
+    <ul class="rules-preset-change-list">
+      {{#each changes}}
+      <li>
+        <span class="rules-preset-setting">{{label}}</span>
+        <span class="rules-preset-from">{{from}}</span>
+        <i class="fas fa-arrow-right" inert></i>
+        <span class="rules-preset-to">{{to}}</span>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="hint">{{localize "swnr.rulesPreset.nothingToOverwrite"}}</p>
+    {{/if}}
+    {{#if unchanged.length}}
+    <details class="rules-preset-unchanged">
+      <summary>{{localize "swnr.rulesPreset.alreadyMatch" count=unchanged.length}}</summary>
+      <ul>
+        {{#each unchanged}}
+        <li>{{label}}: {{value}}</li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/if}}
+  </fieldset>
+
+  <fieldset class="rules-preset-extras">
+    <legend>{{localize "swnr.rulesPreset.extrasTitle"}}</legend>
+    {{#each extras}}
+    <div class="form-group">
+      <label for="swnr-rules-preset-extra-{{kind}}">{{label}}</label>
+      <div class="form-fields">
+        {{#if alreadySet}}<span class="rules-preset-already">{{localize "swnr.rulesPreset.alreadySet"}}</span>{{/if}}
+        <input type="checkbox" name="extras.{{kind}}" id="swnr-rules-preset-extra-{{kind}}" {{#if checked}}checked{{/if}}>
+      </div>
+      <p class="hint">{{description}}</p>
+    </div>
+    {{/each}}
+  </fieldset>
+
+  <fieldset class="rules-preset-optional">
+    <legend>{{localize "swnr.rulesPreset.optionalTitle"}}</legend>
+    <p class="hint">{{localize "swnr.rulesPreset.optionalHint"}}</p>
+    {{#each optional}}
+    <div class="form-group">
+      <label for="swnr-rules-preset-opt-{{key}}">
+        {{label}}
+        {{#if note}}<span class="rules-preset-note">({{note}})</span>{{/if}}
+      </label>
+      <div class="form-fields">
+        {{#if isBoolean}}
+        <input type="checkbox" name="optional.{{key}}" id="swnr-rules-preset-opt-{{key}}" {{#if value}}checked{{/if}}>
+        {{else}}
+        <select name="optional.{{key}}" id="swnr-rules-preset-opt-{{key}}">
+          {{#each options}}
+          <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+        {{/if}}
+      </div>
+      {{#if hint}}<p class="hint">{{hint}}</p>{{/if}}
+    </div>
+    {{/each}}
+  </fieldset>
+
+  <p class="hint">{{localize "swnr.rulesPreset.untouched"}}</p>
+</div>

@@ -1,0 +1,32 @@
+<div class="swnr-whats-new">
+  <div class="whats-new-body">
+    <div class="whats-new-intro">{{{intro}}}</div>
+    {{#each sections}}
+    <section class="whats-new-section whats-new-{{id}}">
+      <h3>{{title}}</h3>
+      {{#if body}}<div class="whats-new-text">{{{body}}}</div>{{/if}}
+      {{#if items.length}}
+      <ul>
+        {{#each items}}
+        <li>{{{this}}}</li>
+        {{/each}}
+      </ul>
+      {{/if}}
+    </section>
+    {{/each}}
+  </div>
+  <footer class="whats-new-footer">
+    <label class="checkbox">
+      <input type="checkbox" name="dismiss" {{#if dismissed}}checked{{/if}}>
+      {{localize "swnr.whatsNew.dismiss"}}
+    </label>
+    {{#if isGM}}
+    <button type="button" data-action="openPreset">
+      <i class="fas fa-dice-d20" inert></i> {{localize "swnr.rulesPreset.menuLabel"}}
+    </button>
+    {{/if}}
+    <button type="button" data-action="close">
+      <i class="fas fa-check" inert></i> {{localize "swnr.whatsNew.close"}}
+    </button>
+  </footer>
+</div>
