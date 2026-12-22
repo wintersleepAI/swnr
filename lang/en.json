@@ -82,6 +82,44 @@
             "label": "Trauma Die Mod",
             "hint": "Added to every Trauma Die this actor rolls (Killing Blow +1, Lethal Aim +2)."
           },
+          "bonus": {
+            "ac": {
+              "label": "AC Bonus",
+              "hint": "Added to AC on top of armor, shields and Dexterity."
+            },
+            "hit": {
+              "melee": {
+                "label": "Melee Hit Bonus",
+                "hint": "Added to attack rolls with melee weapons."
+              },
+              "ranged": {
+                "label": "Ranged Hit Bonus",
+                "hint": "Added to attack rolls with ranged weapons."
+              }
+            },
+            "damage": {
+              "melee": {
+                "label": "Melee Damage Bonus",
+                "hint": "Added to damage rolls with melee weapons. Shock has its own bonus."
+              },
+              "ranged": {
+                "label": "Ranged Damage Bonus",
+                "hint": "Added to damage rolls with ranged weapons."
+              }
+            },
+            "shock": {
+              "label": "Shock Bonus",
+              "hint": "Added to the Shock of any weapon that deals Shock."
+            },
+            "hp": {
+              "label": "Max HP Modifier",
+              "hint": "Added to max hit points."
+            },
+            "hpPerLevel": {
+              "label": "Max HP per Level",
+              "hint": "Multiplied by character level and added to max hit points (Die Hard: 2)."
+            }
+          },
           "systemStrain": {
             "permanent": {
               "label": "Permanent Strain"
@@ -2233,6 +2271,16 @@
         "spellLevel": "Max spell level ({feature})"
       },
       "perLevelEffective": "{value} with effects ({base} without)"
+    },
+    "effects": {
+      "effectiveValue": "{value} with active effects. This box holds the stored value ({base}).",
+      "bonusHeading": "Bonuses",
+      "bonusHint": "Flat modifiers you can set by hand. Active effects on foci, edges and other items change them too.",
+      "modBonus": "Includes {bonus} from active effects",
+      "rolledMaxHp": "Max HP (rolled)",
+      "rolledMaxHpHint": "Max hit points before the modifier and per-level bonus.",
+      "maxHpTotal": "{base} rolled, {bonus} from bonuses. Edit the rolled figure on the Features tab.",
+      "suppressed": "Not applying: its item is disabled, not readied, or below the level this needs."
     },
     "chat": {
       "dicepool": "Dice Pool",

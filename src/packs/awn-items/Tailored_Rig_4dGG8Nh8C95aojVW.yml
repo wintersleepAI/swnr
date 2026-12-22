@@ -39,7 +39,49 @@ system:
     consumable: none
     ammo: none
     keepEmpty: true
-effects: []
+effects:
+  - _id: swnrAEtmtd4RhqXX
+    name: Encumbrance +1 Readied, +2 Stowed
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/circuitry.svg
+    type: base
+    changes:
+      - key: system.tweak.modifiers.readied
+        mode: 2
+        value: '1'
+        priority: null
+      - key: system.tweak.modifiers.stowed
+        mode: 2
+        value: '2'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Readied limit +1 and Stowed limit +2 while the rig is readied.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        whenReadied: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!4dGG8Nh8C95aojVW.swnrAEtmtd4RhqXX'
 sort: 8000
 ownership:
   default: 0

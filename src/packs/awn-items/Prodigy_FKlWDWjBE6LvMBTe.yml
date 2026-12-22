@@ -56,7 +56,207 @@ system:
   level: 0
   type: edge
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAEynvlTEauAG
+    name: 'Option: Strength 18, modifier +3'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+    type: base
+    changes:
+      - key: system.stats.str.boost
+        mode: 2
+        value: max(0, 18 - @str.base - @str.boost)
+        priority: null
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on if Strength is the attribute you picked: the score becomes 18 and its modifier +3.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!FKlWDWjBE6LvMBTe.swnrAEynvlTEauAG'
+  - _id: swnrAEB54EfaLrsX
+    name: 'Option: Dexterity 18, modifier +3'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+    type: base
+    changes:
+      - key: system.stats.dex.boost
+        mode: 2
+        value: max(0, 18 - @dex.base - @dex.boost)
+        priority: null
+      - key: system.stats.dex.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on if Dexterity is the attribute you picked: the score becomes 18 and its modifier +3.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!FKlWDWjBE6LvMBTe.swnrAEB54EfaLrsX'
+  - _id: swnrAEh8d5bHfZFQ
+    name: 'Option: Intelligence 18, modifier +3'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+    type: base
+    changes:
+      - key: system.stats.int.boost
+        mode: 2
+        value: max(0, 18 - @int.base - @int.boost)
+        priority: null
+      - key: system.stats.int.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on if Intelligence is the attribute you picked: the score becomes 18 and its modifier +3.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!FKlWDWjBE6LvMBTe.swnrAEh8d5bHfZFQ'
+  - _id: swnrAEJQckkpJqcI
+    name: 'Option: Wisdom 18, modifier +3'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+    type: base
+    changes:
+      - key: system.stats.wis.boost
+        mode: 2
+        value: max(0, 18 - @wis.base - @wis.boost)
+        priority: null
+      - key: system.stats.wis.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on if Wisdom is the attribute you picked: the score becomes 18 and its modifier +3.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!FKlWDWjBE6LvMBTe.swnrAEJQckkpJqcI'
+  - _id: swnrAEYr9cPRsjnf
+    name: 'Option: Charisma 18, modifier +3'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
+    type: base
+    changes:
+      - key: system.stats.cha.boost
+        mode: 2
+        value: max(0, 18 - @cha.base - @cha.boost)
+        priority: null
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on if Charisma is the attribute you picked: the score becomes 18 and its modifier +3.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!FKlWDWjBE6LvMBTe.swnrAEYr9cPRsjnf'
 sort: 0
 ownership:
   default: 0

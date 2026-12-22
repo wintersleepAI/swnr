@@ -36,7 +36,223 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEprIhi1kOPt
+    name: 'Option: Strength modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Strength is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9cb0x64oxqmtyq77.swnrAEprIhi1kOPt'
+  - _id: swnrAECoxhE7iRCG
+    name: 'Option: Dexterity modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.dex.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Dexterity is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9cb0x64oxqmtyq77.swnrAECoxhE7iRCG'
+  - _id: swnrAE5RsKoww23Y
+    name: 'Option: Constitution modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.con.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Constitution is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9cb0x64oxqmtyq77.swnrAE5RsKoww23Y'
+  - _id: swnrAE1uiJqm4OsS
+    name: 'Option: Intelligence modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.int.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Intelligence is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9cb0x64oxqmtyq77.swnrAE1uiJqm4OsS'
+  - _id: swnrAEf1XYrZ5Rq2
+    name: 'Option: Wisdom modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.wis.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Wisdom is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9cb0x64oxqmtyq77.swnrAEf1XYrZ5Rq2'
+  - _id: swnrAEHcwOjy9YiL
+    name: 'Option: Charisma modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Charisma is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9cb0x64oxqmtyq77.swnrAEHcwOjy9YiL'
 ownership:
   default: 0
 _key: '!items!9cb0x64oxqmtyq77'

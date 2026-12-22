@@ -17,7 +17,85 @@ system:
   level: 1
   type: focus
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAEKGxkN3O4Sp
+    name: Strength 18 for Encumbrance
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.tweak.modifiers.readied
+        mode: 2
+        value: max(0, 9 - floor((@str.base + @str.boost) / 2))
+        priority: null
+      - key: system.tweak.modifiers.stowed
+        mode: 2
+        value: max(0, 18 - @str.base - @str.boost)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Readied and Stowed limits as if Strength were 18.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!RHZHokUE4Ca5bQk7.swnrAEKGxkN3O4Sp'
+  - _id: swnrAEbzv8jR7kxb
+    name: 'Level 2: Str +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Str +1 to the attribute modifier. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        minLevel: 2
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!RHZHokUE4Ca5bQk7.swnrAEbzv8jR7kxb'
 sort: 23000
 ownership:
   default: 0

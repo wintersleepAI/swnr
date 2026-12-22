@@ -14,7 +14,151 @@ system:
   level: 0
   type: focus
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAEfyC9yCsEAn
+    name: 'Option: Dexterity modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.dex.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Dexterity is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEfyC9yCsEAn'
+  - _id: swnrAEEZOBatKGzD
+    name: 'Option: Charisma modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Charisma is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEEZOBatKGzD'
+  - _id: swnrAEh9pHV7jgFU
+    name: 'Option: Wisdom modifier -1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.wis.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Wisdom is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEh9pHV7jgFU'
+  - _id: swnrAEIvlgKqZNXV
+    name: 'Option: Strength modifier -1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Strength is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEIvlgKqZNXV'
 sort: 1000
 ownership:
   default: 0

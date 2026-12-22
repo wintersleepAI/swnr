@@ -38,7 +38,121 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEQbjYu2etMl
+    name: 'Level 2 option: Intelligence modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.int.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Intelligence is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        minLevel: 2
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!5w9o4v9sr2fnrzao.swnrAEQbjYu2etMl'
+  - _id: swnrAE7FG5DMhtlQ
+    name: 'Level 2 option: Wisdom modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.wis.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Wisdom is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        minLevel: 2
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!5w9o4v9sr2fnrzao.swnrAE7FG5DMhtlQ'
+  - _id: swnrAE2NfvbEQ8T2
+    name: 'Level 2 option: Charisma modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Charisma is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        minLevel: 2
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!5w9o4v9sr2fnrzao.swnrAE2NfvbEQ8T2'
 ownership:
   default: 0
 _key: '!items!5w9o4v9sr2fnrzao'

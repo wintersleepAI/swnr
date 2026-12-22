@@ -30,7 +30,187 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEBXV7Qd7OeY
+    name: Innate Armor Class 13
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: '13'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Unarmored Armor Class 13. The +1 to the AC of better armor is not handled; add it to the AC Bonus by hand while armored.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEBXV7Qd7OeY'
+  - _id: swnrAEx2f6hGYXY8
+    name: 'Option: Strength modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Strength is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEx2f6hGYXY8'
+  - _id: swnrAEhEpr3p4Atb
+    name: 'Option: Charisma modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Charisma is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEhEpr3p4Atb'
+  - _id: swnrAE3mFqB2ipeI
+    name: 'Option: Dexterity modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.dex.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Dexterity is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAE3mFqB2ipeI'
+  - _id: swnrAEnMkpeiLxN0
+    name: 'Option: Charisma modifier -1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Charisma is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEnMkpeiLxN0'
 ownership:
   default: 0
 _key: '!items!cp1mjqbhu36kgg5h'

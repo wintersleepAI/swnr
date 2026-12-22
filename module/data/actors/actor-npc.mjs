@@ -1,7 +1,7 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
 import { isHeroicDamageEnabled, heroicHitPoints } from '../../helpers/heroic.mjs';
-import { chatModeOption } from '../../helpers/utils.mjs';
+import { chatModeOption, resolveSkillRefs } from '../../helpers/utils.mjs';
 
 export default class SWNNPC extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
@@ -94,7 +94,7 @@ export default class SWNNPC extends SWNActorBase {
     // Any derived data should be calculated here and added to "this."
     super.prepareDerivedData();
 
-    this.ac = this.baseAc;
+    this.ac = this.baseAc + (Number(this.bonus?.ac) || 0);
     this.soakTotal = {
       value: 0,
       max: 0,
@@ -220,30 +220,12 @@ export default class SWNNPC extends SWNActorBase {
       throw new Error(`Unsafe formula: ${formula}`);
     }
     
-    // Get psychic skills for NPCs (if they have any)
-    const psychicSkills = this.parent.items.filter(
-      (i) =>
-        i.type === "skill" &&
-        i.system.source.toLocaleLowerCase() ===
-          game.i18n.localize("swnr.skills.labels.psionic").toLocaleLowerCase()
-    );
-    const highestPsychicSkill = Math.max(0, ...psychicSkills.map((i) => i.system.rank));
-    
-    // Simple variable substitution for NPCs
-    let expr = formula
+    // Simple variable substitution for NPCs. Skills are resolved by the helper
+    // that active effect values use too (helpers/utils.mjs#resolveSkillRefs).
+    let expr = resolveSkillRefs(formula, this.parent)
       .replace(/@level/g, effectiveLevel)
       .replace(/@hitdice/g, effectiveLevel)
-      .replace(/@HD/g, effectiveLevel)
-      .replace(/@skills\.psychic\.highest/g, highestPsychicSkill)
-      .replace(/@skills\.([^.]+)\.rank/g, (match, skillName) => {
-        // Replace underscores with spaces for skill names
-        const decodedSkillName = skillName.replace(/_/g, ' ');
-        const skill = this.parent.items.find(i => 
-          i.type === "skill" && 
-          i.name.toLocaleLowerCase() === decodedSkillName.toLocaleLowerCase()
-        );
-        return skill?.system.rank ?? -1; // -1 for untrained
-      });
+      .replace(/@HD/g, effectiveLevel);
     
     // Final safety check - after substitution should only contain numbers and math
     if (!/^[\d\s+\-*/().MathMaxinflorceliwStrgmn,]+$/.test(expr)) {

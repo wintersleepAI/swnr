@@ -9,9 +9,11 @@
     "pack-compendium": "node scripts/pack-compendium.mjs",
     "unpack-compendium": "node scripts/unpack-compendium.mjs",
     "normalize-icons": "node scripts/normalize-icon-svgs.mjs",
+    "add-pack-effects": "node scripts/add-pack-effects.mjs",
+    "check-pack-effects": "node scripts/add-pack-effects.mjs --check",
     "convert-yaml": "node scripts/conversion/convert-yaml.mjs",
     "convert-csv": "node scripts/csv-import/csv-to-yaml.mjs",
-    "local-release": "npm run build && npm run compile-release-notes && npm run pack-compendium"
+    "local-release": "npm run build && npm run compile-release-notes && npm run check-pack-effects && npm run pack-compendium"
   },
   "browserslist": [
     "last 3 versions"

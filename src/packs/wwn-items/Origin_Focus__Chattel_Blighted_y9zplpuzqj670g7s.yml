@@ -33,7 +33,119 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAE8bCfcV5FR4
+    name: '-2 to hit'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.hit.melee
+        mode: 2
+        value: '-2'
+        priority: null
+      - key: system.bonus.hit.ranged
+        mode: 2
+        value: '-2'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>-2 on all attack rolls.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!y9zplpuzqj670g7s.swnrAE8bCfcV5FR4'
+  - _id: swnrAEm2hGiPhTkU
+    name: 'Option: Constitution modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.con.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Constitution is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!y9zplpuzqj670g7s.swnrAEm2hGiPhTkU'
+  - _id: swnrAE3H8AVkyku6
+    name: 'Option: Charisma modifier +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on if Charisma is the attribute you picked. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!y9zplpuzqj670g7s.swnrAE3H8AVkyku6'
 ownership:
   default: 0
 _key: '!items!y9zplpuzqj670g7s'

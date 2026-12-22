@@ -36,7 +36,43 @@ system:
   subResource: null
   consumptions: []
   save: null
-effects: []
+effects:
+  - _id: swnrAEGQPLADhoNY
+    name: 'Active: Armor Class 20'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: '20'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on while Effort is Committed: base Armor Class 20. By the rules this AC ignores armor, shields and Dexterity; the sheet still adds Dexterity and shields.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!jnd25yyu2zhy8413.swnrAEGQPLADhoNY'
 ownership:
   default: 0
   iXDXVi7OlHcRwXw0: 3

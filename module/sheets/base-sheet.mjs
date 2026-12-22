@@ -30,6 +30,66 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
   _onRender(context, options) {
     this.#dragDrop.forEach((d) => d.bind(this.element));
     this._disableOverrides();
+    this._showStoredValues();
+  }
+
+  /**
+   * Fields whose input holds the *stored* value while an active effect (or, for
+   * max hit points, a bonus) changes the effective one. The input stays
+   * editable and a tooltip gives the effective value. Every other field an
+   * effect touches is disabled and kept out of submits, because its input shows
+   * the effective value and saving that would bake the effect into the base.
+   * @type {string[]}
+   */
+  static STORED_VALUE_FIELDS = [
+    ...["str", "dex", "con", "int", "wis", "cha"].map((stat) => `system.stats.${stat}.boost`),
+    "system.baseAc",
+    "system.traumaTarget",
+    "system.traumaDieMod",
+    "system.speed",
+    "system.systemStrain.permanent",
+    "system.initiative.mod",
+    "system.tweak.modifiers.physicalSave",
+    "system.tweak.modifiers.evasionSave",
+    "system.tweak.modifiers.mentalSave",
+    "system.tweak.modifiers.luckSave",
+    "system.tweak.modifiers.readied",
+    "system.tweak.modifiers.stowed",
+    "system.skillPointsPerLevel",
+    "system.psySkillPointsPerLevel",
+    "system.bonus.ac",
+    "system.bonus.hit.melee",
+    "system.bonus.hit.ranged",
+    "system.bonus.damage.melee",
+    "system.bonus.damage.ranged",
+    "system.bonus.shock",
+    "system.bonus.hp",
+    "system.bonus.hpPerLevel",
+    "system.health.max",
+  ];
+
+  /**
+   * Put the stored value in each STORED_VALUE_FIELDS input whose effective
+   * value differs from it, and say what the effective value is.
+   * @private
+   */
+  _showStoredValues() {
+    if (!this.element) return;
+    const source = this.actor._source;
+    for (const name of this.constructor.STORED_VALUE_FIELDS) {
+      const stored = foundry.utils.getProperty(source, name);
+      const effective = foundry.utils.getProperty(this.actor, name);
+      if (stored === undefined || effective === undefined) continue;
+      if ((stored ?? "") === (effective ?? "")) continue;
+      for (const input of this.element.querySelectorAll(`[name="${name}"]`)) {
+        input.value = stored ?? "";
+        input.classList.add("effect-modified");
+        input.dataset.tooltip = game.i18n.format("swnr.effects.effectiveValue", {
+          value: effective ?? 0,
+          base: stored ?? 0,
+        });
+      }
+    }
   }
 
   /**
@@ -960,8 +1020,16 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
    * @override
    */
   async _processSubmitData(event, form, submitData) {
+    // An overridden field's input shows the effective value, so it is not
+    // saved. STORED_VALUE_FIELDS inputs hold the stored value and are.
+    const stored = new Set(this.constructor.STORED_VALUE_FIELDS);
     const overrides = foundry.utils.flattenObject(this.actor.overrides);
-    for (let k of Object.keys(overrides)) delete submitData[k];
+    const flat = foundry.utils.flattenObject(submitData);
+    for (const k of Object.keys(overrides)) {
+      if (stored.has(k)) continue;
+      delete submitData[k];
+      if (k in flat) foundry.utils.deleteProperty(submitData, k);
+    }
     await this.document.update(submitData);
   }
 
@@ -970,8 +1038,10 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
    * @private
    */
   _disableOverrides() {
+    const stored = new Set(this.constructor.STORED_VALUE_FIELDS);
     const flatOverrides = foundry.utils.flattenObject(this.actor.overrides);
     for (const override of Object.keys(flatOverrides)) {
+      if (stored.has(override)) continue;
       const input = this.element.querySelector(`[name="${override}"]`);
       if (input) {
         input.disabled = true;

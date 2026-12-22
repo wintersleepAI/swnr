@@ -1,0 +1,115 @@
+name: Active Effects
+_id: ActiveEffectsJ01
+_key: '!journal!ActiveEffectsJ01'
+folder: null
+flags: {}
+ownership:
+  default: 0
+sort: 150000
+categories: []
+pages:
+  - sort: 100000
+    name: Overview
+    type: text
+    _id: ActEffPage000000
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: '<p>Many foci, edges, origin foci, mutations, cyberware and arts in the compendiums carry <strong>active effects</strong>. Add the item to a character and its numbers change with it: Ironhide sets the Armor Class, Die Hard adds hit points, Killing Blow adds to damage. Remove or switch off the item and the numbers go back.</p> <p>An effect never changes what you typed on the sheet. It is applied on top, so you can still edit your own base values.</p> <h3>Where to see them</h3> <ul> <li>The <strong>Effects</strong> tab of an item lists the effects that item carries.</li> <li>The <strong>Effects</strong> tab of a character lists every effect acting on it, with the item it comes from.</li> <li>Effects that are not applying sit under <em>Inactive Effects</em>.</li> </ul> <h3>Four kinds</h3> <ul> <li><strong>Always on.</strong> Applies as soon as the character has the item.</li> <li><strong>Options</strong>, named <em>Option: …</em>. The item asks you to pick an attribute; switch on the one you picked. See the next page.</li> <li><strong>Toggles</strong>, named <em>Active: …</em>. For an ability that only counts while it is in use.</li> <li><strong>Level 2</strong>, named <em>Level 2: …</em>. A Focus''s second-level benefit, which starts when the Focus is set to level 2.</li> </ul> <p>Items made before this was added carry no effects. Drag the item from the compendium again to get them.</p>'
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!ActiveEffectsJ01.ActEffPage000000'
+  - sort: 200000
+    name: Options, Toggles and Levels
+    type: text
+    _id: ActEffPage000001
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: '<h3>Options: pick an attribute</h3> <p>Developed Attribute, Prodigy, All Natural, Hardened Genetics and most origin foci let you choose which attribute changes. These items carry one effect for each choice, all switched off.</p> <ol> <li>Open the item from the character''s sheet.</li> <li>Go to its <strong>Effects</strong> tab. The choices are under <em>Inactive Effects</em>.</li> <li>Click the toggle on the one you picked. It moves to <em>Passive Effects</em> and applies.</li> </ol> <p>An item that gives a bonus to one attribute and a penalty to another has an option for each; switch on one of each.</p> <h3>Toggles: abilities that are switched on</h3> <p>Armor of God, Intrinsic Armor, Stutterjump, Telekinetic Armory, Photon Manipulation and the Adrenal Suppression Pump only count while active. Each carries one effect named <em>Active: …</em>, switched off. Toggle it on when you use the ability and off when it ends. The sheet does not do this for you when you spend Effort.</p> <h3>Focus levels</h3> <p>A Focus has a <strong>Level</strong> field at the top of its sheet. Effects named <em>Level 2: …</em> wait until that field is 2 or more. Set the level when the character buys the second level of the Focus; there is nothing else to switch on.</p> <h3>Cyberware and gear</h3> <ul> <li>Ticking <strong>Disabled</strong> on a piece of cyberware stops its effects.</li> <li>Gear such as the Tailored Rig applies only while its location is <strong>Readied</strong>.</li> </ul>'
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!ActiveEffectsJ01.ActEffPage000001'
+  - sort: 300000
+    name: Bonuses on the Sheet
+    type: text
+    _id: ActEffPage000002
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: <p>The <strong>Features</strong> tab has a <strong>Bonuses</strong> block. Effects change these numbers, and you can type in them too, for a magic item or a GM ruling.</p> <table> <thead><tr><th>Field</th><th>Adds to</th></tr></thead> <tbody> <tr><td>AC Bonus</td><td>Armor Class, on top of armor, shields and Dexterity</td></tr> <tr><td>Melee Hit Bonus, Ranged Hit Bonus</td><td>attack rolls, by whether the weapon is melee</td></tr> <tr><td>Melee Damage Bonus, Ranged Damage Bonus</td><td>weapon damage, by whether the weapon is melee</td></tr> <tr><td>Shock Bonus</td><td>the Shock of any weapon that deals Shock</td></tr> <tr><td>Max HP Modifier</td><td>maximum hit points</td></tr> <tr><td>Max HP per Level</td><td>maximum hit points, times character level</td></tr> </tbody> </table> <p>Shock does not take the damage bonus. An ability that raises both, such as Killing Blow, sets both.</p> <h3>A box with a dashed border</h3> <p>When an effect changes a number that also has a box on the sheet, such as Base AC or Move, the box is drawn with a dashed border. It holds <strong>your</strong> value, the one without effects, and stays editable. Hover over it for the value with effects.</p> <h3>Hit points</h3> <p>While a hit point bonus applies, the maximum in the header is the total and cannot be typed over. The figure you rolled is on the Features tab as <strong>Max HP (rolled)</strong>. Rolling hit points on a level up replaces the rolled figure; the bonus is added afterwards.</p> <p>If you had already added Die Hard's points to your maximum by hand, take them off the rolled figure when you add the Focus from the compendium, or they count twice.</p> <h3>Attribute modifiers</h3> <p>Effects that say <em>Strength modifier +1</em> do not use the Mod Modifier column, which stays yours. Hover over the Modifier to see how much of it comes from effects.</p>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!ActiveEffectsJ01.ActEffPage000002'
+  - sort: 400000
+    name: Making Your Own
+    type: text
+    _id: ActEffPage000003
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: '<p>On an item''s Effects tab, click <em>New Effect</em>, open it, and add a change: an <strong>attribute key</strong>, a <strong>mode</strong> and a <strong>value</strong>.</p> <p><strong>Change the input, not the result.</strong> An effect on <code>system.ac</code> does nothing, because the sheet works AC out afterwards from Base AC, armor and Dexterity. Use the keys below.</p> <table> <thead><tr><th>To change</th><th>Attribute key</th></tr></thead> <tbody> <tr><td>Attribute score</td><td><code>system.stats.str.boost</code></td></tr> <tr><td>Attribute modifier</td><td><code>system.stats.str.bonus</code></td></tr> <tr><td>Armor Class, innate (mode Upgrade)</td><td><code>system.baseAc</code></td></tr> <tr><td>Armor Class, stacking</td><td><code>system.bonus.ac</code></td></tr> <tr><td>Saving throws</td><td><code>system.tweak.modifiers.physicalSave</code>, <code>evasionSave</code>, <code>mentalSave</code>, <code>luckSave</code></td></tr> <tr><td>Attack rolls</td><td><code>system.bonus.hit.melee</code>, <code>system.bonus.hit.ranged</code></td></tr> <tr><td>Weapon damage</td><td><code>system.bonus.damage.melee</code>, <code>system.bonus.damage.ranged</code></td></tr> <tr><td>Shock</td><td><code>system.bonus.shock</code></td></tr> <tr><td>Max hit points</td><td><code>system.bonus.hp</code>, <code>system.bonus.hpPerLevel</code></td></tr> <tr><td>Move</td><td><code>system.speed</code></td></tr> <tr><td>Initiative</td><td><code>system.initiative.mod</code></td></tr> <tr><td>Trauma Target, Trauma Die</td><td><code>system.traumaTarget</code>, <code>system.traumaDieMod</code></td></tr> <tr><td>Readied and Stowed limits</td><td><code>system.tweak.modifiers.readied</code>, <code>stowed</code></td></tr> <tr><td>Max System Strain (-2 raises it by 2)</td><td><code>system.systemStrain.permanent</code></td></tr> <tr><td>Skill points per level</td><td><code>system.skillPointsPerLevel</code>, <code>system.psySkillPointsPerLevel</code></td></tr> </tbody> </table> <p>Use <code>dex</code>, <code>con</code>, <code>int</code>, <code>wis</code> or <code>cha</code> in place of <code>str</code>.</p> <h3>Values can be formulas</h3> <ul> <li><code>@lvl</code> is the character''s level: <code>15 + ceil(@lvl / 2)</code>.</li> <li><code>@skills.shoot.rank</code> is a skill''s rank, -1 if the character lacks it: <code>max(0, @skills.shoot.rank)</code>. Write a space in a skill''s name as an underscore.</li> <li><code>@str.base</code> and <code>@str.boost</code> are an attribute''s stored score and boost.</li> </ul> <h3>Do not target</h3> <ul> <li><code>system.ab</code>: level advancement rewrites it. Use the hit bonuses.</li> <li><code>system.health.max</code>: it is the rolled figure. Use the hit point bonuses.</li> <li><code>system.stats.str.base</code>: it is the rolled score. Use <code>boost</code>.</li> </ul> <p>The full reference, with the list of compendium items and their effects, is <code>docs/active-effects.md</code> in the system''s folder.</p>'
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!ActiveEffectsJ01.ActEffPage000003'
+  - sort: 500000
+    name: What Is Left to You
+    type: text
+    _id: ActEffPage000004
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: '<p>Some abilities cannot be an always-on number, and the sheet leaves them to you.</p> <ul> <li><strong>Skill dice.</strong> Specialist, Hacker, Healer and Sniper roll 3d6 or 4d6: set the dice pool on the skill itself.</li> <li><strong>Natural and implanted weapons.</strong> Unarmed Combatant, Body Blades, Savage Claws: make or edit the weapon item.</li> <li><strong>Conditional bonuses.</strong> Saves against poison, disease or magic, and bonuses against robots, beasts or zombies: use the modifier box in the roll dialog.</li> <li><strong>Limited-use abilities and drugs.</strong> Rerolls, once-a-scene abilities, Titan, Olympus.</li> </ul> <h3>Limits that are not enforced</h3> <ul> <li>The cap on an attribute modifier (+2, or +3 for some items).</li> <li>The upper and lower limits on maximum System Strain.</li> <li>Insensate Flesh''s minimum of 1 hit point gained per level.</li> </ul> <h3>Things to know</h3> <ul> <li>Thrown weapons count as ranged and unarmed attacks as melee. So Armsmaster''s Stab bonus reaches unarmed attacks, which the Focus excludes, and not thrown weapons.</li> <li>Deadeye, Gunslinger, Armsman and Armsmaster add the skill to damage through an effect. If a weapon also has <em>Skill Boosts Damage</em> ticked, untick it, or the skill counts twice.</li> <li>Killing Blow is added to weapon damage and Shock. Add it by hand to damage rolled by a power.</li> </ul>'
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!ActiveEffectsJ01.ActEffPage000004'

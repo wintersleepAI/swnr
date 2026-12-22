@@ -31,7 +31,223 @@ system:
   level: 0
   type: focus
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAEuZ1Eun6kB8
+    name: 'Option: Strength modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on for the attribute you picked. For the further picks at levels 3, 5, 7 and 10, switch on another option or raise this one's value. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!LK1Wa9Rg7OZU6mcT.swnrAEuZ1Eun6kB8'
+  - _id: swnrAEV5azu1X8xz
+    name: 'Option: Dexterity modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.dex.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on for the attribute you picked. For the further picks at levels 3, 5, 7 and 10, switch on another option or raise this one's value. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!LK1Wa9Rg7OZU6mcT.swnrAEV5azu1X8xz'
+  - _id: swnrAE33jissHJ5D
+    name: 'Option: Constitution modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.con.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on for the attribute you picked. For the further picks at levels 3, 5, 7 and 10, switch on another option or raise this one's value. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!LK1Wa9Rg7OZU6mcT.swnrAE33jissHJ5D'
+  - _id: swnrAELQ8YWyCo5H
+    name: 'Option: Intelligence modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.int.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on for the attribute you picked. For the further picks at levels 3, 5, 7 and 10, switch on another option or raise this one's value. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!LK1Wa9Rg7OZU6mcT.swnrAELQ8YWyCo5H'
+  - _id: swnrAEtoIPUOCeIv
+    name: 'Option: Wisdom modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.wis.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on for the attribute you picked. For the further picks at levels 3, 5, 7 and 10, switch on another option or raise this one's value. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!LK1Wa9Rg7OZU6mcT.swnrAEtoIPUOCeIv'
+  - _id: swnrAEtlAPQSzFQ2
+    name: 'Option: Charisma modifier +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on for the attribute you picked. For the further picks at levels 3, 5, 7 and 10, switch on another option or raise this one's value. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!LK1Wa9Rg7OZU6mcT.swnrAEtlAPQSzFQ2'
 ownership:
   default: 0
   lKC5x4Yf023Bizof: 3

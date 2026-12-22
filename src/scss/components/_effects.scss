@@ -137,3 +137,10 @@
     border: none;
   }
 }
+
+// An input holding the stored value while an active effect changes the
+// effective one (SWNBaseSheet#_showStoredValues). The tooltip gives the total.
+input.effect-modified {
+  border-style: dashed;
+  font-style: italic;
+}

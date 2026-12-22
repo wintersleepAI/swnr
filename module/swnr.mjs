@@ -3,6 +3,7 @@ import { SWNActor } from './documents/actor.mjs';
 import { SWNItem } from './documents/item.mjs';
 import { SWNTokenDocument } from './documents/token.mjs';
 import { SWNCombat, SWNCombatant, registerCombatQueries } from './documents/combat.mjs';
+import { SWNActiveEffect, registerActiveEffect } from './documents/active-effect.mjs';
 // Import sheet classes.
 import { SWNActorSheet } from './sheets/actor-sheet.mjs';
 import { SWNItemSheet } from './sheets/item-sheet.mjs';
@@ -46,6 +47,7 @@ globalThis.swnr = {
     SWNTokenDocument,
     SWNCombat,
     SWNCombatant,
+    SWNActiveEffect,
   },
   applications: {
     SWNActorSheet,
@@ -136,6 +138,9 @@ Hooks.once('init', function () {
   // but will still apply to the Actor from within the Item
   // if the transfer property on the Active Effect is true.
   CONFIG.ActiveEffect.legacyTransferral = false;
+  // Suppression by item state, skill ranks and (on v13) formulas in change
+  // values. See documents/active-effect.mjs.
+  registerActiveEffect();
 
   // Register sheet application classes.
   // The bare Actors/Items/ActorSheet/ItemSheet globals are deprecated since v13

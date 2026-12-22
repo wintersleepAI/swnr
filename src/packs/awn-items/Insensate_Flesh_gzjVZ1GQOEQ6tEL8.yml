@@ -22,7 +22,43 @@ system:
   save: null
   range: null
   skill: null
-effects: []
+effects:
+  - _id: swnrAE3DrgeennE1
+    name: '-1 hit point per level'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.bonus.hpPerLevel
+        mode: 2
+        value: '-1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Maximum hit points -1 per character level. The rules' minimum of 1 point gained each level is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!gzjVZ1GQOEQ6tEL8.swnrAE3DrgeennE1'
 sort: 19000
 ownership:
   default: 0

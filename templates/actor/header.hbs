@@ -42,6 +42,16 @@
               class='nested-field short-field align-right current-value'
             />
           <p>/</p>
+            {{#if healthBonus.active}}
+            {{! A bonus applies: this is the total, and the rolled figure is on the Features tab. }}
+            <input
+              type='text'
+              value='{{system.health.max}}'
+              class='nested-field short-field'
+              data-tooltip="{{healthBonus.tooltip}}"
+              readonly
+            />
+            {{else}}
             <input
               type='text'
               name='system.health.max'
@@ -49,6 +59,7 @@
               data-dtype='Number'
               class='nested-field short-field'
             />
+            {{/if}}
         </div>
     </div>
 

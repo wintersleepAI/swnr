@@ -156,6 +156,7 @@
                     data-roll='d20+@stats.{{key}}.mod'
                     data-label='{{localize (lookup @root.config.stats key)}}'
                     style='font-weight: bold;'
+                    {{#if stat.bonus}}data-tooltip="{{localize 'swnr.effects.modBonus' bonus=(numberFormat stat.bonus decimals=0 sign=true)}}"{{/if}}
                   >{{numberFormat stat.mod decimals=0 sign=true}}</span>
                 </div>
                 <div class="stat-modmod">
@@ -351,6 +352,24 @@
               {{formGroup systemFields.tweak.fields.modifiers.fields.unskilledPenalty value=system.tweak.modifiers.unskilledPenalty localize=true}}
             </div> <!-- End Character Tweak options -->
             {{/if}}
+            {{! Bonuses: hand tweaks, and what active effects change. See docs/active-effects.md }}
+            <div class="grid grid-col3 swnr-bonuses">
+              <h4 style="grid-column: 1 / -1;" data-tooltip="{{localize 'swnr.effects.bonusHint'}}">{{localize 'swnr.effects.bonusHeading'}}</h4>
+              {{formGroup systemFields.bonus.fields.ac value=system.bonus.ac localize=true}}
+              {{formGroup systemFields.bonus.fields.hit.fields.melee value=system.bonus.hit.melee localize=true}}
+              {{formGroup systemFields.bonus.fields.hit.fields.ranged value=system.bonus.hit.ranged localize=true}}
+              {{formGroup systemFields.bonus.fields.shock value=system.bonus.shock localize=true}}
+              {{formGroup systemFields.bonus.fields.damage.fields.melee value=system.bonus.damage.melee localize=true}}
+              {{formGroup systemFields.bonus.fields.damage.fields.ranged value=system.bonus.damage.ranged localize=true}}
+              {{formGroup systemFields.bonus.fields.hp value=system.bonus.hp localize=true}}
+              {{#unless (eq actor.type "npc")}}
+              {{formGroup systemFields.bonus.fields.hpPerLevel value=system.bonus.hpPerLevel localize=true}}
+              {{/unless}}
+              {{#if healthBonus.active}}
+              {{! The header shows the total read-only while a bonus applies; the rolled figure is edited here. }}
+              {{formGroup systemFields.health.fields.max value=healthBonus.stored label="swnr.effects.rolledMaxHp" hint="swnr.effects.rolledMaxHpHint" localize=true}}
+              {{/if}}
+            </div>
       </section>
     </div>
   </div> <!-- End Tweaks -->

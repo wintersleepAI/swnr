@@ -54,12 +54,46 @@ export default class SWNActorBase extends foundry.abstract
     });
 
     schema.speed = SWNShared.requiredNumber(10);
+    // Flat modifiers for active effects and hand tweaks, where no other stored
+    // field feeds the calculation. See docs/active-effects.md.
+    const bonus = () => SWNShared.requiredNumber(0, -99);
+    schema.bonus = new fields.SchemaField({
+      // Added to AC and melee AC on top of armor, shields and Dexterity.
+      ac: bonus(),
+      // Added to a weapon's attack roll, by the weapon's melee flag.
+      hit: new fields.SchemaField({ melee: bonus(), ranged: bonus() }),
+      // Added to a weapon's damage roll, by the weapon's melee flag.
+      damage: new fields.SchemaField({ melee: bonus(), ranged: bonus() }),
+      // Added to Shock. Shock does not take the damage bonus: an ability that
+      // raises both (Killing Blow) sets both.
+      shock: bonus(),
+      // Added to max hit points: `hp` flat, `hpPerLevel` times character level.
+      hp: bonus(),
+      hpPerLevel: bonus(),
+    });
     schema.cyberdecks = new fields.ArrayField(new fields.DocumentIdField()); 
     schema.health_max_modified = SWNShared.requiredNumber(0);
     return schema;
   }
 
+  /**
+   * Max hit points added by `bonus.hp` and `bonus.hpPerLevel` (Die Hard: +2 a
+   * level). NPCs have no level, so only the flat bonus counts for them.
+   * @returns {number}
+   */
+  get healthBonus() {
+    const bonus = this.bonus ?? {};
+    const level = Number(this.level?.value) || 0;
+    return (Number(bonus.hp) || 0) + (Number(bonus.hpPerLevel) || 0) * level;
+  }
+
   prepareDerivedData() {
+    // The stored max is the rolled (or hand-set) figure; the prepared max is
+    // the total everything else reads -- token bars, healing, rests. Code that
+    // writes max hit points must start from the stored figure
+    // (`actor._source.system.health.max`), or the bonus compounds.
+    const healthBonus = this.healthBonus;
+    if (healthBonus) this.health.max = Math.max(1, this.health.max + healthBonus);
     this.health.percentage = Math.clamp((this.health.value * 100) / this.health.max, 0, 100);
     for (let currency of this.credits.extraCurrencies) {
       if (currency.type === 'base') {

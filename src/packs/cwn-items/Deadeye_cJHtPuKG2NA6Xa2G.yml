@@ -33,7 +33,43 @@ system:
   level: 0
   type: focus
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAEGSABQQqm97
+    name: Shoot skill to ranged damage
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.bonus.damage.ranged
+        mode: 2
+        value: max(0, @skills.shoot.rank)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Adds the Shoot skill level to damage with ranged weapons, thrown weapons included. If a weapon has Skill Boosts Damage ticked, untick it, or the skill is counted twice.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!cJHtPuKG2NA6Xa2G.swnrAEGSABQQqm97'
 ownership:
   default: 0
   lKC5x4Yf023Bizof: 3

@@ -1,6 +1,6 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
-import { calcMod, applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
+import { calcMod, applyChatMessageMode, getChatMessageMode, resolveSkillRefs } from '../../helpers/utils.mjs';
 import { hitPointFormula, isValidHitDie, savesAt } from '../../helpers/advancement.mjs';
 export default class SWNCharacter extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
@@ -33,7 +33,9 @@ export default class SWNCharacter extends SWNActorBase {
       Object.keys(CONFIG.SWN.stats).reduce((obj, stat) => {
         obj[stat] = new fields.SchemaField({
           base: SWNShared.requiredNumber(9),
-          bonus: SWNShared.requiredNumber(0),
+          // Added to the modifier. No input on the sheet: this is what active
+          // effects change ("Strength modifier +1"), so it may be negative.
+          bonus: SWNShared.requiredNumber(0, -99),
           boost: SWNShared.requiredNumber(0),
           temp: SWNShared.requiredNumber(0,-18),
           modModifier: SWNShared.nullableNumber(),
@@ -241,9 +243,11 @@ export default class SWNCharacter extends SWNActorBase {
         }
       }
     }
-    this.ac = baseAc + this.stats.dex.mod;
+    // bonus.ac stacks with whatever gives the AC (Reinforced Tissues +2).
+    const acBonus = Number(this.bonus?.ac) || 0;
+    this.ac = baseAc + this.stats.dex.mod + acBonus;
     if (useCWNArmor) {
-      this.meleeAc = baseMeleeAc + this.stats.dex.mod;
+      this.meleeAc = baseMeleeAc + this.stats.dex.mod + acBonus;
     }
 
     // effort
@@ -470,8 +474,9 @@ export default class SWNCharacter extends SWNActorBase {
     }
     // const lastLevel =
     // currentLevel === 1 ? 0 : this.parent.getFlag("swnr", "lastHpLevel");
-    const health = this.health;
-    const currentHp = health.max;
+    // The stored max, without bonus.hp / bonus.hpPerLevel: the roll replaces the
+    // stored figure, and starting from the total would bake the bonus into it.
+    const currentHp = Number(this.parent._source.system.health.max) || 0;
     // The hit die may be a schedule ("1d8; 10: 2"): one term per level, CON on
     // each rolled level (helpers/advancement.mjs).
     const hd = this.hitDie;
@@ -617,30 +622,12 @@ export default class SWNCharacter extends SWNActorBase {
       throw new Error(`Unsafe formula: ${formula}`);
     }
     
-    // Get psychic skills for special psychic calculations
-    const psychicSkills = this.parent.items.filter(
-      (i) =>
-        i.type === "skill" &&
-        i.system.source.toLocaleLowerCase() ===
-          game.i18n.localize("swnr.skills.labels.psionic").toLocaleLowerCase()
-    );
-    const highestPsychicSkill = Math.max(0, ...psychicSkills.map((i) => i.system.rank));
-    
-    // Simple variable substitution
-    let expr = formula
+    // Simple variable substitution. Skills are resolved by the helper that
+    // active effect values use too (helpers/utils.mjs#resolveSkillRefs).
+    let expr = resolveSkillRefs(formula, this.parent)
       .replace(/@level/g, this.level.value)
       .replace(/@stats\.(\w+)\.mod/g, (match, stat) => this.stats[stat]?.mod || 0)
-      .replace(/@stats\.(\w+)\.total/g, (match, stat) => this.stats[stat]?.total || 0)
-      .replace(/@skills\.psychic\.highest/g, highestPsychicSkill)
-      .replace(/@skills\.([^.]+)\.rank/g, (match, skillName) => {
-        // Replace underscores with spaces for skill names
-        const decodedSkillName = skillName.replace(/_/g, ' ');
-        const skill = this.parent.items.find(i => 
-          i.type === "skill" && 
-          i.name.toLocaleLowerCase() === decodedSkillName.toLocaleLowerCase()
-        );
-        return skill?.system.rank ?? -1; // -1 for untrained
-      });
+      .replace(/@stats\.(\w+)\.total/g, (match, stat) => this.stats[stat]?.total || 0);
     
     // Final safety check - after substitution should only contain numbers and math
     if (!/^[\d\s+\-*/().MathMaxinflorceliwStrgmn,]+$/.test(expr)) {

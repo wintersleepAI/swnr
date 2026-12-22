@@ -29,7 +29,43 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEzkupN1Jx6I
+    name: 2 hit points per level
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.hpPerLevel
+        mode: 2
+        value: '2'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Maximum hit points +2 per character level, counted at every level. If these points were already added to the character's maximum by hand, take them off the rolled figure.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!fgh811ugunx8p6k0.swnrAEzkupN1Jx6I'
 ownership:
   default: 0
 _key: '!items!fgh811ugunx8p6k0'

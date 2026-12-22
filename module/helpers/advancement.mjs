@@ -45,6 +45,7 @@
  *   - hit points are rolled from the character's hit die, which holds the whole
  *     schedule (SWNCharacter#rollHitDice via hitPointFormula).
  */
+import { effectChanges } from '../documents/active-effect.mjs';
 
 export const ADVANCEMENT_KEYS = ["ab", "hitDie", "saves", "saveBonus"];
 export const SAVE_TYPES = ["physical", "evasion", "mental", "luck"];
@@ -328,12 +329,6 @@ export function notifyFeatureGains(actor, added) {
   ui.notifications.info(game.i18n.format("swnr.advancement.gains.addedNotice", {
     actor: actor.name, gains: lines.join(" "),
   }), { permanent: true });
-}
-
-/** An effect's changes: `system.changes` on v14, `changes` on v13. */
-function effectChanges(effect) {
-  const changes = effect.system?.changes ?? effect.changes;
-  return Array.isArray(changes) ? changes : [];
 }
 
 /**

@@ -40,7 +40,43 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEGX5aQk0snK
+    name: Innate Armor Class 13 + half level, rounded up
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: 13 + ceil(@lvl / 2)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Base Armor Class of 13 plus half level, rounded up. For the companion's hit dice, enter them as the Max HP Modifier on the Features tab.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!zx7ghd1cq7kmlju2.swnrAEGX5aQk0snK'
 ownership:
   default: 0
 _key: '!items!zx7ghd1cq7kmlju2'

@@ -20,5 +20,41 @@ system:
   effect: Dex 14, or +2 if higher
   strain: 2
   type: Nerve
-effects: []
+effects:
+  - _id: swnrAEl2HoBleY3Y
+    name: Dexterity 14, or +2
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/cyber-eye.svg
+    type: base
+    changes:
+      - key: system.stats.dex.boost
+        mode: 2
+        value: min(max(14 - (@dex.base + @dex.boost), 0) + 2 * floor(min((@dex.base + @dex.boost), 14) / 14), max(18 - (@dex.base + @dex.boost), 0))
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Raises Dexterity to 14, or by 2 if it is already 14 or more, to at most 18. Added to the attribute's boost.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9j6itsgkrljcwytm.swnrAEl2HoBleY3Y'
 _key: '!items!9j6itsgkrljcwytm'

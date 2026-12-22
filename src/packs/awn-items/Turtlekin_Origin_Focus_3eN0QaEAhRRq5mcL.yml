@@ -12,7 +12,43 @@ system:
   level: 0
   type: focus
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAE9cxzZQGkwt
+    name: Innate Armor Class 16 + half level, rounded down
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: 16 + floor(@lvl / 2)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Base Armor Class of 16 + half level, rounded down. Readied armor replaces it when better; Dexterity and shields add as usual.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!3eN0QaEAhRRq5mcL.swnrAE9cxzZQGkwt'
 sort: 6000
 ownership:
   default: 0

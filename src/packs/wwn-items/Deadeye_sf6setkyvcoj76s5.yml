@@ -33,7 +33,43 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEIisZ5l3Ohe
+    name: Shoot skill to ranged damage
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.damage.ranged
+        mode: 2
+        value: max(0, @skills.shoot.rank)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Adds the Shoot skill level to damage with ranged weapons, thrown weapons included. If a weapon has Skill Boosts Damage ticked, untick it, or the skill is counted twice.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!sf6setkyvcoj76s5.swnrAEIisZ5l3Ohe'
 ownership:
   default: 0
 _key: '!items!sf6setkyvcoj76s5'

@@ -234,6 +234,19 @@ export class SWNActorSheet extends SWNBaseSheet {
 
     if (this.actor.type === "character") context.skillPointsPerLevel = this._prepareSkillPointsPerLevel();
 
+    // Max hit points: while bonus.hp / bonus.hpPerLevel apply, the header shows
+    // the total read-only and the Features tab edits the stored (rolled) figure.
+    const healthBonus = Number(this.actor.system.healthBonus) || 0;
+    const storedMaxHp = Number(this.actor._source.system.health?.max) || 0;
+    context.healthBonus = {
+      active: healthBonus !== 0,
+      stored: storedMaxHp,
+      tooltip: game.i18n.format("swnr.effects.maxHpTotal", {
+        base: storedMaxHp,
+        bonus: `${healthBonus >= 0 ? "+" : ""}${healthBonus}`,
+      }),
+    };
+
     // Prepare pool data for display
     this._preparePools(context);
 

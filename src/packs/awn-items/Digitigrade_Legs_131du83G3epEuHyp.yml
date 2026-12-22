@@ -22,7 +22,43 @@ system:
   save: null
   range: null
   skill: null
-effects: []
+effects:
+  - _id: swnrAEkwktGa2r7e
+    name: Move +5 m
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.speed
+        mode: 2
+        value: '5'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Base Move rate +5 meters.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!131du83G3epEuHyp.swnrAEkwktGa2r7e'
 sort: 4000
 ownership:
   default: 0

@@ -37,7 +37,43 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEyLfMbOrNFA
+    name: Innate Armor Class 13 + half level, rounded down
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: 13 + floor(@lvl / 2)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Base Armor Class of 13 plus half level, rounded down. The rules allow it only without armor or a shield; the sheet still adds a readied shield.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!amlqsvve1n733wnt.swnrAEyLfMbOrNFA'
 ownership:
   default: 0
 _key: '!items!amlqsvve1n733wnt'

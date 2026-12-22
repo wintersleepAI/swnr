@@ -201,6 +201,18 @@ export default class SWNWeapon extends SWNBaseGearItem {
         "@attackRollDie + @burstFire + @modifier + @shooterAb + @weaponAb + @stat + @effectiveSkillRank + @crewSkill";
       hitExplainTip = "1d20 +burst +mod +ShooterAB +WpnAB +Stat +Skill +CrewBonus";
     }
+    // The attacker's own bonuses (system.bonus, set by hand or by active
+    // effects such as Killing Blow), by whether this weapon is melee or ranged.
+    // Left out of the formulas when zero, so other rolls read as before.
+    const actorBonus = actor.system.bonus ?? {};
+    const reach = this.isMelee ? "melee" : "ranged";
+    rollData.hitBonus = Number(actorBonus.hit?.[reach]) || 0;
+    rollData.actorDamage = Number(actorBonus.damage?.[reach]) || 0;
+    rollData.shockBonus = Number(actorBonus.shock) || 0;
+    if (rollData.hitBonus) {
+      dieString += " + @hitBonus";
+      hitExplainTip += " +Bonus";
+    }
     let hitRoll = new Roll(dieString, rollData);
     hitRoll = this.safeDamageRoll(hitRoll);
     await hitRoll.roll();
@@ -216,9 +228,9 @@ export default class SWNWeapon extends SWNBaseGearItem {
 
     const rollArray = [hitRoll];
 
-    const damageExplainTip = "roll +burst +statBonus +dmgBonus";
+    const damageExplainTip = "roll +burst +statBonus +dmgBonus" + (rollData.actorDamage ? " +bonus" : "");
     damageRoll = new Roll(
-      this.damage + " + @burstFire + @stat + @damageBonus",
+      this.damage + " + @burstFire + @stat + @damageBonus" + (rollData.actorDamage ? " + @actorDamage" : ""),
       rollData
     );
 
@@ -272,6 +284,8 @@ export default class SWNWeapon extends SWNBaseGearItem {
           " + @stat " +
           (this.skillBoostsShock ? ` + ${damageBonus}` : "");
       }
+
+      if (shockFormula && rollData.shockBonus) shockFormula += " + @shockBonus";
 
       if (shockFormula) {
         if (actor?.type == "npc" && actor.system.attacks.shock.ac) {

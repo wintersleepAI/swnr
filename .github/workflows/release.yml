@@ -48,6 +48,12 @@ jobs:
         run: |
           npm run compile-release-notes
 
+      # Fails the release if scripts/pack-effects.data.mjs was edited without
+      # running `npm run add-pack-effects`: the packs would ship stale effects.
+      - name: Check pack effects match their table
+        run: |
+          npm run check-pack-effects
+
       - name: Run pack-compendium
         run: |
           npm run pack-compendium

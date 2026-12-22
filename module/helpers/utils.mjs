@@ -27,6 +27,41 @@ export function calcMod(value,  bonus=0) {
 }
 
 /*--------------------------------------------*/
+/*  Skill ranks in formulas                    */
+/*--------------------------------------------*/
+
+/**
+ * Replace skill references in a formula with numbers. Pool formulas on features
+ * and active effect values share this, so both read a skill the same way.
+ *
+ *   @skills.<name>.rank       the rank of the actor's skill of that name: case
+ *                             is ignored and an underscore stands for a space;
+ *                             -1 when the actor lacks the skill or is untrained
+ *   @skills.psychic.highest   the highest rank among the actor's psychic skills,
+ *                             0 at least
+ *
+ * @param {string} formula
+ * @param {Actor} actor
+ * @returns {string}  The formula with the references replaced; anything else is
+ *                    left as it was.
+ */
+export function resolveSkillRefs(formula, actor) {
+  if (typeof formula !== "string" || !formula.includes("@skills.")) return formula;
+  const skills = actor?.items?.filter((i) => i.type === "skill") ?? [];
+  const psionic = game.i18n.localize("swnr.skills.labels.psionic").toLocaleLowerCase();
+  return formula
+    .replace(/@skills\.psychic\.highest/g, () => {
+      const psychic = skills.filter((i) => String(i.system.source ?? "").toLocaleLowerCase() === psionic);
+      return Math.max(0, ...psychic.map((i) => Number(i.system.rank) || 0));
+    })
+    .replace(/@skills\.([^.]+)\.rank/g, (_match, skillName) => {
+      const name = skillName.replace(/_/g, " ").toLocaleLowerCase();
+      const skill = skills.find((i) => i.name.toLocaleLowerCase() === name);
+      return skill?.system.rank ?? -1;
+    });
+}
+
+/*--------------------------------------------*/
 /*  Chat message visibility (v13/v14 compat)  */
 /*--------------------------------------------*/
 

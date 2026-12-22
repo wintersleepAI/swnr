@@ -17,7 +17,7 @@
         <div class='effect-source'>
           {{localize 'SWN.Effect.Source'}}
         </div>
-        <div class='effect-source'>{{localize 'Effect.TabDuration'}}</div>
+        <div class='effect-source'>{{localize 'SWN.Effect.TabDuration'}}</div>
         <div class='effect-controls flexrow'>
           <a
             class='effect-control'
@@ -49,7 +49,7 @@
           >
             <div class='effect-name flexrow'>
               <img class='effect-image' src='{{effect.img}}' height="24" width="24"/>
-              <div>{{effect.name}}</div>
+              <div {{#if effect.suppressedByItem}}data-tooltip="{{localize 'swnr.effects.suppressed'}}"{{/if}}>{{effect.name}}</div>
             </div>
             <div class='effect-source'>{{effect.sourceName}}</div>
             <div class='effect-duration'>{{effect.duration.label}}</div>

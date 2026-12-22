@@ -21,7 +21,83 @@ system:
   save: null
   range: null
   skill: null
-effects: []
+effects:
+  - _id: swnrAE8Nzr2hRi26
+    name: 'Attribute modifiers: Str +1'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.stats.str.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Str +1 to the attribute modifier. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!6nNsZBDZFop1AwjN.swnrAE8Nzr2hRi26'
+  - _id: swnrAEbUqSEYkGKE
+    name: Strength +4 for Encumbrance
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.tweak.modifiers.readied
+        mode: 2
+        value: '2'
+        priority: null
+      - key: system.tweak.modifiers.stowed
+        mode: 2
+        value: '4'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Readied limit +2 and Stowed limit +4, as four more points of Strength.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!6nNsZBDZFop1AwjN.swnrAEbUqSEYkGKE'
 sort: 0
 ownership:
   default: 0

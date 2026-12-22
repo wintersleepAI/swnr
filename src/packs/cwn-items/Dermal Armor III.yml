@@ -57,4 +57,40 @@ effects:
       modifiedTime: null
       lastModifiedBy: null
     _key: '!items.effects!639j14867ujc5wv5.ihlx9WNpT5Zdd3o4'
+  - _id: swnrAEnxp1fYH4RL
+    name: 'Dermal armor: Armor Class 20'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/cyber-eye.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: '20'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Base Armor Class of 20. Readied armor replaces it when better; Dexterity and shields add as usual.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!639j14867ujc5wv5.swnrAEnxp1fYH4RL'
 _key: '!items!639j14867ujc5wv5'

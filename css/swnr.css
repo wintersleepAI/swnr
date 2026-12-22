@@ -2331,6 +2331,10 @@
 .swnr .effects .item .effect-controls {
   border: none;
 }
+.swnr input.effect-modified {
+  border-style: dashed;
+  font-style: italic;
+}
 .swnr .portrait-button {
   position: absolute;
   width: 40px;

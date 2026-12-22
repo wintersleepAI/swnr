@@ -16,7 +16,81 @@ system:
   level: 1
   type: focus
   poolsGranted: []
-effects: []
+effects:
+  - _id: swnrAEes9f18cN7j
+    name: Maximum System Strain +2
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.systemStrain.permanent
+        mode: 2
+        value: '-2'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Maximum System Strain +2, by changing Permanent Strain by -2. The rules' upper and lower limits are not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!Iqc9DOJeVGbbAyqi.swnrAEes9f18cN7j'
+  - _id: swnrAEdwjMsIkopY
+    name: 'Level 2: Maximum System Strain +2 more'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    type: base
+    changes:
+      - key: system.systemStrain.permanent
+        mode: 2
+        value: '-2'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Maximum System Strain +2, by changing Permanent Strain by -2. The rules' upper and lower limits are not enforced.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        minLevel: 2
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!Iqc9DOJeVGbbAyqi.swnrAEdwjMsIkopY'
 sort: 12000
 ownership:
   default: 0

@@ -23,7 +23,43 @@ system:
   save: null
   range: null
   skill: null
-effects: []
+effects:
+  - _id: swnrAETueWv2cTyb
+    name: Bonus skill point
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.skillPointsPerLevel
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>One more skill point each time the character gains a level.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!AF3DZtp41PzoZBCE.swnrAETueWv2cTyb'
 sort: 2000
 ownership:
   default: 0

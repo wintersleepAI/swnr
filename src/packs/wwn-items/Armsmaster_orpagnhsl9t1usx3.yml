@@ -29,7 +29,85 @@ _stats:
   exportSource: null
 folder: XpfSdfJBDfjFSauP
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEH5bZ242cl7
+    name: Stab skill to melee damage and Shock
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.damage.melee
+        mode: 2
+        value: max(0, @skills.stab.rank)
+        priority: null
+      - key: system.bonus.shock
+        mode: 2
+        value: max(0, @skills.stab.rank)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Adds the Stab skill level to damage and Shock with melee weapons. It also reaches unarmed attacks, which the Focus excludes, and not thrown weapons, which count as ranged. If a weapon has Skill Boosts Damage ticked, untick it, or the skill is counted twice.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!orpagnhsl9t1usx3.swnrAEH5bZ242cl7'
+  - _id: swnrAEEd7tTXQjRn
+    name: 'Level 2: +1 to hit in melee'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.hit.melee
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>+1 to hit with melee weapons. Thrown weapons count as ranged and do not get it. Applies once this Focus is level 2.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        minLevel: 2
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!orpagnhsl9t1usx3.swnrAEEd7tTXQjRn'
 ownership:
   default: 0
 _key: '!items!orpagnhsl9t1usx3'

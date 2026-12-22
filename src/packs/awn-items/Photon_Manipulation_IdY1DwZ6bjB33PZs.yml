@@ -35,7 +35,43 @@ system:
   save: null
   range: null
   skill: null
-effects: []
+effects:
+  - _id: swnrAEfh0LVLWKQe
+    name: 'Active: shrouded, Armor Class +2'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.bonus.ac
+        mode: 2
+        value: '2'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on while shrouded in darkness: +2 Armor Class.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!IdY1DwZ6bjB33PZs.swnrAEfh0LVLWKQe'
 sort: 8000
 ownership:
   default: 0

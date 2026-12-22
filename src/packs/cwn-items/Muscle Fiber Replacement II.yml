@@ -20,5 +20,41 @@ system:
   effect: Str 18 and extreme feats
   strain: 2
   type: Limb
-effects: []
+effects:
+  - _id: swnrAEbjuWRN1kbc
+    name: Strength 18
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/cyber-eye.svg
+    type: base
+    changes:
+      - key: system.stats.str.boost
+        mode: 2
+        value: max(0, 18 - @str.base - @str.boost)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Raises Strength to 18. Added to the attribute's boost.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!jl9w3g4n71x7ih4h.swnrAEbjuWRN1kbc'
 _key: '!items!jl9w3g4n71x7ih4h'

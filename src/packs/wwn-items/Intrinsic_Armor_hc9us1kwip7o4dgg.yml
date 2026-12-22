@@ -39,7 +39,43 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEgNHSnY364d
+    name: 'Active: Armor Class 14 + half level'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: 14 + floor(@lvl / 2)
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on while in a shape with this trait: base Armor Class of 14 plus half level, rounded down.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!hc9us1kwip7o4dgg.swnrAEgNHSnY364d'
 ownership:
   default: 0
 _key: '!items!hc9us1kwip7o4dgg'

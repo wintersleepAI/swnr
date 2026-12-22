@@ -56,6 +56,15 @@ Bare globals still work on v14 but are removed in v15. Always use the namespaced
 - Powers: use `power.system.resourceKey()` to build keys.
 - Update pattern: `await actor.update({ [\`system.pools.${key}.value\`]: newValue })` (batch when needed). Respect `_source` to preserve manual overrides when recalculating.
 
+## Active Effects
+- Full reference: `docs/active-effects.md`. Effects apply before derived data, so a change must target a stored **input** (`system.baseAc`, `system.stats.*.bonus`, `system.bonus.*`), never a result (`system.ac`, `save.*`, `stats.*.mod`).
+- Never target `system.ab` (level advancement rewrites it; use `system.bonus.hit.*`), `system.health.max` (the stored rolled figure; use `system.bonus.hp` / `hpPerLevel`) or `system.stats.*.base` (use `boost`).
+- The prepared `system.health.max` is stored max plus the hit point bonus. Code that writes max HP starts from `actor._source.system.health.max`.
+- `SWNActiveEffect` (`module/documents/active-effect.mjs`) adds suppression (`flags.swnr.minLevel`, `flags.swnr.whenReadied`, disabled cyberware), `@skills.<name>.rank` in values, and formulas on v13. Keep both the v13 `apply` and the v14 `static applyChange` paths working.
+- An input for a field that effects target belongs in `SWNBaseSheet.STORED_VALUE_FIELDS`, so it holds the stored value and stays editable. Other overridden inputs are disabled and stripped from submits.
+- Pack effects are data: edit `scripts/pack-effects.data.mjs` and run `npm run add-pack-effects` (not the YAML by hand). The release build fails on `npm run check-pack-effects` if the two disagree. They are written in the v13 form (`changes`, numeric `mode`), which v14 converts; v13 cannot read the v14 form.
+- A new bonus needs four things: a stored field, something that reads it, an input, and a row in `docs/active-effects.md`.
+
 ## Consumption Types & UX
 - `poolResource`: spends from pools; supports cadence and commitments. Falls back to generic pools (blank subtype) when specific subtypes unavailable.
 - `systemStrain`: adjusts `actor.system.systemStrain.value`.

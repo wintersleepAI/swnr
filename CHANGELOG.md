@@ -58,6 +58,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed: a character's armor raised their Trauma Target only if it had a melee AC, and wearing several suits could add more than one. Now the suit giving the character's AC adds its Trauma Target mod.
 - New journal in the SWNR Documentation compendium, Damage, Shock and Trauma: how attack cards, Shock, Traumatic Hits and the related settings work, the ways to apply damage, and a walkthrough of damaging a PC.
 - Fixed: applying damage or healing to several selected tokens at once could skip tokens after the first one, and one token's armor DR and Soak reduced the damage for the tokens after it. Healing a token whose armor has DR did nothing.
+- About 120 more compendium items carry active effects, so taking the item changes the sheet: attribute modifiers from origin foci, edges and mutations; innate Armor Class (Ironhide, Impervious Defense, Dermal Armor, Thick Hide); Move, initiative, encumbrance and System Strain changes; Die Hard's hit points; Killing Blow's damage; Deadeye, Gunslinger, Armsman and Armsmaster adding a skill to damage; Shocking Assault's Shock. Items already on a character are unchanged: drag the item in again to get its effects.
+- Items that ask you to pick an attribute (Developed Attribute, Prodigy, All Natural, most origin foci) carry one switched-off effect per choice, named "Option: …". Switch on the one you picked on the item's Effects tab.
+- Abilities that only count while in use (Armor of God, Stutterjump, Telekinetic Armory, Photon Manipulation) carry a switched-off "Active: …" effect to toggle by hand.
+- A Focus's level 2 effect applies once the Focus's Level is 2. Disabled cyberware no longer applies its effects, and gear effects can be limited to readied gear.
+- New Bonuses block on the Features tab of characters and NPCs: AC bonus, melee and ranged hit bonus, melee and ranged damage bonus, Shock bonus, a max HP modifier and max HP per level. Effects change them and they can be typed in.
+- Max hit points can now carry a bonus. While one applies, the header shows the total read-only and the Features tab has Max HP (rolled) for the stored figure; the hit point roll replaces only the rolled figure.
+- A sheet input that an active effect changes stays editable. It holds your own value, is drawn with a dashed border, and its tooltip gives the value with effects. Before, the input was locked while an effect touched it.
+- Active effect values can be formulas on Foundry v13 as well as v14, and can use `@lvl`, `@str.base` and a skill's rank as `@skills.shoot.rank`.
+- New journal, Active Effects, in the SWNR Documentation compendium. For effect authors, `docs/active-effects.md` lists every key an effect can change.
+- Fixed: an active effect that added to an empty Initiative Mod did nothing on Foundry v14.
+- For modules: the effect class is `swnr.documents.SWNActiveEffect`. `actor.system.health.max` is now the total including `system.bonus.hp` and `system.bonus.hpPerLevel`; the stored figure is `actor._source.system.health.max`.
 
 ## [2.4.0] Heroic damage option, vehicle weapon attacks, token soak, and AWN content
 - A personal weapon fired from a drone, vehicle, mech, or ship now asks who is shooting, with which skill and attribute, the way a vehicle weapon does, and rolls with that crew member's attack bonus. It was rolling as if the vehicle were the attacker, which found no skill and applied a flat -2. Weapons already on vehicles need no conversion. (#209)
