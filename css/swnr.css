@@ -880,6 +880,46 @@
   font-size: var(--font-size-12, 12px);
 }
 
+.apply-result-dialog .apply-result-consequences {
+  font-size: var(--font-size-12, 12px);
+}
+
+.apply-result-dialog .apply-result-consequences p {
+  margin: 0 0 2px;
+}
+
+.apply-result-dialog .apply-result-consequences ul {
+  margin: 0 0 6px;
+  padding-left: 1.2em;
+}
+
+.apply-result-dialog .apply-result-consequences .note-dies,
+.apply-result-dialog .apply-result-consequences .note-glass,
+.apply-result-dialog .apply-result-consequences .note-majorInjury {
+  font-weight: bold;
+}
+
+.chat-message .lethality-card ul,
+.chat-message .radiation-card ul {
+  margin: 4px 0;
+  padding-left: 1.2em;
+}
+
+.chat-message .lethality-card .card-buttons,
+.chat-message .radiation-card .card-buttons {
+  margin-top: 4px;
+}
+
+.chat-message .lethality-card .save-success,
+.chat-message .radiation-card .save-success {
+  color: var(--color-level-success, #18520b);
+}
+
+.chat-message .lethality-card .save-failure,
+.chat-message .radiation-card .save-failure {
+  color: var(--color-level-error, #c00);
+}
+
 .swnr.party-sheet {
   min-width: 640px;
 }
@@ -2459,6 +2499,17 @@
 .swnr .portrait-button i:hover i {
   color: var(--font-color);
   animation: unset;
+}
+.swnr .radiation-save-button {
+  width: 24px;
+  height: 20px;
+  margin: 4px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
 }
 .swnr .save-throw-button {
   width: 105px;

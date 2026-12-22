@@ -1,0 +1,288 @@
+folder: null
+name: Major Injuries
+_id: AwnMajorInjury01
+img: icons/svg/d20-grey.svg
+description: >-
+  <p>Major Injuries, <em>Ashes Without Number</em> p. 53. A PC at risk who fails their Physical save
+  rolls 1d12 here. Bonuses and penalties may apply; a roll below 1 counts as 1 and above 12 as
+  12.</p>
+results:
+  - type: text
+    weight: 1
+    range:
+      - 1
+      - 1
+    drawn: false
+    _id: AwnMajInjRes0001
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Instant Death</strong>: Wrong place, wrong time. You're not coming back from
+      this.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0001'
+  - type: text
+    weight: 1
+    range:
+      - 2
+      - 2
+    drawn: false
+    _id: AwnMajInjRes0002
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Internal Damage</strong>: You're dead in an hour if you don't receive difficulty 10
+      surgery and at least one dose of therapeutic drugs.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0002'
+  - type: text
+    weight: 1
+    range:
+      - 3
+      - 3
+    drawn: false
+    _id: AwnMajInjRes0003
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Brain Damage</strong>: You're in a coma. In 1d6 days, make a Physical saving throw
+      at -4. On a success, you wake up with 1d4 attribute points lost in an attribute of your
+      choice. Otherwise, you die.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0003'
+  - type: text
+    weight: 1
+    range:
+      - 4
+      - 4
+    drawn: false
+    _id: AwnMajInjRes0004
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Eye Damage</strong>: You're blind for 1d6 days. After that, make a Physical save at
+      -4. On a success, your sight returns in 1d6 days. Otherwise, it's permanent.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0004'
+  - type: text
+    weight: 1
+    range:
+      - 5
+      - 5
+    drawn: false
+    _id: AwnMajInjRes0005
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Gut Wound</strong>: You're incapacitated for 1d6 days. After that, roll a Physical
+      save; on a success, you take a permanent -1 Constitution modifier penalty. On a failure, you
+      die.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0005'
+  - type: text
+    weight: 1
+    range:
+      - 6
+      - 6
+    drawn: false
+    _id: AwnMajInjRes0006
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Right Leg Ruined</strong>: You can crawl at best once stabilized. A crude
+      prosthetic cuts your Move rate in half and applies a -1 Exert skill check penalty. A good
+      prosthetic merely applies the penalty.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0006'
+  - type: text
+    weight: 1
+    range:
+      - 7
+      - 7
+    drawn: false
+    _id: AwnMajInjRes0007
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: '<p><strong>Left Leg Ruined</strong>: As above, but for your left leg.</p>'
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0007'
+  - type: text
+    weight: 1
+    range:
+      - 8
+      - 8
+    drawn: false
+    _id: AwnMajInjRes0008
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Right Arm Ruined</strong>: You've only got one functional hand. Prosthetics may
+      allow specific uses of your other limb, if properly designed for it.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0008'
+  - type: text
+    weight: 1
+    range:
+      - 9
+      - 9
+    drawn: false
+    _id: AwnMajInjRes0009
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: '<p><strong>Left Arm Ruined</strong>: As above, but for your left arm.</p>'
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0009'
+  - type: text
+    weight: 1
+    range:
+      - 10
+      - 10
+    drawn: false
+    _id: AwnMajInjRes0010
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>System Damage</strong>: The strain of your brush with death adds 1d4 permanent
+      System Strain to you. If it puts you over your maximum, you die in 1d4 days.</p>
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0010'
+  - type: text
+    weight: 1
+    range:
+      - 11
+      - 12
+    drawn: false
+    _id: AwnMajInjRes0011
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: '<p><strong>Just a Flesh Wound</strong>: It''s not that bad of a hit after all.</p>'
+    name: ''
+    _key: '!tables.results!AwnMajorInjury01.AwnMajInjRes0011'
+replacement: true
+displayRoll: true
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.1
+  createdTime: 1797984000000
+  modifiedTime: 1797984000000
+  lastModifiedBy: null
+formula: 1d12
+ownership:
+  default: 0
+sort: 0
+_key: '!tables!AwnMajorInjury01'

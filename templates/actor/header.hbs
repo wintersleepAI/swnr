@@ -290,6 +290,11 @@
             <div></div>
             {{/if}}
         </div><!-- end grid -->
+        {{#if gameSettings.radiationSaves}}
+        <a class="radiation-save-button" data-action="rollRadiation" data-tooltip="{{localize 'swnr.chat.radiation.button'}}" aria-label="{{localize 'swnr.chat.radiation.button'}}">
+          <i class="fas fa-radiation"></i>
+        </a>
+        {{/if}}
       </div><!-- end resource-group -->
       {{/if}}
 

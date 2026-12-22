@@ -156,12 +156,16 @@ function hitPointTerm(formula, conMod) {
  * @param {string} text   Hit die schedule.
  * @param {number} level
  * @param {number} conMod
+ * @param {object} [options]
+ * @param {boolean} [options.oddLevelsOnly=false]  Fragile PCs (AWN p. 48): a hit
+ *   die only at odd levels, with CON on those alone.
  * @returns {string}  "" when the schedule gives nothing.
  */
-export function hitPointFormula(text, level, conMod = 0) {
+export function hitPointFormula(text, level, conMod = 0, { oddLevelsOnly = false } = {}) {
   const lvl = Math.max(1, Math.floor(Number(level) || 1));
   const terms = [];
   for (let l = 1; l <= lvl; l++) {
+    if (oddLevelsOnly && l % 2 === 0) continue;
     const formula = hitDieAt(text, l);
     if (formula) terms.push(hitPointTerm(formula, conMod));
   }

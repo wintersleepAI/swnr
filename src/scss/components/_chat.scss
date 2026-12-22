@@ -690,3 +690,45 @@
     font-size: var(--font-size-12, 12px);
   }
 }
+
+// What applying damage leads to, in the apply dialog (helpers/apply-result.mjs).
+.apply-result-dialog .apply-result-consequences {
+  font-size: var(--font-size-12, 12px);
+
+  p {
+    margin: 0 0 2px;
+  }
+
+  ul {
+    margin: 0 0 6px;
+    padding-left: 1.2em;
+  }
+
+  .note-dies,
+  .note-glass,
+  .note-majorInjury {
+    font-weight: bold;
+  }
+}
+
+// Mortally Wounded, Major Injury and radiation cards (helpers/lethality.mjs,
+// helpers/radiation.mjs).
+.chat-message .lethality-card,
+.chat-message .radiation-card {
+  ul {
+    margin: 4px 0;
+    padding-left: 1.2em;
+  }
+
+  .card-buttons {
+    margin-top: 4px;
+  }
+
+  .save-success {
+    color: var(--color-level-success, #18520b);
+  }
+
+  .save-failure {
+    color: var(--color-level-error, #c00);
+  }
+}

@@ -166,7 +166,8 @@ export async function confirmTraumaticHits(trauma, damage, hits) {
         action: "cancel",
         label: game.i18n.localize("Cancel"),
         icon: "fas fa-times",
-        callback: () => null,
+        // DialogV2 answers with the action's name when a callback returns null.
+        callback: () => false,
       },
     ],
     rejectClose: false,

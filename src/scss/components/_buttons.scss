@@ -35,6 +35,19 @@
   }
 }
 
+// The radiation save beside the saves (helpers/radiation.mjs).
+.radiation-save-button {
+  width: 24px;
+  height: 20px;
+  margin: 4px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
 .save-throw-button {
   width: 105px;
   height: 20px;

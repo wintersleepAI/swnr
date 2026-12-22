@@ -155,6 +155,64 @@ export const registerSettings = function () {
     default: true,
   });
 
+  // Injury and lethality (helpers/lethality.mjs, helpers/radiation.mjs,
+  // helpers/advancement.mjs). AWN pp. 48, 52-55.
+  game.settings.register("swnr", "majorInjuries", {
+    name: "swnr.settings.majorInjuries",
+    hint: "swnr.settings.majorInjuriesHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      off: "swnr.settings.majorInjuriesOff",
+      awn: "swnr.settings.majorInjuriesAwn",
+      cwn: "swnr.settings.majorInjuriesCwn",
+    },
+    default: "off",
+  });
+  game.settings.register("swnr", "glassPCs", {
+    name: "swnr.settings.glassPCs",
+    hint: "swnr.settings.glassPCsHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      off: "swnr.settings.glassPCsOff",
+      pcs: "swnr.settings.glassPCsPcs",
+      all: "swnr.settings.glassPCsAll",
+    },
+    default: "off",
+  });
+  game.settings.register("swnr", "hitPointRule", {
+    name: "swnr.settings.hitPointRule",
+    hint: "swnr.settings.hitPointRuleHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      normal: "swnr.settings.hitPointRuleNormal",
+      fragile: "swnr.settings.hitPointRuleFragile",
+      sturdy: "swnr.settings.hitPointRuleSturdy",
+    },
+    default: "normal",
+  });
+  game.settings.register("swnr", "radiationSaves", {
+    name: "swnr.settings.radiationSaves",
+    hint: "swnr.settings.radiationSavesHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+  game.settings.register("swnr", "radMutation", {
+    name: "swnr.settings.radMutation",
+    hint: "swnr.settings.radMutationHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
   game.settings.register("swnr", "addShockMessage", {
     name: "swnr.settings.addShockMessage",
     hint: "swnr.settings.addShockMessageHint",
@@ -713,6 +771,7 @@ export const getGameSettings = function () {
     showTempPoolModifiers: game.settings.get("swnr", "showTempPoolModifiers"),
     initiativeMode: game.settings.get("swnr", "initiativeMode"),
     initiativeReroll: game.settings.get("swnr", "initiativeReroll"),
+    radiationSaves: game.settings.get("swnr", "radiationSaves"),
     currency: {
       baseCurrencyName: game.settings.get("swnr", "baseCurrencyName"),
       baseCurrencyEnc: game.settings.get("swnr", "baseCurrencyEnc"),

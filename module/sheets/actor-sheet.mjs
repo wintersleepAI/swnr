@@ -6,6 +6,7 @@ import { SWNBaseSheet } from './base-sheet.mjs';
 import { resetActorSoak } from '../helpers/refresh-orchestrator.mjs';
 import { isPartyMember } from '../helpers/party.mjs';
 import { hasTotalDefense, toggleTotalDefense } from '../helpers/total-defense.mjs';
+import { rollRadiationSave } from '../helpers/radiation.mjs';
 
 
 const { api, sheets } = foundry.applications;
@@ -48,6 +49,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       rest: this._onRest,
       scene: this._onScene,
       rollSave: this._onRollSave,
+      rollRadiation: this._onRollRadiation,
       loadSkills: this._loadSkills,
       rollSkill: this._onSkillRoll,
       skillUp: this._onSkillUp,
@@ -1169,6 +1171,11 @@ export class SWNActorSheet extends SWNBaseSheet {
     const dataset = target.dataset;
     const saveType = dataset.saveType;
     this.actor.system.rollSave(saveType);
+  }
+
+  static async _onRollRadiation(event, _target) {
+    event.preventDefault();
+    return rollRadiationSave(this.actor);
   }
 
   static async _onReactionRoll(event, _target) {

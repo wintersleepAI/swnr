@@ -12,6 +12,7 @@ import { applyChatMessageMode, chatMode, getDialogElement } from './utils.mjs';
 import { attackOutcome, describeOutcome } from './attack-outcome.mjs';
 import { traumaDamage, traumaOutcome } from './trauma.mjs';
 import { applyHealthDropToActor, markAttackApplied } from './chat.mjs';
+import { describeNote, lethalityNotes, planDamage } from './lethality.mjs';
 
 const esc = (value) => foundry.utils.escapeHTML(String(value ?? ""));
 const t = (key, data) => (data
@@ -76,11 +77,14 @@ export async function applyResultToActor(message, actor, { half = false } = {}) 
   if (choice.half) amount = Math.floor(amount * 0.5);
 
   const hpBefore = actor.system?.health?.value ?? null;
-  if (amount !== 0) await applyHealthDropToActor(actor, amount, token.object ?? undefined);
-  const hpAfter = actor.system?.health?.value ?? null;
-  if (choice.id === "result" && outcome.usesShield && outcome.round) {
-    await actor.setFlag("swnr", "shockNegatedRound", outcome.round);
+  if (amount !== 0) {
+    await applyHealthDropToActor(actor, amount, token.object ?? undefined, {
+      traumatic: isTraumatic(choice.id, outcome),
+      fromAttack: true,
+      whisper: choice.whisper,
+    });
   }
+  const hpAfter = actor.system?.health?.value ?? null;
   if (index >= 0 && !applied) {
     await markAttackApplied(message, index, appliedRecord(outcome, option, amount));
   }
@@ -94,7 +98,18 @@ export async function applyResultToActor(message, actor, { half = false } = {}) 
 }
 
 /**
- * What the dialog offers to apply.
+ * Is the figure picked a Traumatic Hit? Shock never is, so only a hit can be.
+ * @param {string} id  The option picked.
+ * @param {object} outcome
+ * @returns {boolean}
+ */
+function isTraumatic(id, outcome) {
+  return id === "trauma" || (id === "result" && outcome.traumatic === true);
+}
+
+/**
+ * What the dialog offers to apply. Shock never causes a Traumatic Hit (AWN
+ * p. 45), so a miss is not offered one.
  * @returns {{id: string, amount: number|null, label: string}[]}
  */
 function applyOptions(attack, outcome, trauma) {
@@ -103,13 +118,14 @@ function applyOptions(attack, outcome, trauma) {
     options.push({ id: "result", amount: outcome.amount, label: t("optResult", { result: describeOutcome(outcome, true) }) });
   }
   const damage = attack.damage;
+  const traumaPossible = !!trauma && outcome.hit;
   if (Number.isFinite(damage)) {
     options.push({
       id: "damage",
       amount: damage,
-      label: t(trauma ? "optDamageNoTrauma" : "optDamage", { amount: damage }),
+      label: t(traumaPossible ? "optDamageNoTrauma" : "optDamage", { amount: damage }),
     });
-    if (trauma) {
+    if (traumaPossible) {
       const amount = traumaDamage(damage, trauma, true);
       options.push({ id: "trauma", amount, label: t("optTrauma", { damage, rating: trauma.rating, amount }) });
     }
@@ -164,7 +180,11 @@ function workingLines(attack, actor, outcome, trauma) {
   if (attack.shock) {
     lines.push(t("lineShock", { amount: attack.shock.total, ac: attack.shock.ac || "-" }));
   }
-  if (trauma) {
+  if (outcome.shieldNote === "shield") lines.push(t("lineShield"));
+  if (outcome.shieldNote === "dermal") lines.push(t("lineDermal"));
+  if (trauma && !outcome.hit) {
+    lines.push(t("lineTraumaMiss", { total: trauma.total }));
+  } else if (trauma) {
     const tr = traumaOutcome(trauma, actor);
     const result = tr.immune
       ? game.i18n.localize("swnr.chat.trauma.immune")
@@ -208,6 +228,7 @@ async function promptApplyResult({ attack, actor, outcome, trauma, options, half
       <label class="checkbox"><input type="checkbox" name="half"${half ? " checked" : ""}> ${t("half")}</label>
     </div>
     <p class="apply-result-total">${t("total")}: <strong data-total></strong> <span class="hint">${t("totalHint")}</span></p>
+    <div class="apply-result-consequences"></div>
     <div class="form-group">
       <label class="checkbox"><input type="checkbox" name="post"${post ? " checked" : ""}> ${t("post")}</label>
       <label class="checkbox"><input type="checkbox" name="whisper"${whisper ? " checked" : ""}> ${t("whisper")}</label>
@@ -241,9 +262,13 @@ async function promptApplyResult({ attack, actor, outcome, trauma, options, half
       const form = getDialogElement(event, dialog)?.querySelector("form");
       if (!form) return;
       const whisperBox = form.elements.whisper;
+      const consequences = form.querySelector(".apply-result-consequences");
       const update = () => {
-        form.querySelector("[data-total]").textContent = totalOf(read(form));
+        const choice = read(form);
+        const amount = totalOf(choice);
+        form.querySelector("[data-total]").textContent = amount;
         whisperBox.disabled = !form.elements.post.checked;
+        consequences.innerHTML = consequencesHtml(actor, amount, isTraumatic(choice.id, outcome));
       };
       form.addEventListener("input", update);
       form.addEventListener("change", update);
@@ -266,11 +291,30 @@ async function promptApplyResult({ attack, actor, outcome, trauma, options, half
         action: "cancel",
         label: game.i18n.localize("Cancel"),
         icon: "fas fa-times",
-        callback: () => null,
+        // DialogV2 answers with the action's name when a callback returns null.
+        callback: () => false,
       },
     ],
     rejectClose: false,
   });
+}
+
+/**
+ * What the figure would do to the actor: where it goes, and what follows.
+ * @param {Actor} actor
+ * @param {number} amount
+ * @param {boolean} traumatic
+ * @returns {string}  HTML.
+ */
+function consequencesHtml(actor, amount, traumatic) {
+  const plan = planDamage(actor, amount);
+  if (!plan || amount === 0) return "";
+  const absorbed = Math.max(amount, 0) - Math.max(plan.hpDamage, 0);
+  const { notes, hpAfter } = lethalityNotes(actor, plan, { traumatic, fromAttack: true });
+  const lines = [t("previewHp", { before: plan.hpBefore, after: hpAfter })];
+  if (absorbed > 0) lines.push(t("previewAbsorbed", { amount: absorbed }));
+  const items = notes.map((n) => `<li class="note-${n}">${esc(describeNote(n, actor))}</li>`).join("");
+  return `<p><strong>${t("consequences")}</strong>: ${lines.map(esc).join("; ")}</p>${items ? `<ul>${items}</ul>` : ""}`;
 }
 
 /**

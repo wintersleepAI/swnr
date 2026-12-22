@@ -5,6 +5,7 @@ import {
   refreshActorPools,
   getCadenceLevel,
 } from './refresh-helpers.mjs';
+import { sceneEndLethalityUpdate } from './lethality.mjs';
 
 /**
  * Refresh a single actor by cadence with optional frail rest.
@@ -38,6 +39,10 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
     const newHP = actor.system.health.max;
     actorUpdates['system.health.value'] = newHP;
   }
+
+  // A scene's end clears the Glass PCs tally and a Traumatic Hit taken outside
+  // combat (helpers/lethality.mjs). Both cadences end the scene.
+  if (cadence !== 'commit') Object.assign(actorUpdates, sceneEndLethalityUpdate(actor));
 
   if (Object.keys(actorUpdates).length > 0) {
     await actor.update(actorUpdates);

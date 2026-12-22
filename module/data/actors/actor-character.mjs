@@ -480,7 +480,11 @@ export default class SWNCharacter extends SWNActorBase {
     // The hit die may be a schedule ("1d8; 10: 2"): one term per level, CON on
     // each rolled level (helpers/advancement.mjs).
     const hd = this.hitDie;
-    const formula = hitPointFormula(hd, currentLevel, this.stats.con.mod);
+    // AWN p. 48: Fragile PCs gain a hit die only at odd levels; Sturdy PCs
+    // start with at least 12 hit points or their Constitution.
+    const hpRule = game.settings.get("swnr", "hitPointRule");
+    const formula = hitPointFormula(hd, currentLevel, this.stats.con.mod, { oddLevelsOnly: hpRule === "fragile" });
+    const sturdyMin = hpRule === "sturdy" ? Math.max(12, Number(this.stats.con.total) || 0) : 0;
 
     const _rollHP = async () => {
       let msg = `Rolling Level ${currentLevel} HP: ${formula}<br>(Rolling a hitdice per level, with adding the CON mod. Each roll cannot be less than 1)<br>`;
@@ -491,6 +495,10 @@ export default class SWNCharacter extends SWNActorBase {
         msg += `Got a ${hpRoll}<br>`;
         if (currentLevel == 1) {
           // Rolling the first time
+          if (hpRoll < sturdyMin) {
+            hpRoll = sturdyMin;
+            msg += `${game.i18n.format("swnr.dialog.hp.sturdyApplied", { min: sturdyMin })}<br>`;
+          }
         } else if (currentLevel > 1) {
           hpRoll = Math.max(hpRoll, currentHp + 1);
         }
@@ -521,7 +529,7 @@ export default class SWNCharacter extends SWNActorBase {
             actor: this.parent.name,
           }),
         },
-        content: this._hitDiceDialogContent({ hd, formula, level: currentLevel, currentHp }),
+        content: this._hitDiceDialogContent({ hd, formula, level: currentLevel, currentHp, hpRule, sturdyMin }),
         rejectClose: false,
       });
       if (performHPRoll) await _rollHP();
@@ -545,7 +553,7 @@ export default class SWNCharacter extends SWNActorBase {
    * @param {number} data.currentHp  Max HP before the roll.
    * @returns {string}
    */
-  _hitDiceDialogContent({ hd, formula, level, currentHp }) {
+  _hitDiceDialogContent({ hd, formula, level, currentHp, hpRule = "normal", sturdyMin = 0 }) {
     const L = (key, data) => data
       ? game.i18n.format(`swnr.dialog.hp.${key}`, data)
       : game.i18n.localize(`swnr.dialog.hp.${key}`);
@@ -559,6 +567,8 @@ export default class SWNCharacter extends SWNActorBase {
       [L("rolls"), esc(lvl > 1 ? L("rollsValue", { level: lvl }) : L("rollsValueOne"))],
     ];
     if (lvl > 1) rows.push([L("currentMax"), esc(String(currentHp))]);
+    if (hpRule === "fragile") rows.push([L("rule"), esc(L("ruleFragile"))]);
+    if (hpRule === "sturdy") rows.push([L("rule"), esc(L("ruleSturdy", { min: sturdyMin }))]);
     const note = lvl > 1 ? L("noteLater", { min: Number(currentHp) + 1 }) : L("noteFirst");
     return `<div class="swnr-hp-roll">
       <p class="swnr-hp-roll-lead">${esc(L("lead", { actor: this.parent.name, level: lvl }))}</p>

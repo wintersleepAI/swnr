@@ -36,7 +36,7 @@ an error. The same goes for `system.save.*`, `system.stats.*.mod`,
 | Weapon damage | `system.bonus.damage.melee`, `system.bonus.damage.ranged` | weapon damage roll, by the weapon's Melee box |
 | Shock | `system.bonus.shock` | the Shock of any weapon that has Shock |
 | Immunity to Shock | `system.bonus.shockImmune` (**override** `true`) | the attack card: a miss does this actor no Shock |
-| First Shock each round | `system.bonus.shockNegateFirst` (**override** `true`) | the attack card: the first Shock a round is negated, as a shield does |
+| First Shock each round | `system.bonus.shockNegateFirst` (**override** `true`) | the attack card: a reminder on a Shock result that the first Shock each round is negated (which one is first isn't tracked), as a readied shield's is against melee Shock |
 | Own Shock ignores AC | `system.bonus.shockAsAc10` (**override** `true`) | the attack card: this actor's Shock lands whatever the target's AC |
 | Max hit points | `system.bonus.hp` (flat), `system.bonus.hpPerLevel` (× level) | added to the stored max to give `health.max` |
 
@@ -57,7 +57,7 @@ does Shock:
 | Switch | On whom | Effect on the result |
 |---|---|---|
 | `shockImmune` | the target | no Shock |
-| `shockNegateFirst` | the target | no Shock the first time each combat round; a readied shield does the same with no switch |
+| `shockNegateFirst` | the target | a reminder on the target's Shock that the first each round is negated; a readied shield gives the same reminder for melee Shock with no switch |
 | `shockAsAc10` | the attacker | Shock lands even when the target's AC is above the weapon's Shock AC |
 
 A Swarm Attack ignores the two defences. Total Defense is a status, not one of

@@ -26,6 +26,7 @@ import * as refreshOrchestrator from './helpers/refresh-orchestrator.mjs';
 import { addActorImportButton, importActorFromJSON } from './helpers/actor-import.mjs';
 import { suggestSectorImporter } from './helpers/sector-importer.mjs';
 import * as party from './helpers/party.mjs';
+import * as radiation from './helpers/radiation.mjs';
 
 // Import dialog classes
 
@@ -70,6 +71,11 @@ globalThis.swnr = {
   refreshScene: () => refreshOrchestrator.refreshMany({ cadence: 'scene' }),
   refreshDay: () => refreshOrchestrator.refreshMany({ cadence: 'day' }),
   getRefreshStatus: refreshHelpers.getRefreshStatus,
+  // A radiation save (AWN p. 55) for the selected tokens, for a macro;
+  // `radiationSave(actor)` rolls one for an actor.
+  radiationSave: (actor, options) => (actor
+    ? radiation.rollRadiationSave(actor, options)
+    : radiation.radiationSaveForSelected(options)),
   // Add a sheet theme from a module or world script. See docs/sheet-themes.md.
   registerSheetTheme,
   models,

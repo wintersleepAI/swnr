@@ -15,6 +15,7 @@ import {
 } from './trauma.mjs';
 import { attackOutcome, attackOutcomesVisible, buildAttackOutcomes } from './attack-outcome.mjs';
 import { askGM } from '../documents/combat.mjs';
+import { LETHALITY_QUERIES, lethalityListeners, lethalityNotes, planDamage, postLethalityCard } from './lethality.mjs';
 
 function _canApplyChatDamage(li) {
   const message = game.messages.get(li.dataset.messageId);
@@ -179,6 +180,7 @@ export function chatListeners(message, html) {
   // The attack's own result rows say what the Trauma Die did to each target;
   // without them (nothing targeted, or results kept to the GM) the die's do.
   if (!_addAttackOutcomes(html, message)) _addTraumaOutcomes(html, message);
+  lethalityListeners(message, html[0]);
   //  html.on("click", ".item-name", _onChatCardToggleContent.bind(this));
   // Desc toggle
   const longDesc = html.find(".longShowDesc");
@@ -335,9 +337,11 @@ export function _addHealthButtons(html, message = null) {
   // The weapon damage on a card with a Trauma Die (not its Shock) goes through
   // the Traumatic Hit check when applied.
   const trauma = html.is("[data-trauma]") ? message?.getFlag("swnr", "trauma") : null;
+  // Damage on a weapon or power card counts as from an attack (Glass PCs).
+  const fromAttack = isAttackDamageMessage(message) || html.closest(".chat-card.item-card").length > 0;
   const applyDamage = (amount, half = false) => {
     if (trauma) return applyTraumaDamage(amount, trauma, { half });
-    return applyHealthDrop(half ? Math.floor(amount * 0.5) : amount);
+    return applyHealthDrop(half ? Math.floor(amount * 0.5) : amount, { fromAttack });
   };
   _makeDamageDraggable(html[0], total, message, !!trauma);
 
@@ -407,7 +411,7 @@ export function _addHealthButtons(html, message = null) {
   if (isHeroicDamageEnabled() && html.closest(".chat-card").data("itemType") !== "shipWeapon") {
     const heroic = heroicDamageFromRenderedRoll(html[0]);
     if (heroic) {
-      totalDiv.parent().append(buildHeroicDamageRow(heroic, applyHealthDrop));
+      totalDiv.parent().append(buildHeroicDamageRow(heroic, (amount) => applyHealthDrop(amount, { fromAttack })));
     }
   }
 }
@@ -468,8 +472,7 @@ function _addAttackOutcomes(html, message) {
 
 /**
  * Apply an attack's result to one of its targets. The result is worked out
- * again here, so a Total Defense or a shield used since the card was drawn
- * counts.
+ * again here, so a Total Defense taken since the card was drawn counts.
  * @param {ChatMessage} message
  * @param {number} index  The target's place in the message's swnr.attack flag.
  */
@@ -498,10 +501,7 @@ export async function applyAttackOutcome(message, index) {
     outcome.amount = amounts[0];
     outcome.traumatic = amounts[0] !== outcome.damage;
   } else if (outcome.amount > 0) {
-    await applyHealthDropToActor(actor, outcome.amount, token.object ?? null);
-  }
-  if (outcome.usesShield && outcome.round) {
-    await actor.setFlag("swnr", "shockNegatedRound", outcome.round);
+    await applyHealthDropToActor(actor, outcome.amount, token.object ?? null, { fromAttack: true });
   }
   await markAttackApplied(message, index, outcome);
 }
@@ -561,7 +561,7 @@ const ATTACK_QUERIES = {
 
 /** Register the queries above. Call once, during init. */
 export function registerAttackQueries() {
-  Object.assign(CONFIG.queries, ATTACK_QUERIES);
+  Object.assign(CONFIG.queries, ATTACK_QUERIES, LETHALITY_QUERIES);
 }
 
 /**
@@ -575,7 +575,22 @@ async function _applyToTargetToken(target, amount) {
     ui.notifications?.warn(game.i18n.format("swnr.chat.trauma.targetGone", { name: target.name }));
     return;
   }
-  await applyHealthDropToActor(token.actor, amount, token.object ?? null);
+  await applyHealthDropToActor(token.actor, amount, token.object ?? null, {
+    traumatic: target.traumatic === true,
+    fromAttack: true,
+  });
+}
+
+/**
+ * Does a message carry weapon damage, so damage from it counts as from an
+ * attack? Attack cards and the damage rolled from them carry these flags.
+ * @param {ChatMessage|null} message
+ * @returns {boolean}
+ */
+export function isAttackDamageMessage(message) {
+  if (!message) return false;
+  return !!(message.getFlag("swnr", "attack") || message.getFlag("swnr", "trauma")
+    || message.getFlag("swnr", "damageRoll") || message.content?.includes("item-card"));
 }
 
 export async function showValueChange(
@@ -610,8 +625,9 @@ export async function showValueChange(
 /**
  * Apply damage (or, negative, healing) to every selected token.
  * @param {number} total
+ * @param {object} [options]  Passed to applyHealthDropToActor.
  */
-export async function applyHealthDrop(total) {
+export async function applyHealthDrop(total, options = {}) {
   if (total == 0) return; // Skip changes of 0
 
   const tokens = canvas?.tokens?.controlled;
@@ -624,7 +640,7 @@ export async function applyHealthDrop(total) {
       ui.notifications?.error("Error getting actor for token " + t.name);
       continue;
     }
-    await applyHealthDropToActor(t.actor, total, t);
+    await applyHealthDropToActor(t.actor, total, t, options);
   }
 }
 
@@ -641,29 +657,36 @@ function _tokenForActor(actor) {
 
 /**
  * Apply damage (or, negative, healing) to one actor, taking it from armor DR
- * and Soak first.
+ * and Soak first (helpers/lethality.mjs planDamage works out where it goes).
  *
  * Each actor works from its own copy of `total`: this ran as the body of
  * applyHealthDrop's token loop, where one token's DR and Soak reduced the
  * damage for every token after it, and an early return skipped the rest of the
  * selection whenever a token neither dropped to nor rose from zero.
  *
+ * The damage is also checked for what it means past the hit points (Mortally
+ * Wounded, Major Injuries, Glass PCs), and a card is posted when it matters.
+ *
  * @param {Actor} actor
  * @param {number} total
  * @param {Token|null} [t]  The token to show the change over; found when omitted.
+ * @param {object} [options]
+ * @param {boolean} [options.traumatic=false]   The damage is a Traumatic Hit.
+ * @param {boolean} [options.fromAttack=false]  The damage is from an attack.
+ * @param {boolean} [options.whisper]           Whisper the lethality card to the GM.
+ * @returns {Promise<object|null>}  The plan and notes applied, or null.
  */
-export async function applyHealthDropToActor(actor, total, t = _tokenForActor(actor)) {
-  if (!actor || total == 0) return;
+export async function applyHealthDropToActor(actor, total, t = _tokenForActor(actor), options = {}) {
+  if (!actor || total == 0) return null;
   if (!actor.isOwner) {
     ui.notifications?.warn(game.i18n.format("swnr.chat.trauma.notOwner", { name: actor.name }));
-    return;
+    return null;
   }
   if (!actor.system?.health) {
     ui.notifications?.warn(game.i18n.format("swnr.chat.trauma.noHealth", { name: actor.name }));
-    return;
+    return null;
   }
   const show = (fillColor, amount) => (t ? showValueChange(t, fillColor, amount) : null);
-  let isDefeated = false;
 
   if (actor.type == "cyberdeck") {
     const shielding = actor.system.health.value;
@@ -674,7 +697,6 @@ export async function applyHealthDropToActor(actor, total, t = _tokenForActor(ac
       await actor.update({ "system.health.value": newShielding });
       await show("0xFFA500", shielding - newShielding);
       if (total > 0) {
-        isDefeated = true;
         const hacker = actor.getHacker();
         // damage still to player
         if (hacker) {
@@ -688,74 +710,51 @@ export async function applyHealthDropToActor(actor, total, t = _tokenForActor(ac
         }
       }
     }
-    return;
+    return null;
   }
 
-  const armorWithDR = actor.items.filter(
-    (i) =>
-      i.type === "armor" &&
-      i.system.use &&
-      i.system.location === "readied" &&
-      i.system.dr > 0
-  );
-  const armorDRSum = armorWithDR.reduce((acc, i) => acc + i.system.dr, 0);
-  if (armorDRSum > 0 && total > 0) {
-    total = Math.max(total - armorDRSum, 0);
-  }
-  if (game.settings.get("swnr", "useCWNArmor") && total > 0) {
-    const armorWithSoak = actor.items.filter(
-      (i) =>
-        i.type === "armor" &&
-        i.system.use &&
-        i.system.location === "readied" &&
-        i.system.soak.value > 0
-    );
-    for (const armor of armorWithSoak) {
-      if (total > 0) {
-        const soakValue = armor.system.soak.value;
-        const newSoak = Math.max(soakValue - total, 0);
-        total -= soakValue - newSoak;
-        await armor.update({ "system.soak.value": newSoak });
-        await show("0xFFA500", soakValue - newSoak);
-      }
-    }
-    if (total > 0 && actor.type == "npc") {
-      const soakValue = actor.system.baseSoakTotal.value;
-      const newSoak = Math.max(soakValue - total, 0);
-      total -= soakValue - newSoak;
-      await actor.update({ "system.baseSoakTotal.value": newSoak });
-      await show("0xFFA500", soakValue - newSoak);
-    }
-  }
-  if (total == 0) return;
+  const plan = planDamage(actor, total);
+  const lethality = lethalityNotes(actor, plan, options);
 
-  const oldHealth = actor.system.health.value;
-  let newHealth = oldHealth - total;
-  if (newHealth < 0) {
-    newHealth = 0;
-  } else if (newHealth > actor.system.health.max) {
-    newHealth = actor.system.health.max;
+  for (const soak of plan.soak) {
+    await actor.items.get(soak.id)?.update({ "system.soak.value": soak.after });
+    await show("0xFFA500", soak.before - soak.after);
   }
-  await actor.update({ "system.health.value": newHealth });
-  // Taken from Mana
-  //https://gitlab.com/mkahvi/fvtt-micro-modules/-/blob/master/pf1-floating-health/floating-health.mjs#L182-194
-  const fillColor = total < 0 ? "0x00FF00" : "0xFF0000";
-  show(fillColor, total);
+  if (plan.npcSoak) {
+    await actor.update({ "system.baseSoakTotal.value": plan.npcSoak.after });
+    await show("0xFFA500", plan.npcSoak.before - plan.npcSoak.after);
+  }
 
-  if (newHealth <= 0) {
+  const update = {};
+  if (options.traumatic && plan.hpDamage > 0) update["flags.swnr.traumaticHit"] = lethality.fight;
+  if (lethality.glassTally !== null) update["flags.swnr.glassDamage"] = lethality.glassTally;
+  const oldHealth = plan.hpBefore;
+  const newHealth = lethality.hpAfter;
+  if (plan.hpDamage !== 0 || newHealth !== oldHealth) update["system.health.value"] = newHealth;
+  if (foundry.utils.isEmpty(update)) return { plan, lethality };
+  await actor.update(update);
+  if (plan.hpDamage !== 0) {
+    // Taken from Mana
+    //https://gitlab.com/mkahvi/fvtt-micro-modules/-/blob/master/pf1-floating-health/floating-health.mjs#L182-194
+    show(plan.hpDamage < 0 ? "0x00FF00" : "0xFF0000", plan.hpDamage);
+  }
+  await postLethalityCard(actor, lethality, { whisper: options.whisper });
+
+  let isDefeated;
+  if (newHealth <= 0 && oldHealth > 0) {
     isDefeated = true;
-  } else if (oldHealth <= 0) {
+  } else if (newHealth > 0 && oldHealth <= 0) {
     // token was at <=0 and now is not
     isDefeated = false;
   } else {
     // no status to update
-    return;
+    return { plan, lethality };
   }
   await t?.combatant?.update({ defeated: isDefeated });
   const status = CONFIG.statusEffects.find(
     (e) => e.id === CONFIG.specialStatusEffects.DEFEATED
   );
-  if (!status) return;
+  if (!status) return { plan, lethality };
   // Token#toggleEffect was deprecated in v13 and is gone in v14, where
   // calling it threw and left the token unmarked. The actor method exists
   // on both.
@@ -763,6 +762,7 @@ export async function applyHealthDropToActor(actor, total, t = _tokenForActor(ac
     overlay: true,
     active: isDefeated,
   });
+  return { plan, lethality };
 }
 
 /**
@@ -777,7 +777,7 @@ export async function applyHealthDropToActor(actor, total, t = _tokenForActor(ac
  * @param {Actor[]} [options.actors]     Who takes it; the selected tokens' actors when omitted.
  * @returns {Promise<number[]|null>}     The damage dealt to each, or null if it was cancelled.
  */
-export async function applyTraumaDamage(damage, trauma, { half = false, actors } = {}) {
+export async function applyTraumaDamage(damage, trauma, { half = false, actors, whisper } = {}) {
   let victims;
   if (actors) {
     victims = actors.map((actor) => ({ actor, token: _tokenForActor(actor), name: actor.name }));
@@ -802,7 +802,11 @@ export async function applyTraumaDamage(damage, trauma, { half = false, actors }
   for (const v of victims) {
     let amount = traumaDamage(damage, trauma, v.traumatic);
     if (half) amount = Math.floor(amount * 0.5);
-    await applyHealthDropToActor(v.actor, amount, v.token);
+    await applyHealthDropToActor(v.actor, amount, v.token, {
+      traumatic: v.traumatic === true,
+      fromAttack: true,
+      whisper,
+    });
     amounts.push(amount);
   }
   return amounts;

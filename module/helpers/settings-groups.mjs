@@ -42,6 +42,10 @@ export const SETTING_GROUPS = [
     ],
   },
   {
+    legend: "swnr.settings.groups.lethality",
+    keys: ["majorInjuries", "glassPCs", "hitPointRule", "radiationSaves", "radMutation"],
+  },
+  {
     legend: "swnr.settings.groups.combat",
     keys: ["initiativeMode", "initiativeReroll"],
   },

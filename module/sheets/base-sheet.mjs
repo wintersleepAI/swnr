@@ -1,7 +1,7 @@
 const { api, sheets } = foundry.applications;
 import { ContainerHelper } from '../helpers/container-helper.mjs';
 import { getChatMessageMode } from '../helpers/utils.mjs';
-import { applyHealthDropToActor, applyTraumaDamage } from '../helpers/chat.mjs';
+import { applyHealthDropToActor, applyTraumaDamage, isAttackDamageMessage } from '../helpers/chat.mjs';
 import { applyResultToActor } from '../helpers/apply-result.mjs';
 
 /**
@@ -918,7 +918,9 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
     if (await applyResultToActor(message, this.actor, { half })) return true;
     const trauma = data.trauma ? game.messages.get(data.messageId)?.getFlag("swnr", "trauma") : null;
     if (trauma) return applyTraumaDamage(amount, trauma, { half, actors: [this.actor] });
-    return applyHealthDropToActor(this.actor, half ? Math.floor(amount * 0.5) : amount);
+    return applyHealthDropToActor(this.actor, half ? Math.floor(amount * 0.5) : amount, undefined, {
+      fromAttack: isAttackDamageMessage(message),
+    });
   }
 
   /**

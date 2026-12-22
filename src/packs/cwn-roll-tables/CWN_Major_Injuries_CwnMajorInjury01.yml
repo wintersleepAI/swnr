@@ -1,0 +1,295 @@
+folder: null
+name: Major Injuries
+_id: CwnMajorInjury01
+img: icons/svg/d20-grey.svg
+description: >-
+  <p>Major Injuries, <em>Cities Without Number</em> p. 41. A PC at risk who fails their Physical
+  save rolls 1d12 here. Bonuses and penalties may apply; a roll below 1 counts as 1 and above 12 as
+  12. Damaged cyberware is useless until repaired (Fix-0 and Heal-0, one day and 20% of its cost per
+  system).</p>
+results:
+  - type: text
+    weight: 1
+    range:
+      - 1
+      - 1
+    drawn: false
+    _id: CwnMajInjRes0001
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Instant Death</strong>: Wrong place, wrong time. You're not coming back from
+      this.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0001'
+  - type: text
+    weight: 1
+    range:
+      - 2
+      - 2
+    drawn: false
+    _id: CwnMajInjRes0002
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Internal Damage</strong>: You're dead in an hour if you don't get to a street doc's
+      clinic. You're in a coma until you install a Prosthetic Cyber implant. Any Body or Nerves
+      location cyber you have is critically damaged.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0002'
+  - type: text
+    weight: 1
+    range:
+      - 3
+      - 3
+    drawn: false
+    _id: CwnMajInjRes0003
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Brain Damage</strong>: You're in a coma until you install a Prosthetic Cyber
+      implant. Any Head or Nerves location cyber you have is critically damaged.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0003'
+  - type: text
+    weight: 1
+    range:
+      - 4
+      - 4
+    drawn: false
+    _id: CwnMajInjRes0004
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Eye Damage</strong>: You're blind until you get a pair of cybereyes. If you already
+      have cybereyes, they and any implants in them are critically damaged.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0004'
+  - type: text
+    weight: 1
+    range:
+      - 5
+      - 5
+    drawn: false
+    _id: CwnMajInjRes0005
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Gut Wound</strong>: If you don't get to a street doc's clinic in an hour, you
+      suffer a -1 penalty to your Con modifier until you get a Prosthetic Cyber implant.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0005'
+  - type: text
+    weight: 1
+    range:
+      - 6
+      - 6
+    drawn: false
+    _id: CwnMajInjRes0006
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Right Leg Ruined</strong>: You can crawl at best once stabilized. Any Limb cyber
+      exclusively and entirely located in the ruined limb, such as a Cyberarm system, is also
+      damaged; Limb systems split over multiple limbs are not disabled.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0006'
+  - type: text
+    weight: 1
+    range:
+      - 7
+      - 7
+    drawn: false
+    _id: CwnMajInjRes0007
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Left Leg Ruined</strong>: As above, but for your left leg. Any Limb cyber
+      exclusively and entirely located in the ruined limb, such as a Cyberarm system, is also
+      damaged; Limb systems split over multiple limbs are not disabled.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0007'
+  - type: text
+    weight: 1
+    range:
+      - 8
+      - 8
+    drawn: false
+    _id: CwnMajInjRes0008
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Right Arm Ruined</strong>: You've only got one functional hand. Any Limb cyber
+      exclusively and entirely located in the ruined limb, such as a Cyberarm system, is also
+      damaged; Limb systems split over multiple limbs are not disabled.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0008'
+  - type: text
+    weight: 1
+    range:
+      - 9
+      - 9
+    drawn: false
+    _id: CwnMajInjRes0009
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>Left Arm Ruined</strong>: As above, but for your left arm. Any Limb cyber
+      exclusively and entirely located in the ruined limb, such as a Cyberarm system, is also
+      damaged; Limb systems split over multiple limbs are not disabled.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0009'
+  - type: text
+    weight: 1
+    range:
+      - 10
+      - 10
+    drawn: false
+    _id: CwnMajInjRes0010
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: >-
+      <p><strong>System Damage</strong>: Your most System Strain-expensive implant has been
+      critically damaged. If several tie, the GM picks one.</p>
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0010'
+  - type: text
+    weight: 1
+    range:
+      - 11
+      - 12
+    drawn: false
+    _id: CwnMajInjRes0011
+    flags: {}
+    img: icons/svg/d20-black.svg
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: 1797984000000
+      modifiedTime: 1797984000000
+      lastModifiedBy: null
+    description: '<p><strong>Just a Flesh Wound</strong>: It''s not that bad of a hit after all.</p>'
+    name: ''
+    _key: '!tables.results!CwnMajorInjury01.CwnMajInjRes0011'
+replacement: true
+displayRoll: true
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.4.1
+  createdTime: 1797984000000
+  modifiedTime: 1797984000000
+  lastModifiedBy: null
+formula: 1d12
+ownership:
+  default: 0
+sort: 0
+_key: '!tables!CwnMajorInjury01'
