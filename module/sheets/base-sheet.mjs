@@ -2,6 +2,17 @@ const { api, sheets } = foundry.applications;
 import { ContainerHelper } from '../helpers/container-helper.mjs';
 import { getChatMessageMode } from '../helpers/utils.mjs';
 import { applyHealthDropToActor, applyTraumaDamage } from '../helpers/chat.mjs';
+import { applyResultToActor } from '../helpers/apply-result.mjs';
+
+/**
+ * How a stored or effective value reads in the "with active effects" tooltip.
+ * @param {*} value
+ * @returns {string|number}
+ */
+function _storedValueLabel(value) {
+  if (typeof value === "boolean") return game.i18n.localize(value ? "Yes" : "No");
+  return value ?? 0;
+}
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -44,6 +55,7 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
   static STORED_VALUE_FIELDS = [
     ...["str", "dex", "con", "int", "wis", "cha"].map((stat) => `system.stats.${stat}.boost`),
     "system.baseAc",
+    "system.meleeAc",
     "system.traumaTarget",
     "system.traumaDieMod",
     "system.speed",
@@ -63,6 +75,9 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
     "system.bonus.damage.melee",
     "system.bonus.damage.ranged",
     "system.bonus.shock",
+    "system.bonus.shockImmune",
+    "system.bonus.shockNegateFirst",
+    "system.bonus.shockAsAc10",
     "system.bonus.hp",
     "system.bonus.hpPerLevel",
     "system.health.max",
@@ -82,11 +97,12 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
       if (stored === undefined || effective === undefined) continue;
       if ((stored ?? "") === (effective ?? "")) continue;
       for (const input of this.element.querySelectorAll(`[name="${name}"]`)) {
-        input.value = stored ?? "";
+        if (input.type === "checkbox") input.checked = stored === true;
+        else input.value = stored ?? "";
         input.classList.add("effect-modified");
         input.dataset.tooltip = game.i18n.format("swnr.effects.effectiveValue", {
-          value: effective ?? 0,
-          base: stored ?? 0,
+          value: _storedValueLabel(effective),
+          base: _storedValueLabel(stored),
         });
       }
     }
@@ -886,8 +902,10 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
   }
 
   /**
-   * Handle a damage roll dragged from a chat card: apply it to this actor, with
-   * the card's Traumatic Hit check if it has a Trauma Die. Shift halves it.
+   * Handle a damage roll dragged from a chat card. From a weapon attack, the
+   * attack is checked against this actor and a dialog offers the result or
+   * another figure (helpers/apply-result.mjs). Otherwise the damage is applied,
+   * with the card's Traumatic Hit check if it has a Trauma Die. Shift halves it.
    * @param {DragEvent} event
    * @param {{amount: number, messageId: string|null, trauma: boolean}} data
    * @protected
@@ -896,6 +914,8 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
     const amount = Number(data.amount);
     if (!this.actor.isOwner || !Number.isFinite(amount)) return false;
     const half = event.shiftKey;
+    const message = game.messages.get(data.messageId);
+    if (await applyResultToActor(message, this.actor, { half })) return true;
     const trauma = data.trauma ? game.messages.get(data.messageId)?.getFlag("swnr", "trauma") : null;
     if (trauma) return applyTraumaDamage(amount, trauma, { half, actors: [this.actor] });
     return applyHealthDropToActor(this.actor, half ? Math.floor(amount * 0.5) : amount);

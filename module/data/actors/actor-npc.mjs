@@ -94,7 +94,12 @@ export default class SWNNPC extends SWNActorBase {
     // Any derived data should be calculated here and added to "this."
     super.prepareDerivedData();
 
-    this.ac = this.baseAc + (Number(this.bonus?.ac) || 0);
+    const acBonus = Number(this.bonus?.ac) || 0;
+    this.ac = this.baseAc + acBonus;
+    // An NPC's melee AC (CWN armor) is a stored figure, not worked out from its
+    // armor, so the bonus goes on top of it here. The sheet input still holds
+    // the stored figure (SWNBaseSheet.STORED_VALUE_FIELDS).
+    if (acBonus) this.meleeAc += acBonus;
     this.soakTotal = {
       value: 0,
       max: 0,

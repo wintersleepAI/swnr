@@ -243,6 +243,53 @@
   cursor: grab;
 }
 
+.chat-message .attack-tag {
+  font-size: var(--font-size-12, 12px);
+  font-style: italic;
+}
+
+.chat-message .attack-outcomes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border-light-tertiary, currentColor);
+  font-size: var(--font-size-12, 12px);
+}
+
+.chat-message .attack-outcome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.chat-message .attack-outcome .attack-target-name {
+  flex: 0 1 40%;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-message .attack-outcome .attack-result {
+  flex: 1;
+}
+
+.chat-message .attack-outcome.miss .attack-result {
+  opacity: 0.8;
+}
+
+.chat-message .attack-outcome.applied {
+  opacity: 0.65;
+}
+
+.chat-message .attack-outcome .attack-applied {
+  width: 20px;
+  text-align: center;
+}
+
 .chat-message .trauma-outcomes {
   display: flex;
   flex-direction: column;
@@ -790,6 +837,47 @@
   color: var(--color-text-light-6);
   margin-bottom: 1rem;
   font-size: 0.9em;
+}
+
+.apply-result-dialog .apply-result-heading {
+  margin: 0 0 4px;
+}
+
+.apply-result-dialog .apply-result-working {
+  margin: 0 0 8px;
+  padding-left: 1.2em;
+  font-size: var(--font-size-12, 12px);
+}
+
+.apply-result-dialog .apply-result-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apply-result-dialog .apply-result-options .apply-result-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apply-result-dialog .apply-result-options .apply-result-option span {
+  flex: 1;
+}
+
+.apply-result-dialog .apply-result-options .apply-result-option input[type=number] {
+  width: 5em;
+  flex: 0 0 auto;
+}
+
+.apply-result-dialog .apply-result-total {
+  margin: 6px 0;
+}
+
+.chat-message .apply-result-card ul {
+  margin: 2px 0;
+  padding-left: 1.2em;
+  font-size: var(--font-size-12, 12px);
 }
 
 .swnr.party-sheet {
@@ -2334,6 +2422,16 @@
 .swnr input.effect-modified {
   border-style: dashed;
   font-style: italic;
+}
+.swnr .total-defense-toggle {
+  margin-left: 2px;
+  opacity: 0.5;
+}
+.swnr .total-defense-toggle:hover, .swnr .total-defense-toggle.active {
+  opacity: 1;
+}
+.swnr .total-defense-toggle.active {
+  color: var(--color-text-hyperlink, currentColor);
 }
 .swnr .portrait-button {
   position: absolute;

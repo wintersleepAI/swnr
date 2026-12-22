@@ -111,6 +111,18 @@
               "label": "Shock Bonus",
               "hint": "Added to the Shock of any weapon that deals Shock."
             },
+            "shockImmune": {
+              "label": "Immune to Shock",
+              "hint": "Shock from a missed attack does no damage. A Swarm Attack still gets through; only Total Defense stops that."
+            },
+            "shockNegateFirst": {
+              "label": "Negates First Shock",
+              "hint": "The first Shock each round does no damage, as with a readied shield."
+            },
+            "shockAsAc10": {
+              "label": "Shock Treats AC as 10",
+              "hint": "This actor's Shock lands whatever the target's AC (Shocking Assault)."
+            },
             "hp": {
               "label": "Max HP Modifier",
               "hint": "Added to max hit points."
@@ -2103,6 +2115,8 @@
       "useRollNPCHDHint": "When creating a npc token, if the HP or Hit Dice (HD) has not been rolled, it will roll d8 HD for health automatically.",
       "useHomebrewLuckSave": "Use Homebrew Luck saves?",
       "useHomebrewLuckSaveHint": "Uses 16 - Level for the save, no modifiers, just pure luck",
+      "attackOutcomesGMOnly": "Attack Results for the GM Only?",
+      "attackOutcomesGMOnlyHint": "An attack made with tokens targeted shows a result for each target on its card: hit or miss, and the damage or Shock to apply. The results give away a target's Armor Class, so turn this on to show them to the Gamemaster alone.",
       "addShockMessage": "Add Shock Damage Message?",
       "addShockMessageHint": "When attacking this adds another roll for shock damage in the attack chat message.",
       "npcShockNeedsWeaponShock": "NPC Shock Only for Weapons with Shock?",
@@ -2219,6 +2233,11 @@
         "other": "Other Settings"
       }
     },
+    "status": {
+      "totalDefense": "Total Defense",
+      "totalDefenseOn": "On Total Defense: +2 AC and immune to Shock until their next turn. Click to end it.",
+      "totalDefenseOff": "Go on Total Defense: +2 AC and immune to Shock until your next turn. It costs your Main Action."
+    },
     "combat": {
       "side": "{side} side",
       "sideRollsInitiative": "{side} rolls for Initiative!",
@@ -2316,6 +2335,60 @@
         "notOwner": "You do not have permission to damage {name}.",
         "noHealth": "{name} has no hit points to damage."
       },
+      "attack": {
+        "hit": "Hit: {amount} damage",
+        "hitRaised": "Hit: {amount} damage (raised to Shock)",
+        "hitTraumatic": "Hit: {damage} x{rating} = {amount} (Traumatic Hit)",
+        "hitPending": "Hit: roll damage",
+        "hitPendingFloor": "Hit: roll damage (at least {amount}, the Shock)",
+        "miss": "Miss",
+        "missShock": "Miss: Shock {amount}",
+        "missShockSwarm": "Miss: Shock {amount} (Swarm Attack)",
+        "missAc": "Miss: no Shock (AC {ac})",
+        "missAcHidden": "Miss: no Shock (AC too high)",
+        "missImmune": "Miss: no Shock (immune)",
+        "missTotalDefense": "Miss: no Shock (Total Defense)",
+        "missShield": "Miss: first Shock this round negated",
+        "useShield": "Record that {name} has negated a Shock this round",
+        "applied": "Applied",
+        "snapTag": "Snap Attack: -4 to hit",
+        "swarmTag": "Swarm Attack with {others} others: +{hit} to hit, +{damage} damage",
+        "appliedByHand": "Applied {amount} by hand"
+      },
+      "applyResult": {
+        "title": "Apply Attack: {name}",
+        "heading": "{weapon} against {name}",
+        "theAttack": "the attack",
+        "lineHit": "To hit {total} against {ac}: {result}",
+        "hit": "hit",
+        "miss": "miss",
+        "nat20": "(natural 20)",
+        "nat1": "(natural 1)",
+        "meleeAc": "melee AC",
+        "lineSwarm": "Swarm Attack with {others} others",
+        "lineDamage": "Damage rolled: {amount}",
+        "lineDamagePending": "Damage not rolled yet",
+        "lineShock": "Shock {amount}, against AC {ac} or lower",
+        "lineTrauma": "Trauma Die {total} ({result})",
+        "alreadyApplied": "This actor's result on the card has already been applied.",
+        "apply": "Apply",
+        "optResult": "Result: {result}",
+        "optDamage": "Damage only: {amount}",
+        "optDamageNoTrauma": "Damage, no Traumatic Hit: {amount}",
+        "optTrauma": "Traumatic Hit: {damage} x{rating} = {amount}",
+        "optShock": "Shock only: {amount}",
+        "optCustom": "Another figure",
+        "modifier": "Modifier",
+        "half": "Half damage",
+        "total": "To apply",
+        "totalHint": "(before armor and Soak; negative heals)",
+        "post": "Post the result to chat",
+        "whisper": "Whisper it to the GM",
+        "reportTook": "{name} takes {amount} from {weapon}.",
+        "reportHealed": "{name} regains {amount} from {weapon}.",
+        "reportApplied": "Applied",
+        "reportHp": "Hit points {before} to {after}"
+      },
       "healthButtons": {
         "fullDamage": "Apply damage to selected token(s)",
         "halfDamage": "Apply half damage to selected token(s)",
@@ -2408,6 +2481,14 @@
         "damage": "Trauma Damage"
       },
       "damage": "Damage",
+      "snapAttack": "Snap Attack (-4)",
+      "snapAttackHint": "An Instant attack that gives up the Main Action, made at -4 to hit.",
+      "swarmAttack": "Swarm Attack",
+      "swarmAttackHint": "Others who gave their Main Action to this attack. Each adds +2 to hit and +1 damage, and its Shock gets through a high AC, a shield or an immunity to Shock.",
+      "swarmNone": "No",
+      "swarm1": "1 other attacker (+2 / +1)",
+      "swarm2": "2 other attackers (+4 / +2)",
+      "swarm3": "3 other attackers (+6 / +3)",
       "dmg": "Dmg",
       "damageFormula": "Damage Formula",
       "attackBonus": "Attack Bonus",

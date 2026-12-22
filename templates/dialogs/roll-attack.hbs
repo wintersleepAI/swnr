@@ -26,6 +26,22 @@
         <input name="modifier" type="number" step="1" value="0" />
       </div>
     </div>
+    {{! Snap Attack and Swarm Attack: the same in every game (AWN p. 42). }}
+    <div class="flex flexrow p-2 gap-2">
+      <div class="flex flex-col" data-tooltip="{{localize 'swnr.weapon.snapAttackHint'}}">
+        <label for="snapAttack">{{localize 'swnr.weapon.snapAttack'}}: </label>
+        <input type="checkbox" name="snapAttack" id="snapAttack">
+      </div>
+      <div class="flex flex-col" data-tooltip="{{localize 'swnr.weapon.swarmAttackHint'}}">
+        <label for="swarm">{{localize 'swnr.weapon.swarmAttack'}}: </label>
+        <select name="swarm" id="swarm">
+          <option value="0">{{localize 'swnr.weapon.swarmNone'}}</option>
+          <option value="1">{{localize 'swnr.weapon.swarm1'}}</option>
+          <option value="2">{{localize 'swnr.weapon.swarm2'}}</option>
+          <option value="3">{{localize 'swnr.weapon.swarm3'}}</option>
+        </select>
+      </div>
+    </div>
     <div class="flex flexrow">
       
       {{#if (and (eq 'ask' statName) (eq actor.type 'character'))}}

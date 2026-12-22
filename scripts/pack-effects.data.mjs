@@ -144,6 +144,36 @@ const shockingAssault = {
   minLevel: 2,
 };
 
+// How Shock lands, read by the attack card for each target (docs/active-effects.md).
+const SHOCK_CARD = "It shows in the result an attack card gives for each target.";
+
+const shockAc10 = {
+  name: "Shock treats AC as 10",
+  changes: [["system.bonus.shockAsAc10", OVERRIDE, "true"]],
+  description: `<p>The Shock of this character's attacks lands on a miss whatever the target's Armor Class. A shield, an immunity to Shock or Total Defense still stops it. ${SHOCK_CARD}</p>`,
+};
+
+const shockAc10Level2 = {
+  ...shockAc10,
+  name: "Level 2: Shock treats AC as 10",
+  description: `<p>The Shock of this character's attacks lands on a miss whatever the target's Armor Class. A shield, an immunity to Shock or Total Defense still stops it. Applies once this Focus is level 2. ${SHOCK_CARD}</p>`,
+  minLevel: 2,
+};
+
+const shockImmune = {
+  name: "Immune to Shock",
+  changes: [["system.bonus.shockImmune", OVERRIDE, "true"]],
+  description: `<p>A missed attack does no Shock to this character. The Shock of a Swarm Attack still lands. ${SHOCK_CARD}</p>`,
+};
+
+const shockNegateFirst = {
+  name: "Negates the first Shock each round",
+  changes: [["system.bonus.shockNegateFirst", OVERRIDE, "true"]],
+  description: `<p>The first Shock this character would take each round does no damage, as with a readied shield. The Shock of a Swarm Attack still lands. ${SHOCK_CARD}</p>`,
+};
+
+const closeCombatant = [shockImmune, shockAc10Level2];
+
 const meleeHit = {
   name: "Level 2: +1 to hit in melee",
   changes: [["system.bonus.hit.melee", ADD, 1]],
@@ -178,14 +208,20 @@ export const PACK_EFFECTS = {
     "Gunslinger": [shootDamage],
     "Die Hard": [dieHard],
     "Ironhide": [baseAc(`15 + ${HALF_UP}`, "15 + half level, rounded up")],
-    "Shocking Assault": [shockingAssault],
+    "Shocking Assault": [shockAc10, shockingAssault],
+    "Close Combatant": closeCombatant,
     "Psychic Training": [{
       name: "Level 2: bonus psychic skill point",
       changes: [["system.psySkillPointsPerLevel", ADD, 1]],
       description: "<p>One more psychic skill point each time the character gains a level. Applies once this Focus is level 2.</p>",
       minLevel: 2,
     }],
-    "Dermal Armor": [dermal(16)],
+    "Dermal Armor": [dermal(16), {
+      ...shockImmune,
+      name: "Active: immune to Shock (primitive weapons)",
+      description: `<p>Switch this on while the foes use primitive melee weapons: their missed attacks do no Shock. Advanced melee weapons still do. ${SHOCK_CARD}</p>`,
+      disabled: true,
+    }],
     "Adrenal Suppression Pump": [{
       name: "Active: initiative +2",
       changes: [["system.initiative.mod", ADD, 2]],
@@ -210,7 +246,8 @@ export const PACK_EFFECTS = {
   "cwn-items": {
     "Alert": [alert],
     "Deadeye": [shootDamage],
-    "Shocking Assault": [shockingAssault],
+    "Shocking Assault": [shockAc10, shockingAssault],
+    "Close Combatant": closeCombatant,
     "Killing Blow": [killingBlow],
     "Prodigy": prodigy,
     "All Natural": options(ALL, 1, {
@@ -222,8 +259,8 @@ export const PACK_EFFECTS = {
     "Muscle Fiber Replacement II": [scoreTo18("str")],
     "Aesthetic Augmentation Suite": [scoreTo14("cha")],
     "Dermal Armor I": [dermal(16)],
-    "Dermal Armor II": [dermal(18)],
-    "Dermal Armor III": [dermal(20)],
+    "Dermal Armor II": [dermal(18), shockNegateFirst],
+    "Dermal Armor III": [dermal(20), shockNegateFirst],
     "Reaction Booster I": [{
       name: "Initiative +2",
       changes: [["system.initiative.mod", ADD, 2]],
@@ -249,9 +286,10 @@ export const PACK_EFFECTS = {
 
     // Foci
     "Alert": [alert],
-    "Armsmaster": [stabDamage, meleeHit],
+    "Armsmaster": [stabDamage, meleeHit, shockAc10Level2],
     "Deadeye": [shootDamage],
-    "Shocking Assault": [shockingAssault],
+    "Shocking Assault": [shockAc10, shockingAssault],
+    "Close Combatant": closeCombatant,
     "Slippery": [mods({ dex: 1 }, { name: "Level 2: Dex +1", minLevel: 2 })],
     "Survivalist": [mods({ con: 1 }, { name: "Level 2: Con +1", minLevel: 2 })],
     "Unnumbered Friends": [mods({ cha: 1 }, { name: "Level 2: Cha +1", minLevel: 2 })],
@@ -358,9 +396,10 @@ export const PACK_EFFECTS = {
   /* ------------------------------------------------------------------ */
   "wwn-items": {
     "Alert": [alert],
-    "Armsmaster": [stabDamage, meleeHit],
+    "Armsmaster": [stabDamage, meleeHit, shockAc10Level2],
     "Deadeye": [shootDamage],
-    "Shocking Assault": [shockingAssault],
+    "Shocking Assault": [shockAc10, shockingAssault],
+    "Close Combatant": closeCombatant,
     "Die Hard": [dieHard],
     "Class Ability: Killing Blow": [killingBlow],
     "Impervious Defense": [baseAc(`15 + ${HALF_UP}`, "15 + half level, rounded up")],
@@ -424,7 +463,13 @@ export const PACK_EFFECTS = {
       },
       ...options(ALL, -2),
     ],
-    "Origin Focus: Undead": options(ALL, -1),
+    "Origin Focus: Undead": [...options(ALL, -1), {
+      ...shockImmune,
+      name: "Option: immune to Shock (level 2)",
+      description: `<p>Switch this on if immunity to Shock is the level 2 trait you picked. ${SHOCK_CARD}</p>`,
+      disabled: true,
+      minLevel: 2,
+    }],
     "Origin Focus: Warlike Blighted": [
       {
         name: "+1 to hit",
@@ -446,6 +491,31 @@ export const PACK_EFFECTS = {
       description: "<p>Base Armor Class of 13 plus half level, rounded up. For the companion's hit dice, enter them as the Max HP Modifier on the Features tab.</p>",
     })],
     "Whirling Evasion": [baseAc(`13 + ${HALF_UP}`, "13 + half level, rounded up")],
+    "Sanctified Ward": [{
+      name: "Active: immune to Shock, +4 Armor Class and saves",
+      changes: [
+        ["system.bonus.shockImmune", OVERRIDE, "true"],
+        ["system.bonus.ac", ADD, 4],
+        ["system.tweak.modifiers.physicalSave", ADD, 4],
+        ["system.tweak.modifiers.evasionSave", ADD, 4],
+        ["system.tweak.modifiers.mentalSave", ADD, 4],
+        ["system.tweak.modifiers.luckSave", ADD, 4],
+      ],
+      description: "<p>Switch this on while Effort is Committed, and off once you take a hostile action: immune to Shock, +4 Armor Class and +4 on every saving throw.</p>",
+      disabled: true,
+    }],
+    "Mob Justice": [{
+      ...shockImmune,
+      name: "Active: immune to Shock",
+      description: `<p>Switch this on while in melee with at least two foes after Committing Effort: their missed attacks do no Shock. The art also bars Swarm Attacks against you, which the card does not know; leave Swarm Attack unset when attacking this character. ${SHOCK_CARD}</p>`,
+      disabled: true,
+    }],
+    "Piercing Strike": [{
+      ...shockAc10,
+      name: "Active: Shock treats AC as 10",
+      description: `<p>Switch this on when attacking the chosen target with your favored weapon, and off for other targets and weapons: your Shock lands on a miss whatever its Armor Class. ${SHOCK_CARD}</p>`,
+      disabled: true,
+    }],
     "Armor of God": [{
       name: "Active: Armor Class 15 + half level",
       changes: [["system.baseAc", UPGRADE, `15 + ${HALF_DOWN}`]],

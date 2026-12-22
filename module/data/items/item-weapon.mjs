@@ -3,6 +3,7 @@ import SWNShared from '../shared.mjs';
 import { applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
 import { isVehicleActor, promptVehicleAttack } from '../../helpers/vehicle-attack.mjs';
 import { currentTargetUuids, hasTraumaDie, isTraumaEnabled, rollTrauma, traumaDieFormula } from '../../helpers/trauma.mjs';
+import { buildAttackFlag, maxOfFormula } from '../../helpers/attack-outcome.mjs';
 
 export default class SWNWeapon extends SWNBaseGearItem {
   static LOCALIZATION_PREFIXES = [
@@ -137,7 +138,8 @@ export default class SWNWeapon extends SWNBaseGearItem {
     skillMod, // number
     modifier, // number
     useBurst, // boolean
-    crew = null // { shooterName, abMod, weaponAb, crewSkill } when fired from a vehicle
+    crew = null, // { shooterName, abMod, weaponAb, crewSkill } when fired from a vehicle
+    { snap = false, swarm = 0 } = {} // a Snap Attack; the other attackers in a Swarm Attack
   ) {
     let item = this.parent;
     const actor = item.actor;
@@ -213,6 +215,27 @@ export default class SWNWeapon extends SWNBaseGearItem {
       dieString += " + @hitBonus";
       hitExplainTip += " +Bonus";
     }
+    // A Snap Attack is made at -4. A Swarm Attack gains +2 to hit and +1 damage
+    // for each other attacker, to +6/+3 at most (AWN p. 42).
+    const swarmOthers = Math.clamp(Math.trunc(Number(swarm) || 0), 0, 3);
+    const attackTags = [];
+    if (snap) {
+      rollData.snapPenalty = -4;
+      dieString += " + @snapPenalty";
+      hitExplainTip += " +Snap";
+      attackTags.push(game.i18n.localize("swnr.chat.attack.snapTag"));
+    }
+    if (swarmOthers) {
+      rollData.swarmHit = swarmOthers * 2;
+      rollData.swarmDamage = swarmOthers;
+      dieString += " + @swarmHit";
+      hitExplainTip += " +Swarm";
+      attackTags.push(game.i18n.format("swnr.chat.attack.swarmTag", {
+        others: swarmOthers,
+        hit: rollData.swarmHit,
+        damage: rollData.swarmDamage,
+      }));
+    }
     let hitRoll = new Roll(dieString, rollData);
     hitRoll = this.safeDamageRoll(hitRoll);
     await hitRoll.roll();
@@ -221,18 +244,30 @@ export default class SWNWeapon extends SWNBaseGearItem {
     // Non-lethal attacks don't roll the Trauma Die (CWN p. 37).
     const useTrauma = isTraumaEnabled() && hasTraumaDie(this) && !this.isNonLethal;
     const traumaFormula = useTrauma ? traumaDieFormula(this.trauma.die, actor) : null;
-    const traumaTargets = useTrauma ? currentTargetUuids() : [];
+    const targetUuids = currentTargetUuids();
+    const traumaTargets = useTrauma ? targetUuids : [];
     let traumaRollRender = null;
     let traumaFlag = null;
     let damageRoll = null;
 
     const rollArray = [hitRoll];
 
-    const damageExplainTip = "roll +burst +statBonus +dmgBonus" + (rollData.actorDamage ? " +bonus" : "");
-    damageRoll = new Roll(
-      this.damage + " + @burstFire + @stat + @damageBonus" + (rollData.actorDamage ? " + @actorDamage" : ""),
-      rollData
-    );
+    let damageExplainTip = "roll +burst +statBonus +dmgBonus" + (rollData.actorDamage ? " +bonus" : "");
+    let damageFormula =
+      this.damage + " + @burstFire + @stat + @damageBonus" + (rollData.actorDamage ? " + @actorDamage" : "");
+    if (swarmOthers) {
+      // The swarm's damage cannot take the blow past the most it could do alone,
+      // and it is not added to Shock.
+      const cap = maxOfFormula(damageFormula, rollData);
+      if (cap === null) {
+        damageFormula += " + @swarmDamage";
+      } else {
+        rollData.swarmCap = cap;
+        damageFormula = `min(${damageFormula} + @swarmDamage, @swarmCap)`;
+      }
+      damageExplainTip += " +swarm, to the blow's maximum";
+    }
+    damageRoll = new Roll(damageFormula, rollData);
 
     let diceTooltip = {
       hitExplain: hitExplainTip,
@@ -266,6 +301,8 @@ export default class SWNWeapon extends SWNBaseGearItem {
     // Placeholder for shock damage
     let shock_content = null;
     let shock_roll = null;
+    let shockTotal = null;
+    let shockAc = null;
     // Show shock damage
     if (game.settings.get("swnr", "addShockMessage")) {
       let shockFormula = null;
@@ -288,16 +325,16 @@ export default class SWNWeapon extends SWNBaseGearItem {
       if (shockFormula && rollData.shockBonus) shockFormula += " + @shockBonus";
 
       if (shockFormula) {
-        if (actor?.type == "npc" && actor.system.attacks.shock.ac) {
-          shock_content = `Shock Damage  AC ${actor.system.attacks.shock.ac}`;
-        } else {
-          shock_content = `Shock Damage  AC ${this.shock.ac}`;
-        }
+        shockAc = actor?.type == "npc" && actor.system.attacks.shock.ac
+          ? actor.system.attacks.shock.ac
+          : this.shock.ac;
+        shock_content = `Shock Damage  AC ${shockAc}`;
 
         let _shockRoll = new Roll(shockFormula, rollData);
         _shockRoll = this.safeDamageRoll(_shockRoll);
         await _shockRoll.roll();
         shock_roll = await _shockRoll.render();
+        shockTotal = _shockRoll.total;
         rollArray.push(_shockRoll);
       }
     }
@@ -322,6 +359,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
       traumaRollRender,
       traumaEligible: !!traumaFlag,
       gearCondition,
+      attackTags,
     };
     const rollMode = getChatMessageMode();
     const diceData = Roll.fromTerms([foundry.dice.terms.PoolTerm.fromRolls(rollArray)]);
@@ -348,6 +386,19 @@ export default class SWNWeapon extends SWNBaseGearItem {
       rolls: rollArray, // Added for dice so nice trigger. 
       content: chatContent
     };
+    // What the attack does to each token targeted now (helpers/attack-outcome.mjs).
+    const attackFlag = buildAttackFlag({
+      targetUuids,
+      hitRoll,
+      damage: damageRollEnabled ? damageRoll.total : null,
+      shock: shockTotal,
+      shockAc,
+      melee: this.isMelee === true,
+      swarm: swarmOthers,
+      snap,
+      attacker: actor,
+      weapon: this.parent.name,
+    });
     if (!damageRollEnabled) {
       chatData.flags = {
         "swnr": {
@@ -368,6 +419,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
     } else if (traumaFlag) {
       chatData.flags = { swnr: { trauma: traumaFlag } };
     }
+    foundry.utils.setProperty(chatData, "flags.swnr.attack", attackFlag);
     applyChatMessageMode(chatData, rollMode);
     getDocumentClass("ChatMessage").create(chatData);
   }
@@ -473,6 +525,10 @@ export default class SWNWeapon extends SWNBaseGearItem {
     const _rollForm = async (_event, button, html) => {
       const modifier = parseInt(button.form.elements.modifier.value);
       const burstFire = (button.form.elements.burstFire?.checked) ? true : false;
+      const attackOptions = {
+        snap: button.form.elements.snapAttack?.checked === true,
+        swarm: parseInt(button.form.elements.swarm?.value) || 0,
+      };
       const skillRef = button.form.elements.skill?.value || this.skill;
 
       if (!actor) {
@@ -538,7 +594,7 @@ export default class SWNWeapon extends SWNBaseGearItem {
         await this.parent.update({ system: remembered });
       }
 
-      return this.rollAttack(dmgBonus, stat.mod, skillMod, modifier, burstFire);
+      return this.rollAttack(dmgBonus, stat.mod, skillMod, modifier, burstFire, null, attackOptions);
       // END roll form
     };
 

@@ -144,3 +144,18 @@ input.effect-modified {
   border-style: dashed;
   font-style: italic;
 }
+
+// Total Defense, beside AC in the sheet header (helpers/total-defense.mjs).
+.total-defense-toggle {
+  margin-left: 2px;
+  opacity: 0.5;
+
+  &:hover,
+  &.active {
+    opacity: 1;
+  }
+
+  &.active {
+    color: var(--color-text-hyperlink, currentColor);
+  }
+}

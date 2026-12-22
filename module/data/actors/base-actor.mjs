@@ -67,6 +67,14 @@ export default class SWNActorBase extends foundry.abstract
       // Added to Shock. Shock does not take the damage bonus: an ability that
       // raises both (Killing Blow) sets both.
       shock: bonus(),
+      // How Shock lands on this actor, and how its own Shock lands on others.
+      // The attack card reads these (helpers/attack-outcome.mjs). A Swarm
+      // Attack ignores the two defences; only Total Defense stops its Shock.
+      shockImmune: new fields.BooleanField({ initial: false }),
+      // The first Shock each round is negated, as a readied shield does.
+      shockNegateFirst: new fields.BooleanField({ initial: false }),
+      // This actor's Shock treats every target as AC 10 (Shocking Assault).
+      shockAsAc10: new fields.BooleanField({ initial: false }),
       // Added to max hit points: `hp` flat, `hpPerLevel` times character level.
       hp: bonus(),
       hpPerLevel: bonus(),

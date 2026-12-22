@@ -125,6 +125,36 @@ export const registerSettings = function () {
     default: true,
   });
 
+  // The per-target results on an attack card (helpers/attack-outcome.mjs) show
+  // whether a roll beat a target's AC.
+  game.settings.register("swnr", "attackOutcomesGMOnly", {
+    name: "swnr.settings.attackOutcomesGMOnly",
+    hint: "swnr.settings.attackOutcomesGMOnlyHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    // Cards already in the log are redrawn for the new audience.
+    onChange: () => ui.chat?.render(),
+  });
+
+  // What the dialog for damage dragged to a sheet last did with its report
+  // (helpers/apply-result.mjs), kept for the next one.
+  game.settings.register("swnr", "applyResultPost", {
+    name: "Apply Result: Post to Chat",
+    scope: "client",
+    config: false,
+    type: Boolean,
+    default: true,
+  });
+  game.settings.register("swnr", "applyResultWhisper", {
+    name: "Apply Result: Whisper to GM",
+    scope: "client",
+    config: false,
+    type: Boolean,
+    default: true,
+  });
+
   game.settings.register("swnr", "addShockMessage", {
     name: "swnr.settings.addShockMessage",
     hint: "swnr.settings.addShockMessageHint",

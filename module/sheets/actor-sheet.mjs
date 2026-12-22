@@ -5,6 +5,7 @@ import { initSkills, initCompendSkills, calcMod } from '../helpers/utils.mjs';
 import { SWNBaseSheet } from './base-sheet.mjs';
 import { resetActorSoak } from '../helpers/refresh-orchestrator.mjs';
 import { isPartyMember } from '../helpers/party.mjs';
+import { hasTotalDefense, toggleTotalDefense } from '../helpers/total-defense.mjs';
 
 
 const { api, sheets } = foundry.applications;
@@ -70,6 +71,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       toggleLanguageAdd: this._onToggleLanguageAdd,
       stressRoll: this._onStressRoll,
       modStress: this._onModStress,
+      toggleTotalDefense: this._onToggleTotalDefense,
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
@@ -246,6 +248,7 @@ export class SWNActorSheet extends SWNBaseSheet {
         bonus: `${healthBonus >= 0 ? "+" : ""}${healthBonus}`,
       }),
     };
+    context.totalDefense = hasTotalDefense(this.actor);
 
     // Prepare pool data for display
     this._preparePools(context);
@@ -713,6 +716,19 @@ export class SWNActorSheet extends SWNBaseSheet {
    *   ACTIONS
    *
    **************/
+
+  /**
+   * Go on or come off Total Defense (helpers/total-defense.mjs).
+   *
+   * @this SWNActorSheet
+   * @param {PointerEvent} event   The originating click event
+   * @param {HTMLElement} _target  The capturing HTML element which defined a [data-action]
+   * @protected
+   */
+  static async _onToggleTotalDefense(event, _target) {
+    event.preventDefault();
+    await toggleTotalDefense(this.actor);
+  }
 
   /**
    * Handle clickable rolls.

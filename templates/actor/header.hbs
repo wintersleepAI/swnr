@@ -209,6 +209,12 @@
           {{else}}
             {{localize 'swnr.sheet.ac'}}
           {{/if}}
+          {{! Total Defense: +2 AC and no Shock until the next turn (helpers/total-defense.mjs) }}
+          <a class="total-defense-toggle{{#if totalDefense}} active{{/if}}" data-action="toggleTotalDefense"
+             data-tooltip="{{#if totalDefense}}{{localize 'swnr.status.totalDefenseOn'}}{{else}}{{localize 'swnr.status.totalDefenseOff'}}{{/if}}"
+             aria-label="{{localize 'swnr.status.totalDefense'}}">
+            <i class="fas fa-shield-halved" inert></i>
+          </a>
         </label>
       </div>
 

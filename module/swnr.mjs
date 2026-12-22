@@ -19,7 +19,8 @@ import { groupSystemSettings } from './helpers/settings-groups.mjs';
 import { applySheetTheme, registerSheetTheme } from './helpers/theme.mjs';
 import { previewXpSettings } from './helpers/level-progression.mjs';
 import { registerHandlebarHelpers } from './helpers/handlebar.mjs';
-import { chatListeners, welcomeMessage, addChatMessageContextOptions } from './helpers/chat.mjs';
+import { chatListeners, welcomeMessage, addChatMessageContextOptions, registerAttackQueries } from './helpers/chat.mjs';
+import { registerTotalDefense } from './helpers/total-defense.mjs';
 import * as refreshHelpers from './helpers/refresh-helpers.mjs';
 import * as refreshOrchestrator from './helpers/refresh-orchestrator.mjs';
 import { addActorImportButton, importActorFromJSON } from './helpers/actor-import.mjs';
@@ -99,6 +100,8 @@ Hooks.once('init', function () {
   CONFIG.Combat.documentClass = SWNCombat;
   CONFIG.Combatant.documentClass = SWNCombatant;
   registerCombatQueries();
+  registerAttackQueries();
+  registerTotalDefense();
 
   // Define custom Document and DataModel classes
   CONFIG.Actor.documentClass = SWNActor;

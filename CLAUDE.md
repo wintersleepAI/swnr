@@ -65,6 +65,15 @@ Bare globals still work on v14 but are removed in v15. Always use the namespaced
 - Pack effects are data: edit `scripts/pack-effects.data.mjs` and run `npm run add-pack-effects` (not the YAML by hand). The release build fails on `npm run check-pack-effects` if the two disagree. They are written in the v13 form (`changes`, numeric `mode`), which v14 converts; v13 cannot read the v14 form.
 - A new bonus needs four things: a stored field, something that reads it, an input, and a row in `docs/active-effects.md`.
 
+## Attack Results
+- A weapon attack keeps the rolls, Shock, Swarm and targets in the message's `swnr.attack` flag (with an empty target list when nothing was targeted), and the card shows a result for each target. A damage card from Roll Damage copies the flag with `damageOnly`. `module/helpers/attack-outcome.mjs` works the result out (rules: AWN p. 41-44); `chat.mjs` draws the rows and applies them.
+- Never apply damage when the attack is rolled. Instant actions can follow the dice, so a result is applied by its button and worked out again at the click from the target as it stands. Results applied are recorded in `swnr.attackApplied`; a player who cannot change the GM's message has the GM's client record it (`askGM`).
+- Shock on a miss depends on the target's `system.bonus.shockImmune` and `shockNegateFirst` (or a readied shield, once a combat round, stamped in the actor's `swnr.shockNegatedRound` flag) and the attacker's `shockAsAc10`. A Swarm Attack ignores the target's two; only Total Defense stops its Shock.
+- Total Defense is a status (`helpers/total-defense.mjs`). Check it with `hasTotalDefense(actor)`, not through a bonus field, because a swarm must ignore other immunities and not this one. `SWNCombat` ends it at the combatant's next turn.
+- The per-target rows show whether a roll beat a target's AC. Anything new that reveals a target's numbers belongs behind `attackOutcomesVisible(message)` (the `attackOutcomesGMOnly` setting).
+- Damage from an attack card dropped on a sheet goes through `helpers/apply-result.mjs`: the attack is worked out against that actor and a dialog offers the result or another figure, and can post a report (whispered reports alone show AC and HP). Anything without `swnr.attack` is applied as before.
+- With the result rows on a card, the Trauma Die's own target rows are left off; the result rows apply damage through `applyTraumaDamage`.
+
 ## Consumption Types & UX
 - `poolResource`: spends from pools; supports cadence and commitments. Falls back to generic pools (blank subtype) when specific subtypes unavailable.
 - `systemStrain`: adjusts `actor.system.systemStrain.value`.

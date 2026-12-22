@@ -35,6 +35,9 @@ an error. The same goes for `system.save.*`, `system.stats.*.mod`,
 | Attack rolls | `system.bonus.hit.melee`, `system.bonus.hit.ranged` | weapon attack roll, by the weapon's Melee box |
 | Weapon damage | `system.bonus.damage.melee`, `system.bonus.damage.ranged` | weapon damage roll, by the weapon's Melee box |
 | Shock | `system.bonus.shock` | the Shock of any weapon that has Shock |
+| Immunity to Shock | `system.bonus.shockImmune` (**override** `true`) | the attack card: a miss does this actor no Shock |
+| First Shock each round | `system.bonus.shockNegateFirst` (**override** `true`) | the attack card: the first Shock a round is negated, as a shield does |
+| Own Shock ignores AC | `system.bonus.shockAsAc10` (**override** `true`) | the attack card: this actor's Shock lands whatever the target's AC |
 | Max hit points | `system.bonus.hp` (flat), `system.bonus.hpPerLevel` (× level) | added to the stored max to give `health.max` |
 
 `<stat>` is `str`, `dex`, `con`, `int`, `wis` or `cha`. Characters have every
@@ -43,6 +46,25 @@ A change aimed at a field the actor does not have is skipped.
 
 Shock does not take the damage bonus. An ability that adds to both, such as
 Killing Blow, sets `bonus.damage.melee`, `bonus.damage.ranged` and `bonus.shock`.
+
+### How Shock lands
+
+The three Shock switches are read by the attack card, not by a roll. When an
+attack is made with tokens targeted, the card works out a result for each
+target (`module/helpers/attack-outcome.mjs`), and these decide whether a miss
+does Shock:
+
+| Switch | On whom | Effect on the result |
+|---|---|---|
+| `shockImmune` | the target | no Shock |
+| `shockNegateFirst` | the target | no Shock the first time each combat round; a readied shield does the same with no switch |
+| `shockAsAc10` | the attacker | Shock lands even when the target's AC is above the weapon's Shock AC |
+
+A Swarm Attack ignores the two defences. Total Defense is a status, not one of
+these switches, and stops every Shock, a swarm's included. It also adds 2 to
+`system.bonus.ac` while it lasts (`module/helpers/total-defense.mjs`).
+
+Without a target the card decides nothing, and the switches have no effect.
 
 ### Never target these
 
@@ -311,9 +333,13 @@ damage rolled by powers.
 | Gunslinger | Shoot skill to ranged damage | `bonus.damage.ranged` add `max(0, @skills.shoot.rank)` |  |
 | Die Hard | 2 hit points per level | `bonus.hpPerLevel` add `2` |  |
 | Ironhide | Innate Armor Class 15 + half level, rounded up | `baseAc` upgrade `15 + ceil(@lvl / 2)` |  |
+| Shocking Assault | Shock treats AC as 10 | `bonus.shockAsAc10` override `true` |  |
 | Shocking Assault | Level 2: Shock +2 | `bonus.shock` add `2` | needs level 2 |
+| Close Combatant | Immune to Shock | `bonus.shockImmune` override `true` |  |
+| Close Combatant | Level 2: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | needs level 2 |
 | Psychic Training | Level 2: bonus psychic skill point | `psySkillPointsPerLevel` add `1` | needs level 2 |
 | Dermal Armor | Dermal armor: Armor Class 16 | `baseAc` upgrade `16` |  |
+| Dermal Armor | Active: immune to Shock (primitive weapons) | `bonus.shockImmune` override `true` | off until switched on |
 | Adrenal Suppression Pump | Active: initiative +2 | `initiative.mod` add `2` | off until switched on |
 | Stutterjump | Active: Armor Class 20 | `baseAc` upgrade `20` | off until switched on |
 | Telekinetic Armory | Active: telekinetic armor | `baseAc` upgrade `15 + max(0, @skills.telekinesis.rank)` | off until switched on |
@@ -324,7 +350,10 @@ damage rolled by powers.
 |---|---|---|---|
 | Alert | Initiative: roll twice | `tweak.advInit` override `true` |  |
 | Deadeye | Shoot skill to ranged damage | `bonus.damage.ranged` add `max(0, @skills.shoot.rank)` |  |
+| Shocking Assault | Shock treats AC as 10 | `bonus.shockAsAc10` override `true` |  |
 | Shocking Assault | Level 2: Shock +2 | `bonus.shock` add `2` | needs level 2 |
+| Close Combatant | Immune to Shock | `bonus.shockImmune` override `true` |  |
+| Close Combatant | Level 2: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | needs level 2 |
 | Killing Blow | Damage + half level | `bonus.damage.melee` add `ceil(@lvl / 2)`<br>`bonus.damage.ranged` add `ceil(@lvl / 2)`<br>`bonus.shock` add `ceil(@lvl / 2)` |  |
 | Prodigy | Option: Strength 18, modifier +3 | `stats.str.boost` add `max(0, 18 - @str.base - @str.boost)`<br>`stats.str.bonus` add `1` | off until switched on |
 | Prodigy | Option: Dexterity 18, modifier +3 | `stats.dex.boost` add `max(0, 18 - @dex.base - @dex.boost)`<br>`stats.dex.bonus` add `1` | off until switched on |
@@ -345,7 +374,9 @@ damage rolled by powers.
 | Aesthetic Augmentation Suite | Charisma 14, or +2 | `stats.cha.boost` add `min(max(14 - (@cha.base + @cha.boost), 0) + 2 * floor(min((@cha.base + @cha.boost), 14) / 14), max(18 - (@cha.base + @cha.boost), 0))` |  |
 | Dermal Armor I | Dermal armor: Armor Class 16 | `baseAc` upgrade `16` |  |
 | Dermal Armor II | Dermal armor: Armor Class 18 | `baseAc` upgrade `18` |  |
+| Dermal Armor II | Negates the first Shock each round | `bonus.shockNegateFirst` override `true` |  |
 | Dermal Armor III | Dermal armor: Armor Class 20 | `baseAc` upgrade `20` |  |
+| Dermal Armor III | Negates the first Shock each round | `bonus.shockNegateFirst` override `true` |  |
 | Reaction Booster I | Initiative +2 | `initiative.mod` add `2` |  |
 | Reaction Booster II | Initiative +2 | `initiative.mod` add `2` |  |
 
@@ -377,8 +408,12 @@ damage rolled by powers.
 | Alert | Initiative: roll twice | `tweak.advInit` override `true` |  |
 | Armsmaster | Stab skill to melee damage and Shock | `bonus.damage.melee` add `max(0, @skills.stab.rank)`<br>`bonus.shock` add `max(0, @skills.stab.rank)` |  |
 | Armsmaster | Level 2: +1 to hit in melee | `bonus.hit.melee` add `1` | needs level 2 |
+| Armsmaster | Level 2: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | needs level 2 |
 | Deadeye | Shoot skill to ranged damage | `bonus.damage.ranged` add `max(0, @skills.shoot.rank)` |  |
+| Shocking Assault | Shock treats AC as 10 | `bonus.shockAsAc10` override `true` |  |
 | Shocking Assault | Level 2: Shock +2 | `bonus.shock` add `2` | needs level 2 |
+| Close Combatant | Immune to Shock | `bonus.shockImmune` override `true` |  |
+| Close Combatant | Level 2: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | needs level 2 |
 | Slippery | Level 2: Dex +1 | `stats.dex.bonus` add `1` | needs level 2 |
 | Survivalist | Level 2: Con +1 | `stats.con.bonus` add `1` | needs level 2 |
 | Unnumbered Friends | Level 2: Cha +1 | `stats.cha.bonus` add `1` | needs level 2 |
@@ -463,8 +498,12 @@ damage rolled by powers.
 | Alert | Initiative: roll twice | `tweak.advInit` override `true` |  |
 | Armsmaster | Stab skill to melee damage and Shock | `bonus.damage.melee` add `max(0, @skills.stab.rank)`<br>`bonus.shock` add `max(0, @skills.stab.rank)` |  |
 | Armsmaster | Level 2: +1 to hit in melee | `bonus.hit.melee` add `1` | needs level 2 |
+| Armsmaster | Level 2: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | needs level 2 |
 | Deadeye | Shoot skill to ranged damage | `bonus.damage.ranged` add `max(0, @skills.shoot.rank)` |  |
+| Shocking Assault | Shock treats AC as 10 | `bonus.shockAsAc10` override `true` |  |
 | Shocking Assault | Level 2: Shock +2 | `bonus.shock` add `2` | needs level 2 |
+| Close Combatant | Immune to Shock | `bonus.shockImmune` override `true` |  |
+| Close Combatant | Level 2: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | needs level 2 |
 | Die Hard | 2 hit points per level | `bonus.hpPerLevel` add `2` |  |
 | Class Ability: Killing Blow | Damage + half level | `bonus.damage.melee` add `ceil(@lvl / 2)`<br>`bonus.damage.ranged` add `ceil(@lvl / 2)`<br>`bonus.shock` add `ceil(@lvl / 2)` |  |
 | Impervious Defense | Innate Armor Class 15 + half level, rounded up | `baseAc` upgrade `15 + ceil(@lvl / 2)` |  |
@@ -543,6 +582,7 @@ damage rolled by powers.
 | Origin Focus: Undead | Option: Intelligence modifier -1 | `stats.int.bonus` add `-1` | off until switched on |
 | Origin Focus: Undead | Option: Wisdom modifier -1 | `stats.wis.bonus` add `-1` | off until switched on |
 | Origin Focus: Undead | Option: Charisma modifier -1 | `stats.cha.bonus` add `-1` | off until switched on |
+| Origin Focus: Undead | Option: immune to Shock (level 2) | `bonus.shockImmune` override `true` | off until switched on; needs level 2 |
 | Origin Focus: Warlike Blighted | +1 to hit | `bonus.hit.melee` add `1`<br>`bonus.hit.ranged` add `1` |  |
 | Origin Focus: Warlike Blighted | Option: Intelligence modifier -1 | `stats.int.bonus` add `-1` | off until switched on |
 | Origin Focus: Warlike Blighted | Option: Wisdom modifier -1 | `stats.wis.bonus` add `-1` | off until switched on |
@@ -554,6 +594,9 @@ damage rolled by powers.
 | Cold Flesh | Innate Armor Class 12 + half level, rounded down | `baseAc` upgrade `12 + floor(@lvl / 2)` |  |
 | Feral Toughness | Innate Armor Class 13 + half level, rounded up | `baseAc` upgrade `13 + ceil(@lvl / 2)` |  |
 | Whirling Evasion | Innate Armor Class 13 + half level, rounded up | `baseAc` upgrade `13 + ceil(@lvl / 2)` |  |
+| Sanctified Ward | Active: immune to Shock, +4 Armor Class and saves | `bonus.shockImmune` override `true`<br>`bonus.ac` add `4`<br>`tweak.modifiers.physicalSave` add `4`<br>`tweak.modifiers.evasionSave` add `4`<br>`tweak.modifiers.mentalSave` add `4`<br>`tweak.modifiers.luckSave` add `4` | off until switched on |
+| Mob Justice | Active: immune to Shock | `bonus.shockImmune` override `true` | off until switched on |
+| Piercing Strike | Active: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | off until switched on |
 | Armor of God | Active: Armor Class 15 + half level | `baseAc` upgrade `15 + floor(@lvl / 2)` | off until switched on |
 | Intrinsic Armor | Active: Armor Class 14 + half level | `baseAc` upgrade `14 + floor(@lvl / 2)` | off until switched on |
 

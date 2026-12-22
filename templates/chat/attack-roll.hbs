@@ -1,6 +1,9 @@
 <div class="chat-card item-card" data-actor-id="{{actor._id}}" data-item-id="{{weapon._id}}" data-item-type="{{weapon.type}}">
   <h4 title="{{ weapon.system.description }}">{{ weapon.name }}</h4>
 
+  {{#each attackTags}}
+  <div class="attack-tag">{{this}}</div>
+  {{/each}}
   <span>To Hit:</span>
   <span title="{{ diceTooltip.hitExplain }}" class="roll roll-hit">{{{ diceTooltip.hit }}}</span>
   

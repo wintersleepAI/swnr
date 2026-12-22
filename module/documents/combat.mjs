@@ -1,4 +1,5 @@
 import { chatModeOption } from '../helpers/utils.mjs';
+import { endTotalDefense } from '../helpers/total-defense.mjs';
 
 /**
  * Combat for the Without Number games: initiative by side, and an optional
@@ -122,7 +123,7 @@ function getSideRoll(members) {
  * @param {object} data
  * @returns {Promise<boolean>} Did the GM do it? False with no GM connected.
  */
-async function askGM(name, data) {
+export async function askGM(name, data) {
   const gm = game.users.activeGM;
   if (!gm) return false;
   try {
@@ -323,6 +324,28 @@ export class SWNCombat extends foundry.documents.Combat {
 
     await this.rerollInitiative();
     return super.nextRound();
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Total Defense lasts until the combatant's next turn (helpers/total-defense.mjs).
+   * Core runs turn events on the active GM's client only.
+   * @inheritDoc
+   */
+  async _onStartTurn(combatant, context) {
+    await super._onStartTurn(combatant, context);
+    if (game.user.isActiveGM) await endTotalDefense(combatant?.actor);
+  }
+
+  /**
+   * A fight that is over ends every Total Defense in it.
+   * @inheritDoc
+   */
+  _onDelete(options, userId) {
+    super._onDelete(options, userId);
+    if (!game.user.isActiveGM) return;
+    for (const combatant of this.combatants) endTotalDefense(combatant.actor);
   }
 
   /* -------------------------------------------- */

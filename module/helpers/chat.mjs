@@ -13,6 +13,8 @@ import {
   traumaDamage,
   traumaOutcome,
 } from './trauma.mjs';
+import { attackOutcome, attackOutcomesVisible, buildAttackOutcomes } from './attack-outcome.mjs';
+import { askGM } from '../documents/combat.mjs';
 
 function _canApplyChatDamage(li) {
   const message = game.messages.get(li.dataset.messageId);
@@ -174,7 +176,9 @@ export function chatListeners(message, html) {
   html.find(".roll-damage").each((_i, div) => {
     _addHealthButtons($(div), message);
   });
-  _addTraumaOutcomes(html, message);
+  // The attack's own result rows say what the Trauma Die did to each target;
+  // without them (nothing targeted, or results kept to the GM) the die's do.
+  if (!_addAttackOutcomes(html, message)) _addTraumaOutcomes(html, message);
   //  html.on("click", ".item-name", _onChatCardToggleContent.bind(this));
   // Desc toggle
   const longDesc = html.find(".longShowDesc");
@@ -445,6 +449,122 @@ function _addTraumaOutcomes(html, message) {
 }
 
 /**
+ * Show what an attack did to each token targeted when it was rolled, at the
+ * foot of the card (see helpers/attack-outcome.mjs).
+ * @param {jQuery} html
+ * @param {ChatMessage} message
+ * @returns {boolean} Were any rows added?
+ */
+function _addAttackOutcomes(html, message) {
+  if (!message?.getFlag("swnr", "attack") || !attackOutcomesVisible(message)) return false;
+  const card = html.find(".chat-card.item-card")[0];
+  if (!card) return false;
+  if (card.querySelector(".attack-outcomes")) return true;
+  const list = buildAttackOutcomes(message, (index) => applyAttackOutcome(message, index));
+  if (!list) return false;
+  card.append(list);
+  return true;
+}
+
+/**
+ * Apply an attack's result to one of its targets. The result is worked out
+ * again here, so a Total Defense or a shield used since the card was drawn
+ * counts.
+ * @param {ChatMessage} message
+ * @param {number} index  The target's place in the message's swnr.attack flag.
+ */
+export async function applyAttackOutcome(message, index) {
+  const attack = message.getFlag("swnr", "attack");
+  const target = attack?.targets?.[index];
+  if (!target || message.getFlag("swnr", "attackApplied")?.[index]) return;
+  const token = fromUuidSync(target.uuid);
+  const actor = token?.actor;
+  if (!actor) {
+    ui.notifications?.warn(game.i18n.format("swnr.chat.trauma.targetGone", { name: target.name }));
+    return;
+  }
+  if (!actor.isOwner) {
+    ui.notifications?.warn(game.i18n.format("swnr.chat.trauma.notOwner", { name: actor.name }));
+    return;
+  }
+  const trauma = message.getFlag("swnr", "trauma") ?? null;
+  const outcome = attackOutcome(attack, token, trauma);
+  if (!outcome || outcome.kind === "pending") return;
+
+  if (outcome.kind === "damage" && trauma) {
+    // Asks before a Traumatic Hit goes on, and the GM may refuse it.
+    const amounts = await applyTraumaDamage(outcome.damage, trauma, { actors: [actor] });
+    if (!amounts) return;
+    outcome.amount = amounts[0];
+    outcome.traumatic = amounts[0] !== outcome.damage;
+  } else if (outcome.amount > 0) {
+    await applyHealthDropToActor(actor, outcome.amount, token.object ?? null);
+  }
+  if (outcome.usesShield && outcome.round) {
+    await actor.setFlag("swnr", "shockNegatedRound", outcome.round);
+  }
+  await markAttackApplied(message, index, outcome);
+}
+
+/**
+ * Record on the message that a target's result has been applied, so the row
+ * shows it and cannot be applied twice. A player applying damage to their own
+ * character cannot change the GM's message, so the GM's client does it.
+ * @param {ChatMessage} message
+ * @param {number} index
+ * @param {object} outcome
+ */
+export async function markAttackApplied(message, index, outcome) {
+  const record = {
+    kind: outcome.kind,
+    hit: outcome.hit,
+    ac: outcome.ac,
+    amount: outcome.amount,
+    damage: outcome.damage ?? null,
+    raised: outcome.raised === true,
+    traumatic: outcome.traumatic === true,
+    rating: outcome.rating ?? null,
+    reason: outcome.reason ?? null,
+    // Something other than the result, applied from a sheet (helpers/apply-result.mjs).
+    override: outcome.override === true,
+  };
+  if (message.canUserModify(game.user, "update")) {
+    return message.update({ [`flags.swnr.attackApplied.${index}`]: record });
+  }
+  return askGM("swnr.markAttackApplied", { messageId: message.id, index, record });
+}
+
+/** What a player's client may ask of the GM's for an attack card (see askGM). */
+const ATTACK_QUERIES = {
+  /** Record a result as applied. It changes nothing but the row's own mark. */
+  "swnr.markAttackApplied": async ({ messageId, index, record }) => {
+    const message = game.messages.get(messageId);
+    const target = message?.getFlag("swnr", "attack")?.targets?.[index];
+    if (!target || message.getFlag("swnr", "attackApplied")?.[index]) return false;
+    const kinds = ["damage", "shock", "none"];
+    if (!kinds.includes(record?.kind)) return false;
+    await message.update({ [`flags.swnr.attackApplied.${index}`]: {
+      kind: record.kind,
+      hit: record.hit === true,
+      ac: Number(record.ac) || 0,
+      amount: Number(record.amount) || 0,
+      damage: record.damage === null ? null : Number(record.damage) || 0,
+      raised: record.raised === true,
+      traumatic: record.traumatic === true,
+      rating: record.rating === null ? null : Number(record.rating) || 0,
+      reason: typeof record.reason === "string" ? record.reason : null,
+      override: record.override === true,
+    } });
+    return true;
+  },
+};
+
+/** Register the queries above. Call once, during init. */
+export function registerAttackQueries() {
+  Object.assign(CONFIG.queries, ATTACK_QUERIES);
+}
+
+/**
  * Apply damage to a token targeted when the card was made.
  * @param {{uuid: string, name: string}} target
  * @param {number} amount
@@ -655,6 +775,7 @@ export async function applyHealthDropToActor(actor, total, t = _tokenForActor(ac
  * @param {object} [options]
  * @param {boolean} [options.half=false] Halve the damage after multiplying.
  * @param {Actor[]} [options.actors]     Who takes it; the selected tokens' actors when omitted.
+ * @returns {Promise<number[]|null>}     The damage dealt to each, or null if it was cancelled.
  */
 export async function applyTraumaDamage(damage, trauma, { half = false, actors } = {}) {
   let victims;
@@ -673,15 +794,18 @@ export async function applyTraumaDamage(damage, trauma, { half = false, actors }
   const hits = victims.filter((v) => v.traumatic);
   if (hits.length) {
     const confirmed = await confirmTraumaticHits(trauma, damage, hits);
-    if (!confirmed) return;
+    if (!confirmed) return null;
     hits.forEach((hit, i) => (hit.traumatic = confirmed[i]));
   }
 
+  const amounts = [];
   for (const v of victims) {
     let amount = traumaDamage(damage, trauma, v.traumatic);
     if (half) amount = Math.floor(amount * 0.5);
     await applyHealthDropToActor(v.actor, amount, v.token);
+    amounts.push(amount);
   }
+  return amounts;
 }
 
 export function _findCharTargets() {
@@ -751,7 +875,12 @@ export async function _onDmgRollClick(event, message) {
     rolls,
     flavor: payload.flavor,
   };
-  if (trauma) chatData.flags = { swnr: { trauma: trauma.flag } };
+  const swnrFlags = {};
+  if (trauma) swnrFlags.trauma = trauma.flag;
+  // The attack this damage belongs to: its rows here are for the targets it hit.
+  const attack = message.getFlag("swnr", "attack");
+  if (attack) swnrFlags.attack = { ...attack, damage: damageRoll.total, damageOnly: true };
+  if (!foundry.utils.isEmpty(swnrFlags)) chatData.flags = { swnr: swnrFlags };
   applyChatMessageMode(chatData, rollMode);
   getDocumentClass("ChatMessage").create(chatData);
 }

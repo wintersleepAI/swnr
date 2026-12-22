@@ -38,7 +38,43 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEtHcel3PTtm
+    name: 'Active: Shock treats AC as 10'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.shockAsAc10
+        mode: 5
+        value: 'true'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on when attacking the chosen target with your favored weapon, and off for other targets and weapons: your Shock lands on a miss whatever its Armor Class. It shows in the result an attack card gives for each target.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!tjcu27negm7utznz.swnrAEtHcel3PTtm'
 ownership:
   default: 0
 _key: '!items!tjcu27negm7utznz'

@@ -41,7 +41,43 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAES7S2IJVwGM
+    name: 'Active: immune to Shock'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.shockImmune
+        mode: 5
+        value: 'true'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on while in melee with at least two foes after Committing Effort: their missed attacks do no Shock. The art also bars Swarm Attacks against you, which the card does not know; leave Swarm Attack unset when attacking this character. It shows in the result an attack card gives for each target.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!x28xpoxmklrdg3q7.swnrAES7S2IJVwGM'
 ownership:
   default: 0
 _key: '!items!x28xpoxmklrdg3q7'
