@@ -5,7 +5,7 @@ All notable changes to the Systems Without Number Redux (SWNR) system for Foundr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.5.0.beta1] Party window and level advancement
+## [2.5.0] Party window and level advancement
 - New Party window, opened with the Party button in the Actors sidebar, shows the party side by side: each member's HP, System Strain, AC, saves, XP and money, with a marker on anyone who has the XP for their next level. It updates as the characters change. The GM builds the party by dragging characters, NPCs, or a folder of them onto the window, or with Choose Members, and can drag rows to reorder them or onto a scene to place a token.
 - The GM's Award XP button gives XP to the party, and Share Money divides a sum among the members, in the base currency or any custom one. Either can give each full share the amount or split the amount by share, to all members or only those ticked. Each member's share can be changed in the dialog: characters start at a full share and NPCs at half. A split that does not divide evenly reports what is left over, and a negative amount takes away, for a shared expense. The result is announced in chat unless that is unticked.
 - NPCs can be awarded XP. It is a tally only, with no levels to spend it on and no cap, and it keeps the fraction of a half share. The NPC sheet shows it, under Hit Dice, while the NPC is in the party.
