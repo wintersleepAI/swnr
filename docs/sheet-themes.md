@@ -229,7 +229,7 @@ There are no tokens for the interface. It is painted from the ones above:
 |---|---|
 | Other windows: settings, journals, compendiums, the file picker | The same tokens as a sheet: `window`, `frame`, `titlebar`, the fonts, fields and buttons. |
 | Sidebar panels, the players list, context menus, the main menu | `window` behind, `frame` or `line-strong` round the edge, `text`. A hovered menu entry is `accent` under `on-accent`. |
-| Sidebar folders | `frame` under light text. A folder given its own colour keeps it. |
+| Sidebar folders | `frame` under light text. A folder given its own colour shows it as a stripe down the left edge and a tint of the bar, so a pale colour cannot wash out the name. |
 | Control buttons: sidebar tabs, scene tools, hotbar slots, the editor toolbar | `portrait-button` behind, `line-strong` border, `text` icon. The active one is `accent` under `on-accent`; an on/off toggle uses `accent-2`. |
 | Chat cards | `window` behind, `line-strong` border, `text`, the sender in `accent`. A whisper has an `accent-2` edge, a blind roll a `warning` edge, an emote an `accent` edge. The light values, or the dark ones with Dark Chat Cards under a dark interface. |
 | Hovered rows, the combat tracker | `row-hover`; the active combatant is a wash of `accent`. |

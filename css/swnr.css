@@ -3499,6 +3499,10 @@ body[data-swnr-theme][data-swnr-theme-ui] li.folder > .folder-header {
   letter-spacing: var(--swnr-t-display-tracking);
 }
 
+body[data-swnr-theme][data-swnr-theme-ui] li.folder > .folder-header[style*=background] {
+  background-image: linear-gradient(to right, transparent 6px, color-mix(in srgb, var(--swnr-t-frame) 85%, transparent) 6px);
+}
+
 body[data-swnr-theme][data-swnr-theme-ui] li.folder > .folder-header .folder-name {
   font-size: var(--font-size-14);
 }

@@ -122,10 +122,22 @@
     }
   }
 
-  // A folder's bar is the frame colour, or the folder's own: both take light text.
+  // A folder's bar is the frame colour, under core's light text. Core fills the bar
+  // of a folder that has a colour of its own with that colour, and a pale one leaves
+  // the name unreadable. Here it shows as a stripe down the left edge, in line with
+  // the edge core gives the folder's contents, and as a tint of the rest: the frame
+  // colour is laid over it, so the text keeps its contrast whatever was picked.
   li.folder > .folder-header {
     font-family: var(--swnr-t-font-display);
     letter-spacing: var(--swnr-t-display-tracking);
+
+    &[style*="background"] {
+      background-image: linear-gradient(
+        to right,
+        transparent 6px,
+        color-mix(in srgb, var(--swnr-t-frame) 85%, transparent) 6px
+      );
+    }
 
     .folder-name {
       font-size: var(--font-size-14);
