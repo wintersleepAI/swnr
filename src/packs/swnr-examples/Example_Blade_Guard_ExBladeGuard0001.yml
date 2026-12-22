@@ -1,0 +1,72 @@
+name: 'Example: Blade Guard'
+type: feature
+_id: ExBladeGuard0001
+img: systems/swnr/assets/icons/game-icons.net/item-icons/armor-white.svg
+folder: null
+system:
+  description: '<p>An example focus showing an Armor Class set from a skill, by an active effect.</p><p><strong>Armor Class:</strong> 14 + Stab skill + Dexterity modifier. An untrained Stab counts as 0.</p><p>The effect on the Effects tab raises Base AC to <code>14 + max(0, @skills.stab.rank)</code> with mode Upgrade. The sheet adds Dexterity, shields and any AC bonus on top, as it does for every Armor Class, so they are not in the formula. Readied armor that is better replaces it, and the two do not stack.</p><p>An effect is worked out before attribute modifiers are, so it cannot use <code>@dex.mod</code>; skill ranks, level (<code>@lvl</code>) and attribute scores (<code>@dex.base</code>) are available.</p>'
+  favorite: false
+  level: null
+  type: focus
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects:
+  - _id: swnrAE8NotDxusIs
+    name: Innate Armor Class 14 + Stab skill
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/armor-white.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: 14 + max(0, @skills.stab.rank)
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Base Armor Class of 14 + Stab skill. Readied armor replaces it when better; Dexterity and shields add as usual.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!ExBladeGuard0001.swnrAE8NotDxusIs'
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: 'swnr'
+  systemVersion: '2.3.5'
+  createdTime: 1797800000000
+  modifiedTime: 1797800000000
+  lastModifiedBy: null
+_key: '!items!ExBladeGuard0001'

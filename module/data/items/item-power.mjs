@@ -393,10 +393,12 @@ export default class SWNPower extends SWNItemBase {
     const item = this.parent;
     const actor = item.actor;
 
-    // Roll if power has a roll formula
+    // Roll if power has a roll formula. The item's roll data carries the power's own
+    // fields plus the actor under `actor`, so a formula can reach both (`@level` is the
+    // power's level; the caster's is `@actor.lvl`).
     let powerRoll = null;
     if (this.roll) {
-      powerRoll = new Roll(this.roll);
+      powerRoll = new Roll(this.roll, item.getRollData());
       await powerRoll.roll();
     }
 
@@ -486,7 +488,7 @@ export default class SWNPower extends SWNItemBase {
     }
     
     // For powers without immediate costs, use the simple roll-to-chat flow
-    const powerRoll = new Roll(this.roll ? this.roll : "0");
+    const powerRoll = new Roll(this.roll ? this.roll : "0", item.getRollData());
     await powerRoll.roll();
     
     // Check if power has manual costs (timing: "manual")

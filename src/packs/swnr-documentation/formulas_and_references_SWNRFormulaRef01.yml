@@ -1,0 +1,493 @@
+name: Formulas and References
+_id: SWNRFormulaRef01
+_key: '!journal!SWNRFormulaRef01'
+folder: null
+flags: {}
+ownership:
+  default: 0
+sort: 250000
+categories: []
+pages:
+  - sort: 100000
+    name: Overview - Where Formulas Go
+    type: text
+    _id: SWNRFormPage001A
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <p>Many fields take a formula instead of a fixed number. They are not all read the same
+        way: what you may type depends on the field. The first question about any formula is
+        <em>which kind of field is this?</em></p>
+
+        <h2>1. Dice formulas</h2>
+        <p>Anything that produces a die roll: weapon damage, Shock damage, a gear item's roll, a
+        power's roll, and the rollable boxes on the sheet. Foundry's roll engine reads these, so
+        they accept dice (<code>1d6</code>), arithmetic, <code>floor()</code>, <code>ceil()</code>,
+        <code>min()</code> and <code>max()</code>, and <code>@</code> references to the actor's
+        <strong>roll data</strong>.</p>
+        <p><code>1d4 + @actor.str.mod</code></p>
+
+        <h2>2. Pool formulas</h2>
+        <p>The <strong>Formula</strong> and <strong>Condition</strong> boxes under
+        <strong>Pools Granted</strong> on a feature (class, focus, edge). SWNR reads these itself.
+        They accept arithmetic and <code>Math.*</code> functions, and <strong>no dice</strong>.</p>
+        <p><code>Math.max(1, 1 + @skills.sunblade.rank + @stats.dex.mod)</code></p>
+
+        <h2>3. Active effect values</h2>
+        <p>An active effect's <strong>Value</strong> can be a formula, worked out to a number when
+        the effect applies. Effects apply <em>before</em> attribute modifiers are worked out, so
+        <code>@str.mod</code> is not available; the stored score is (<code>@str.base</code>,
+        <code>@str.boost</code>).</p>
+        <p><code>14 + max(0, @skills.stab.rank)</code></p>
+        <p>The <strong>Active Effects</strong> journal covers which field an effect should change.</p>
+
+        <h2>4. Level Advancement</h2>
+        <p>A feature's <strong>Level Advancement</strong> fields (Attack Bonus, Base Save, Save
+        Bonuses, Arts Known, Max Spell Level) take a formula of the level alone, or one value per
+        level. The Hit Die field takes dice and a schedule. The <strong>Level Advancement</strong>
+        journal covers them.</p>
+        <p><code>floor(@level/2) + 1</code> &nbsp; or &nbsp; <code>0, 0, 0, 2, 2, 2, 5</code></p>
+
+        <h2>What differs between them</h2>
+        <table>
+          <thead><tr><th></th><th>Dice formulas</th><th>Pool formulas</th><th>Effect values</th><th>Level Advancement</th></tr></thead>
+          <tbody>
+            <tr><td>Dice</td><td>Yes</td><td>No</td><td>No</td><td>Hit Die only</td></tr>
+            <tr><td>Character level</td><td><code>@lvl</code></td><td><code>@level</code></td><td><code>@lvl</code></td><td><code>@level</code> or <code>@lvl</code></td></tr>
+            <tr><td>Attribute modifier</td><td><code>@str.mod</code> or <code>@stats.str.mod</code></td><td><code>@stats.str.mod</code></td><td>Not available</td><td>Not available</td></tr>
+            <tr><td>Skill rank</td><td><code>@skills.sunblade.rank</code></td><td><code>@skills.sunblade.rank</code></td><td><code>@skills.sunblade.rank</code></td><td>Not available</td></tr>
+            <tr><td>An untrained skill</td><td><code>-1</code></td><td><code>-1</code></td><td><code>-1</code></td><td></td></tr>
+            <tr><td>Rounding</td><td>Foundry's rules; use <code>floor()</code> to be sure</td><td>Down, never below <code>0</code></td><td>As worked out</td><td>Down</td></tr>
+          </tbody>
+        </table>
+        <p>A skill is named the same way everywhere: lower case, with an underscore for each space
+        or punctuation mark. "Know Magic" is <code>@skills.know_magic.rank</code>.</p>
+
+        <h2>Seeing what is actually available</h2>
+        <p>To list everything a given actor offers a dice formula, open the browser console
+        (F12) and run:</p>
+        <p><code>game.actors.getName("Your Character").getRollData()</code></p>
+        <p>To test a formula without editing an item, select the token and type a roll into chat:</p>
+        <p><code>/r 1d20 + @stats.dex.mod + @skills.sunblade.rank</code></p>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!SWNRFormulaRef01.SWNRFormPage001A'
+  - sort: 200000
+    name: Dice Formula References
+    type: text
+    _id: SWNRFormPage002A
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <p>These are the <code>@</code> references a <strong>dice</strong> formula can use. Some
+        fields put the actor one level down, under <code>@actor</code>; the next page says
+        which.</p>
+
+        <h2>Attribute modifiers</h2>
+        <p>The six attributes are <code>str</code>, <code>dex</code>, <code>con</code>,
+        <code>int</code>, <code>wis</code> and <code>cha</code>. Each offers:</p>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@stats.str.mod</code></td><td>The attribute <strong>modifier</strong>, after boosts, temporary changes and active effects. This is what you want almost every time.</td></tr>
+            <tr><td><code>@stats.str.total</code></td><td>The attribute score itself (base + boost + temp).</td></tr>
+            <tr><td><code>@stats.str.base</code></td><td>The score as rolled or assigned, before boosts.</td></tr>
+            <tr><td><code>@str.mod</code></td><td>Shorthand. Every attribute is also copied to the top level, so <code>@str.mod</code> and <code>@stats.str.mod</code> are the same value.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Skill ranks</h2>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@skills.<em>skill_name</em>.rank</code></td><td>The rank of a named skill. Lower case, with an underscore for each space or punctuation mark: <code>@skills.know_magic.rank</code> for "Know Magic".</td></tr>
+            <tr><td><code>@skills.psychic.highest</code></td><td>The highest rank among skills whose <strong>Source</strong> is <em>Psionic</em>, or <code>0</code> if there are none.</td></tr>
+          </tbody>
+        </table>
+        <p>An untrained skill reads <code>-1</code>, so guard it where untrained should mean
+        nothing: <code>max(0, @skills.sunblade.rank)</code>.</p>
+        <p>Any skill in your game's skill list can be named, whether or not the character has it:
+        one they lack reads <code>-1</code>, the same as an untrained skill on the sheet. A name
+        that is neither in the list nor on the sheet is an <strong>unresolved reference</strong>,
+        which breaks the whole roll rather than reading as zero, so check the spelling of custom
+        skills.</p>
+
+        <h2>Level and hit die</h2>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@lvl</code></td><td>Character level.</td></tr>
+            <tr><td><code>@level.value</code></td><td>The same number, read from the stored field.</td></tr>
+            <tr><td><code>@HD</code></td><td>The character's hit <em>die</em>, such as <code>d6</code>, so <code>@HD + @con.mod</code> rolls a hit die plus CON. With a hit die schedule (<code>1d8; 10: 2</code>) it is the entry for the character's current level.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Defenses, combat and resources</h2>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@ac</code> / <code>@meleeAc</code></td><td>Current Armor Class (melee AC only with the CWN armor rule on).</td></tr>
+            <tr><td><code>@baseAc</code></td><td>Unarmored base AC (10 to start).</td></tr>
+            <tr><td><code>@ab</code> / <code>@meleeAb</code></td><td>Attack bonus / melee attack bonus.</td></tr>
+            <tr><td><code>@save.physical</code>, <code>@save.evasion</code>, <code>@save.mental</code>, <code>@save.luck</code>, <code>@save.base</code></td><td>Saving throw targets, and the base save before attributes.</td></tr>
+            <tr><td><code>@bonus.ac</code>, <code>@bonus.hit.melee</code>, <code>@bonus.damage.ranged</code>, <code>@bonus.shock</code>, …</td><td>The Bonuses block on the Features tab, including what effects add to it.</td></tr>
+            <tr><td><code>@health.value</code> / <code>@health.max</code></td><td>Hit points.</td></tr>
+            <tr><td><code>@systemStrain.value</code> / <code>@systemStrain.max</code></td><td>System Strain.</td></tr>
+            <tr><td><code>@speed</code></td><td>Move, before encumbrance.</td></tr>
+            <tr><td><code>@access.max</code>, <code>@soakTotal.value</code>, <code>@soakTotal.max</code></td><td>CWN Access and Soak.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>NPCs</h2>
+        <p>NPCs have no attributes, so <code>@stats...</code> is unavailable. Skill references work
+        as they do for characters. Otherwise:</p>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@lvl</code>, <code>@level</code>, <code>@HD</code>, <code>@hitdice</code></td><td>All four give the NPC's hit dice count, used as its level.</td></tr>
+            <tr><td><code>@saves</code></td><td>The NPC's single save target.</td></tr>
+            <tr><td><code>@skillBonus</code></td><td>The skill bonus added to skilled attacks.</td></tr>
+            <tr><td><code>@ac</code>, <code>@baseAc</code>, <code>@ab</code>, <code>@meleeAb</code>, <code>@bonus...</code></td><td>Defense and attack numbers.</td></tr>
+            <tr><td><code>@health.value</code> / <code>@health.max</code>, <code>@moralScore</code>, <code>@speed</code></td><td>The rest of the stat block.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Not available in dice formulas</h2>
+        <p><strong>Resource pools.</strong> Pool keys contain a colon
+        (<code>Effort:Psychic</code>) and Foundry's <code>@</code> parser stops at the colon, so
+        <code>@pools.Effort:Psychic.value</code> cannot resolve.</p>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!SWNRFormulaRef01.SWNRFormPage002A'
+  - sort: 300000
+    name: Which Field Takes Which Formula
+    type: text
+    _id: SWNRFormPage003A
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <p>The same reference is written differently depending on the field, because each roll is
+        built with different data. <strong>Getting the prefix wrong is the most common reason a
+        formula silently adds nothing.</strong></p>
+
+        <table>
+          <thead><tr><th>Field</th><th>Kind</th><th>How to address the actor</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Weapon &rarr; <strong>Damage</strong></td><td>Dice</td><td><code>@actor.</code> prefix, skills too: <code>@actor.skills.stab.rank</code></td><td><code>1d4 + @actor.str.mod</code></td></tr>
+            <tr><td>Weapon &rarr; <strong>Shock Damage</strong></td><td>Dice</td><td><code>@actor.</code> prefix</td><td><code>2 + @actor.str.mod</code></td></tr>
+            <tr><td>Weapon &rarr; <strong>Attack Bonus</strong></td><td>Dice</td><td><strong>No <code>@</code> references</strong>; see below</td><td><code>1</code> or <code>1d4</code></td></tr>
+            <tr><td>Power &rarr; <strong>Roll</strong></td><td>Dice</td><td><code>@actor.</code> prefix. A bare <code>@level</code> is the <em>power's</em> level; the caster's is <code>@actor.lvl</code></td><td><code>1d6 + @level + @actor.wis.mod</code></td></tr>
+            <tr><td>Gear &rarr; <strong>Roll Modifier</strong> (with Number of Dice and Die Size)</td><td>Dice</td><td>No prefix</td><td><code>+@str.mod</code></td></tr>
+            <tr><td>Rollable boxes on the sheet</td><td>Dice</td><td>No prefix</td><td><code>d20 + @stats.dex.mod</code></td></tr>
+            <tr><td>Ship Weapon &rarr; <strong>Damage</strong></td><td>Dice</td><td><strong>No actor data</strong>: only <code>@statMod</code> and <code>@burstFire</code></td><td><code>3d8 + @statMod</code></td></tr>
+            <tr><td>Feature &rarr; Pools Granted &rarr; <strong>Formula</strong></td><td>Pool</td><td><code>@level</code>, <code>@stats.</code>, <code>@skills.</code></td><td><code>1 + @skills.sunblade.rank</code></td></tr>
+            <tr><td>Feature &rarr; Pools Granted &rarr; <strong>Condition</strong></td><td>Pool</td><td>Same references as Formula</td><td><code>@skills.sunblade.rank &gt;= 1</code></td></tr>
+            <tr><td>Active effect &rarr; <strong>Value</strong></td><td>Effect</td><td>No prefix; <code>@lvl</code>, <code>@str.base</code>, <code>@skills.</code>; no attribute modifiers</td><td><code>14 + max(0, @skills.stab.rank)</code></td></tr>
+            <tr><td>Feature &rarr; Level Advancement &rarr; <strong>Attack Bonus</strong>, <strong>Base Save</strong>, <strong>Save Bonuses</strong>, <strong>Arts Known</strong>, <strong>Max Spell Level</strong></td><td>Level Advancement</td><td><code>@level</code> only, or one value per level</td><td><code>16 - @level</code></td></tr>
+            <tr><td>Feature &rarr; Level Advancement &rarr; <strong>Hit Die</strong>, and a character's <strong>Hit Die</strong></td><td>Dice, or a schedule</td><td><code>@con</code> places CON by hand</td><td><code>1d8; 10: 2</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Extra values inside a weapon attack</h2>
+        <p>A weapon roll builds a small set of values of its own, which Damage and Shock Damage can
+        also read:</p>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@stat</code></td><td>The modifier of the attribute chosen for this attack.</td></tr>
+            <tr><td><code>@effectiveSkillRank</code></td><td>The skill rank used for the attack (-2 when untrained).</td></tr>
+            <tr><td><code>@damageBonus</code></td><td>The skill rank when <strong>Skill Boosts Damage</strong> is ticked.</td></tr>
+            <tr><td><code>@actorDamage</code>, <code>@shockBonus</code>, <code>@hitBonus</code></td><td>The attacker's melee or ranged damage bonus, Shock bonus and hit bonus from the Bonuses block.</td></tr>
+            <tr><td><code>@burstFire</code></td><td><code>2</code> on a burst, otherwise <code>0</code>.</td></tr>
+            <tr><td><code>@modifier</code></td><td>The situational modifier typed into the attack dialog.</td></tr>
+            <tr><td><code>@weapon.<em>field</em></code></td><td>Any field on the weapon itself, e.g. <code>@weapon.range.normal</code>.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Do not add these yourself.</strong> Damage always has
+        <code>+ @burstFire + @stat + @damageBonus</code> added, and <code>+ @actorDamage</code>
+        when there is a damage bonus. Shock Damage has <code>+ @stat</code> added, the skill rank
+        when <strong>Skill Boosts Shock</strong> is ticked, and <code>+ @shockBonus</code> when
+        there is a Shock bonus. Writing <code>1d6 + @stat</code> in either box counts the
+        attribute modifier twice.</p>
+
+        <h2>Why Attack Bonus cannot take references</h2>
+        <p>Damage is pasted into the roll formula as text before Foundry reads it, so
+        <code>@</code> references inside it resolve normally. Attack Bonus is different: it is
+        pulled in <em>as</em> a reference (<code>@weapon.ab</code>), and Foundry only substitutes
+        once. Any <code>@</code> inside the Attack Bonus field is left as literal text and breaks
+        the roll. Keep it to a number or plain dice.</p>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!SWNRFormulaRef01.SWNRFormPage003A'
+  - sort: 400000
+    name: Pool Formulas
+    type: text
+    _id: SWNRFormPage004A
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <p>Pool formulas live on <strong>feature</strong> items, under <strong>Pools Granted</strong>.
+        Each entry grants the character a pool (Effort, Slots, Points, Strain or Uses) whose size
+        comes from the <strong>Formula</strong> box, optionally gated by the
+        <strong>Condition</strong> box.</p>
+
+        <h2>What Formula and Condition accept</h2>
+        <p>Both boxes understand the same references:</p>
+        <table>
+          <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>@level</code></td><td>Character level (for NPCs, hit dice count; <code>@hitdice</code> and <code>@HD</code> also work there).</td></tr>
+            <tr><td><code>@stats.wis.mod</code></td><td>Attribute modifier. Characters only; NPCs have no attributes.</td></tr>
+            <tr><td><code>@stats.wis.total</code></td><td>Attribute score.</td></tr>
+            <tr><td><code>@skills.psychic.highest</code></td><td>The highest rank among skills whose <strong>Source</strong> is <em>Psionic</em>.</td></tr>
+            <tr><td><code>@skills.<em>skill_name</em>.rank</code></td><td>The rank of a named skill. Case is ignored and an underscore stands for each space or punctuation mark: <code>@skills.adept_training.rank</code> finds "Adept Training". A skill the character does not have gives <code>-1</code>.</td></tr>
+          </tbody>
+        </table>
+        <p>Alongside those you may use <code>+ - * / ( )</code> and <code>Math.max</code>,
+        <code>Math.min</code>, <code>Math.floor</code> and <code>Math.ceil</code>.
+        <strong>No dice.</strong> Comparisons (<code>&gt;=</code>, <code>&amp;&amp;</code>) belong
+        in Condition, not Formula.</p>
+
+        <h2>How the result is treated</h2>
+        <ul>
+          <li>The result is rounded <strong>down</strong> and never goes below <code>0</code>.
+          Write <code>Math.ceil(...)</code> if you want to round up.</li>
+          <li>Untrained skills read <code>-1</code>, so a formula keyed off a skill the character
+          lacks comes out lower than you expect. Wrap it:
+          <code>Math.max(0, @skills.sunblade.rank)</code>.</li>
+          <li>A Condition that is false means the pool is not granted at all: it does not appear
+          on the sheet.</li>
+        </ul>
+
+        <h2>Worked pool formulas</h2>
+        <table>
+          <thead><tr><th>Goal</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed size</td><td><code>1</code></td></tr>
+            <tr><td>One, plus one per level</td><td><code>1 + @level</code></td></tr>
+            <tr><td>Half level, rounded down</td><td><code>@level / 2</code></td></tr>
+            <tr><td>Half level, rounded up</td><td><code>Math.ceil(@level / 2)</code></td></tr>
+            <tr><td>SWN psychic Effort</td><td><code>Math.max(1, 1 + @skills.psychic.highest + Math.max(@stats.wis.mod, @stats.con.mod))</code></td></tr>
+            <tr><td>Scales with a named skill</td><td><code>1 + Math.max(0, @skills.sunblade.rank)</code></td></tr>
+          </tbody>
+        </table>
+        <p>Conditions: <code>@level &gt;= 3</code>, <code>@skills.sunblade.rank &gt;= 2</code>,
+        <code>@stats.wis.mod &gt;= 1 &amp;&amp; @level &gt;= 5</code>.</p>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!SWNRFormulaRef01.SWNRFormPage004A'
+  - sort: 500000
+    name: Worked Examples
+    type: text
+    _id: SWNRFormPage005A
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <h2>A damage roll of 1d4 plus the Strength modifier</h2>
+        <p>Most of the time you do <strong>not</strong> write this out. A weapon's damage roll
+        already adds the modifier of whichever attribute the attack used, so a knife attacking
+        with Str and with <strong>Damage</strong> set to <code>1d4</code> rolls 1d4 + Str on its
+        own.</p>
+        <p>Write the reference only for an attribute the attack did <em>not</em> use, such as a
+        weapon that attacks with Dex but adds Str to damage:</p>
+        <p><code>1d4 + @actor.str.mod</code></p>
+        <p>Note the <code>@actor.</code> prefix: in the Damage box the actor sits one level down,
+        and <code>@str.mod</code> on its own adds nothing there.</p>
+
+        <h2>Damage that grows with a skill</h2>
+        <p>Tick <strong>Skill Boosts Damage</strong> on the weapon: the roll adds the rank of the
+        weapon's own skill for you, and <strong>Skill Boosts Shock</strong> does the same for
+        Shock. To add a skill to every melee or ranged attack, as Armsman and Gunslinger do, give
+        an active effect on the feature a value of <code>max(0, @skills.stab.rank)</code> on
+        <code>system.bonus.damage.melee</code>. Write the reference into one weapon's Damage only
+        when it is not that weapon's skill:</p>
+        <p><code>1d8 + @actor.skills.sunblade.rank</code></p>
+
+        <h2>AC of 14, plus the Stab skill, plus Dex</h2>
+        <p>SWNR works out a character's AC like this:</p>
+        <ol>
+          <li>Start from the character's <strong>Base AC</strong> (10 to start).</li>
+          <li>If any <em>readied</em> armor with <strong>Equipped</strong> ticked is worth more,
+          that armor's AC replaces it. Armor does not stack with Base AC: the higher wins.</li>
+          <li>Add the AC bonus of any readied shield.</li>
+          <li>Add the <strong>Dex modifier</strong>.</li>
+          <li>Add the <strong>AC bonus</strong> from the Bonuses block (Total Defense, Reinforced
+          Tissues).</li>
+        </ol>
+        <p>An Armor Class that comes from the character, not from something worn, is an active
+        effect that raises Base AC. On the feature that grants it, add an effect with one
+        change:</p>
+        <ul>
+          <li><strong>Key:</strong> <code>system.baseAc</code></li>
+          <li><strong>Mode:</strong> Upgrade</li>
+          <li><strong>Value:</strong> <code>14 + max(0, @skills.stab.rank)</code></li>
+        </ul>
+        <p>@UUID[Compendium.swnr.swnr-examples.Item.ExBladeGuard0001]{Example: Blade Guard} in the
+        SWNR Examples compendium is this focus, ready to drag onto a character. With Stab-2 and
+        Dex +1 the character shows AC 17, and the number follows the skill as it improves.</p>
+        <p>Points to keep in mind:</p>
+        <ul>
+          <li><strong>Leave Dex out of the value.</strong> The sheet adds it, as for every Armor
+          Class. An effect could not read it anyway: effects apply before attribute modifiers are
+          worked out, so <code>@dex.mod</code> is not available. Skill ranks, <code>@lvl</code>
+          and scores such as <code>@dex.base</code> are.</li>
+          <li><strong>Guard the skill.</strong> An untrained skill reads <code>-1</code>;
+          <code>max(0, ...)</code> makes it count as 0.</li>
+          <li><strong>Use Upgrade, not Add.</strong> Upgrade raises Base AC to the value only if
+          it is lower, so better readied armor still replaces it and the two do not stack, as
+          with Ironhide and Telekinetic Armory. Add would pile the value on top of 10.</li>
+          <li>An ability that counts only while in use can ship switched off, named
+          <em>Active: ...</em>, for the player to toggle.</li>
+          <li>It works on NPCs too: an NPC's AC is its Base AC plus its AC bonus.</li>
+        </ul>
+        <p>Never point an effect at <code>system.ac</code>: AC is worked out after effects
+        apply, so a change there is thrown away.</p>
+
+        <h2>A gear item that rolls d6 plus half level</h2>
+        <p>On a gear item the roll is split into three boxes. Set <strong>Number of Dice</strong>
+        to <code>1</code>, <strong>Die Size</strong> to <code>d6</code>, and
+        <strong>Roll Modifier</strong> to:</p>
+        <p><code>+floor(@lvl / 2)</code></p>
+        <p>The three are joined together, so the Roll Modifier must carry its own sign. Here the
+        actor is addressed with no prefix.</p>
+
+        <h2>A power roll that scales with its level and its caster</h2>
+        <p>In a power's <strong>Roll</strong> box, bare references are the power's own fields
+        (<code>@level</code> is the power's level, not the caster's) and the caster sits under
+        <code>@actor</code>:</p>
+        <p><code>1d6 + @level + @actor.wis.mod</code></p>
+
+        <h2>An Effort pool from a focus</h2>
+        <p>On the feature, add a <strong>Pools Granted</strong> entry with Resource
+        <em>Effort</em>, Sub-Resource <em>Psychic</em>, Cadence <em>day</em>, and Formula:</p>
+        <p><code>Math.max(1, 1 + @skills.psychic.highest + Math.max(@stats.wis.mod, @stats.con.mod))</code></p>
+        <p>To grant it only from level 3, add the Condition <code>@level &gt;= 3</code>.</p>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!SWNRFormulaRef01.SWNRFormPage005A'
+  - sort: 600000
+    name: Troubleshooting
+    type: text
+    _id: SWNRFormPage006A
+    system: {}
+    title:
+      show: true
+      level: 1
+    image: {}
+    text:
+      format: 1
+      content: |-
+        <h2>My formula rolls as if the reference were zero</h2>
+        <ul>
+          <li><strong>Wrong prefix.</strong> Weapon Damage and a power's Roll need
+          <code>@actor.str.mod</code>; a gear item's Roll Modifier needs <code>@str.mod</code>. See <em>Which Field Takes Which Formula</em>.</li>
+          <li><strong>A field with no actor data.</strong> A Ship Weapon's Damage box is rolled
+          without the actor attached, so no actor reference resolves there.</li>
+          <li><strong>A misspelled skill.</strong> An unresolved reference breaks the roll rather
+          than reading as zero. Check the key: lower case, underscores for spaces.</li>
+        </ul>
+
+        <h2>The attribute modifier is being counted twice</h2>
+        <p>Weapon Damage and Shock Damage both add the attack attribute's modifier for you. Remove
+        <code>@stat</code> or <code>@actor.<em>x</em>.mod</code> from the box unless you mean to
+        add a second, different attribute.</p>
+
+        <h2>A skill reference comes out as -1</h2>
+        <p>The skill is untrained: either on the sheet at rank -1, or not taken at all. Guard it
+        with <code>max(0, ...)</code>, or <code>Math.max(0, ...)</code> in a pool formula, if
+        untrained should mean zero.</p>
+
+        <h2>A pool never appears</h2>
+        <ul>
+          <li>Its <strong>Condition</strong> came out false. Remember an untrained or missing
+          skill reads <code>-1</code> there.</li>
+          <li>The formula came out as <code>0</code>: results are rounded down and never go
+          below zero.</li>
+        </ul>
+
+        <h2>"Unsafe formula" in the console</h2>
+        <p>The pool evaluator only allows arithmetic, <code>Math.*</code> and the references on
+        the <em>Pool Formulas</em> page. A dice term, or a typo in a reference, will trip it.
+        Press F12 and read the message: it prints the offending text.</p>
+
+        <h2>"... is not a valid dice formula" when saving an item</h2>
+        <p>Dice fields are checked when saved. References are set aside for the check, so
+        <code>1d4 + @actor.str.mod</code> passes; a real syntax error such as <code>1d4 +</code>
+        does not. Clear the field or write <code>none</code> to mean "no die here".</p>
+
+        <h2>An active effect's formula does nothing</h2>
+        <ul>
+          <li><strong>It uses an attribute modifier.</strong> Effects apply before modifiers are
+          worked out, so <code>@str.mod</code> is not available. Use the score
+          (<code>@str.base</code>). For Dexterity in Armor Class, leave it out: the sheet adds
+          it.</li>
+          <li><strong>It changes a worked-out value.</strong> An effect on <code>system.ac</code>,
+          <code>system.save.*</code> or <code>system.stats.*.mod</code> is overwritten a moment
+          later. Change the input instead: <code>system.baseAc</code> (Upgrade) or
+          <code>system.bonus.ac</code> for AC, <code>system.stats.str.bonus</code> for a
+          modifier. The <strong>Active Effects</strong> journal lists them.</li>
+        </ul>
+    video:
+      controls: true
+      volume: 0.5
+    src: null
+    category: null
+    ownership:
+      default: -1
+    flags: {}
+    _key: '!journal.pages!SWNRFormulaRef01.SWNRFormPage006A'

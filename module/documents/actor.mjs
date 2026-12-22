@@ -2,6 +2,43 @@ import { isHeroicDamageEnabled, heroicHitPoints } from '../helpers/heroic.mjs';
 import { rememberEncumbrance, noticeEncumbranceChange } from '../helpers/encumbrance.mjs';
 import { applyLevelProgression } from '../helpers/level-progression.mjs';
 import { logChanges, notifyFeatureGains, notifyLevelGains, offerFeatureAdvancement, revealPowerTypes } from '../helpers/advancement.mjs';
+import { skillRefKey } from '../helpers/utils.mjs';
+
+/**
+ * Every skill in the configured skill lists, as [key, name] pairs for roll data.
+ *
+ * Named from the same localized strings initSkills() builds skill items from, so a seeded
+ * key and an owned one always agree. Looking up ~90 names and keying each is most of what
+ * building skill roll data costs, and roll data is built often: once per formula-valued
+ * active effect change on every actor preparation. So the pairs are worked out once and
+ * reused. They are worked out again if the language or the number of configured skills
+ * changes (a module adding skills after the first preparation), and not kept while
+ * localization has yet to load, when every lookup would come back as its own key.
+ * @returns {Array<[string, string]>}
+ */
+let skillKeyCache = { signature: null, pairs: [] };
+function configuredSkillKeys() {
+  const lists = Object.entries(CONFIG.SWN.skills ?? {});
+  const count = lists.reduce((sum, [, list]) => sum + list.length, 0);
+  const signature = `${game.i18n.lang}:${count}`;
+  if (skillKeyCache.signature === signature) {
+    return skillKeyCache.pairs;
+  }
+  const pairs = [];
+  for (const [set, list] of lists) {
+    for (const element of list) {
+      const path = `swnr.skills.${set}.${element}.name`;
+      const name = game.i18n.localize(path);
+      if (name !== path) {
+        pairs.push([skillRefKey(name), name]);
+      }
+    }
+  }
+  if (pairs.length) {
+    skillKeyCache = { signature, pairs };
+  }
+  return pairs;
+}
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -165,7 +202,48 @@ export class SWNActor extends Actor {
    * but have slightly different data preparation needs.
    */
   getRollData() {
-    return { ...super.getRollData(), ...(this.system.getRollData?.() ?? null) };
+    const rollData = { ...super.getRollData(), ...(this.system.getRollData?.() ?? null) };
+    rollData.skills = this._skillRollData();
+    return rollData;
+  }
+
+  /**
+   * Skills are Items, so they are absent from the system data roll data is built from.
+   * Expose them as `@skills.<name>.rank`, keyed by skillRefKey() exactly as pool formulas
+   * and active effect values address them (helpers/utils.mjs#resolveSkillRefs), so
+   * "Know Magic" is `@skills.know_magic.rank` everywhere.
+   *
+   * Every skill in the configured skill lists is seeded at the untrained rank first, so a
+   * formula naming a standard skill still resolves on an actor who never bought it. An
+   * unresolved `@` reference is left in the formula and breaks the roll -- which is why
+   * Roll.validate neutralises references before parsing -- so a missing key is not a
+   * quiet zero the way it is in the pool formulas. Untrained reads -1 in both.
+   * @returns {Record<string, {name?: string, rank?: number, highest?: number}>}
+   * @private
+   */
+  _skillRollData() {
+    const skills = {};
+    let highestPsychic = 0;
+    const psionic = game.i18n
+      .localize("swnr.skills.labels.psionic")
+      .toLocaleLowerCase();
+
+    // Fresh entries on every call, so no two actors' roll data share an object.
+    for (const [key, name] of configuredSkillKeys()) {
+      skills[key] = { name, rank: -1 };
+    }
+
+    for (const skill of this.itemTypes.skill) {
+      skills[skillRefKey(skill.name)] = { name: skill.name, rank: skill.system.rank };
+      if (String(skill.system.source ?? "").toLocaleLowerCase() === psionic) {
+        highestPsychic = Math.max(highestPsychic, Number(skill.system.rank) || 0);
+      }
+    }
+
+    // `@skills.psychic.highest` mirrors the pool formulas. Merge rather than assign so a
+    // skill genuinely named "Psychic" stays reachable as `@skills.psychic.rank`.
+    skills.psychic = Object.assign(skills.psychic ?? {}, { highest: highestPsychic });
+    return skills;
   }
 
   /**

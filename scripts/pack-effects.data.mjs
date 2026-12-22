@@ -529,4 +529,11 @@ export const PACK_EFFECTS = {
       disabled: true,
     }],
   },
+
+  /* ------------------------------------------------------------------ */
+  // Examples for effect authors (see the Formulas and References journal).
+  "swnr-examples": {
+    // AC 14 + Stab skill; the sheet adds Dexterity. An untrained Stab (-1) counts 0.
+    "Example: Blade Guard": [baseAc("14 + max(0, @skills.stab.rank)", "14 + Stab skill")],
+  },
 };

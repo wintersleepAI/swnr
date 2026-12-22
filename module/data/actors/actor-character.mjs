@@ -1,7 +1,7 @@
 import SWNActorBase from './base-actor.mjs';
 import SWNShared from '../shared.mjs';
 import { calcMod, applyChatMessageMode, getChatMessageMode, resolveSkillRefs } from '../../helpers/utils.mjs';
-import { hitPointFormula, isValidHitDie, savesAt } from '../../helpers/advancement.mjs';
+import { hitDieAt, hitPointFormula, isValidHitDie, savesAt } from '../../helpers/advancement.mjs';
 export default class SWNCharacter extends SWNActorBase {
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
@@ -391,7 +391,17 @@ export default class SWNCharacter extends SWNActorBase {
     }
 
     data["lvl"] = this.level.value;
-    data["HD"] = this.hitDie?.value || 0;
+    // `hitDie` is a die string ("d6"), not a value/max resource, so reading `.value` off
+    // it always yielded 0 and `@HD` silently contributed nothing. Hand over the die for
+    // the character's current level, which a roll formula can use directly
+    // ("@HD + @con.mod" -> "d6 + 2"). A schedule ("1d8; 10: 2") is not itself a roll
+    // formula, so only the entry that applies at this level is given; an `@con` written
+    // into that entry is the CON modifier, as it is when hit points are rolled. Before
+    // any entry applies there is no die, and `@HD` is 0 as it always used to be.
+    const hitDie = hitDieAt(this.hitDie, this.level.value);
+    data["HD"] = hitDie
+      ? hitDie.replace(/@con\b/g, `(${Number(this.stats.con.mod) || 0})`)
+      : 0;
     return data;
   }
 
@@ -599,12 +609,11 @@ export default class SWNCharacter extends SWNActorBase {
    */
   _evaluateCondition(condition) {
     try {
-      // Simple variable substitution
-      let expr = condition
-        .replace(/@level/g, this.level.value)
-        .replace(/@stats\.(\w+)\.mod/g, (match, stat) => this.stats[stat]?.mod || 0)
-        .replace(/@stats\.(\w+)\.total/g, (match, stat) => this.stats[stat]?.total || 0);
-      
+      // Conditions understand the same references as formulas. They used to substitute
+      // only level and stats, so a condition mentioning a skill still held an `@` when it
+      // reached the safety check below, failed it, and silently denied the pool.
+      let expr = this._substitutePoolReferences(condition);
+
       // Basic safety check - only allow numbers, operators, and parentheses
       if (!/^[\d\s+\-*/()>=<!&|.]+$/.test(expr)) {
         console.warn(`[SWN Pool] Unsafe condition: ${condition}`);
@@ -620,6 +629,22 @@ export default class SWNCharacter extends SWNActorBase {
   }
 
   /**
+   * Substitute the `@` references a pool formula or condition may contain. Shared by both
+   * so the two cannot drift apart on which references they understand.
+   * @param {string} text - The formula or condition to substitute into
+   * @returns {string} - The text with every reference replaced by a number
+   * @private
+   */
+  _substitutePoolReferences(text) {
+    // Skills are resolved by the helper that active effect values use too
+    // (helpers/utils.mjs#resolveSkillRefs), so all three read a skill the same way.
+    return resolveSkillRefs(text, this.parent)
+      .replace(/@level/g, this.level.value)
+      .replace(/@stats\.(\w+)\.mod/g, (match, stat) => this.stats[stat]?.mod || 0)
+      .replace(/@stats\.(\w+)\.total/g, (match, stat) => this.stats[stat]?.total || 0);
+  }
+
+  /**
    * Evaluate a formula string (e.g., "@level + @stats.cha.mod")
    * @param {string} formula - The formula to evaluate
    * @returns {number} - The calculated value
@@ -631,14 +656,9 @@ export default class SWNCharacter extends SWNActorBase {
     if (!allowedPattern.test(formula)) {
       throw new Error(`Unsafe formula: ${formula}`);
     }
-    
-    // Simple variable substitution. Skills are resolved by the helper that
-    // active effect values use too (helpers/utils.mjs#resolveSkillRefs).
-    let expr = resolveSkillRefs(formula, this.parent)
-      .replace(/@level/g, this.level.value)
-      .replace(/@stats\.(\w+)\.mod/g, (match, stat) => this.stats[stat]?.mod || 0)
-      .replace(/@stats\.(\w+)\.total/g, (match, stat) => this.stats[stat]?.total || 0);
-    
+
+    let expr = this._substitutePoolReferences(formula);
+
     // Final safety check - after substitution should only contain numbers and math
     if (!/^[\d\s+\-*/().MathMaxinflorceliwStrgmn,]+$/.test(expr)) {
       throw new Error(`Unsafe expression after substitution: ${expr}`);

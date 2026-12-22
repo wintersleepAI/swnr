@@ -39,6 +39,66 @@ See the [SWNR game wiki for instructions](https://github.com/wintersleepAI/swnr/
 4. Click **Install** and create a new world using the SWNR system
 
 
+## Formulas and References
+
+Many fields take a formula instead of a fixed number. They are read in four different ways, and
+which one a field uses decides what you may type into it.
+
+| | Dice formulas | Pool formulas | Active effect values | Level Advancement |
+|---|---|---|---|---|
+| Where | Weapon damage, gear and power rolls, sheet rollables | Feature → Pools Granted → Formula / Condition | An effect's Value | Feature → Level Advancement |
+| Dice | Yes | No; arithmetic and `Math.*` | No | Hit Die only |
+| Level | `@lvl` | `@level` | `@lvl` | `@level` or `@lvl` |
+| Attribute modifier | `@str.mod` or `@stats.str.mod` | `@stats.str.mod` | not available; `@str.base` is | not available |
+| Skill rank | `@skills.sunblade.rank` | `@skills.sunblade.rank` | `@skills.sunblade.rank` | not available |
+
+Attributes are `str`, `dex`, `con`, `int`, `wis`, `cha`. A skill is named in lower case with an
+underscore for each space or punctuation mark: `@skills.know_magic.rank` for "Know Magic". An
+untrained skill reads `-1` everywhere, so wrap it in `max(0, …)` if untrained should mean zero.
+Dice formulas can name any skill from your game's skill list even when the character does not
+have it; a name that is not in the list or on the sheet will break the roll. `@skills.psychic.highest`
+is the highest psychic skill rank, and `@HD` is the character's hit die for their current level.
+
+### Which prefix does a field need?
+
+The actor sits at a different depth depending on how the roll is built, so the prefix changes:
+
+| Field | Write it as |
+|---|---|
+| Weapon → Damage, Shock Damage | `1d4 + @actor.str.mod`, `1d8 + @actor.skills.stab.rank` |
+| Power → Roll | `1d6 + @level + @actor.wis.mod` (`@level` is the *power's* level) |
+| Gear → Roll Modifier | `+@str.mod` |
+| Feature → Pools Granted → Formula / Condition | `1 + @skills.sunblade.rank`, `@level >= 3` |
+| Active effect → Value | `14 + max(0, @skills.stab.rank)`, `15 + ceil(@lvl / 2)` |
+| Feature → Level Advancement | `floor(@level/2) + 1`, or one value per level: `0, 0, 0, 2, 2, 2, 5` |
+| Weapon → Attack Bonus | a number or plain dice; `@` references are not resolved here |
+| Ship Weapon → Damage | no actor data; `@statMod` and `@burstFire` only |
+
+Getting the prefix wrong is the usual reason a reference silently adds nothing. To see what an
+actor offers a dice formula, run `game.actors.getName("Name").getRollData()` in the browser
+console.
+
+### Examples
+
+**A damage roll of `1d4` + Str mod.** A weapon's damage roll already adds the modifier of the
+attribute the attack used, so a Str-based weapon with Damage `1d4` rolls 1d4 + Str on its own.
+Write `1d4 + @actor.str.mod` only for an attribute the attack did *not* use, such as a weapon
+that attacks with Dex but adds Str to damage. To make the weapon's own skill add to damage, tick
+**Skill Boosts Damage** rather than writing a reference.
+
+**An AC of 14 + Stab skill + Dex.** A character's AC is
+`max(Base AC, best readied armor) + shield bonus + Dex mod + AC bonus`, so an Armor Class that
+comes from the character is an active effect raising Base AC. On the feature that grants it, add
+an effect with key `system.baseAc`, mode **Upgrade** and the value
+`14 + max(0, @skills.stab.rank)`. Dex is added by the sheet, so leave it out (an effect cannot
+read `@dex.mod` anyway: it applies before modifiers are worked out). Upgrade means better
+readied armor still replaces it, as with Ironhide and Telekinetic Armory. The **SWNR Examples**
+compendium has this as **Example: Blade Guard**.
+
+The full reference, with NPC roll data, pool conditions, worked examples and troubleshooting,
+ships in Foundry as the **SWNR Documentation → Formulas and References** compendium journal. For
+active effects, see [docs/active-effects.md](docs/active-effects.md).
+
 ## License and Attribution
 
 The background art for this system is taken from the SWN Revised book download and is used per the license file. The artwork is by Grzegorz Pedrycz. Asset tokens were provided by Hawkin. Additional icons provided by game-icons.net.

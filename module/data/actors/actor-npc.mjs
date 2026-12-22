@@ -193,11 +193,11 @@ export default class SWNNPC extends SWNActorBase {
   _evaluateCondition(condition) {
     try {
       const effectiveLevel = this._extractHitDiceNumber();
-      // Simple variable substitution for NPCs
-      let expr = condition
-        .replace(/@level/g, effectiveLevel)
-        .replace(/@hitdice/g, effectiveLevel);
-      
+      // Conditions understand the same references as formulas. They used to substitute
+      // only the level aliases, so a condition mentioning a skill still held an `@` when
+      // it reached the safety check below, failed it, and silently denied the pool.
+      let expr = this._substitutePoolReferences(condition, effectiveLevel);
+
       // Basic safety check
       if (!/^[\d\s+\-*/()>=<!&|.]+$/.test(expr)) {
         console.warn(`[SWN Pool] Unsafe condition: ${condition}`);
@@ -209,6 +209,24 @@ export default class SWNNPC extends SWNActorBase {
       console.warn(`[SWN Pool] Failed to evaluate condition "${condition}":`, error);
       return false;
     }
+  }
+
+  /**
+   * Substitute the `@` references a pool formula or condition may contain. Shared by both
+   * so the two cannot drift apart on which references they understand. NPCs have no
+   * attributes, so `@stats...` is deliberately absent here.
+   * @param {string} text - The formula or condition to substitute into
+   * @param {number} effectiveLevel - The NPC's hit dice count, standing in for level
+   * @returns {string} - The text with every reference replaced by a number
+   * @private
+   */
+  _substitutePoolReferences(text, effectiveLevel) {
+    // Skills are resolved by the helper that active effect values use too
+    // (helpers/utils.mjs#resolveSkillRefs), so all three read a skill the same way.
+    return resolveSkillRefs(text, this.parent)
+      .replace(/@level/g, effectiveLevel)
+      .replace(/@hitdice/g, effectiveLevel)
+      .replace(/@HD/g, effectiveLevel);
   }
 
   /**
@@ -224,14 +242,9 @@ export default class SWNNPC extends SWNActorBase {
     if (!allowedPattern.test(formula)) {
       throw new Error(`Unsafe formula: ${formula}`);
     }
-    
-    // Simple variable substitution for NPCs. Skills are resolved by the helper
-    // that active effect values use too (helpers/utils.mjs#resolveSkillRefs).
-    let expr = resolveSkillRefs(formula, this.parent)
-      .replace(/@level/g, effectiveLevel)
-      .replace(/@hitdice/g, effectiveLevel)
-      .replace(/@HD/g, effectiveLevel);
-    
+
+    let expr = this._substitutePoolReferences(formula, effectiveLevel);
+
     // Final safety check - after substitution should only contain numbers and math
     if (!/^[\d\s+\-*/().MathMaxinflorceliwStrgmn,]+$/.test(expr)) {
       throw new Error(`Unsafe expression after substitution: ${expr}`);

@@ -31,11 +31,30 @@ export function calcMod(value,  bonus=0) {
 /*--------------------------------------------*/
 
 /**
+ * The key a skill is addressed by in a formula: lower case, with every run of
+ * spaces or punctuation written as one underscore, so "Know Magic" is
+ * `know_magic`. Foundry's `@` parser stops at anything outside [a-z0-9._-],
+ * which is why the key cannot simply be the name. resolveSkillRefs() and the
+ * actor's roll data (SWNActor#getRollData) both key skills with this, so a
+ * reference resolves the same way in a pool formula, an active effect value and
+ * a dice roll.
+ * @param {string} name  A skill's name, or the name part of a reference.
+ * @returns {string}
+ */
+export function skillRefKey(name) {
+  return String(name ?? "")
+    .toLocaleLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+/**
  * Replace skill references in a formula with numbers. Pool formulas on features
  * and active effect values share this, so both read a skill the same way.
  *
- *   @skills.<name>.rank       the rank of the actor's skill of that name: case
- *                             is ignored and an underscore stands for a space;
+ *   @skills.<name>.rank       the rank of the actor's skill of that name, keyed
+ *                             by skillRefKey(): case is ignored and an
+ *                             underscore stands for a space or punctuation;
  *                             -1 when the actor lacks the skill or is untrained
  *   @skills.psychic.highest   the highest rank among the actor's psychic skills,
  *                             0 at least
@@ -55,8 +74,8 @@ export function resolveSkillRefs(formula, actor) {
       return Math.max(0, ...psychic.map((i) => Number(i.system.rank) || 0));
     })
     .replace(/@skills\.([^.]+)\.rank/g, (_match, skillName) => {
-      const name = skillName.replace(/_/g, " ").toLocaleLowerCase();
-      const skill = skills.find((i) => i.name.toLocaleLowerCase() === name);
+      const key = skillRefKey(skillName);
+      const skill = skills.find((i) => skillRefKey(i.name) === key);
       return skill?.system.rank ?? -1;
     });
 }

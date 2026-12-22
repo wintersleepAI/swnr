@@ -604,3 +604,9 @@ Seventeen more items carry effects made before the table existed, which the
 script leaves alone: Hard To Kill, Killing Blow (Trauma Die), Redundant Organs,
 the CWN Dermal Armor line and Full Body Conversion (Trauma Target), and Educated,
 Quick Learner and the SWN Expert and Psychic classes (skill points per level).
+
+### swnr-examples
+
+| Item | Effect | Changes | Notes |
+|---|---|---|---|
+| Example: Blade Guard | Innate Armor Class 14 + Stab skill | `baseAc` upgrade `14 + max(0, @skills.stab.rank)` |  |
