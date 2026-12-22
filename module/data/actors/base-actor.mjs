@@ -8,7 +8,7 @@ export default class SWNActorBase extends foundry.abstract
     const fields = foundry.data.fields;
     const schema = {};
 
-    schema.health = SWNShared.resourceField(10,10);
+    schema.health = SWNShared.resourceField(1,1);
     schema.biography = new fields.HTMLField();
     schema.species = SWNShared.requiredString("");
 

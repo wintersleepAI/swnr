@@ -87,6 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New "Injury and Lethality" settings section, and Injury and Lethality and Radiation pages in the Damage, Shock and Trauma journal.
 - Fixed: cancelling the Traumatic Hit popup could apply the damage anyway on Foundry v14.
 - For modules: the effect class is `swnr.documents.SWNActiveEffect`. `actor.system.health.max` is now the total including `system.bonus.hp` and `system.bonus.hpPerLevel`; the stored figure is `actor._source.system.health.max`.
+- New default health for PC is 1/1.
 
 ## [2.4.0] Heroic damage option, vehicle weapon attacks, token soak, and AWN content
 - A personal weapon fired from a drone, vehicle, mech, or ship now asks who is shooting, with which skill and attribute, the way a vehicle weapon does, and rolls with that crew member's attack bonus. It was rolling as if the vehicle were the attacker, which found no skill and applied a flat -2. Weapons already on vehicles need no conversion. (#209)
