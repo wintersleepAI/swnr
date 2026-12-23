@@ -1613,6 +1613,11 @@
   overflow-wrap: anywhere;
 }
 
+.application.active-effect-config.swnr-effect-config .tab.changes header,
+.application.active-effect-config.swnr-effect-config .tab.changes ol {
+  grid-template-columns: 12rem 7rem minmax(7rem, 1fr) 4rem 1rem;
+}
+
 /* Styles limited to swnr sheets */
 .swnr {
   /* Consumption UI Styling */

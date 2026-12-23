@@ -1,0 +1,9 @@
+// Active Effect config (module/sheets/active-effect-config.mjs). Core gives the
+// changes grid fixed columns (key, mode, value, priority, controls) with the value
+// at 7rem; let the value take whatever the wider window adds.
+.application.active-effect-config.swnr-effect-config .tab.changes {
+  header,
+  ol {
+    grid-template-columns: 12rem 7rem minmax(7rem, 1fr) 4rem 1rem;
+  }
+}

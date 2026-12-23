@@ -10,6 +10,7 @@ import { SWNItemSheet } from './sheets/item-sheet.mjs';
 import { SWNVehicleSheet } from './sheets/vehicle-sheet.mjs';
 import { SWNCyberdeckSheet } from './sheets/cyberdeck-sheet.mjs';
 import { SWNFactionSheet } from './sheets/faction-sheet.mjs';
+import { registerActiveEffectConfig } from './sheets/active-effect-config.mjs';
 import { SWNPartySheet } from './apps/party-sheet.mjs';
 
 // Import helper/utility classes and constants.
@@ -190,6 +191,7 @@ Hooks.once('init', function () {
     makeDefault: true,
     label: 'SWN.SheetLabels.Item',
   });
+  registerActiveEffectConfig();
 });
 
 /* -------------------------------------------- */

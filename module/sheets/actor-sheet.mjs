@@ -152,6 +152,19 @@ export class SWNActorSheet extends SWNBaseSheet {
   };
 
   /** @override */
+  _initializeApplicationOptions(options) {
+    const heightGiven = options.position?.height !== undefined;
+    options = super._initializeApplicationOptions(options);
+    // NPC sheets hold far less than a character's; open them shorter.
+    if (options.document?.type === 'npc' && !heightGiven) {
+      options.position.height = SWNActorSheet.NPC_HEIGHT;
+    }
+    return options;
+  }
+
+  static NPC_HEIGHT = 540;
+
+  /** @override */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
 
