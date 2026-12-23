@@ -36,7 +36,7 @@ an error. The same goes for `system.save.*`, `system.stats.*.mod`,
 | Weapon damage | `system.bonus.damage.melee`, `system.bonus.damage.ranged` | weapon damage roll, by the weapon's Melee box |
 | Shock | `system.bonus.shock` | the Shock of any weapon that has Shock |
 | Immunity to Shock | `system.bonus.shockImmune` (**override** `true`) | the attack card: a miss does this actor no Shock |
-| First Shock each round | `system.bonus.shockNegateFirst` (**override** `true`) | the attack card: a reminder on a Shock result that the first Shock each round is negated (which one is first isn't tracked), as a readied shield's is against melee Shock |
+| First Shock each round | `system.bonus.shockNegateFirst` (**override** `true`) | the attack card: in a combat, the first Shock each round is negated, as a readied shield negates the first melee Shock; out of combat the card only reminds |
 | Own Shock ignores AC | `system.bonus.shockAsAc10` (**override** `true`) | the attack card: this actor's Shock lands whatever the target's AC |
 | Max hit points | `system.bonus.hp` (flat), `system.bonus.hpPerLevel` (× level) | added to the stored max to give `health.max` |
 
@@ -57,7 +57,7 @@ does Shock:
 | Switch | On whom | Effect on the result |
 |---|---|---|
 | `shockImmune` | the target | no Shock |
-| `shockNegateFirst` | the target | a reminder on the target's Shock that the first each round is negated; a readied shield gives the same reminder for melee Shock with no switch |
+| `shockNegateFirst` | the target | no Shock the first time each combat round (applying that result records the round in the `swnr.shockNegatedRound` flag); a readied shield does the same for melee Shock with no switch. Out of combat there is no round to count, so the card shows the Shock with a reminder |
 | `shockAsAc10` | the attacker | Shock lands even when the target's AC is above the weapon's Shock AC |
 
 A Swarm Attack ignores the two defences. Total Defense is a status, not one of
@@ -134,8 +134,9 @@ await effect.update({ "flags.swnr.minLevel": 2 });
 
 - The **Bonuses** block on the Features tab has an input for every
   `system.bonus` field. They can be set by hand as well as by effects.
-- An input that an effect changes stays editable. It holds the **stored**
-  value, is drawn with a dashed border, and its tooltip gives the effective
+- An input that an effect changes stays editable. It is split into
+  **base → modified**: the input holds the **stored** value, drawn with a
+  dashed border, and the read-only figure after the arrow is the effective
   value. This covers Base AC, Trauma Target, Trauma Die Mod, Move, Permanent
   Strain, Initiative Mod, the save and encumbrance modifiers, the attribute
   boosts, skill points per level and the Bonuses block. Any other input an

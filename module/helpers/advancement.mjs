@@ -503,6 +503,16 @@ export function describeChanges(actor, changes, options = {}) {
   if (options.swnrHpRoll && has("system.health.max")) {
     parts.push(`${L("hp")} ${Number(system.health.max)} → ${Number(get("system.health.max"))}`);
   }
+  // Rolled attributes applied from a stat roll card (chat.mjs).
+  if (options.swnrStatRoll) {
+    for (const key of ["str", "dex", "con", "int", "wis", "cha"]) {
+      const path = `system.stats.${key}.base`;
+      if (!has(path)) continue;
+      const before = Number(foundry.utils.getProperty(actor._source, path));
+      const after = Number(get(path));
+      if (before !== after) parts.push(`${game.i18n.localize(`swnr.stat.short.${key}`)} ${before} → ${after}`);
+    }
+  }
   return parts;
 }
 
@@ -512,7 +522,8 @@ export function describeChanges(actor, changes, options = {}) {
  * @param {Actor} actor
  * @param {object} changes
  * @param {object} options   `options.swnrAdvancementNote` explains the change;
- *   `options.swnrHpRoll` ({ total, hitDie, level }) marks a hit point roll.
+ *   `options.swnrHpRoll` ({ total, hitDie, level }) marks a hit point roll;
+ *   `options.swnrStatRoll` ({ formula }) rolled attributes.
  */
 export function logChanges(actor, changes, options) {
   if (actor.type !== "character") return;
@@ -521,9 +532,15 @@ export function logChanges(actor, changes, options) {
   const parts = describeChanges(actor, changes, options ?? {});
   if (!parts.length) return;
   const hpRoll = options?.swnrHpRoll;
-  const note = options?.swnrAdvancementNote ?? (hpRoll
-    ? game.i18n.format("swnr.advancement.noteHpRoll", { total: hpRoll.total, hitDie: hpRoll.hitDie, level: hpRoll.level })
-    : undefined);
+  const statRoll = options?.swnrStatRoll;
+  let note = options?.swnrAdvancementNote;
+  if (!note && hpRoll) {
+    note = game.i18n.format("swnr.advancement.noteHpRoll", { total: hpRoll.total, hitDie: hpRoll.hitDie, level: hpRoll.level });
+  } else if (!note && statRoll) {
+    note = statRoll.formula
+      ? game.i18n.format("swnr.advancement.noteStatRoll", { formula: statRoll.formula })
+      : game.i18n.localize("swnr.advancement.noteStatRollPlain");
+  }
   const line = formatLogLine(parts, note);
   foundry.utils.setProperty(changes, "system.advancementLog", appendLog(actor.system.advancementLog, line));
 }

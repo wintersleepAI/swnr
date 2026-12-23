@@ -47,7 +47,7 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
   /**
    * Fields whose input holds the *stored* value while an active effect (or, for
    * max hit points, a bonus) changes the effective one. The input stays
-   * editable and a tooltip gives the effective value. Every other field an
+   * editable and the effective value is shown beside it (_showStoredValues). Every other field an
    * effect touches is disabled and kept out of submits, because its input shows
    * the effective value and saving that would bake the effect into the base.
    * @type {string[]}
@@ -85,7 +85,8 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
 
   /**
    * Put the stored value in each STORED_VALUE_FIELDS input whose effective
-   * value differs from it, and say what the effective value is.
+   * value differs from it, and show the effective value beside it: the input is
+   * split into "base → modified", the base editable and the modified read-only.
    * @private
    */
   _showStoredValues() {
@@ -96,14 +97,32 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
       const effective = foundry.utils.getProperty(this.actor, name);
       if (stored === undefined || effective === undefined) continue;
       if ((stored ?? "") === (effective ?? "")) continue;
+      const tooltip = game.i18n.format("swnr.effects.effectiveValue", {
+        value: _storedValueLabel(effective),
+        base: _storedValueLabel(stored),
+      });
       for (const input of this.element.querySelectorAll(`[name="${name}"]`)) {
         if (input.type === "checkbox") input.checked = stored === true;
         else input.value = stored ?? "";
         input.classList.add("effect-modified");
-        input.dataset.tooltip = game.i18n.format("swnr.effects.effectiveValue", {
-          value: _storedValueLabel(effective),
-          base: _storedValueLabel(stored),
-        });
+        input.dataset.tooltip = game.i18n.localize("swnr.effects.storedValue");
+        // A part left as it was by a partial render keeps its split: refresh it.
+        let split = input.parentElement?.classList.contains("effect-split") ? input.parentElement : null;
+        if (!split) {
+          split = document.createElement("span");
+          split.classList.add("effect-split");
+          input.replaceWith(split);
+          split.append(input);
+          const arrow = document.createElement("i");
+          arrow.classList.add("fas", "fa-arrow-right", "effect-arrow");
+          arrow.inert = true;
+          const total = document.createElement("span");
+          total.classList.add("effect-total");
+          split.append(arrow, total);
+        }
+        const total = split.querySelector(".effect-total");
+        total.textContent = _storedValueLabel(effective);
+        total.dataset.tooltip = tooltip;
       }
     }
   }
@@ -911,11 +930,14 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
    * @protected
    */
   async _onDropDamage(event, data) {
-    const amount = Number(data.amount);
-    if (!this.actor.isOwner || !Number.isFinite(amount)) return false;
+    if (!this.actor.isOwner) return false;
+    // The whole card or a single damage roll can be dragged (chat.mjs). An
+    // attack card dragged before its damage was rolled carries no figure.
+    const amount = data.amount === null || data.amount === undefined ? NaN : Number(data.amount);
     const half = event.shiftKey;
     const message = game.messages.get(data.messageId);
     if (await applyResultToActor(message, this.actor, { half })) return true;
+    if (!Number.isFinite(amount)) return false;
     const trauma = data.trauma ? game.messages.get(data.messageId)?.getFlag("swnr", "trauma") : null;
     if (trauma) return applyTraumaDamage(amount, trauma, { half, actors: [this.actor] });
     return applyHealthDropToActor(this.actor, half ? Math.floor(amount * 0.5) : amount, undefined, {

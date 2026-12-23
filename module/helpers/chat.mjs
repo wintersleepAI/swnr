@@ -177,6 +177,7 @@ export function chatListeners(message, html) {
   html.find(".roll-damage").each((_i, div) => {
     _addHealthButtons($(div), message);
   });
+  _makeCardDraggable(html[0], message);
   // The attack's own result rows say what the Trauma Die did to each target;
   // without them (nothing targeted, or results kept to the GM) the die's do.
   if (!_addAttackOutcomes(html, message)) _addTraumaOutcomes(html, message);
@@ -237,7 +238,9 @@ export function chatListeners(message, html) {
             ),
           };
         });
-        actor.update({ system: { stats } });
+        // swnrStatRoll: SWNActor#_preUpdate puts the new scores in the advancement log.
+        const formula = String(message.rolls?.[0]?.formula ?? "").split("+")[0].trim();
+        actor.update({ system: { stats } }, { swnrStatRoll: { formula } });
       };
       button.on("click", bind);
     }
@@ -440,6 +443,35 @@ function _makeDamageDraggable(element, total, message, trauma) {
 }
 
 /**
+ * Let a whole chat card be dragged onto an actor sheet to apply its damage,
+ * not only its damage box. The card's damage is its first damage roll that is
+ * not Shock. An attack card whose damage is not rolled yet is still draggable:
+ * the sheet checks the attack against the actor (helpers/apply-result.mjs).
+ * A single roll dragged by itself (_makeDamageDraggable) keeps its own figure.
+ * @param {HTMLElement} element  The chat message element.
+ * @param {ChatMessage|null} message
+ */
+function _makeCardDraggable(element, message) {
+  if (!element || !message || element.dataset.swnrDamageCard) return;
+  const roll = Array.from(element.querySelectorAll(".roll-damage:not(.roll-shock)"))
+    .find((el) => Number.isFinite(parseInt(el.querySelector(".dice-total")?.textContent)));
+  const amount = roll ? parseInt(roll.querySelector(".dice-total").textContent) : null;
+  if (amount === null && !message.getFlag("swnr", "attack")) return;
+  element.dataset.swnrDamageCard = "true";
+  element.setAttribute("draggable", "true");
+  element.addEventListener("dragstart", (event) => {
+    // A drag that began on a single roll has already set its own data.
+    if (event.target !== element) return;
+    event.dataTransfer.setData("text/plain", JSON.stringify({
+      type: "swnrDamage",
+      amount,
+      messageId: message.id,
+      trauma: roll?.hasAttribute("data-trauma") ?? false,
+    }));
+  });
+}
+
+/**
  * Show what a card's Trauma Die did to each target, under the die.
  * @param {jQuery} html
  * @param {ChatMessage} message
@@ -472,7 +504,8 @@ function _addAttackOutcomes(html, message) {
 
 /**
  * Apply an attack's result to one of its targets. The result is worked out
- * again here, so a Total Defense taken since the card was drawn counts.
+ * again here, so a Total Defense taken or a first Shock negated since the card
+ * was drawn counts.
  * @param {ChatMessage} message
  * @param {number} index  The target's place in the message's swnr.attack flag.
  */
@@ -503,6 +536,7 @@ export async function applyAttackOutcome(message, index) {
   } else if (outcome.amount > 0) {
     await applyHealthDropToActor(actor, outcome.amount, token.object ?? null, { fromAttack: true });
   }
+  if (outcome.usesShield && outcome.round) await actor.setFlag("swnr", "shockNegatedRound", outcome.round);
   await markAttackApplied(message, index, outcome);
 }
 

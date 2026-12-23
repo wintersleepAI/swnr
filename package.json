@@ -10,6 +10,7 @@
     "unpack-compendium": "node scripts/unpack-compendium.mjs",
     "normalize-icons": "node scripts/normalize-icon-svgs.mjs",
     "add-pack-effects": "node scripts/add-pack-effects.mjs",
+    "organize-packs": "node scripts/organize-pack-folders.mjs",
     "check-pack-effects": "node scripts/add-pack-effects.mjs --check",
     "convert-yaml": "node scripts/conversion/convert-yaml.mjs",
     "convert-csv": "node scripts/csv-import/csv-to-yaml.mjs",

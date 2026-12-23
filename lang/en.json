@@ -128,7 +128,7 @@
               "hint": "Added to max hit points."
             },
             "hpPerLevel": {
-              "label": "Max HP per Level",
+              "label": "Added HP per Level",
               "hint": "Multiplied by character level and added to max hit points (Die Hard: 2)."
             }
           },
@@ -2092,7 +2092,14 @@
         "skillRoll": "Skill Roll",
         "run": "Run Program"
       },
-      "tweaks": "Tweaks"
+      "tweaks": "Tweaks",
+      "configGroups": {
+        "combat": "Defense and Combat",
+        "advancement": "Advancement and Strain",
+        "inventory": "Inventory",
+        "display": "Sheet Display",
+        "deprecated": "Deprecated (read-only)"
+      }
     },
     "settings": {
       "damageRoll": "Auto Damage Roll",
@@ -2293,10 +2300,12 @@
       "confirmBody": "{features} changes {actor}'s advancement, which has been set by hand. Apply these changes?",
       "noteAdded": "added {features}",
       "noteHpRoll": "rolled {total} on {hitDie} for level {level}",
+      "noteStatRoll": "attributes rolled on {formula}",
+      "noteStatRollPlain": "attributes rolled",
       "applied": "{actor}: {changes}",
       "levelUp": "Level up",
       "lockedTooltip": "Unlock the sheet to edit",
-      "logPlaceholder": "Changes to level, XP, attack bonus, hit die, saves and skill points are recorded here.",
+      "logPlaceholder": "Changes to level, XP, attack bonus, hit die, saves and skill points, and rolled attributes, are recorded here.",
       "log": {
         "level": "Level",
         "expToLevel": "XP to level",
@@ -2313,7 +2322,8 @@
       "perLevelEffective": "{value} with effects ({base} without)"
     },
     "effects": {
-      "effectiveValue": "{value} with active effects. This box holds the stored value ({base}).",
+      "effectiveValue": "{value} with active effects ({base} without them).",
+      "storedValue": "The value without active effects. The figure after the arrow is the value with them.",
       "bonusHeading": "Bonuses",
       "bonusHint": "Flat modifiers you can set by hand. Active effects on foci, edges and other items change them too.",
       "modBonus": "Includes {bonus} from active effects",
@@ -2366,6 +2376,9 @@
         "missShock": "Miss: Shock {amount}",
         "missShockShield": "Miss: Shock {amount} (a readied shield negates the first melee Shock each round)",
         "missShockDermal": "Miss: Shock {amount} (Dermal Armor negates the first Shock each round)",
+        "missShield": "Miss: Shock negated (readied shield, first melee Shock this round)",
+        "missDermal": "Miss: Shock negated (Dermal Armor, first Shock this round)",
+        "useShield": "Record that {name} has negated a Shock this round",
         "missShockSwarm": "Miss: Shock {amount} (Swarm Attack)",
         "missAc": "Miss: no Shock (AC {ac})",
         "missAcHidden": "Miss: no Shock (AC too high)",
@@ -2393,10 +2406,12 @@
         "lineTrauma": "Trauma Die {total} ({result})",
         "alreadyApplied": "This actor's result on the card has already been applied.",
         "apply": "Apply",
-        "optResult": "Result: {result}",
+        "optResult": "Calculated Result: {result}",
         "optDamage": "Damage only: {amount}",
         "optDamageNoTrauma": "Damage, no Traumatic Hit: {amount}",
         "optTrauma": "Traumatic Hit: {damage} x{rating} = {amount}",
+        "optTraumaNotHit": "Traumatic Hit anyway (Trauma Die {total} did not reach TT {tt}): {damage} x{rating} = {amount}",
+        "optTraumaImmune": "Traumatic Hit anyway (target is immune to Traumatic Hits): {damage} x{rating} = {amount}",
         "optShock": "Shock only: {amount}",
         "optCustom": "Another figure",
         "modifier": "Modifier",
@@ -2411,6 +2426,8 @@
         "reportHp": "Hit points {before} to {after}",
         "lineShield": "Readied shield: the first melee Shock each round is negated. Check whether this is the first.",
         "lineDermal": "Dermal Armor: the first Shock each round is negated. Check whether this is the first.",
+        "lineShieldUsed": "Readied shield: this is the first melee Shock this round, so it is negated. Applying the result records that.",
+        "lineDermalUsed": "Dermal Armor: this is the first Shock this round, so it is negated. Applying the result records that.",
         "lineTraumaMiss": "Trauma Die {total}: no Traumatic Hit on a miss",
         "consequences": "Consequences",
         "previewHp": "HP {before} to {after}",
@@ -2599,7 +2616,7 @@
       "menuLabel": "Apply Game Rules",
       "menuHint": "Set the rules settings for Stars, Worlds, Cities or Ashes Without Number in one go. Shows which settings will be overwritten first, and the optional rules left for you to decide.",
       "title": "Game Rules Preset",
-      "intro": "Pick the game this world plays. Its rules settings are overwritten with the book's defaults; optional rules keep their current values unless you change them below.",
+      "intro": "Pick the game this world plays. Its rules settings are overwritten with the book's defaults; optional rules keep their current values unless you change them below. You can change these settings individually and at any time.",
       "game": "Game",
       "overwriteTitle": "Will be overwritten",
       "overwriteWarning": "Applying this preset overwrites these settings. There is no undo.",
@@ -2629,11 +2646,12 @@
     },
     "whatsNew": {
       "menuName": "What's New",
-      "menuLabel": "Show What's New",
-      "menuHint": "Reopen the summary of what changed in this release of the system.",
-      "title": "What's New in Systems Without Number Redux",
+      "menuLabel": "Show What's New in 2.5",
+      "menuHint": "Reopen the summary of what changed in the 2.5 release of the system.",
+      "title": "What's New in Systems Without Number Redux 2.5",
       "dismiss": "Don't show this again",
       "close": "Close",
+      "openPreset": "Apply System Configuration/Rules",
       "intro": {
         "gm": "<p>Version {version} is a big release. Much of what you used to do by hand at the table is now automated: attack results against each target, damage and Shock, Traumatic Hits, injuries, leveling up, initiative. This is a summary; the full list is in the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.Gq9tLm4ZRxv8pAy2]{Release Notes}.</p>",
         "player": "<p>Version {version} of the system automates a lot more of play: attack results against your targets, damage, leveling up and initiative. Here is what to look for.</p>"
@@ -2645,7 +2663,7 @@
       "automated": {
         "title": "What is automated now",
         "items": {
-          "attacks": "<strong>Attack results per target.</strong> Target tokens before attacking and the chat card shows hit or miss against each target's AC, with the damage or Shock that follows and a button to apply it. Nothing is applied until someone presses it.",
+          "attacks": "<strong>Attack results per target.</strong> Target tokens before attacking and the chat card shows hit or miss against each target's AC, with the damage or Shock that follows and a button to apply it. Nothing is applied until someone presses it. Or drag the card onto a sheet to apply it there.",
           "damage": "<strong>Damage, Shock and Traumatic Hits</strong> are checked against the target, armor and Trauma Target included, with Snap Attacks and Swarm Attacks in the attack dialog.",
           "lethality": "<strong>Dropping to 0 HP</strong> posts a Mortally Wounded card, with optional Major Injuries, Glass PCs and Fragile or Sturdy PCs.",
           "totalDefense": "<strong>Total Defense</strong> is a status (the shield beside AC) that adds +2 AC and Shock immunity until your next turn.",
@@ -2668,7 +2686,7 @@
         "title": "Where to look",
         "items": {
           "party": "<strong>Party window:</strong> the Party button in the Actors sidebar shows everyone's HP, AC, saves and XP side by side, and lets the GM award XP and money and end the scene for everyone.",
-          "dragDamage": "<strong>Applying damage:</strong> use the buttons on an attack card, or drag a damage roll from chat onto a sheet to check it against that character first.",
+          "dragDamage": "<strong>Applying damage by dragging:</strong> drag an attack's chat card (or just its damage or Shock box) onto a character's sheet. The attack is checked against that character, and a window shows the calculated result to apply or another figure. No token or target is needed.",
           "themesGM": "<strong>Sheet themes:</strong> Configure Settings, Appearance has SWN, WWN, CWN and AWN looks for the sheets, and can theme the whole Foundry interface.",
           "themesPlayer": "<strong>Sheet themes:</strong> pick your own look under Configure Settings, Appearance, My Sheet Theme.",
           "levelUp": "<strong>Leveling:</strong> once XP reaches XP to level, a + button beside Level takes the character up. Every change is recorded in the Advancement Log on the Features tab.",

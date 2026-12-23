@@ -41,8 +41,10 @@
     }
   }
 
-  // A damage roll can be dragged onto an actor sheet to apply it.
-  .roll-damage[draggable="true"] {
+  // A damage roll, or the whole card it is on, can be dragged onto an actor
+  // sheet to apply it (chat.mjs _makeCardDraggable).
+  .roll-damage[draggable="true"],
+  &[data-swnr-damage-card] .chat-card {
     cursor: grab;
   }
 
@@ -674,6 +676,12 @@
       input[type="number"] {
         width: 5em;
         flex: 0 0 auto;
+      }
+
+      // The worked-out result, the one to apply unless the GM rules otherwise.
+      &.is-result {
+        padding-left: 4px;
+        border-left: 3px solid var(--color-border-highlight, var(--color-text-hyperlink, currentColor));
       }
     }
   }

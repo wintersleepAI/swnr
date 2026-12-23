@@ -67,7 +67,7 @@ export async function applyResultToActor(message, actor, { half = false } = {}) 
   if (!outcome) return false;
   const applied = index >= 0 ? message.getFlag("swnr", "attackApplied")?.[index] ?? null : null;
 
-  const options = applyOptions(attack, outcome, trauma);
+  const options = applyOptions(attack, actor, outcome, trauma);
   const choice = await promptApplyResult({ attack, actor, outcome, trauma, options, half, applied });
   if (!choice) return true;
 
@@ -85,6 +85,10 @@ export async function applyResultToActor(message, actor, { half = false } = {}) 
     });
   }
   const hpAfter = actor.system?.health?.value ?? null;
+  // The result negated the first Shock this round: that uses it up.
+  if (choice.id === "result" && outcome.usesShield && outcome.round) {
+    await actor.setFlag("swnr", "shockNegatedRound", outcome.round);
+  }
   if (index >= 0 && !applied) {
     await markAttackApplied(message, index, appliedRecord(outcome, option, amount));
   }
@@ -109,10 +113,11 @@ function isTraumatic(id, outcome) {
 
 /**
  * What the dialog offers to apply. Shock never causes a Traumatic Hit (AWN
- * p. 45), so a miss is not offered one.
+ * p. 45), so a miss is not offered one. A Traumatic Hit the Trauma Die did not
+ * earn is still offered, for the GM's call, and says so.
  * @returns {{id: string, amount: number|null, label: string}[]}
  */
-function applyOptions(attack, outcome, trauma) {
+function applyOptions(attack, actor, outcome, trauma) {
   const options = [];
   if (outcome.kind !== "pending") {
     options.push({ id: "result", amount: outcome.amount, label: t("optResult", { result: describeOutcome(outcome, true) }) });
@@ -127,7 +132,15 @@ function applyOptions(attack, outcome, trauma) {
     });
     if (traumaPossible) {
       const amount = traumaDamage(damage, trauma, true);
-      options.push({ id: "trauma", amount, label: t("optTrauma", { damage, rating: trauma.rating, amount }) });
+      const tr = traumaOutcome(trauma, actor);
+      let key = "optTrauma";
+      if (tr.immune) key = "optTraumaImmune";
+      else if (!tr.traumatic) key = "optTraumaNotHit";
+      options.push({
+        id: "trauma",
+        amount,
+        label: t(key, { damage, rating: trauma.rating, amount, total: trauma.total, tt: tr.tt }),
+      });
     }
   }
   if (attack.shock) {
@@ -182,6 +195,8 @@ function workingLines(attack, actor, outcome, trauma) {
   }
   if (outcome.shieldNote === "shield") lines.push(t("lineShield"));
   if (outcome.shieldNote === "dermal") lines.push(t("lineDermal"));
+  if (outcome.usesShield && outcome.reason === "shield") lines.push(t("lineShieldUsed"));
+  if (outcome.usesShield && outcome.reason === "dermal") lines.push(t("lineDermalUsed"));
   if (trauma && !outcome.hit) {
     lines.push(t("lineTraumaMiss", { total: trauma.total }));
   } else if (trauma) {
@@ -201,9 +216,9 @@ function workingLines(attack, actor, outcome, trauma) {
 async function promptApplyResult({ attack, actor, outcome, trauma, options, half, applied }) {
   const first = options[0]?.id;
   const radios = options.map((o) => `
-    <label class="apply-result-option">
+    <label class="apply-result-option${o.id === "result" ? " is-result" : ""}">
       <input type="radio" name="choice" value="${o.id}" data-amount="${o.amount ?? ""}"${o.id === first ? " checked" : ""}>
-      <span>${esc(o.label)}</span>
+      <span>${o.id === "result" ? `<strong>${esc(o.label)}</strong>` : esc(o.label)}</span>
       ${o.id === "custom" ? '<input type="number" name="custom" step="1" value="0">' : ""}
     </label>`).join("");
   const working = workingLines(attack, actor, outcome, trauma).map((l) => `<li>${l}</li>`).join("");

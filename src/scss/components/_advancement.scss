@@ -75,6 +75,40 @@ textarea.advancement-log {
   overflow-wrap: anywhere;
 }
 
+// The sheet display toggles under the advancement log (features.hbs): label
+// and checkbox on one row, the hint (if any) below. Scoped under .swnr to beat
+// the sheet's column-stacked .form-group (_forms.scss).
+.swnr .swnr-config-display {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px;
+
+  .form-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+    margin: 0;
+    padding: 1px 2px;
+
+    > label {
+      flex: 1 1 0;
+      min-width: 0;
+      margin: 0;
+    }
+
+    > .form-fields {
+      flex: 0 0 auto;
+      justify-content: flex-end;
+    }
+
+    > .hint {
+      flex: 0 0 100%;
+      margin: 0;
+    }
+  }
+}
+
 .feature-advancement .help-text {
   margin-top: 0;
 }

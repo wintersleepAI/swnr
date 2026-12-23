@@ -9,8 +9,10 @@
  *     the weapon's Shock AC.
  *   - A hit never does less than the Shock would have done to that target.
  *   - A readied shield negates the first melee Shock each round, and Dermal
- *     Armor II (`system.bonus.shockNegateFirst`) the first of any kind. Which
- *     Shock is the first is not tracked: the result only reminds.
+ *     Armor II (`system.bonus.shockNegateFirst`) the first of any kind. In a
+ *     combat the round it was used is kept in the actor's
+ *     `swnr.shockNegatedRound` flag; out of combat there is no round to count,
+ *     so the result only reminds.
  *   - Total Defense makes the target immune to Shock.
  *   - A Swarm Attack's Shock lands whatever the target's AC, shield or immunity
  *     to Shock. Only Total Defense stops it.
@@ -96,9 +98,24 @@ export function buildAttackFlag({
 }
 
 /**
+ * The combat round a token is in, as a key that changes each round.
+ * @param {TokenDocument|{actor: Actor}} token
+ * @returns {string|null}  Null out of combat.
+ */
+export function shockRoundKey(token) {
+  // An actor with no token in the scene stands in as { actor } alone.
+  if (!token?.id) return null;
+  // Not token.combatant: that only looks in the combat this user is viewing.
+  const combat = game.combats.find(
+    (c) => c.started && c.combatants.some((cb) => cb.tokenId === token.id && cb.sceneId === token.parent?.id)
+  );
+  return combat ? `${combat.id}.${combat.round}` : null;
+}
+
+/**
  * Might something negate this Shock? A readied shield negates the first melee
  * Shock a round (AWN p. 44), and `system.bonus.shockNegateFirst` (Dermal Armor
- * II) the first of any kind. Whether this is the first is left to the table.
+ * II) the first of any kind.
  * @param {object} attack  The message's swnr.attack flag.
  * @param {Actor} actor
  * @returns {"dermal"|"shield"|null}
@@ -134,9 +151,13 @@ function targetAc(attack, actor) {
  * @param {object} attack        The message's swnr.attack flag.
  * @param {TokenDocument} token  The target.
  * @param {number} ac            The target's AC against this attack.
- * @returns {{amount: number, reason: string|null, shieldNote?: "dermal"|"shield"|null}}
+ * @returns {{amount: number, reason: string|null, shieldNote?: "dermal"|"shield"|null,
+ *   usesShield?: boolean, round?: string|null}}
  *   `reason` says why there is none, or why it lands when it otherwise would not.
- *   `shieldNote` marks Shock a shield or Dermal Armor may negate.
+ *   `usesShield` and `round` mark Shock negated as the first this round: applying
+ *   the result records the round in the actor's `swnr.shockNegatedRound` flag.
+ *   `shieldNote` marks Shock a shield or Dermal Armor may negate out of combat,
+ *   where which Shock is the first cannot be told.
  */
 function shockOutcome(attack, token, ac) {
   const none = (reason, extra = {}) => ({ amount: 0, reason, ...extra });
@@ -152,7 +173,15 @@ function shockOutcome(attack, token, ac) {
   const tooHigh = shockAc > 0 && ac > shockAc;
   if (tooHigh && !(attack.shockAsAc10 && shockAc >= 10)) return none("ac");
 
-  return { amount, reason: tooHigh ? "ac10" : null, shieldNote: mayNegateShock(attack, actor) };
+  const negator = mayNegateShock(attack, actor);
+  if (negator) {
+    const round = shockRoundKey(token);
+    if (!round) return { amount, reason: tooHigh ? "ac10" : null, shieldNote: negator };
+    if (actor.getFlag("swnr", "shockNegatedRound") !== round) {
+      return none(negator, { usesShield: true, round });
+    }
+  }
+  return { amount, reason: tooHigh ? "ac10" : null, shieldNote: null };
 }
 
 /**
@@ -184,6 +213,8 @@ export function attackOutcome(attack, token, trauma = null) {
       amount: shock.amount,
       reason: shock.reason,
       shieldNote: shock.shieldNote ?? null,
+      usesShield: shock.usesShield === true,
+      round: shock.round ?? null,
     };
   }
   if (attack.damage === null || attack.damage === undefined) {
@@ -231,6 +262,8 @@ export function describeOutcome(outcome, showAc) {
       switch (outcome.reason) {
         case "totalDefense": return t("missTotalDefense");
         case "immune": return t("missImmune");
+        case "shield": return t("missShield");
+        case "dermal": return t("missDermal");
         case "ac": return showAc ? t("missAc", { ac: outcome.ac }) : t("missAcHidden");
         default: return t("miss");
       }
@@ -275,8 +308,9 @@ export function buildAttackOutcomes(message, onApply) {
     result.textContent = describeOutcome(outcome, actor?.isOwner === true);
     row.append(name, result);
 
-    // Something to do: damage or Shock to take.
-    const actionable = outcome.amount > 0;
+    // Something to do: damage or Shock to take, or a negated Shock to record.
+    const recordsShield = outcome.amount <= 0 && outcome.usesShield === true && !!outcome.round;
+    const actionable = outcome.amount > 0 || recordsShield;
     if (record) {
       const done = document.createElement("i");
       done.classList.add("fas", "fa-check", "attack-applied");
@@ -286,9 +320,12 @@ export function buildAttackOutcomes(message, onApply) {
       const button = document.createElement("button");
       button.type = "button";
       button.classList.add("attack-apply", "chat-button-small");
-      button.dataset.tooltip = game.i18n.format("swnr.chat.trauma.applyTo", { damage: outcome.amount, name: target.name });
+      button.dataset.tooltip = recordsShield
+        ? game.i18n.format("swnr.chat.attack.useShield", { name: target.name })
+        : game.i18n.format("swnr.chat.trauma.applyTo", { damage: outcome.amount, name: target.name });
       const icon = document.createElement("i");
-      icon.classList.add("fas", outcome.traumatic ? "fa-skull" : "fa-user-minus");
+      const glyph = recordsShield ? "fa-shield-halved" : (outcome.traumatic ? "fa-skull" : "fa-user-minus");
+      icon.classList.add("fas", glyph);
       button.append(icon);
       button.addEventListener("click", (event) => {
         event.stopPropagation();

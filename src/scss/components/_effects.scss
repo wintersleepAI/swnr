@@ -59,6 +59,27 @@
     }
   }
 
+  // Source and Duration: the same fixed widths in the header and the rows, so
+  // the columns line up whatever the effect's name or icon.
+  .effect-source,
+  .effect-duration {
+    min-width: 0;
+    padding: 0 4px;
+    overflow: hidden;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .effect-source {
+    flex: 0 0 140px;
+  }
+
+  .effect-duration {
+    flex: 0 0 90px;
+  }
+
   // Control Buttons
   .effect-controls {
     display: flex;
@@ -96,11 +117,11 @@
     font-size: 12px;
   }
 
-  // Section Header
+  // Section Header. The same side padding as the rows below it.
   .effects-header {
     height: 28px;
     margin: 2px 0;
-    padding: 0;
+    padding: 0 2px;
     align-items: center;
     background: rgba(0, 0, 0, 0.05);
     border: variables.$border-groove;
@@ -123,26 +144,48 @@
   padding: 0 8px;
 }
 
-.effects .item {
-  .effect-source,
-  .effect-duration,
-  .effect-controls {
-    text-align: center;
-    border-left: 1px solid #c9c7b8;
-    border-right: 1px solid #c9c7b8;
-    font-size: 12px;
-  }
-
-  .effect-controls {
-    border: none;
-  }
-}
-
 // An input holding the stored value while an active effect changes the
-// effective one (SWNBaseSheet#_showStoredValues). The tooltip gives the total.
-input.effect-modified {
-  border-style: dashed;
-  font-style: italic;
+// effective one (SWNBaseSheet#_showStoredValues): split into the editable base,
+// an arrow, and the effective value read-only. The split takes the input's
+// place, so it fills the same slot in a form group, a grid cell or a stat row.
+.effect-split {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 3px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+
+  > input.effect-modified {
+    flex: 1 1 0;
+    min-width: 1.75em;
+    border-style: dashed;
+  }
+
+  > input[type="checkbox"].effect-modified,
+  > input[type="checkbox"] ~ .effect-total {
+    flex: 0 0 auto;
+  }
+
+  .effect-arrow {
+    flex: 0 0 auto;
+    font-size: 0.7em;
+    opacity: 0.6;
+  }
+
+  .effect-total {
+    flex: 1 1 0;
+    min-width: 1.75em;
+    padding: 0 2px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    border: 1px solid var(--color-border, rgba(0, 0, 0, 0.25));
+    border-radius: 3px;
+    background: var(--color-bg-option, rgba(0, 0, 0, 0.05));
+    color: var(--color-text-hyperlink, currentColor);
+    cursor: help;
+  }
 }
 
 // Total Defense, beside AC in the sheet header (helpers/total-defense.mjs).

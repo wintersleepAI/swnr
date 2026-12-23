@@ -98,6 +98,7 @@
             {{localize "swnr.sheet.tweaks"}}
           </a>
         </div>
+      </li>
     </ol>
     <div id="tweaks">
       {{! Two-column layout for everything under tweaks }}
@@ -240,12 +241,29 @@
             placeholder="{{localize 'swnr.advancement.logPlaceholder'}}">{{system.advancementLog}}</textarea>
           {{/if}}
 
+          <!-- sheet display: which tabs, sections and pools the sheet shows -->
+          <ol class="items-list">
+            <li class="flexrow items-header">
+              <div class="item-name">{{localize 'swnr.sheet.configGroups.display'}}</div>
+            </li>
+          </ol>
+          <div class="swnr-config-display">
+            {{formGroup systemFields.tweak.fields.showCyberware value=system.tweak.showCyberware localize=true}}
+            {{formGroup systemFields.tweak.fields.showPsychic value=system.tweak.showPsychic localize=true}}
+            {{formGroup systemFields.tweak.fields.showArts value=system.tweak.showArts localize=true}}
+            {{formGroup systemFields.tweak.fields.showSpells value=system.tweak.showSpells localize=true}}
+            {{formGroup systemFields.tweak.fields.showAdept value=system.tweak.showAdept localize=true}}
+            {{formGroup systemFields.tweak.fields.showMutation value=system.tweak.showMutation localize=true}}
+            {{formGroup systemFields.tweak.fields.showPoolsInHeader value=system.tweak.showPoolsInHeader localize=true}}
+            {{formGroup systemFields.tweak.fields.showPoolsInPowers value=system.tweak.showPoolsInPowers localize=true}}
+            {{formGroup systemFields.tweak.fields.showPoolsInCombat value=system.tweak.showPoolsInCombat localize=true}}
+          </div>
         </aside>
         {{/unless}}
 
         {{! Main section with stats modifiers and tweaks }}
         <section class='main' style="flex: 2 1;">
-          <div class="flex flexcol" style="gap:12px;">
+          <div class="flex flexcol swnr-config-groups" style="gap:12px;">
             {{#if (eq actor.type "npc")}}
             {{! NPC-specific configuration - focus on power toggles }}
             <div class="grid grid-col3"> <!-- NPC Power toggles -->
@@ -285,16 +303,24 @@
             </div> <!-- End NPC Power toggles -->
             {{else}}
             {{! Character-specific configuration }}
-            <div class="grid grid-col3"> <!--Stats modifiers / features --> 
+            <div class="grid grid-col3"> <!-- Defense and combat -->
+              <h4 style="grid-column: 1 / -1;">{{localize 'swnr.sheet.configGroups.combat'}}</h4>
               {{formGroup systemFields.baseAc value=system.baseAc localize=true}}
-              {{formGroup systemFields.hitDie value=system.hitDie localize=true}}
-              {{formGroup systemFields.skillPointsPerLevel value=skillPointsPerLevel.skillPointsPerLevel.base hint=skillPointsPerLevel.skillPointsPerLevel.hint localize=true}}
-              {{formGroup systemFields.psySkillPointsPerLevel value=skillPointsPerLevel.psySkillPointsPerLevel.base hint=skillPointsPerLevel.psySkillPointsPerLevel.hint localize=true}}
               {{formGroup systemFields.traumaTarget value=system.traumaTarget localize=true}}
               {{#if gameSettings.useTrauma}}
               {{formGroup systemFields.traumaDieMod value=system.traumaDieMod localize=true}}
               {{/if}}
               {{formGroup systemFields.speed value=system.speed localize=true}}
+              {{formGroup systemFields.initiative.fields.mod value=system.initiative.mod localize=true}}
+              {{formGroup systemFields.tweak.fields.advInit value=system.tweak.advInit localize=true}}
+              {{formGroup systemFields.tweak.fields.modifiers.fields.unskilledPenalty value=system.tweak.modifiers.unskilledPenalty localize=true}}
+            </div> <!-- End Defense and combat -->
+
+            <div class="grid grid-col3"> <!-- Advancement and strain -->
+              <h4 style="grid-column: 1 / -1;">{{localize 'swnr.sheet.configGroups.advancement'}}</h4>
+              {{formGroup systemFields.hitDie value=system.hitDie localize=true}}
+              {{formGroup systemFields.skillPointsPerLevel value=skillPointsPerLevel.skillPointsPerLevel.base hint=skillPointsPerLevel.skillPointsPerLevel.hint localize=true}}
+              {{formGroup systemFields.psySkillPointsPerLevel value=skillPointsPerLevel.psySkillPointsPerLevel.base hint=skillPointsPerLevel.psySkillPointsPerLevel.hint localize=true}}
               {{formGroup systemFields.systemStrain.fields.permanent value=system.systemStrain.permanent localize=true}}
               <div class="form-group">
                 <label>{{localize 'SWN.Actor.base.FIELDS.systemStrain.cyberware'}}</label>
@@ -305,53 +331,18 @@
                   readonly
                 />
               </div>
-            </div> <!-- End Stats modifiers / features -->
-            
-            <div class="grid grid-col2"> <!-- Character Tweak options -->
-              {{formGroup systemFields.tweak.fields.advInit value=system.tweak.advInit localize=true}}
-              {{formGroup systemFields.initiative.fields.mod value=system.initiative.mod localize=true}}
-              {{!-- DEPRECATED {{formGroup systemFields.tweak.fields.debtDisplay value=system.tweak.debtDisplay localize=true}}
-              {{formGroup systemFields.tweak.fields.balanceDisplay value=system.tweak.balanceDisplay localize=true}}
-              {{formGroup systemFields.tweak.fields.owedDisplay value=system.tweak.owedDisplay localize=true}}      --}}
+            </div> <!-- End Advancement and strain -->
+
+            <div class="grid grid-col2"> <!-- Inventory -->
+              <h4 style="grid-column: 1 / -1;">{{localize 'swnr.sheet.configGroups.inventory'}}</h4>
               {{formGroup systemFields.tweak.fields.modifiers.fields.readied value=system.tweak.modifiers.readied localize=true}}
               {{formGroup systemFields.tweak.fields.modifiers.fields.stowed value=system.tweak.modifiers.stowed localize=true}}
-
-              <!-- Deprecated Currency Fields-->
-              <div class="flex flex-col items-center">
-                <label for="system.credits.debt">{{system.tweak.debtDisplay}} (deprecated)
-                </label>
-                {{formInput systemFields.credits.fields.debt value=system.credits.debt localize=true readonly=true}}
-
-              </div>
-              <div class="flex flex-col items-center">
-                <label for="system.credits.balance">{{system.tweak.balanceDisplay}} (deprecated)
-                </label>
-                {{formInput systemFields.credits.fields.balance value=system.credits.balance localize=true readonly=true}}
-
-              </div>
-              <div class="flex flex-col items-center">
-                <label for="system.credits.owed">{{system.tweak.owedDisplay}} (deprecated)
-                </label>
-                {{formInput systemFields.credits.fields.owed value=system.credits.owed localize=true readonly=true}}
-              </div>
-              {{!-- End Deprecated Currency Fields --}}
-
-              {{formGroup systemFields.tweak.fields.showCyberware value=system.tweak.showCyberware localize=true}}
-              {{formGroup systemFields.tweak.fields.showPsychic value=system.tweak.showPsychic localize=true}}
-              {{formGroup systemFields.tweak.fields.showArts value=system.tweak.showArts localize=true}}
-              {{formGroup systemFields.tweak.fields.showSpells value=system.tweak.showSpells localize=true}}
-              {{formGroup systemFields.tweak.fields.showAdept value=system.tweak.showAdept localize=true}}
-              {{formGroup systemFields.tweak.fields.showMutation value=system.tweak.showMutation localize=true}}
-              {{formGroup systemFields.tweak.fields.showPoolsInHeader value=system.tweak.showPoolsInHeader localize=true}}
-              {{formGroup systemFields.tweak.fields.showPoolsInPowers value=system.tweak.showPoolsInPowers localize=true}}
-              {{formGroup systemFields.tweak.fields.showPoolsInCombat value=system.tweak.showPoolsInCombat localize=true}}
               {{!-- {{formGroup systemFields.tweak.fields.extraHeader value=system.tweak.extraHeader localize=true}} --}}
               {{formGroup systemFields.tweak.fields.otherLabel value=system.tweak.otherLabel localize=true}}
               {{formGroup systemFields.tweak.fields.extraLabel value=system.tweak.extraLabel localize=true}}
-
-              {{formGroup systemFields.tweak.fields.modifiers.fields.unskilledPenalty value=system.tweak.modifiers.unskilledPenalty localize=true}}
-            </div> <!-- End Character Tweak options -->
+            </div> <!-- End Inventory -->
             {{/if}}
+
             {{! Bonuses: hand tweaks, and what active effects change. See docs/active-effects.md }}
             <div class="grid grid-col3 swnr-bonuses">
               <h4 style="grid-column: 1 / -1;" data-tooltip="{{localize 'swnr.effects.bonusHint'}}">{{localize 'swnr.effects.bonusHeading'}}</h4>
@@ -373,6 +364,29 @@
               {{formGroup systemFields.health.fields.max value=healthBonus.stored label="swnr.effects.rolledMaxHp" hint="swnr.effects.rolledMaxHpHint" localize=true}}
               {{/if}}
             </div>
+
+            {{#unless (eq actor.type "npc")}}
+            {{!-- DEPRECATED {{formGroup systemFields.tweak.fields.debtDisplay value=system.tweak.debtDisplay localize=true}}
+            {{formGroup systemFields.tweak.fields.balanceDisplay value=system.tweak.balanceDisplay localize=true}}
+            {{formGroup systemFields.tweak.fields.owedDisplay value=system.tweak.owedDisplay localize=true}}      --}}
+            <div class="grid grid-col3 swnr-config-deprecated"> <!-- Deprecated currency fields -->
+              <h4 style="grid-column: 1 / -1;">{{localize 'swnr.sheet.configGroups.deprecated'}}</h4>
+              <div class="flex flex-col items-center">
+                <label for="system.credits.debt">{{system.tweak.debtDisplay}}</label>
+                {{formInput systemFields.credits.fields.debt value=system.credits.debt localize=true readonly=true}}
+              </div>
+              <div class="flex flex-col items-center">
+                <label for="system.credits.balance">{{system.tweak.balanceDisplay}}</label>
+                {{formInput systemFields.credits.fields.balance value=system.credits.balance localize=true readonly=true}}
+              </div>
+              <div class="flex flex-col items-center">
+                <label for="system.credits.owed">{{system.tweak.owedDisplay}}</label>
+                {{formInput systemFields.credits.fields.owed value=system.credits.owed localize=true readonly=true}}
+              </div>
+            </div> <!-- End Deprecated currency fields -->
+            {{/unless}}
+          </div>
+        </section>
       </section>
     </div>
   </div> <!-- End Tweaks -->

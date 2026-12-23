@@ -26,6 +26,18 @@ export class SWNActiveEffect extends ActiveEffect {
     return super.isSuppressed || this.suppressedByItem;
   }
 
+  /**
+   * @override
+   * Core names the source from `origin` alone (the same on v13 and v14), and
+   * compendium effects carry no origin, so the sheets' Source column read
+   * "None". An effect on an item, or applied from one, is from that item.
+   */
+  get sourceName() {
+    if (this.parent?.documentName === "Item") return this.parent.name;
+    if (!this.origin && this.parent?.documentName === "Actor") return this.parent.name;
+    return super.sourceName;
+  }
+
   /** @returns {boolean} Is this effect held back by the state of its item? */
   get suppressedByItem() {
     const item = this.parent;
