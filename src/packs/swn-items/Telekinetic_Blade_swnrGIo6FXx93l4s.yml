@@ -1,0 +1,76 @@
+name: Telekinetic Blade
+type: weapon
+folder: OweUZxSfzsY4xsDh
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.1.0-beta
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_id: swnrGIo6FXx93l4s
+system:
+  ab: 0
+  ammo:
+    burst: false
+    longReload: false
+    max: 0
+    suppress: false
+    type: none
+    value: 0
+    current: null
+  cost: 60
+  damage: 1d8+1
+  description: >-
+    <p>Made by Telekinetic Armory while its Effort stays committed. It has a medium advanced
+    weapon's numbers (pick another advanced weapon by changing them) and uses Telekinesis as its
+    combat skill, with the better of Dexterity and Wisdom; change its attributes to use
+    Constitution.</p>
+  encumbrance: 1
+  location: other
+  isMelee: true
+  quality: stock
+  range:
+    max: 0
+    normal: 0
+  secondStat: wis
+  shock:
+    ac: 13
+    dmg: 2
+  skill: telekinesis
+  stat: dex
+  tl: 4
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  skillBoostsDamage: false
+  skillBoostsShock: false
+  remember:
+    use: false
+    burst: false
+    modifier: 0
+    isNonLethal: false
+  save: null
+  trauma:
+    die: 1d6
+  isTwoHanded: false
+  isNonLethal: false
+effects: []
+img: systems/swnr/assets/icons/game-icons.net/item-icons/weapon-white.svg
+ownership:
+  default: 0
+  iXDXVi7OlHcRwXw0: 3
+sort: 0
+_key: '!items!swnrGIo6FXx93l4s'

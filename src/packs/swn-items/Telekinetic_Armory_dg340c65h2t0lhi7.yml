@@ -2,7 +2,13 @@ name: Telekinetic Armory
 type: power
 img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
 folder: mOJTfIBCxT4AY88p
-flags: {}
+flags:
+  swnr:
+    grants:
+      - uuid: Compendium.swnr.swn-items.Item.swnrGIYYaHu8LBOm
+        when: committed
+      - uuid: Compendium.swnr.swn-items.Item.swnrGIo6FXx93l4s
+        when: committed
 _stats:
   compendiumSource: Compendium.swnr.psi-telekinesis.Item.dg340c65h2t0lhi7
   duplicateSource: null

@@ -240,3 +240,41 @@
     color: var(--color-text-hyperlink, currentColor);
   }
 }
+
+// Granted items on an item's Effects tab (helpers/granted-items.mjs).
+.grants-list {
+  margin-top: 8px;
+
+  .grant-when {
+    flex: 0 0 170px;
+    padding: 0 4px;
+    select { width: 100%; }
+  }
+
+  .grant-levels {
+    flex: 0 0 100px;
+    gap: 2px;
+    padding: 0 4px;
+    input { width: 46px; min-width: 0; text-align: center; }
+  }
+
+  .effects-header .grant-when,
+  .effects-header .grant-levels {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .grant-empty {
+    padding: 4px 6px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--color-text-secondary, currentColor);
+  }
+}
+
+.grant-note {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--color-text-secondary, currentColor);
+}

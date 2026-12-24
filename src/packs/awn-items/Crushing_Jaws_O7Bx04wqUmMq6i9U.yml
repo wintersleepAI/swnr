@@ -29,7 +29,11 @@ effects: []
 sort: 3000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    grants:
+      - uuid: Compendium.swnr.awn-items.Item.swnrGIdhH8tPVkte
+        when: always
 _stats:
   compendiumSource: null
   duplicateSource: null

@@ -89,6 +89,52 @@
   justify-content: center;
 }
 
+// The attribute table on the Features tab. The header bar and the six rows
+// share one set of columns, each as wide as its widest cell: a title that a
+// theme letters wider than the inputs below it, or a boost that an active
+// effect splits in two, widens the column for every row. Sized separately, the
+// bar outgrew the rows and its last title ran out of the sidebar.
+.stat-table {
+  display: grid;
+  // Each column is as wide as its widest cell. The cells must keep
+  // min-width: auto for that: a title with a min-width of its own would count
+  // as that wide and no wider, and overrun its column.
+  grid-template-columns: repeat(6, auto);
+  column-gap: 4px;
+
+  > .items-list,
+  > .stats,
+  .items-header,
+  .stat {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
+
+  // .items-list scrolls its overflow, which would cut a title off again.
+  > .items-list {
+    overflow: visible;
+  }
+
+  .stat {
+    align-items: center;
+  }
+
+  .stat-label {
+    padding-right: 0;
+  }
+
+  // Floors for the two columns that hold text alone, set on the rows so the
+  // titles above them still count at their full width.
+  .stat > .stat-label {
+    min-width: 52px;
+  }
+
+  .stat > .stat-mod {
+    min-width: 40px;
+  }
+}
+
 .resource-bar {
   /* Sets the position of the resource-bar and sets it to the proper size. */
   position: relative;

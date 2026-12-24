@@ -2,7 +2,13 @@ name: Body Arsenal Array
 type: cyberware
 img: systems/swnr/assets/icons/game-icons.net/item-icons/cyber-eye.svg
 folder: 7ZDHgPOCyrCRwTEX
-flags: {}
+flags:
+  swnr:
+    grants:
+      - uuid: Compendium.swnr.swn-items.Item.6gq70zz0hvxi0t4b
+        when: always
+      - uuid: Compendium.swnr.swn-items.Item.xcgo2seo7p31kafk
+        when: always
 _stats:
   compendiumSource: Compendium.swnr.cyberware.Item.4unn59nx5xchrvzk
   duplicateSource: null

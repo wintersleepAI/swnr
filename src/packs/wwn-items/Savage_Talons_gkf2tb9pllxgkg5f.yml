@@ -48,7 +48,23 @@ _stats:
   lastModifiedBy: null
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
-flags: {}
+flags:
+  swnr:
+    grants:
+      - uuid: Compendium.swnr.wwn-items.Item.a3a84ijn7of4006t
+        when: always
+        maxLevel: 2
+      - uuid: Compendium.swnr.wwn-items.Item.qgr81z4zuxbdqspr
+        when: always
+        minLevel: 3
+        maxLevel: 5
+      - uuid: Compendium.swnr.wwn-items.Item.kf13sqnmvcvg78w9
+        when: always
+        minLevel: 6
+        maxLevel: 8
+      - uuid: Compendium.swnr.wwn-items.Item.muaj8fcli0gc2u18
+        when: always
+        minLevel: 9
 effects: []
 ownership:
   default: 0

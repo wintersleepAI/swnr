@@ -34,6 +34,7 @@ const SECTIONS = [
       { id: "leveling" },
       { id: "initiative" },
       { id: "effects" },
+      { id: "grants" },
     ],
   },
   {

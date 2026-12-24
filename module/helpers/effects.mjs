@@ -37,13 +37,13 @@ export function prepareActiveEffectCategories(effects) {
 
   // Iterate over active effects, classifying them into categories
   for (const e of effects) {
-    if (e.disabled) categories.inactive.effects.push(e);
-    else if (e.isSuppressed) categories.waiting.effects.push(e);
-    else if (e.isTemporary) categories.temporary.effects.push(e);
-    else categories.passive.effects.push(e);
+    if (e.disabled) {categories.inactive.effects.push(e);}
+    else if (e.isSuppressed) {categories.waiting.effects.push(e);}
+    else if (e.isTemporary) {categories.temporary.effects.push(e);}
+    else {categories.passive.effects.push(e);}
   }
 
-  if (!categories.waiting.effects.length) delete categories.waiting;
+  if (!categories.waiting.effects.length) {delete categories.waiting;}
 
   // Sort each category
   for (const c of Object.values(categories)) {

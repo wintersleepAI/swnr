@@ -3,6 +3,7 @@ import { rememberEncumbrance, noticeEncumbranceChange } from '../helpers/encumbr
 import { applyLevelProgression } from '../helpers/level-progression.mjs';
 import { logChanges, notifyFeatureGains, notifyLevelGains, offerFeatureAdvancement, revealPowerTypes } from '../helpers/advancement.mjs';
 import { skillRefKey } from '../helpers/utils.mjs';
+import { actorChangeNeedsSync, itemsNeedSync, syncGrantedItems } from '../helpers/granted-items.mjs';
 
 /**
  * Every skill in the configured skill lists, as [key, name] pairs for roll data.
@@ -106,6 +107,10 @@ export class SWNActor extends Actor {
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     noticeEncumbranceChange(this, userId);
+    // A level window or a commitment a granted item depends on may have changed.
+    if (userId === game.user.id && actorChangeNeedsSync(this, changed)) {
+      syncGrantedItems(this);
+    }
     if (options.swnrLevelChange) {
       Hooks.callAll("swnr.levelChange", this, { ...options.swnrLevelChange, userId });
       // Going up: offer the user who levelled the character a hit point roll.
@@ -132,18 +137,32 @@ export class SWNActor extends Actor {
       // Show the spells, arts or psychic sections of the Powers tab they use.
       revealPowerTypes(this, documents);
     }
+    // Items given by the items just added (helpers/granted-items.mjs).
+    if (collection === "items" && userId === game.user.id && parent === this
+        && !options.swnrGrantSync && itemsNeedSync(documents)) {
+      syncGrantedItems(this);
+    }
   }
 
   /** @override */
   _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
     super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
     noticeEncumbranceChange(this, userId);
+    // Grants edited, or cyberware switched off or on.
+    if (collection === "items" && userId === game.user.id && parent === this && itemsNeedSync(documents, changes)) {
+      syncGrantedItems(this);
+    }
   }
 
   /** @override */
   _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
     super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     noticeEncumbranceChange(this, userId);
+    // What a deleted item granted goes with it.
+    if (collection === "items" && userId === game.user.id && parent === this
+        && !options.swnrGrantSync && itemsNeedSync(documents)) {
+      syncGrantedItems(this);
+    }
   }
 
   /**

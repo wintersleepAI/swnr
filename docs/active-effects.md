@@ -206,6 +206,11 @@ copies them into the item sources under `src/packs/`:
 table (pack-effects.data.mjs)  →  add-pack-effects  →  src/packs/*.yml  →  pack-compendium  →  packs/
 ```
 
+The items that carry no effect, and why, are listed in
+[effect-coverage.md](effect-coverage.md), generated from
+`scripts/effect-coverage.data.mjs` by `npm run effect-coverage`. When an item
+gains an effect here, take its verdict out there (the check says so).
+
 ### The table
 
 The file exports one object, `PACK_EFFECTS`. It has two levels: the pack folder,

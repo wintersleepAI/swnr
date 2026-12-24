@@ -1,0 +1,76 @@
+name: Natural Projectiles (L6)
+type: weapon
+_id: swnrGIS6grXlfYXP
+img: systems/swnr/assets/icons/game-icons.net/weapons-icons/lee-enfield.svg
+folder: CMNCG1MBuWy4IJK1
+system:
+  description: >-
+    <p>A natural projectile or energy weapon, given by the Natural Projectiles mutation: a rifle's
+    numbers, no penalty in melee, and no ammunition to track. The mutation's hit and damage bonus
+    grows at levels 3, 6 and 9, and each step is its own item.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 2
+  cost: 200
+  tl: 2
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  stat: dex
+  secondStat: null
+  skill: shoot
+  skillBoostsDamage: false
+  skillBoostsShock: false
+  shock:
+    dmg: '0'
+    ac: 10
+  ab: '2'
+  ammo:
+    longReload: false
+    suppress: false
+    type: none
+    max: 6
+    value: 6
+    burst: false
+    current: null
+  range:
+    normal: 200
+    max: 400
+  damage: 1d10+4
+  remember:
+    use: false
+    burst: false
+    modifier: 0
+    isNonLethal: false
+  save: null
+  trauma:
+    die: 1d8
+    rating: 3
+  isTwoHanded: false
+  isNonLethal: false
+  isMelee: false
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.348'
+  systemId: swnr
+  systemVersion: 2.3.2
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrGIS6grXlfYXP'

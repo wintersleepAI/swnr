@@ -82,6 +82,19 @@ jobs:
         run: |
           npm run check-pack-effects
 
+      # Fails the release if scripts/pack-grants.data.mjs was edited without
+      # running `npm run add-pack-grants`.
+      - name: Check pack grants match their table
+        run: |
+          npm run check-pack-grants
+
+      # Fails the release if a feature, cyberware or power without effects has
+      # no verdict in scripts/effect-coverage.data.mjs, or docs/effect-coverage.md
+      # was not regenerated (`npm run effect-coverage`).
+      - name: Check effect coverage is current
+        run: |
+          npm run check-effect-coverage
+
       - name: Run pack-compendium
         run: |
           npm run pack-compendium

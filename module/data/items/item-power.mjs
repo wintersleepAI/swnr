@@ -2,8 +2,19 @@ import SWNItemBase from './base-item.mjs';
 import SWNShared from '../shared.mjs';
 import { applyChatMessageMode, getChatMessageMode } from '../../helpers/utils.mjs';
 import { activateOnUseEffects } from '../../documents/active-effect.mjs';
+import { grantOnUse } from '../../helpers/granted-items.mjs';
 
 export default class SWNPower extends SWNItemBase {
+  /**
+   * The power was used and its cost paid: switch on its onUse effects and add
+   * the items it grants on use (helpers/granted-items.mjs).
+   * @param {Item} power
+   */
+  static async _onUsed(power) {
+    await activateOnUseEffects(power);
+    await grantOnUse(power);
+  }
+
   static LOCALIZATION_PREFIXES = [
     'SWN.Item.base',
     'SWN.Item.Power',
@@ -312,7 +323,7 @@ export default class SWNPower extends SWNItemBase {
 
     // Effects flagged onUse start once the cost is paid: now, unless part of it
     // is left for the card's button (_performUseForChatUpdate).
-    if (!this._hasManualCost()) await activateOnUseEffects(item);
+    if (!this._hasManualCost()) await SWNPower._onUsed(item);
     
     return {
       success: true,
@@ -327,7 +338,7 @@ export default class SWNPower extends SWNItemBase {
    */
   async _executePassivePower() {
     const result = await this._executePowerEffect([]);
-    await activateOnUseEffects(this.parent);
+    await SWNPower._onUsed(this.parent);
     return {
       success: true,
       passive: true,
@@ -392,7 +403,7 @@ export default class SWNPower extends SWNItemBase {
       consumptionResults.push(result);
     }
 
-    if (consumptionResults.length) await activateOnUseEffects(item);
+    if (consumptionResults.length) await SWNPower._onUsed(item);
 
     // Don't roll dice - chat handler will preserve existing roll
     return {

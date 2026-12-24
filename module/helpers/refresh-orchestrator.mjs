@@ -7,6 +7,7 @@ import {
 } from './refresh-helpers.mjs';
 import { sceneEndLethalityUpdate } from './lethality.mjs';
 import { endSceneEffects } from '../documents/active-effect.mjs';
+import { endSceneGrants } from './granted-items.mjs';
 
 /**
  * Refresh a single actor by cadence with optional frail rest.
@@ -55,6 +56,9 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
   // Effects that last the rest of the scene (flags.swnr.untilSceneEnd) end with it.
   // Effects held by a commitment (whileCommitted) stop as its release above lands.
   engineResult.effectsEnded = cadence === 'commit' ? [] : await endSceneEffects(actor);
+  // Items granted for the scene (granted-items.mjs) go too. Those held by a
+  // commitment go by themselves once its release lands on the actor.
+  engineResult.grantsEnded = cadence === 'commit' ? [] : await endSceneGrants(actor);
 
   // 3) Per-actor chat
   if (createChat) {
@@ -83,6 +87,10 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
     if (engineResult.effectsEnded.length > 0) {
       const names = engineResult.effectsEnded.map((n) => foundry.utils.escapeHTML(n)).join(', ');
       details += `<li>${game.i18n.format('swnr.effects.sceneEnded', { names })}</li>`;
+    }
+    if (engineResult.grantsEnded.length > 0) {
+      const names = engineResult.grantsEnded.map((n) => foundry.utils.escapeHTML(n)).join(', ');
+      details += `<li>${game.i18n.format('swnr.grants.sceneEnded', { names })}</li>`;
     }
 
     const content = `<div class="refresh-summary">

@@ -2342,6 +2342,26 @@
       },
       "sceneEnded": "Effects ended with the scene: {names}"
     },
+    "grants": {
+      "title": "Granted Items",
+      "whenLabel": "When",
+      "levels": "Levels",
+      "fromLevel": "from",
+      "toLevel": "to",
+      "when": {
+        "always": "While owned",
+        "scene": "On use, for the scene",
+        "committed": "On use, while committed"
+      },
+      "empty": "Drop a weapon, armor or other item here to give it to whoever owns this.",
+      "remove": "Stop granting this item",
+      "notFound": "Item not found",
+      "grantedBy": "Granted by {name}: it goes when that does.",
+      "goneGranter": "an item no longer on this actor",
+      "ownedDrop": "Drop the item from a compendium or the Items directory, not from a character.",
+      "missing": "{name} grants an item that cannot be found: {uuid}",
+      "sceneEnded": "Items gone with the scene: {names}"
+    },
     "chat": {
       "dicepool": "Dice Pool",
       "difficulty": "Difficulty",
@@ -2506,6 +2526,11 @@
       "level": "Current Level"
     },
     "item": {
+      "gmNotes": {
+        "label": "GM Notes",
+        "add": "Add GM note",
+        "visible": "Visible to players"
+      },
       "bundledCount": "Bundle Count",
       "cost": "Cost",
       "encumbrance": "Encumbrance",
@@ -2680,12 +2705,13 @@
           "radiation": "<strong>Radiation saves</strong> (AWN): a button beside the saves rolls the save and applies System Strain or Constitution loss.",
           "leveling": "<strong>Level advancement.</strong> Classes, foci and edges set attack bonus, hit die and saves by level, and going up a level adds skill points and offers a hit point roll.",
           "initiative": "<strong>Initiative by side</strong> (WWN, CWN, AWN) or individual, with an option to reroll each round. PCs win ties.",
-          "effects": "<strong>Active effects</strong> on about 120 compendium items: attribute bonuses, AC, Shock immunity, hit points, skill points and more apply as soon as the item is on the sheet."
+          "effects": "<strong>Active effects</strong> on about 120 compendium items: attribute bonuses, AC, Shock immunity, hit points, skill points and more apply as soon as the item is on the sheet.",
+   "grants": "<strong>Items that bring their own weapon.</strong> Body Blades, Savage Claws, Natural Weaponry, Body Arsenal Array and other cyberware, mutations and powers add their weapon to the sheet, readied, and take it away when they go. Conjured ones (Accursed Blade, Telekinetic Armory) appear when the power is used and go when its Effort is released. Drop an item on the Effects tab of any feature, cyberware or power to have it grant that item too."
         }
       },
       "compendium": {
         "title": "Re-add items from the compendiums",
-        "body": "<p>Items already on your characters are copies made before these features existed, so they do not carry the new effects or level advancement. To pick them up:</p>",
+        "body": "<p>Items already on your characters are copies made before these features existed, so they do not carry the new effects, granted weapons or level advancement. To pick them up:</p>",
         "items": {
           "features": "Replace foci, edges, origin foci, mutations and cyberware with fresh copies from the compendiums. Note any changes you made to the old copies first.",
           "classes": "Add a Class or Edges (SWN and WWN classes are in the SWN and WWN Items compendiums, edges in AWN and CWN) to set attack bonus, hit die and saves from level, or build your own from the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.LvlAdvancementJ1]{Level Advancement} guide.",

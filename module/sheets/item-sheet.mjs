@@ -1,6 +1,10 @@
 import { prepareActiveEffectCategories } from '../helpers/effects.mjs';
 import { getGameSettings } from '../helpers/register-settings.mjs';
 import { checkboxFieldWidget, groupFieldWidget } from '../helpers/handlebar.mjs';
+import { GRANT_TIMINGS, grantedBy, grantsOf } from '../helpers/granted-items.mjs';
+
+/** Item types that can give their owner other items (helpers/granted-items.mjs). */
+const GRANTER_TYPES = ['feature', 'cyberware', 'power'];
 
 
 const { api, sheets } = foundry.applications;
@@ -13,6 +17,13 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
   sheets.ItemSheetV2
 ) {
   #dragDrop;
+
+  /**
+   * Whether the GM notes are open, once the user has opened or closed them.
+   * Until then they are open exactly when there is a note.
+   * @type {boolean|null}
+   */
+  #gmNotesOpen = null;
   
   constructor(options = {}) {
     super(options);
@@ -32,6 +43,8 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
       removePool: this._onRemovePool,
       addConsumption: this._onAddConsumption,
       removeConsumption: this._onRemoveConsumption,
+      removeGrant: this._onRemoveGrant,
+      viewGrant: this._onViewGrant,
     },
     form: {
       submitOnChange: true,
@@ -168,8 +181,9 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
     // Control which parts show based on document subtype
     switch (this.document.type) {
       case 'feature':
+        // Features and powers are read far more than they are configured, so
+        // they open on the description.
         options.parts.push('attributesFeature');
-        options.defaultTab = 'attributes';
         break;
       case 'item':
         options.parts.push('attributesItem');
@@ -177,7 +191,6 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
         break;
       case 'power':
         options.parts.push('attributesPower');
-        options.defaultTab = 'attributes';
         break;
       case 'weapon':
         options.parts.push('attributesWeapons');
@@ -292,11 +305,18 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
             relativeTo: this.item,
           }
         );
+        {
+          const hasNotes = !!this.item.system.gmNotes?.trim();
+          context.gmNotesEmpty = !hasNotes;
+          context.showGMNotes = game.user.isGM || (this.item.system.showGMNotes && hasNotes);
+          context.gmNotesOpen = this.#gmNotesOpen ?? hasNotes;
+        }
         break;
       case 'effects':
         context.tab = context.tabs[partId];
         // Prepare active effects for easier access
         context.effects = prepareActiveEffectCategories(this.item.effects);
+        Object.assign(context, this._grantsContext());
         break;
     }
     return context;
@@ -390,7 +410,21 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
    */
   _onRender(context, options) {
     this.#dragDrop.forEach((d) => d.bind(this.element));
-    
+
+    // GM notes: every change submits and redraws the sheet, so keep the block
+    // as the user left it, and put the cursor in the box when they open it.
+    const gmNotes = this.element.querySelector('details.gm-notes');
+    if (gmNotes) {
+      gmNotes.addEventListener('toggle', () => {
+        this.#gmNotesOpen = gmNotes.open;
+      });
+      gmNotes.querySelector('summary')?.addEventListener('click', () => {
+        // The click arrives before the block changes: closed means it is opening.
+        if (gmNotes.open) return;
+        setTimeout(() => gmNotes.querySelector('textarea:not([readonly])')?.focus(), 0);
+      });
+    }
+
     // Add consumption field handlers for power items
     if (this.document.type === "power") {
       this._setupConsumptionFieldHandlers();
@@ -400,6 +434,83 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
     if (['item', 'armor', 'weapon'].includes(this.document.type)) {
       this._setupContainerHandlers();
     }
+
+    // Granted items: their timing and levels are saved by hand, not by the form.
+    for (const input of this.element.querySelectorAll('[data-grant-field]')) {
+      input.addEventListener('change', (event) => {
+        event.stopPropagation();
+        this._onChangeGrant(event.currentTarget);
+      });
+    }
+  }
+
+  /**
+   * The Granted items section of the Effects tab: what this item gives its
+   * owner, or, on a copy, what gave it. See helpers/granted-items.mjs.
+   */
+  _grantsContext() {
+    const canGrant = GRANTER_TYPES.includes(this.item.type);
+    const timings = GRANT_TIMINGS.map((value) => ({ value, label: game.i18n.localize(`swnr.grants.when.${value}`) }));
+    const grants = canGrant ? grantsOf(this.item).map((g, index) => {
+      const source = fromUuidSync(g.uuid, { strict: false });
+      return {
+        ...g,
+        index,
+        name: source?.name ?? g.uuid,
+        img: source?.img ?? 'icons/svg/item-bag.svg',
+        missing: !source,
+        timings: timings.map((t) => ({ ...t, selected: t.value === g.when })),
+        minLevel: g.minLevel || '',
+        maxLevel: g.maxLevel || '',
+      };
+    }) : [];
+    const from = grantedBy(this.item);
+    const granter = from && this.item.actor?.items.get(from.item);
+    return {
+      canGrant,
+      grants,
+      grantedByName: from ? (granter?.name ?? game.i18n.localize('swnr.grants.goneGranter')) : null,
+    };
+  }
+
+  /** Save one field of a grant (its timing or a level bound). */
+  async _onChangeGrant(input) {
+    if (!this.isEditable) {
+      return;
+    }
+    const grants = foundry.utils.deepClone(this.item.flags?.swnr?.grants ?? []);
+    const grant = grants[Number(input.dataset.index)];
+    if (!grant) {
+      return;
+    }
+    const field = input.dataset.grantField;
+    if (field === 'when') {
+      grant.when = GRANT_TIMINGS.includes(input.value) ? input.value : 'always';
+    } else if (field === 'minLevel' || field === 'maxLevel') {
+      const n = Math.max(0, Math.floor(Number(input.value) || 0));
+      if (n) {
+        grant[field] = n;
+      } else {
+        delete grant[field];
+      }
+    }
+    await this.item.update({ 'flags.swnr.grants': grants });
+  }
+
+  /** Take an item off this item's grants. */
+  static async _onRemoveGrant(event, target) {
+    if (!this.isEditable) {
+      return;
+    }
+    const grants = foundry.utils.deepClone(this.item.flags?.swnr?.grants ?? []);
+    grants.splice(Number(target.dataset.index), 1);
+    await this.item.update({ 'flags.swnr.grants': grants });
+  }
+
+  /** Open the item a grant copies. */
+  static async _onViewGrant(event, target) {
+    const doc = await fromUuid(target.dataset.uuid);
+    doc?.sheet?.render(true);
   }
 
   _setupConsumptionFieldHandlers() {
@@ -1013,6 +1124,27 @@ export class SWNItemSheet extends api.HandlebarsApplicationMixin(
    */
   async _onDropItem(event, data) {
     if (!this.item.isOwner) return false;
+    // An item dropped on a feature, cyberware or power is one it gives its owner.
+    if (!GRANTER_TYPES.includes(this.item.type) || !data?.uuid) {
+      return false;
+    }
+    const dropped = await fromUuid(data.uuid);
+    if (!dropped || dropped.documentName !== 'Item' || dropped.uuid === this.item.uuid) {
+      return false;
+    }
+    // A copy on an actor is not a stable source: point at what it was copied from.
+    const uuid = dropped.parent ? (dropped._stats?.compendiumSource ?? null) : dropped.uuid;
+    if (!uuid) {
+      ui.notifications.warn(game.i18n.localize('swnr.grants.ownedDrop'));
+      return false;
+    }
+    const grants = foundry.utils.deepClone(this.item.flags?.swnr?.grants ?? []);
+    if (grants.some((g) => g?.uuid === uuid)) {
+      return false;
+    }
+    grants.push({ uuid, when: 'always' });
+    await this.item.update({ 'flags.swnr.grants': grants });
+    return true;
   }
 
   /* -------------------------------------------- */

@@ -41,7 +41,13 @@ _stats:
   lastModifiedBy: null
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
-flags: {}
+flags:
+  swnr:
+    grants:
+      - uuid: Compendium.swnr.wwn-items.Item.gr9xai4e749egpzf
+        when: committed
+      - uuid: Compendium.swnr.wwn-items.Item.wfh331ib04mz3dah
+        when: committed
 effects: []
 ownership:
   default: 0

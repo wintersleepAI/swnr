@@ -8,6 +8,9 @@ Survey of 2026-12-23: every power item in `swn-items`, `wwn-items` and
 `awn-items` (CWN has none). AWN's powers are all mutations, which are permanent
 and are covered in active-effects.md, so they are not listed here.
 
+Every feature, piece of cyberware and power without an effect, with a verdict
+for each (including the gaps below), is in [effect-coverage.md](effect-coverage.md).
+
 ## Done
 
 | Power | Game | Effect | Starts | Ends |

@@ -428,3 +428,71 @@ input[type="checkbox"].small-checkbox {
     border: 1px dashed var(--color-border-dark-tertiary);
   }
 }
+
+// GM notes under an item's description (templates/item/description.hbs).
+// With no note the block is closed and its summary reads as an "Add GM note"
+// button; with one, or once opened, it sits under a "GM Notes" title.
+.gm-notes {
+  margin-top: 10px;
+
+  > summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 2px;
+  }
+
+  .gm-notes-add {
+    display: none;
+  }
+
+  &.empty:not([open]) {
+    > summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px dashed currentColor;
+      border-radius: 4px;
+      font-weight: normal;
+      opacity: 0.6;
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+      }
+
+      // The plus stands in for the disclosure triangle.
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    .gm-notes-add {
+      display: inline;
+    }
+
+    .gm-notes-title {
+      display: none;
+    }
+  }
+
+  .gm-notes-visible {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 2px 0 4px;
+    font-size: var(--font-size-12, 12px);
+
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 5em;
+    resize: vertical;
+  }
+}

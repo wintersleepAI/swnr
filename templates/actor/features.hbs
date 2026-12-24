@@ -105,6 +105,8 @@
       <section class='sheet-cols'>
         {{#unless (eq actor.type "npc")}}
         <aside class='sidebar' style="flex: 0 1 300px;margin-right:4px;">
+          {{! One grid for the header bar and the rows, so the columns line up (.stat-table) }}
+          <div class="stat-table">
           <ol class="items-list">
             <li class="flexrow items-header">
               <div class="stat-label">{{localize 'swnr.sheet.stats'}}
@@ -171,6 +173,7 @@
                 </div>
               </div>
             {{/each}}
+          </div>
           </div>
           <!-- save modifiers -->
           <ol class="items-list">

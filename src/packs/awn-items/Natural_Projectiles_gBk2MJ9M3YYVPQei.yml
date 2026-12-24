@@ -28,7 +28,23 @@ effects: []
 sort: 6000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    grants:
+      - uuid: Compendium.swnr.awn-items.Item.swnrGIMMWEZcOn5j
+        when: always
+        maxLevel: 2
+      - uuid: Compendium.swnr.awn-items.Item.swnrGInRqLIlgvur
+        when: always
+        minLevel: 3
+        maxLevel: 5
+      - uuid: Compendium.swnr.awn-items.Item.swnrGIS6grXlfYXP
+        when: always
+        minLevel: 6
+        maxLevel: 8
+      - uuid: Compendium.swnr.awn-items.Item.swnrGIMyTHdWjpbA
+        when: always
+        minLevel: 9
 _stats:
   compendiumSource: null
   duplicateSource: null

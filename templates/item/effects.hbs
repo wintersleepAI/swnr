@@ -85,4 +85,42 @@
       </ol>
     {{/each}}
   </ol>
+  {{#if grantedByName}}
+  <p class='grant-note'><i class='fas fa-link'></i> {{localize 'swnr.grants.grantedBy' name=grantedByName}}</p>
+  {{/if}}
+  {{#if canGrant}}
+  <ol class='effects-list grants-list'>
+    <li class='effects-header flexrow'>
+      <div class='effect-name flexrow'>{{localize 'swnr.grants.title'}}</div>
+      <div class='grant-when'>{{localize 'swnr.grants.whenLabel'}}</div>
+      <div class='grant-levels'>{{localize 'swnr.grants.levels'}}</div>
+      <div class='effect-controls flexrow'></div>
+    </li>
+    {{#each grants as |grant|}}
+    <li class='effect flexrow' data-grant-index='{{grant.index}}'>
+      <div class='effect-name flexrow'>
+        <img class='effect-image' src='{{grant.img}}' height="24" width="24"/>
+        <a class='effect-title' data-action='viewGrant' data-uuid='{{grant.uuid}}'>{{grant.name}}</a>
+        {{#if grant.missing}}<span class='effect-reason'>{{localize 'swnr.grants.notFound'}}</span>{{/if}}
+      </div>
+      <div class='grant-when'>
+        <select data-grant-field='when' data-index='{{grant.index}}' {{#unless @root.editable}}disabled{{/unless}}>
+          {{#each grant.timings as |t|}}<option value='{{t.value}}' {{#if t.selected}}selected{{/if}}>{{t.label}}</option>{{/each}}
+        </select>
+      </div>
+      <div class='grant-levels flexrow'>
+        <input type='number' min='0' step='1' data-grant-field='minLevel' data-index='{{grant.index}}' value='{{grant.minLevel}}' placeholder='{{localize "swnr.grants.fromLevel"}}' {{#unless @root.editable}}disabled{{/unless}}/>
+        <input type='number' min='0' step='1' data-grant-field='maxLevel' data-index='{{grant.index}}' value='{{grant.maxLevel}}' placeholder='{{localize "swnr.grants.toLevel"}}' {{#unless @root.editable}}disabled{{/unless}}/>
+      </div>
+      <div class='effect-controls flexrow'>
+        {{#if @root.editable}}
+        <a class='effect-control' data-action='removeGrant' data-index='{{grant.index}}' data-tooltip='{{localize "swnr.grants.remove"}}'><i class='fas fa-trash'></i></a>
+        {{/if}}
+      </div>
+    </li>
+    {{else}}
+    <li class='grant-empty'>{{localize 'swnr.grants.empty'}}</li>
+    {{/each}}
+  </ol>
+  {{/if}}
 </section>

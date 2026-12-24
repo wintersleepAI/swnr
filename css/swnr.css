@@ -1976,6 +1976,56 @@
   border-radius: 3px;
   border: 1px dashed var(--color-border-dark-tertiary);
 }
+.swnr .gm-notes {
+  margin-top: 10px;
+}
+.swnr .gm-notes > summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 2px;
+}
+.swnr .gm-notes .gm-notes-add {
+  display: none;
+}
+.swnr .gm-notes.empty:not([open]) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px dashed currentColor;
+  border-radius: 4px;
+  font-weight: normal;
+  opacity: 0.6;
+}
+.swnr .gm-notes.empty:not([open]) > summary:hover, .swnr .gm-notes.empty:not([open]) > summary:focus-visible {
+  opacity: 1;
+}
+.swnr .gm-notes.empty:not([open]) > summary::-webkit-details-marker {
+  display: none;
+}
+.swnr .gm-notes.empty:not([open]) .gm-notes-add {
+  display: inline;
+}
+.swnr .gm-notes.empty:not([open]) .gm-notes-title {
+  display: none;
+}
+.swnr .gm-notes .gm-notes-visible {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 4px;
+  font-size: var(--font-size-12, 12px);
+}
+.swnr .gm-notes .gm-notes-visible input[type=checkbox] {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.swnr .gm-notes textarea {
+  width: 100%;
+  min-height: 5em;
+  resize: vertical;
+}
 .swnr .resource-label {
   font-weight: bold;
 }
@@ -2043,6 +2093,34 @@
   text-align: center;
   white-space: nowrap;
   justify-content: center;
+}
+.swnr .stat-table {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  column-gap: 4px;
+}
+.swnr .stat-table > .items-list,
+.swnr .stat-table > .stats,
+.swnr .stat-table .items-header,
+.swnr .stat-table .stat {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+}
+.swnr .stat-table > .items-list {
+  overflow: visible;
+}
+.swnr .stat-table .stat {
+  align-items: center;
+}
+.swnr .stat-table .stat-label {
+  padding-right: 0;
+}
+.swnr .stat-table .stat > .stat-label {
+  min-width: 52px;
+}
+.swnr .stat-table .stat > .stat-mod {
+  min-width: 40px;
 }
 .swnr .resource-bar {
   /* Sets the position of the resource-bar and sets it to the proper size. */
@@ -2697,6 +2775,43 @@
 }
 .swnr .total-defense-toggle.active {
   color: var(--color-text-hyperlink, currentColor);
+}
+.swnr .grants-list {
+  margin-top: 8px;
+}
+.swnr .grants-list .grant-when {
+  flex: 0 0 170px;
+  padding: 0 4px;
+}
+.swnr .grants-list .grant-when select {
+  width: 100%;
+}
+.swnr .grants-list .grant-levels {
+  flex: 0 0 100px;
+  gap: 2px;
+  padding: 0 4px;
+}
+.swnr .grants-list .grant-levels input {
+  width: 46px;
+  min-width: 0;
+  text-align: center;
+}
+.swnr .grants-list .effects-header .grant-when,
+.swnr .grants-list .effects-header .grant-levels {
+  font-size: 12px;
+  text-align: center;
+}
+.swnr .grants-list .grant-empty {
+  padding: 4px 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--color-text-secondary, currentColor);
+}
+.swnr .grant-note {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--color-text-secondary, currentColor);
 }
 .swnr .portrait-button {
   position: absolute;

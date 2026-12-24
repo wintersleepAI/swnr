@@ -4,39 +4,34 @@
   data-group='primary'
   data-tab='description'
 >
-<!-- check if GM --> 
-{{#if (or isGM system.showGMNotes)}}
-<div class="flex flex-col">
-  <div class="grid grid-cols-2">
-    <span><h4 style="margin-bottom: 2px;">GM Notes</h4></span>
-    {{#if isGM}}
-    <span>GM notes visible to players: 
-      {{formInput systemFields.showGMNotes value=system.showGMNotes}}
-    </span>
-    {{/if}}
-  </div>
-  <div class="grid-span-2">
-    <textarea name="system.gmNotes" rows="4" cols="40" {{#unless isGM}}readonly{{/unless}}>{{system.gmNotes}}</textarea>
-  </div>
-</div>
-{{/if}}
-
-
-<h4 style="margin: 2px;">Description</h4>
+  <h4 style="margin: 2px;">{{localize 'SWN.Item.Tabs.Description'}}</h4>
   {{! Editors must receive enriched text data from getData to properly handle rolls, UUID links, etc. }}
   <div class="editor">
-    {{#if editable}} 
+    {{#if editable}}
       <prose-mirror name="system.description" data-document-u-u-i-d="{{item.uuid}}" value="{{system.description}}" collaborate="true" toggled="true">
         {{{enrichedDescription}}}
       </prose-mirror>
-  </div>
-  <div class="editor">
-      <div class="editor-content">
-      {{else}} {{{enrichedDescription}}}
-      {{/if}}
-    </div>
+    {{else}}
+      <div class="editor-content">{{{enrichedDescription}}}</div>
+    {{/if}}
   </div>
 
-
-
+  {{! GM notes, under the description. With no note the block is closed and its
+      summary is an "Add GM note" button. Players see it only when the GM shares
+      a note that has something in it. }}
+  {{#if showGMNotes}}
+  <details class="gm-notes{{#if gmNotesEmpty}} empty{{/if}}" {{#if gmNotesOpen}}open{{/if}}>
+    <summary>
+      <span class="gm-notes-add"><i class="fas fa-plus"></i> {{localize 'swnr.item.gmNotes.add'}}</span>
+      <span class="gm-notes-title">{{localize 'swnr.item.gmNotes.label'}}</span>
+    </summary>
+    {{#if isGM}}
+    <label class="gm-notes-visible">
+      {{formInput systemFields.showGMNotes value=system.showGMNotes}}
+      {{localize 'swnr.item.gmNotes.visible'}}
+    </label>
+    {{/if}}
+    <textarea name="system.gmNotes" rows="4" {{#unless isGM}}readonly{{/unless}}>{{system.gmNotes}}</textarea>
+  </details>
+  {{/if}}
 </section>
