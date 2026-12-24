@@ -478,6 +478,8 @@ function csvRowToYaml(row, sortIndex) {
     if (yamlData.prototypeToken) {
         yamlData.prototypeToken.name = row.name;
         yamlData.prototypeToken.texture.src = row.img || "";
+        // An NPC is Secret until a reaction says otherwise (CONFIG.SWN.defaultDispositions).
+        if (type === 'npc') yamlData.prototypeToken.disposition = -2;
     }
 
     // Set image

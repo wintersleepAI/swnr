@@ -130,7 +130,8 @@ const mapToV12Format = (compendium, inputFilePath) => {
                 lockRotation: false,
                 rotation: 0,
                 alpha: 1,
-                disposition: -1,
+                // An NPC is Secret until a reaction says otherwise (CONFIG.SWN.defaultDispositions).
+                disposition: compendium.type === 'npc' ? -2 : -1,
                 displayBars: 0,
                 bar1: {
                     attribute: "health"

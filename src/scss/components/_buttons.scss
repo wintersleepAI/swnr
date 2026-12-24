@@ -63,3 +63,42 @@
 
   cursor: pointer;
 }
+
+// The saves in a character's header. They stay on one line: each button gives way
+// before any of them wraps, and with a fourth (Luck) in a narrow cell (Access and
+// Stress both shown) the d20s are dropped to make room.
+.save-throws-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  container: swnr-saves / inline-size;
+}
+
+.save-throws {
+  display: flex;
+  flex: 0 1 auto;
+  justify-content: center;
+  min-width: 0;
+
+  .save-throw-button {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    > i {
+      margin-right: 5px;
+    }
+  }
+}
+
+@container swnr-saves (max-width: 470px) {
+  .save-throws.with-luck .save-throw-button {
+    margin-inline: 2px;
+
+    > i {
+      display: none;
+    }
+  }
+}

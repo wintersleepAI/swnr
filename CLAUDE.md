@@ -86,6 +86,7 @@ Bare globals still work on v14 but are removed in v15. Always use the namespaced
 ## Compendium Packs
 - Folders inside the packs are arranged and coloured by `npm run organize-packs` (`scripts/organize-pack-folders.mjs`): every game's Items has Character Options (Classes go inside it), Equipment and, where the game has them, Cyberware, Programs, Vehicle Items, Mutations and Assets at the top. A new top-level folder goes in its `LAYOUT`, and its name in `NAME_CATEGORIES` for a colour. Run it after adding folders; a second run must report 0 changes.
 - A folder name inside a pack never repeats the game ("Armor", not "AWN Armor"): the pack label and its game folder in `system.json` already say it. Only top-level folders have a colour.
+- A pack actor's prototype token has the actor's name, and an NPC's is Secret unless its stat block has a `system.reaction`, which gives the disposition in `CONFIG.SWN.reactionDispositions`. `npm run sync-pack-tokens` (`scripts/sync-pack-tokens.mjs`) applies both; run it after adding actors (an actor duplicated and renamed in Foundry keeps the old token name). `-- --check` exits 1 if anything is out of step.
 - Content from the AWN Deluxe edition (the Albuquerque Death Zone) lives in the sibling module `../awn-deluxe`, not in the system's packs.
 
 ## Consumption Types & UX

@@ -208,6 +208,7 @@ export class SWNActorSheet extends SWNBaseSheet {
 
   /** @override */
   async _prepareContext(options) {
+    const gameSettings = getGameSettings();
     // Output initialization
     const context = {
       // Validates both permissions and compendium status
@@ -225,7 +226,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       // Necessary for formInput and formFields helpers
       fields: this.document.schema.fields,
       systemFields: this.document.system.schema.fields,
-      gameSettings: getGameSettings(),
+      gameSettings,
       // An NPC in the party shows the XP it has been awarded.
       isPartyMember: isPartyMember(this.actor),
       // The header's + button: a character with the XP for its next level.
@@ -234,6 +235,9 @@ export class SWNActorSheet extends SWNBaseSheet {
         && this.actor.system.level.exp >= this.actor.system.level.expToLevel,
       headerWidget: headerFieldWidget.bind(this),
       groupWidget: groupFieldWidget.bind(this),
+      // A character's saves share the header's second row (seven columns) with
+      // Access and Stress, and take whatever those leave.
+      savesSpan: 7 - (gameSettings.showAccess === true ? 1 : 0) - (gameSettings.useStress === true ? 1 : 0),
       // Add expanded descriptions state for item description toggle functionality
       expandedDescriptions: SWNActorSheet.#expandedDescriptions,
       expandedPoolTempModifiers: SWNActorSheet.#expandedPoolTempModifiers,

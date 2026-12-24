@@ -367,6 +367,14 @@
     }
   }
 
+  // Four saves in a narrow cell (see .save-throws in _buttons.scss).
+  @container swnr-saves (max-width: 470px) {
+    .save-throws.with-luck .save-throw-button {
+      min-width: 0;
+      padding: 0 4px;
+    }
+  }
+
   .group-title {
     border-bottom-color: var(--swnr-t-line);
   }

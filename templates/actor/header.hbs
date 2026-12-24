@@ -267,29 +267,28 @@
 
       {{#if (eq actor.type 'character')}}
       
-      <div class='resource flex-group-center grid-span-5' style="display: flex; align-items: center; justify-content: center; gap: 10px;"><!-- Saves -->
-        <div class="flex flexrow">
+      {{! The saves take what is left of the row after Access and Stress, and stay on one line (.save-throws in _buttons.scss). }}
+      <div class='resource flex-group-center grid-span-{{savesSpan}} save-throws-row'><!-- Saves -->
+        <div class="save-throws{{#if (eq gameSettings.useHomebrewLuckSave true)}} with-luck{{/if}}">
             <div class="save-throw-button" data-save-type="physical" data-action="rollSave">
-              <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.physical}}</p> 
+              <i class="fas fa-dice-d20"></i><p class="difficulty">v{{system.save.physical}}</p>
               <p>&nbsp;{{localize 'swnr.sheet.saves.physical'}}</p>
             </div>
             <div class="save-throw-button" data-save-type="evasion" data-action="rollSave">
-             <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.evasion}}</p>
-             <p>&nbsp;{{localize 'swnr.sheet.saves.evasion'}}</p>
-            </div> 
+              <i class="fas fa-dice-d20"></i><p class="difficulty">v{{system.save.evasion}}</p>
+              <p>&nbsp;{{localize 'swnr.sheet.saves.evasion'}}</p>
+            </div>
             <div class="save-throw-button" data-save-type="mental" data-action="rollSave">
-              <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.mental}}</p> 
+              <i class="fas fa-dice-d20"></i><p class="difficulty">v{{system.save.mental}}</p>
               <p>&nbsp;{{localize 'swnr.sheet.saves.mental'}}</p>
             </div>
             {{#if (eq gameSettings.useHomebrewLuckSave true)}}
             <div class="save-throw-button" data-save-type="luck" data-action="rollSave">
-              <i class="fas fa-dice-d20" style="margin-right:5px;"></i><p class="difficulty">v{{system.save.luck}}</p>
+              <i class="fas fa-dice-d20"></i><p class="difficulty">v{{system.save.luck}}</p>
               <p>&nbsp;{{localize 'swnr.sheet.saves.luck'}}</p>
             </div>
-            {{else}}
-            <div></div>
             {{/if}}
-        </div><!-- end grid -->
+        </div>
         {{#if gameSettings.radiationSaves}}
         <a class="radiation-save-button" data-action="rollRadiation" data-tooltip="{{localize 'swnr.chat.radiation.button'}}" aria-label="{{localize 'swnr.chat.radiation.button'}}">
           <i class="fas fa-radiation"></i>

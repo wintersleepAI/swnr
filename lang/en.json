@@ -2688,7 +2688,7 @@
         "body": "<p>Items already on your characters are copies made before these features existed, so they do not carry the new effects or level advancement. To pick them up:</p>",
         "items": {
           "features": "Replace foci, edges, origin foci, mutations and cyberware with fresh copies from the compendiums. Note any changes you made to the old copies first.",
-          "classes": "Add a Class (SWN and WWN classes are in the SWN and WWN Items compendiums) to set attack bonus, hit die and saves from level, or build your own from the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.LvlAdvancementJ1]{Level Advancement} guide.",
+          "classes": "Add a Class or Edges (SWN and WWN classes are in the SWN and WWN Items compendiums, edges in AWN and CWN) to set attack bonus, hit die and saves from level, or build your own from the @UUID[Compendium.swnr.swnr-documentation.JournalEntry.LvlAdvancementJ1]{Level Advancement} guide.",
           "options": "Items that ask you to choose (Developed Attribute, origin foci) carry switched-off \"Option: …\" effects: switch on the one you picked on the item's Effects tab."
         }
       },
@@ -2824,6 +2824,7 @@
       "attack-bonus-hit": "Attack Bonus to Hit",
       "attack-bonus-damage": "Attack Bonus Damage",
       "abilities": "Abilities",
+      "noDescription": "No description.",
       "combat": "Combat",
       "equipment": "Equipment",
       "skilled-with-weapon": "Skilled with Weapon",
