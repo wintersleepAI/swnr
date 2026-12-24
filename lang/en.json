@@ -2331,7 +2331,8 @@
       "rolledMaxHp": "Max HP (rolled)",
       "rolledMaxHpHint": "Max hit points before the modifier and per-level bonus.",
       "maxHpTotal": "{base} rolled, {bonus} from bonuses. Edit the rolled figure on the Features tab.",
-      "suppressed": "Not applying: its item is disabled, not readied, or below the level this needs."
+      "suppressed": "Not applying: its item is disabled, not readied, below the level this needs, or a power with nothing committed.",
+      "sceneEnded": "Effects ended with the scene: {names}"
     },
     "chat": {
       "dicepool": "Dice Pool",

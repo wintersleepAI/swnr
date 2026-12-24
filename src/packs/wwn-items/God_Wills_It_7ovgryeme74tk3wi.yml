@@ -41,7 +41,61 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEJh3LdlgQFM
+    name: 'Scene: +1 hit, damage and Shock'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.hit.melee
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))
+        priority: null
+      - key: system.bonus.hit.ranged
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))
+        priority: null
+      - key: system.bonus.damage.melee
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))
+        priority: null
+      - key: system.bonus.damage.ranged
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))
+        priority: null
+      - key: system.bonus.shock
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on when you are among the allies blessed: +1 to hit, damage and Shock, +2 from level 5 and +3 from level 10. It switches off at the end of the scene. Morale 12 is not handled. On another character it does nothing; the effect only reaches the power''s owner.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        untilSceneEnd: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!7ovgryeme74tk3wi.swnrAEJh3LdlgQFM'
 ownership:
   default: 0
 _key: '!items!7ovgryeme74tk3wi'

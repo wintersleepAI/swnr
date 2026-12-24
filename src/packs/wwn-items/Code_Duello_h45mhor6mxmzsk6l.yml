@@ -41,7 +41,46 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEJuV7fj04OM
+    name: 'Scene: Armor Class +4'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.ac
+        mode: 2
+        value: '4'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switches on when the art is used and off at the end of the scene: +4 Armor Class. Switch it off when the duel is disrupted (anyone else attacks you or your foe, or you attack anyone else). Rolling hit rolls twice is not handled.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        untilSceneEnd: true
+        onUse: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!h45mhor6mxmzsk6l.swnrAEJuV7fj04OM'
 ownership:
   default: 0
 _key: '!items!h45mhor6mxmzsk6l'

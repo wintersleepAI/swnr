@@ -41,7 +41,43 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAETyJp6IXrRn
+    name: 'Active: Cha +1'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.stats.cha.bonus
+        mode: 2
+        value: '1'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on while in the shape with this trait: Charisma modifier +1. The rules cap a modifier (at +2 or +3, or -2); the cap is not enforced.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!rejq1cbpymiwv18p.swnrAETyJp6IXrRn'
 ownership:
   default: 0
 _key: '!items!rejq1cbpymiwv18p'

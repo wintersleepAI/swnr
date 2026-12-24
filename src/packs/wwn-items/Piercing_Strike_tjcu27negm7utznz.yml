@@ -57,13 +57,15 @@ effects:
       turns: null
       startRound: null
       startTurn: null
-    description: '<p>Switch this on when attacking the chosen target with your favored weapon, and off for other targets and weapons: your Shock lands on a miss whatever its Armor Class. It shows in the result an attack card gives for each target.</p>'
+    description: '<p>Switch this on when attacking the chosen target with your favored weapon, and off for other targets and weapons: your Shock lands on a miss whatever its Armor Class. It switches off at the end of the scene. It shows in the result an attack card gives for each target.</p>'
     origin: null
     tint: '#ffffff'
     transfer: true
     statuses: []
     sort: 0
-    flags: {}
+    flags:
+      swnr:
+        untilSceneEnd: true
     _stats:
       compendiumSource: null
       duplicateSource: null

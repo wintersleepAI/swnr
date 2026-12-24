@@ -38,7 +38,77 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAELgePJKd4LT
+    name: 'Scene: +1 hit, damage, Shock and saves'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.hit.melee
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.bonus.hit.ranged
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.bonus.damage.melee
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.bonus.damage.ranged
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.bonus.shock
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.tweak.modifiers.physicalSave
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.tweak.modifiers.evasionSave
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.tweak.modifiers.mentalSave
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+      - key: system.tweak.modifiers.luckSave
+        mode: 2
+        value: 1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on when you are among the allies bolstered: +1 to hit, damage, Shock and saving throws, +2 from level 4 and +3 from level 9. The rules give it one round per level; it switches off at the end of the scene, so switch it off sooner by hand. On another character it does nothing; the effect only reaches the power''s owner.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        untilSceneEnd: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!9b4ao4cw7oqnycoe.swnrAELgePJKd4LT'
 ownership:
   default: 0
 _key: '!items!9b4ao4cw7oqnycoe'

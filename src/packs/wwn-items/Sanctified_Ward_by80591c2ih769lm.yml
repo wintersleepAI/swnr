@@ -22,7 +22,7 @@ system:
       resourceName: Effort
       subResource: Blood Priest
       usesCost: 1
-      cadence: active
+      cadence: commit
       timing: manual
   roll: null
   duration: Instant
@@ -43,8 +43,8 @@ _stats:
 folder: 1QSf6od5nEmDkbXu
 flags: {}
 effects:
-  - _id: swnrAEvXermoCyUx
-    name: 'Active: immune to Shock, +4 Armor Class and saves'
+  - _id: swnrAERGG2iS6anA
+    name: 'Committed: immune to Shock, +4 Armor Class and saves'
     img: icons/svg/aura.svg
     type: base
     changes:
@@ -72,7 +72,7 @@ effects:
         mode: 2
         value: '4'
         priority: null
-    disabled: true
+    disabled: false
     duration:
       startTime: null
       seconds: null
@@ -81,13 +81,15 @@ effects:
       turns: null
       startRound: null
       startTurn: null
-    description: '<p>Switch this on while Effort is Committed, and off once you take a hostile action: immune to Shock, +4 Armor Class and +4 on every saving throw.</p>'
+    description: '<p>Applies while Effort is committed to this art: immune to Shock, +4 Armor Class and +4 on every saving throw. The art ends when you take a hostile action; release the Effort then, or switch this off.</p>'
     origin: null
     tint: '#ffffff'
     transfer: true
     statuses: []
     sort: 0
-    flags: {}
+    flags:
+      swnr:
+        whileCommitted: true
     _stats:
       compendiumSource: null
       duplicateSource: null
@@ -98,7 +100,7 @@ effects:
       createdTime: null
       modifiedTime: null
       lastModifiedBy: null
-    _key: '!items.effects!by80591c2ih769lm.swnrAEvXermoCyUx'
+    _key: '!items.effects!by80591c2ih769lm.swnrAERGG2iS6anA'
 ownership:
   default: 0
 _key: '!items!by80591c2ih769lm'

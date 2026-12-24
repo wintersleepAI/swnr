@@ -6,6 +6,7 @@ import {
   getCadenceLevel,
 } from './refresh-helpers.mjs';
 import { sceneEndLethalityUpdate } from './lethality.mjs';
+import { endSceneEffects } from '../documents/active-effect.mjs';
 
 /**
  * Refresh a single actor by cadence with optional frail rest.
@@ -51,6 +52,10 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
   // 2) Delegate to engine to refresh pools, commitments, power uses, and prepared powers (day)
   const engineResult = await refreshActorPools(actor, cadenceLevel);
 
+  // Effects that last the rest of the scene (flags.swnr.untilSceneEnd) end with it.
+  // Effects held by a commitment (whileCommitted) stop as its release above lands.
+  engineResult.effectsEnded = cadence === 'commit' ? [] : await endSceneEffects(actor);
+
   // 3) Per-actor chat
   if (createChat) {
     const chatMessage = getDocumentClass('ChatMessage');
@@ -74,6 +79,10 @@ export async function refreshActor({ actor, cadence, frail = false, createChat =
     if (unprepared > 0) details += `<li>${unprepared} powers unprepared</li>`;
     if ((engineResult.effortReleased || []).length > 0) {
       details += `<li>${engineResult.effortReleased.length} commitments released</li>`;
+    }
+    if (engineResult.effectsEnded.length > 0) {
+      const names = engineResult.effectsEnded.map((n) => foundry.utils.escapeHTML(n)).join(', ');
+      details += `<li>${game.i18n.format('swnr.effects.sceneEnded', { names })}</li>`;
     }
 
     const content = `<div class="refresh-summary">

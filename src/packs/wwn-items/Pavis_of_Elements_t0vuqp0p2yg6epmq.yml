@@ -19,7 +19,7 @@ system:
       resourceName: Effort
       subResource: Elementalist
       usesCost: 1
-      cadence: active
+      cadence: commit
       timing: manual
   roll: null
   duration: Instant
@@ -39,7 +39,45 @@ _stats:
   exportSource: null
 folder: 1QSf6od5nEmDkbXu
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEt0RoA0RvID
+    name: 'Committed: Armor Class +4'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.bonus.ac
+        mode: 2
+        value: '4'
+        priority: null
+    disabled: false
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Applies while Effort is committed to this art: +4 Armor Class. The rule that it cannot raise AC above 18 is not enforced.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        whileCommitted: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!t0vuqp0p2yg6epmq.swnrAEt0RoA0RvID'
 ownership:
   default: 0
 _key: '!items!t0vuqp0p2yg6epmq'

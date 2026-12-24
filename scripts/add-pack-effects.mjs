@@ -51,6 +51,9 @@ function effectSource(item, entry) {
   const swnr = {};
   if (entry.minLevel) swnr.minLevel = entry.minLevel;
   if (entry.whenReadied) swnr.whenReadied = true;
+  if (entry.whileCommitted) swnr.whileCommitted = true;
+  if (entry.untilSceneEnd) swnr.untilSceneEnd = true;
+  if (entry.onUse) swnr.onUse = true;
   return {
     _id: id,
     name: entry.name,
@@ -159,6 +162,9 @@ function printList(packs) {
           entry.disabled ? "off until switched on" : "",
           entry.minLevel ? `needs level ${entry.minLevel}` : "",
           entry.whenReadied ? "while readied" : "",
+          entry.whileCommitted ? "while Effort is committed" : "",
+          entry.onUse ? "on when used" : "",
+          entry.untilSceneEnd ? "off at scene end" : "",
         ].filter(Boolean).join("; ");
         console.log(`| ${name} | ${entry.name} | ${changes} | ${notes} |`);
       }

@@ -40,8 +40,8 @@ _stats:
 folder: 1QSf6od5nEmDkbXu
 flags: {}
 effects:
-  - _id: swnrAEOslLYiFJUZ
-    name: 'Active: Armor Class 15 + half level'
+  - _id: swnrAEaijjQ8gt19
+    name: 'Committed: Armor Class 15 + half level'
     img: icons/svg/aura.svg
     type: base
     changes:
@@ -49,7 +49,7 @@ effects:
         mode: 4
         value: 15 + floor(@lvl / 2)
         priority: null
-    disabled: true
+    disabled: false
     duration:
       startTime: null
       seconds: null
@@ -58,13 +58,15 @@ effects:
       turns: null
       startRound: null
       startTurn: null
-    description: '<p>Switch this on while Effort is Committed: natural Armor Class of 15 plus half level, rounded down.</p>'
+    description: '<p>Applies while Effort is committed to this art: natural Armor Class of 15 plus half level, rounded down. The rules let shields and Dexterity modify it but not worn armor; better readied armor still replaces it on the sheet.</p>'
     origin: null
     tint: '#ffffff'
     transfer: true
     statuses: []
     sort: 0
-    flags: {}
+    flags:
+      swnr:
+        whileCommitted: true
     _stats:
       compendiumSource: null
       duplicateSource: null
@@ -75,7 +77,7 @@ effects:
       createdTime: null
       modifiedTime: null
       lastModifiedBy: null
-    _key: '!items.effects!wwlqqmrshmsw9jjp.swnrAEOslLYiFJUZ'
+    _key: '!items.effects!wwlqqmrshmsw9jjp.swnrAEaijjQ8gt19'
 ownership:
   default: 0
 _key: '!items!wwlqqmrshmsw9jjp'

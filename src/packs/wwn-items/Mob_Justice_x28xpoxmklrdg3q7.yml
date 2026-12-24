@@ -60,13 +60,15 @@ effects:
       turns: null
       startRound: null
       startTurn: null
-    description: '<p>Switch this on while in melee with at least two foes after Committing Effort: their missed attacks do no Shock. The art also bars Swarm Attacks against you, which the card does not know; leave Swarm Attack unset when attacking this character. It shows in the result an attack card gives for each target.</p>'
+    description: '<p>Switch this on while in melee with at least two foes after Committing Effort: their missed attacks do no Shock. It switches off at the end of the scene. The art also bars Swarm Attacks against you, which the card does not know; leave Swarm Attack unset when attacking this character. It shows in the result an attack card gives for each target.</p>'
     origin: null
     tint: '#ffffff'
     transfer: true
     statuses: []
     sort: 0
-    flags: {}
+    flags:
+      swnr:
+        untilSceneEnd: true
     _stats:
       compendiumSource: null
       duplicateSource: null

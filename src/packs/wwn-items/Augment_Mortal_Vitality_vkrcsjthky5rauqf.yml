@@ -48,7 +48,45 @@ _stats:
   exportSource: null
 folder: qxBl7uHLaKwQr1Ih
 flags: {}
-effects: []
+effects:
+  - _id: swnrAE8T5Lflz3xL
+    name: 'Scene: Physical saves + Magic skill'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.tweak.modifiers.physicalSave
+        mode: 2
+        value: max(0, @skills.magic.rank)
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switch this on when the necromancer targets themselves: Physical saving throws + the Magic skill. It switches off at the end of the scene. Automatic stabilizing and the once-per-scene healing are not handled. On another character it does nothing; the effect only reaches the power''s owner.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        untilSceneEnd: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!vkrcsjthky5rauqf.swnrAE8T5Lflz3xL'
 ownership:
   default: 0
 _key: '!items!vkrcsjthky5rauqf'

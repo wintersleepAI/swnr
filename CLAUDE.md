@@ -64,6 +64,7 @@ Bare globals still work on v14 but are removed in v15. Always use the namespaced
 - An input for a field that effects target belongs in `SWNBaseSheet.STORED_VALUE_FIELDS`, so it holds the stored value and stays editable. Other overridden inputs are disabled and stripped from submits.
 - Pack effects are data: edit `scripts/pack-effects.data.mjs` and run `npm run add-pack-effects` (not the YAML by hand). The release build fails on `npm run check-pack-effects` if the two disagree. They are written in the v13 form (`changes`, numeric `mode`), which v14 converts; v13 cannot read the v14 form.
 - A new bonus needs four things: a stored field, something that reads it, an input, and a row in `docs/active-effects.md`.
+- Power effects use `flags.swnr.whileCommitted` (held back unless `effortCommitments` has the power's id), `untilSceneEnd` (switched off by `refreshActor` via `endSceneEffects`) and `onUse` (switched on once the cost is paid). A power that commits for the day but lasts a scene takes `untilSceneEnd`. Powers done and still blocked are tracked in `docs/power-effects.md`; update it when adding one.
 
 ## Attack Results
 - A weapon attack keeps the rolls, Shock, Swarm and targets in the message's `swnr.attack` flag (with an empty target list when nothing was targeted), and the card shows a result for each target. A damage card from Roll Damage copies the flag with `damageOnly`. `module/helpers/attack-outcome.mjs` works the result out (rules: AWN p. 41-44); `chat.mjs` draws the rows and applies them.

@@ -11,6 +11,11 @@
  *   disabled     ships switched off: an option the player picks, or a toggle
  *   minLevel     applies once the feature's level reaches this (focus level 2)
  *   whenReadied  applies only while the gear is readied
+ *   whileCommitted  applies only while the power has Effort committed (the power
+ *                needs a pool cost with a commit, scene or day cadence)
+ *   untilSceneEnd switched off at the end of the scene (and by a night's rest)
+ *   onUse        switched on when the power is used and its cost paid; pair it
+ *                with untilSceneEnd, and keep it to powers that only target the user
  *
  * Effects written by hand before this table existed (Trauma Target, skill
  * points per level) are left alone by the script and are not listed here.
@@ -147,6 +152,28 @@ const shockingAssault = {
 // How Shock lands, read by the attack card for each target (docs/active-effects.md).
 const SHOCK_CARD = "It shows in the result an attack card gives for each target.";
 
+const SAVES = ["physicalSave", "evasionSave", "mentalSave", "luckSave"];
+
+/**
+ * A bonus to weapon attacks: hit and damage with melee and ranged weapons, and
+ * optionally Shock and every saving throw. `n` may be a formula.
+ */
+function combatBonus(n, { shock = false, saves = false } = {}) {
+  return [
+    ["system.bonus.hit.melee", ADD, n],
+    ["system.bonus.hit.ranged", ADD, n],
+    ["system.bonus.damage.melee", ADD, n],
+    ["system.bonus.damage.ranged", ADD, n],
+    ...(shock ? [["system.bonus.shock", ADD, n]] : []),
+    ...(saves ? SAVES.map((save) => [`system.tweak.modifiers.${save}`, ADD, n]) : []),
+  ];
+}
+
+/** +1, rising by one at each of the two levels given (Battle Cry: 4 and 9). */
+const risingBonus = (a, b) => `1 + min(1, floor(@lvl / ${a})) + min(1, floor(@lvl / ${b}))`;
+
+const ALLY_NOTE = "On another character it does nothing; the effect only reaches the power's owner.";
+
 const shockAc10 = {
   name: "Shock treats AC as 10",
   changes: [["system.bonus.shockAsAc10", OVERRIDE, "true"]],
@@ -229,15 +256,29 @@ export const PACK_EFFECTS = {
       disabled: true,
     }],
     "Stutterjump": [{
-      name: "Active: Armor Class 20",
+      name: "Committed: Armor Class 20",
       changes: [["system.baseAc", UPGRADE, 20]],
-      description: "<p>Switch this on while Effort is Committed: base Armor Class 20. By the rules this AC ignores armor, shields and Dexterity; the sheet still adds Dexterity and shields.</p>",
-      disabled: true,
+      description: "<p>Applies while Effort is committed to this power: base Armor Class 20. By the rules this AC ignores armor, shields and Dexterity; the sheet still adds Dexterity and shields.</p>",
+      whileCommitted: true,
     }],
     "Telekinetic Armory": [{
-      name: "Active: telekinetic armor",
+      name: "Committed: telekinetic armor",
       changes: [["system.baseAc", UPGRADE, "15 + max(0, @skills.telekinesis.rank)"]],
-      description: "<p>Switch this on while Effort is Committed: base Armor Class of 15 plus the Telekinesis skill level. Better readied armor replaces it.</p>",
+      description: "<p>Applies while Effort is committed to this power: base Armor Class of 15 plus the Telekinesis skill level. Better readied armor replaces it. The armor is optional; switch this off if the psychic made only weapons.</p>",
+      whileCommitted: true,
+    }],
+    "Metamorph": [{
+      name: "Committed: innate armor AC 13",
+      changes: [["system.baseAc", UPGRADE, 13]],
+      description: `<p>Switch this on when the biopsion shapes their own body with innate armor; it then applies while Effort is committed to this power. Base Armor Class 13; better readied armor replaces it. ${ALLY_NOTE}</p>`,
+      whileCommitted: true,
+      disabled: true,
+    }],
+    "Holistic Optimization Patterning": [{
+      name: "Scene: +2 hit and damage, 20 hit points",
+      changes: [...combatBonus(2), ["system.bonus.hp", ADD, 20]],
+      description: `<p>Switch this on when the biopsion boosts themselves; it switches off at the end of the scene. +2 to hit and damage, and 20 extra hit points as a bonus to maximum HP (add them to current HP by hand). The rules make them temporary hit points lost first and give the bonus only to Strength and Dexterity checks; neither is enforced. ${ALLY_NOTE}</p>`,
+      untilSceneEnd: true,
       disabled: true,
     }],
   },
@@ -492,7 +533,7 @@ export const PACK_EFFECTS = {
     })],
     "Whirling Evasion": [baseAc(`13 + ${HALF_UP}`, "13 + half level, rounded up")],
     "Sanctified Ward": [{
-      name: "Active: immune to Shock, +4 Armor Class and saves",
+      name: "Committed: immune to Shock, +4 Armor Class and saves",
       changes: [
         ["system.bonus.shockImmune", OVERRIDE, "true"],
         ["system.bonus.ac", ADD, 4],
@@ -501,25 +542,103 @@ export const PACK_EFFECTS = {
         ["system.tweak.modifiers.mentalSave", ADD, 4],
         ["system.tweak.modifiers.luckSave", ADD, 4],
       ],
-      description: "<p>Switch this on while Effort is Committed, and off once you take a hostile action: immune to Shock, +4 Armor Class and +4 on every saving throw.</p>",
-      disabled: true,
+      description: "<p>Applies while Effort is committed to this art: immune to Shock, +4 Armor Class and +4 on every saving throw. The art ends when you take a hostile action; release the Effort then, or switch this off.</p>",
+      whileCommitted: true,
     }],
     "Mob Justice": [{
       ...shockImmune,
       name: "Active: immune to Shock",
-      description: `<p>Switch this on while in melee with at least two foes after Committing Effort: their missed attacks do no Shock. The art also bars Swarm Attacks against you, which the card does not know; leave Swarm Attack unset when attacking this character. ${SHOCK_CARD}</p>`,
+      description: `<p>Switch this on while in melee with at least two foes after Committing Effort: their missed attacks do no Shock. It switches off at the end of the scene. The art also bars Swarm Attacks against you, which the card does not know; leave Swarm Attack unset when attacking this character. ${SHOCK_CARD}</p>`,
+      untilSceneEnd: true,
       disabled: true,
     }],
     "Piercing Strike": [{
       ...shockAc10,
       name: "Active: Shock treats AC as 10",
-      description: `<p>Switch this on when attacking the chosen target with your favored weapon, and off for other targets and weapons: your Shock lands on a miss whatever its Armor Class. ${SHOCK_CARD}</p>`,
+      description: `<p>Switch this on when attacking the chosen target with your favored weapon, and off for other targets and weapons: your Shock lands on a miss whatever its Armor Class. It switches off at the end of the scene. ${SHOCK_CARD}</p>`,
+      untilSceneEnd: true,
       disabled: true,
     }],
     "Armor of God": [{
-      name: "Active: Armor Class 15 + half level",
+      name: "Committed: Armor Class 15 + half level",
       changes: [["system.baseAc", UPGRADE, `15 + ${HALF_DOWN}`]],
-      description: "<p>Switch this on while Effort is Committed: natural Armor Class of 15 plus half level, rounded down.</p>",
+      description: "<p>Applies while Effort is committed to this art: natural Armor Class of 15 plus half level, rounded down. The rules let shields and Dexterity modify it but not worn armor; better readied armor still replaces it on the sheet.</p>",
+      whileCommitted: true,
+    }],
+    "Pavis of Elements": [{
+      name: "Committed: Armor Class +4",
+      changes: [["system.bonus.ac", ADD, 4]],
+      description: "<p>Applies while Effort is committed to this art: +4 Armor Class. The rule that it cannot raise AC above 18 is not enforced.</p>",
+      whileCommitted: true,
+    }],
+    "Code Duello": [{
+      name: "Scene: Armor Class +4",
+      changes: [["system.bonus.ac", ADD, 4]],
+      description: "<p>Switches on when the art is used and off at the end of the scene: +4 Armor Class. Switch it off when the duel is disrupted (anyone else attacks you or your foe, or you attack anyone else). Rolling hit rolls twice is not handled.</p>",
+      untilSceneEnd: true,
+      onUse: true,
+      disabled: true,
+    }],
+    "Battle Cry": [{
+      name: "Scene: +1 hit, damage, Shock and saves",
+      changes: combatBonus(risingBonus(4, 9), { shock: true, saves: true }),
+      description: `<p>Switch this on when you are among the allies bolstered: +1 to hit, damage, Shock and saving throws, +2 from level 4 and +3 from level 9. The rules give it one round per level; it switches off at the end of the scene, so switch it off sooner by hand. ${ALLY_NOTE}</p>`,
+      untilSceneEnd: true,
+      disabled: true,
+    }],
+    "God Wills It": [{
+      name: "Scene: +1 hit, damage and Shock",
+      changes: combatBonus(risingBonus(5, 10), { shock: true }),
+      description: `<p>Switch this on when you are among the allies blessed: +1 to hit, damage and Shock, +2 from level 5 and +3 from level 10. It switches off at the end of the scene. Morale 12 is not handled. ${ALLY_NOTE}</p>`,
+      untilSceneEnd: true,
+      disabled: true,
+    }],
+    "Warform": [{
+      name: "Active: melee hit +2",
+      changes: [["system.bonus.hit.melee", ADD, 2]],
+      description: "<p>Switch this on while in the shape with this trait: +2 to hit with melee attacks. The form's own hit bonus is not handled.</p>",
+      disabled: true,
+    }],
+    "Feral Prowess": options(["str", "dex", "con"], 1, {
+      description: `<p>Switch on the attribute this form improves, while in the form. ${CAP}</p>`,
+    }),
+    "Sculptor’s Beauty": [mods({ cha: 1 }, {
+      name: "Active: Cha +1",
+      description: `<p>Switch this on while in the shape with this trait: Charisma modifier +1. ${CAP}</p>`,
+      disabled: true,
+    })],
+    "Magebane": [{
+      name: "Active: damage + half level against casters",
+      changes: [
+        ["system.bonus.damage.melee", ADD, HALF_UP],
+        ["system.bonus.damage.ranged", ADD, HALF_UP],
+        ["system.bonus.shock", ADD, HALF_UP],
+      ],
+      description: "<p>Switch this on when attacking a caster, and off for other targets: damage and Shock + half level, rounded up. It does not stack with Killing Blow, and damage from other sources is not rolled with it.</p>",
+      disabled: true,
+    }],
+
+    // Spells
+    "Shield": [{
+      name: "Scene: Armor Class 15",
+      changes: [["system.baseAc", UPGRADE, 15]],
+      description: "<p>Switches on when the spell is cast and off at the end of the scene: base Armor Class 15. The 17 against missiles and the 2-turn duration are not handled.</p>",
+      untilSceneEnd: true,
+      onUse: true,
+      disabled: true,
+    }],
+    "Bless": [{
+      name: "Scene: +1 hit and damage",
+      changes: combatBonus(1),
+      description: `<p>Switch this on when the caster is among the allies blessed: +1 to hit and damage. It switches off at the end of the scene; the rules give it 6 turns. Morale and the reversed Blight are not handled. ${ALLY_NOTE}</p>`,
+      untilSceneEnd: true,
+      disabled: true,
+    }],
+    "Augment Mortal Vitality": [{
+      name: "Scene: Physical saves + Magic skill",
+      changes: [["system.tweak.modifiers.physicalSave", ADD, "max(0, @skills.magic.rank)"]],
+      description: `<p>Switch this on when the necromancer targets themselves: Physical saving throws + the Magic skill. It switches off at the end of the scene. Automatic stabilizing and the once-per-scene healing are not handled. ${ALLY_NOTE}</p>`,
+      untilSceneEnd: true,
       disabled: true,
     }],
     "Intrinsic Armor": [{

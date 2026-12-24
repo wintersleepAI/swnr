@@ -45,7 +45,61 @@ system:
   resourceName: null
   subResource: null
   save: null
-effects: []
+effects:
+  - _id: swnrAEJvJrv2ontx
+    name: 'Scene: +2 hit and damage, 20 hit points'
+    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    type: base
+    changes:
+      - key: system.bonus.hit.melee
+        mode: 2
+        value: '2'
+        priority: null
+      - key: system.bonus.hit.ranged
+        mode: 2
+        value: '2'
+        priority: null
+      - key: system.bonus.damage.melee
+        mode: 2
+        value: '2'
+        priority: null
+      - key: system.bonus.damage.ranged
+        mode: 2
+        value: '2'
+        priority: null
+      - key: system.bonus.hp
+        mode: 2
+        value: '20'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: <p>Switch this on when the biopsion boosts themselves; it switches off at the end of the scene. +2 to hit and damage, and 20 extra hit points as a bonus to maximum HP (add them to current HP by hand). The rules make them temporary hit points lost first and give the bonus only to Strength and Dexterity checks; neither is enforced. On another character it does nothing; the effect only reaches the power's owner.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        untilSceneEnd: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!i0qp3yhb6dd72s7e.swnrAEJvJrv2ontx'
 ownership:
   default: 0
   iXDXVi7OlHcRwXw0: 3

@@ -44,7 +44,46 @@ _stats:
   exportSource: null
 folder: Oa54k573WAw15y2A
 flags: {}
-effects: []
+effects:
+  - _id: swnrAEHUQi9vZXo7
+    name: 'Scene: Armor Class 15'
+    img: icons/svg/aura.svg
+    type: base
+    changes:
+      - key: system.baseAc
+        mode: 4
+        value: '15'
+        priority: null
+    disabled: true
+    duration:
+      startTime: null
+      seconds: null
+      combat: null
+      rounds: null
+      turns: null
+      startRound: null
+      startTurn: null
+    description: '<p>Switches on when the spell is cast and off at the end of the scene: base Armor Class 15. The 17 against missiles and the 2-turn duration are not handled.</p>'
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    sort: 0
+    flags:
+      swnr:
+        untilSceneEnd: true
+        onUse: true
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.348'
+      systemId: swnr
+      systemVersion: 2.4.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!items.effects!rxiq23o28cmuvv3i.swnrAEHUQi9vZXo7'
 ownership:
   default: 0
 _key: '!items!rxiq23o28cmuvv3i'

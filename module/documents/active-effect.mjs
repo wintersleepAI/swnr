@@ -18,8 +18,13 @@ export class SWNActiveEffect extends ActiveEffect {
   /**
    * @override
    * Flags under `flags.swnr` on the effect, all opt-in:
-   *   minLevel     the effect applies once its feature's `system.level` reaches this
-   *   whenReadied  the effect applies only while its gear's location is "readied"
+   *   minLevel        the effect applies once its feature's `system.level` reaches this
+   *   whenReadied     the effect applies only while its gear's location is "readied"
+   *   whileCommitted  the effect applies only while its power has Effort (or any
+   *                   pool) committed on the actor, as `effortCommitments` records it
+   *   untilSceneEnd   the effect is switched off when the scene ends (endSceneEffects)
+   *   onUse           the effect is switched on when its power is used and its cost
+   *                   paid (activateOnUseEffects)
    * Disabled cyberware never applies its effects.
    */
   get isSuppressed() {
@@ -48,6 +53,7 @@ export class SWNActiveEffect extends ActiveEffect {
     const minLevel = Number(flags.minLevel) || 0;
     if (minLevel > 0 && (Number(system.level) || 0) < minLevel) return true;
     if (flags.whenReadied && system.location !== "readied") return true;
+    if (flags.whileCommitted && !hasCommitment(item.actor, item.id)) return true;
     return false;
   }
 
@@ -62,6 +68,76 @@ export class SWNActiveEffect extends ActiveEffect {
     zeroNullNumber(targetDoc, change);
     return super.applyChange(targetDoc, change, options);
   }
+}
+
+/**
+ * Does the actor have anything committed for this power? A commitment is made
+ * when a power's pool cost with a commit, scene or day cadence is paid, and is
+ * gone once it is released by hand or by the refresh of its cadence.
+ * @param {Actor|null} actor
+ * @param {string} powerId
+ * @returns {boolean}
+ */
+function hasCommitment(actor, powerId) {
+  const commitments = actor?.system?.effortCommitments;
+  if (!commitments || typeof commitments !== "object") return false;
+  return Object.values(commitments).some((list) =>
+    Array.isArray(list) && list.some((c) => c?.powerId === powerId));
+}
+
+/**
+ * The effects on an actor's items (and the actor itself) that carry a flag and
+ * whose disabled state is not yet `disabled`, grouped by the document that holds them.
+ * @param {Actor} actor
+ * @param {string} flag      a key under `flags.swnr`
+ * @param {boolean} disabled the state wanted
+ * @param {Item[]} [items]   only these items (default: all the actor's items, and the actor)
+ * @returns {Map<foundry.abstract.Document, object[]>}
+ */
+function effectUpdates(actor, flag, disabled, items = null) {
+  const parents = items ?? [actor, ...actor.items];
+  const byParent = new Map();
+  for (const parent of parents) {
+    const updates = parent.effects
+      .filter((e) => e.flags?.swnr?.[flag] && e.disabled !== disabled)
+      .map((e) => ({ _id: e.id, disabled }));
+    if (updates.length) byParent.set(parent, updates);
+  }
+  return byParent;
+}
+
+async function applyEffectUpdates(byParent) {
+  let count = 0;
+  for (const [parent, updates] of byParent) {
+    await parent.updateEmbeddedDocuments("ActiveEffect", updates);
+    count += updates.length;
+  }
+  return count;
+}
+
+/**
+ * Switch off every effect flagged `untilSceneEnd` on the actor and its items.
+ * refreshActor calls it for a scene's end and a night's rest.
+ * @param {Actor} actor
+ * @returns {Promise<string[]>} the names of the effects switched off
+ */
+export async function endSceneEffects(actor) {
+  const byParent = effectUpdates(actor, "untilSceneEnd", true);
+  const names = [...byParent].flatMap(([parent, updates]) =>
+    updates.map((u) => parent.effects.get(u._id)?.name).filter(Boolean));
+  await applyEffectUpdates(byParent);
+  return names;
+}
+
+/**
+ * Switch on the effects of a power flagged `onUse`. The power calls it once its
+ * cost is paid (or when it is used, if it has no cost to pay by button).
+ * @param {Item} power
+ * @returns {Promise<number>} how many were switched on
+ */
+export async function activateOnUseEffects(power) {
+  if (!power?.actor || !power.isOwner) return 0;
+  return applyEffectUpdates(effectUpdates(power.actor, "onUse", false, [power]));
 }
 
 /**

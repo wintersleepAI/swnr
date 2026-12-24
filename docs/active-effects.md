@@ -112,6 +112,7 @@ Inactive Effects, with a tooltip saying why.
 | The item is cyberware and its Disabled box is ticked | always | cyberware switched off |
 | The feature's Level is below the effect's `flags.swnr.minLevel` | the flag | a Focus's level 2 benefit: set the Focus to level 2 and the effect starts |
 | The gear is not readied and the effect has `flags.swnr.whenReadied` | the flag | gear that only helps while worn |
+| The power has nothing committed and the effect has `flags.swnr.whileCommitted` | the flag | a power that lasts while its Effort stays committed: commit it and the effect starts, release it and it stops |
 
 Most pack foci have Level 0 or 1. Effects with no `minLevel` apply at any level.
 
@@ -121,14 +122,37 @@ The flags are set on the effect, for example from a macro:
 await effect.update({ "flags.swnr.minLevel": 2 });
 ```
 
+### Effects on powers
+
+A power's effect reaches only the power's owner. Three flags tie it to the
+power's use (all under `flags.swnr`):
+
+| Flag | What it does | Needs |
+|---|---|---|
+| `whileCommitted` | holds the effect back unless `system.effortCommitments` has an entry for this power | a pool cost with a `commit`, `scene` or `day` cadence, which records a commitment when paid. The commitment ends when it is released by hand or by the refresh of its cadence, and the effect with it |
+| `untilSceneEnd` | switches the effect off when the scene ends: the sheet's Scene and Rest buttons, the party window and the GM's refresh all go through `refreshActor`, and its chat summary names what ended | nothing |
+| `onUse` | switches the effect on when the power's cost is paid: at once, or by the chat card's button if part of the cost is paid there. A power with no cost switches it on when used | pair it with `untilSceneEnd`; use it only for powers that target the user alone |
+
+A power that commits Effort for the *day* but lasts the scene (Holistic
+Optimization Patterning, Battle Cry, most spells) takes `untilSceneEnd`, not
+`whileCommitted`: the commitment outlives the effect. Powers that can target an
+ally ship switched off, to be switched on when the user is the target. The
+powers still to be done, and the reasons, are in [power-effects.md](power-effects.md).
+
 ### Options and toggles
 
 - **Options.** "Pick an attribute" items carry one effect for each attribute
   allowed, all switched off and named `Option: …`. Open the item, go to its
   Effects tab, and switch on the one that was picked.
-- **Toggles.** Abilities that only count while active (Armor of God, Stutterjump)
+- **Toggles.** Abilities that only count while active (Warform, Piercing Strike)
   carry an effect named `Active: …`, switched off. Switch it on and off as the
   ability is used.
+- **Committed.** Powers that last while their Effort is committed (Armor of God,
+  Stutterjump) carry an effect named `Committed: …`, switched on and held back
+  by `whileCommitted` until the Effort is committed.
+- **Scene.** Powers that last the rest of the scene (Shield, Bless) carry an
+  effect named `Scene: …` that switches off at the scene's end. It switches on by
+  itself when the power targets only the user (`onUse`); otherwise switch it on.
 
 ## On the sheet
 
@@ -213,10 +237,14 @@ Each effect in an item's list is an entry:
 | `disabled` | no | Ships switched off: an option the player picks, or a toggle. |
 | `minLevel` | no | Applies once the feature's Level reaches this ([When an effect applies](#when-an-effect-applies)). |
 | `whenReadied` | no | Applies only while the gear is readied. |
+| `whileCommitted` | no | Applies only while the power has Effort committed ([Effects on powers](#effects-on-powers)). |
+| `untilSceneEnd` | no | Switched off at the end of the scene. |
+| `onUse` | no | Switched on when the power is used and its cost paid. |
 
 Naming conventions, so players can tell the kinds apart on the Effects tab:
 `Option: …` for a choice, `Active: …` for a toggle, `Level 2: …` for a Focus's
-second level.
+second level, `Committed: …` for `whileCommitted` and `Scene: …` for
+`untilSceneEnd`.
 
 ### Helpers
 
@@ -313,6 +341,7 @@ node scripts/add-pack-effects.mjs [--dry-run] [--check] [--pack <name>] [--list]
 | Weapon mods | Autotargeting, Customized | the weapon's own attack bonus |
 | Conditional bonuses | saves against poison or magic, bonuses against robots or beasts | the roll dialog's modifier |
 | Limited-use abilities and drugs | rerolls, Titan, Olympus | not handled yet |
+| Powers that help or hinder another character | Bless on an ally, War Curse | not handled yet; see [power-effects.md](power-effects.md) |
 
 Limits the effects do not enforce, each noted in the effect's description:
 the cap on a modifier (+2 or +3), the upper and lower limits on System Strain,
@@ -342,8 +371,10 @@ damage rolled by powers.
 | Dermal Armor | Dermal armor: Armor Class 16 | `baseAc` upgrade `16` |  |
 | Dermal Armor | Active: immune to Shock (primitive weapons) | `bonus.shockImmune` override `true` | off until switched on |
 | Adrenal Suppression Pump | Active: initiative +2 | `initiative.mod` add `2` | off until switched on |
-| Stutterjump | Active: Armor Class 20 | `baseAc` upgrade `20` | off until switched on |
-| Telekinetic Armory | Active: telekinetic armor | `baseAc` upgrade `15 + max(0, @skills.telekinesis.rank)` | off until switched on |
+| Stutterjump | Committed: Armor Class 20 | `baseAc` upgrade `20` | while Effort is committed |
+| Telekinetic Armory | Committed: telekinetic armor | `baseAc` upgrade `15 + max(0, @skills.telekinesis.rank)` | while Effort is committed |
+| Metamorph | Committed: innate armor AC 13 | `baseAc` upgrade `13` | off until switched on; while Effort is committed |
+| Holistic Optimization Patterning | Scene: +2 hit and damage, 20 hit points | `bonus.hit.melee` add `2`<br>`bonus.hit.ranged` add `2`<br>`bonus.damage.melee` add `2`<br>`bonus.damage.ranged` add `2`<br>`bonus.hp` add `20` | off until switched on; off at scene end |
 
 ### cwn-items
 
@@ -595,16 +626,24 @@ damage rolled by powers.
 | Cold Flesh | Innate Armor Class 12 + half level, rounded down | `baseAc` upgrade `12 + floor(@lvl / 2)` |  |
 | Feral Toughness | Innate Armor Class 13 + half level, rounded up | `baseAc` upgrade `13 + ceil(@lvl / 2)` |  |
 | Whirling Evasion | Innate Armor Class 13 + half level, rounded up | `baseAc` upgrade `13 + ceil(@lvl / 2)` |  |
-| Sanctified Ward | Active: immune to Shock, +4 Armor Class and saves | `bonus.shockImmune` override `true`<br>`bonus.ac` add `4`<br>`tweak.modifiers.physicalSave` add `4`<br>`tweak.modifiers.evasionSave` add `4`<br>`tweak.modifiers.mentalSave` add `4`<br>`tweak.modifiers.luckSave` add `4` | off until switched on |
-| Mob Justice | Active: immune to Shock | `bonus.shockImmune` override `true` | off until switched on |
-| Piercing Strike | Active: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | off until switched on |
-| Armor of God | Active: Armor Class 15 + half level | `baseAc` upgrade `15 + floor(@lvl / 2)` | off until switched on |
+| Sanctified Ward | Committed: immune to Shock, +4 Armor Class and saves | `bonus.shockImmune` override `true`<br>`bonus.ac` add `4`<br>`tweak.modifiers.physicalSave` add `4`<br>`tweak.modifiers.evasionSave` add `4`<br>`tweak.modifiers.mentalSave` add `4`<br>`tweak.modifiers.luckSave` add `4` | while Effort is committed |
+| Mob Justice | Active: immune to Shock | `bonus.shockImmune` override `true` | off until switched on; off at scene end |
+| Piercing Strike | Active: Shock treats AC as 10 | `bonus.shockAsAc10` override `true` | off until switched on; off at scene end |
+| Armor of God | Committed: Armor Class 15 + half level | `baseAc` upgrade `15 + floor(@lvl / 2)` | while Effort is committed |
+| Pavis of Elements | Committed: Armor Class +4 | `bonus.ac` add `4` | while Effort is committed |
+| Code Duello | Scene: Armor Class +4 | `bonus.ac` add `4` | off until switched on; on when used; off at scene end |
+| Battle Cry | Scene: +1 hit, damage, Shock and saves | `bonus.hit.melee` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`bonus.hit.ranged` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`bonus.damage.melee` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`bonus.damage.ranged` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`bonus.shock` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`tweak.modifiers.physicalSave` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`tweak.modifiers.evasionSave` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`tweak.modifiers.mentalSave` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))`<br>`tweak.modifiers.luckSave` add `1 + min(1, floor(@lvl / 4)) + min(1, floor(@lvl / 9))` | off until switched on; off at scene end |
+| God Wills It | Scene: +1 hit, damage and Shock | `bonus.hit.melee` add `1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))`<br>`bonus.hit.ranged` add `1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))`<br>`bonus.damage.melee` add `1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))`<br>`bonus.damage.ranged` add `1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))`<br>`bonus.shock` add `1 + min(1, floor(@lvl / 5)) + min(1, floor(@lvl / 10))` | off until switched on; off at scene end |
+| Warform | Active: melee hit +2 | `bonus.hit.melee` add `2` | off until switched on |
+| Feral Prowess | Option: Strength modifier +1 | `stats.str.bonus` add `1` | off until switched on |
+| Feral Prowess | Option: Dexterity modifier +1 | `stats.dex.bonus` add `1` | off until switched on |
+| Feral Prowess | Option: Constitution modifier +1 | `stats.con.bonus` add `1` | off until switched on |
+| Sculptor’s Beauty | Active: Cha +1 | `stats.cha.bonus` add `1` | off until switched on |
+| Magebane | Active: damage + half level against casters | `bonus.damage.melee` add `ceil(@lvl / 2)`<br>`bonus.damage.ranged` add `ceil(@lvl / 2)`<br>`bonus.shock` add `ceil(@lvl / 2)` | off until switched on |
+| Shield | Scene: Armor Class 15 | `baseAc` upgrade `15` | off until switched on; on when used; off at scene end |
+| Bless | Scene: +1 hit and damage | `bonus.hit.melee` add `1`<br>`bonus.hit.ranged` add `1`<br>`bonus.damage.melee` add `1`<br>`bonus.damage.ranged` add `1` | off until switched on; off at scene end |
+| Augment Mortal Vitality | Scene: Physical saves + Magic skill | `tweak.modifiers.physicalSave` add `max(0, @skills.magic.rank)` | off until switched on; off at scene end |
 | Intrinsic Armor | Active: Armor Class 14 + half level | `baseAc` upgrade `14 + floor(@lvl / 2)` | off until switched on |
-
-Seventeen more items carry effects made before the table existed, which the
-script leaves alone: Hard To Kill, Killing Blow (Trauma Die), Redundant Organs,
-the CWN Dermal Armor line and Full Body Conversion (Trauma Target), and Educated,
-Quick Learner and the SWN Expert and Psychic classes (skill points per level).
 
 ### swnr-examples
 
