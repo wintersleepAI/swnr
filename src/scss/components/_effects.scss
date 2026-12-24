@@ -108,6 +108,44 @@
         margin-right: 5px;
       }
     }
+
+    // The name, and under it why a Waiting effect is held back.
+    .effect-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .effect-title {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .effect-reason {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--color-text-secondary, currentColor);
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    // The on/off switch: its icon shows the state; on is in the link colour.
+    .effect-toggle {
+      opacity: 0.6;
+
+      &.active {
+        opacity: 1;
+        color: var(--color-text-hyperlink, currentColor);
+      }
+
+      &:hover {
+        opacity: 1;
+      }
+    }
   }
 
   .effect-prop {

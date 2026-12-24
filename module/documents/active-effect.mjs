@@ -45,16 +45,38 @@ export class SWNActiveEffect extends ActiveEffect {
 
   /** @returns {boolean} Is this effect held back by the state of its item? */
   get suppressedByItem() {
+    return this._itemHold() !== null;
+  }
+
+  /**
+   * Why the effect is held back, for the sheets' Waiting section, or "" when
+   * nothing holds it back. Independent of the effect's own on/off switch.
+   * @returns {string}
+   */
+  get suppressionReason() {
+    const hold = this._itemHold();
+    if (hold) return game.i18n.format(`swnr.effects.waiting.${hold.key}`, hold.data ?? {});
+    return super.isSuppressed ? game.i18n.localize("swnr.effects.waiting.other") : "";
+  }
+
+  /**
+   * The state of the item that holds this effect back, if any. Not a private
+   * method: core can read isSuppressed while the document is being built.
+   * @returns {{key: string, data?: object}|null}
+   */
+  _itemHold() {
     const item = this.parent;
-    if (item?.documentName !== "Item") return false;
+    if (item?.documentName !== "Item") return null;
     const system = item.system ?? {};
-    if (item.type === "cyberware" && system.disabled) return true;
+    if (item.type === "cyberware" && system.disabled) return { key: "cyberware" };
     const flags = this.flags?.swnr ?? {};
     const minLevel = Number(flags.minLevel) || 0;
-    if (minLevel > 0 && (Number(system.level) || 0) < minLevel) return true;
-    if (flags.whenReadied && system.location !== "readied") return true;
-    if (flags.whileCommitted && !hasCommitment(item.actor, item.id)) return true;
-    return false;
+    if (minLevel > 0 && (Number(system.level) || 0) < minLevel) {
+      return { key: "level", data: { level: minLevel } };
+    }
+    if (flags.whenReadied && system.location !== "readied") return { key: "readied" };
+    if (flags.whileCommitted && !hasCommitment(item.actor, item.id)) return { key: "committed" };
+    return null;
   }
 
   /**

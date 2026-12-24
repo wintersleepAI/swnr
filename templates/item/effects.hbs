@@ -11,6 +11,7 @@
         </div>
         <div class='effect-duration'>{{localize 'SWN.Effect.TabDuration'}}</div>
         <div class='effect-controls effect-controls flexrow'>
+          {{#unless section.noCreate}}
           <a
             class='effect-control'
             data-action='createDoc'
@@ -27,6 +28,7 @@
             <i class='fas fa-plus'></i>
             {{localize 'DOCUMENT.New' type='Effect'}}
           </a>
+          {{/unless}}
         </div>
       </li>
       <ol class='effect-list'>
@@ -39,18 +41,24 @@
           >
             <div class='effect-name effect-name flexrow'>
               <img class='effect-image' src='{{effect.img}}' height="24" width="24"/>
-              <div {{#if effect.suppressedByItem}}data-tooltip="{{localize 'swnr.effects.suppressed'}}"{{/if}}>{{effect.name}}</div>
+              <div class='effect-label'>
+                <span class='effect-title'>{{effect.name}}</span>
+                {{#if effect.isSuppressed}}
+                <span class='effect-reason'><i class='fas fa-hourglass-half'></i> {{effect.suppressionReason}}</span>
+                {{/if}}
+              </div>
             </div>
             <div class='effect-source'>{{effect.sourceName}}</div>
             <div class='effect-duration'>{{effect.duration.label}}</div>
             <div class='effect-controls effect-controls flexrow'>
               {{#if @root.editable}}
               <a
-                class='effect-control'
+                class='effect-control effect-toggle{{#unless effect.disabled}} active{{/unless}}'
                 data-action='toggleEffect'
-                title='{{localize "SWN.Effect.Toggle"}}'
+                data-tooltip='{{#if effect.disabled}}{{localize "SWN.Effect.TurnOn"}}{{else}}{{localize "SWN.Effect.TurnOff"}}{{/if}}'
+                aria-label='{{#if effect.disabled}}{{localize "SWN.Effect.TurnOn"}}{{else}}{{localize "SWN.Effect.TurnOff"}}{{/if}}'
               >
-                <i class='fas {{#if effect.disabled}}fa-check{{else}}fa-times{{/if}}'></i>
+                <i class='fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}'></i>
               </a>
               {{/if}}
               <a

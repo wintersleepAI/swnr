@@ -104,8 +104,16 @@ value if it is lower (an innate Armor Class); and **override**, for a checkbox.
 ## When an effect applies
 
 An effect on an item applies to the actor that owns the item, unless it is
-switched off or one of these holds it back. Held-back effects are listed under
-Inactive Effects, with a tooltip saying why.
+switched off or one of these holds it back.
+
+The Effects tab keeps the two apart. The toggle icon shows the effect's own
+switch (on or off) and is the only thing a click changes. An effect that is
+switched on but held back is listed under **Waiting Effects**, with a line under
+its name saying what it waits for ("needs Effort committed", "not readied",
+"needs level 2"); it starts by itself once that changes, so leave its switch on.
+**Switched Off** lists only effects whose switch is off. One that is also held
+back shows the reason there too, and needs both: switching it on and the
+condition being met.
 
 | Condition | Set by | Used for |
 |---|---|---|

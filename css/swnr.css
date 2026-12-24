@@ -2596,6 +2596,36 @@
   border: none;
   margin-right: 5px;
 }
+.swnr .effects-list .effect .effect-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.swnr .effects-list .effect .effect-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.swnr .effects-list .effect .effect-reason {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--color-text-secondary, currentColor);
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.swnr .effects-list .effect .effect-toggle {
+  opacity: 0.6;
+}
+.swnr .effects-list .effect .effect-toggle.active {
+  opacity: 1;
+  color: var(--color-text-hyperlink, currentColor);
+}
+.swnr .effects-list .effect .effect-toggle:hover {
+  opacity: 1;
+}
 .swnr .effects-list .effect-prop {
   text-align: center;
   border-left: 1px solid #c9c7b8;
