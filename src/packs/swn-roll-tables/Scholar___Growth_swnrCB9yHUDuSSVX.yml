@@ -1,0 +1,158 @@
+name: Scholar - Growth
+img: icons/svg/d20-grey.svg
+description: >-
+  <p>The Growth table of the @UUID[Compendium.swnr.swn-items.Item.swnrCB929Wy2LaHv]{Scholar}
+  background, <em>Stars Without Number Revised</em> p. 14. The Character Builder rolls on it.</p>
+results:
+  - type: text
+    weight: 1
+    range:
+      - 1
+      - 1
+    drawn: false
+    _id: swnrCrjkrhdw4YEd
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: +1 Any Stat
+    _key: '!tables.results!swnrCB9yHUDuSSVX.swnrCrjkrhdw4YEd'
+  - type: text
+    weight: 1
+    range:
+      - 2
+      - 2
+    drawn: false
+    _id: swnrCr8y1ORh5QVF
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: +2 Mental
+    _key: '!tables.results!swnrCB9yHUDuSSVX.swnrCr8y1ORh5QVF'
+  - type: text
+    weight: 1
+    range:
+      - 3
+      - 3
+    drawn: false
+    _id: swnrCriBT4AEfQej
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: +2 Mental
+    _key: '!tables.results!swnrCB9yHUDuSSVX.swnrCriBT4AEfQej'
+  - type: text
+    weight: 1
+    range:
+      - 4
+      - 4
+    drawn: false
+    _id: swnrCrTzAYyhTN3u
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: +2 Mental
+    _key: '!tables.results!swnrCB9yHUDuSSVX.swnrCrTzAYyhTN3u'
+  - type: text
+    weight: 1
+    range:
+      - 5
+      - 5
+    drawn: false
+    _id: swnrCrLtHWPEYtXb
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Connect
+    _key: '!tables.results!swnrCB9yHUDuSSVX.swnrCrLtHWPEYtXb'
+  - type: text
+    weight: 1
+    range:
+      - 6
+      - 6
+    drawn: false
+    _id: swnrCri8850TFXsC
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Any Skill
+    _key: '!tables.results!swnrCB9yHUDuSSVX.swnrCri8850TFXsC'
+formula: 1d6
+replacement: true
+displayRoll: true
+folder: swnrCBtiKMv0IDGb
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_id: swnrCB9yHUDuSSVX
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!tables!swnrCB9yHUDuSSVX'

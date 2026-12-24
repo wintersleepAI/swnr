@@ -2,7 +2,10 @@ name: Graced
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
 folder: bmlxot0Gn0smSX1W
-flags: {}
+flags:
+  swnr:
+    builder:
+      free: false
 _stats:
   compendiumSource: Compendium.swnr.cwn-edges.Item.efgt4aagr1kb7ciy
   duplicateSource: null

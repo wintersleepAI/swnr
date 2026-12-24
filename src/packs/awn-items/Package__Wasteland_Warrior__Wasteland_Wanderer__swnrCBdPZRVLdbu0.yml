@@ -1,0 +1,180 @@
+name: 'Package: Wasteland Warrior (Wasteland Wanderer)'
+type: item
+_id: swnrCBdPZRVLdbu0
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCB3VZB8mbuKj
+system:
+  description: >-
+    <p>A wanderer in a world long fallen: a basic kit, and either one pick from the table or three
+    rolls on it.</p><ul><li>Primitive melee weapon, or a primitive bow and 20 arrows (your
+    choice)</li><li>Knife</li><li>Backpack</li><li>Sleeping bag</li><li>Tinderbox</li><li>Torches,
+    3</li><li>Clothes, basic</li><li>1d4 × Food and water, 1 day</li></ul><p>Then pick 1, or roll 3
+    times:</p><ol><li>A primitive bow and 20 arrows</li><li>Leather clothing</li><li>20 rounds of
+    ammunition</li><li>A first aid kit</li><li>1d6+4 units of TL2 scrap</li><li>A camping kit with
+    cooking tools</li><li>A charged Type A energy cell</li><li>An exceptionally fine set of
+    clothing</li><li>A lantern and two flasks of oil</li><li>A suit of scrap mail</li><li>A TL2
+    melee weapon of your choice</li><li>A sentimental token of the past</li><li>A perpetual
+    lighter</li><li>A toolbox with basic hand tools</li><li>A random high-tech household
+    item</li><li>A random high-tech tool or piece of hardware</li><li>A random high-tech art object
+    or personal effect</li><li>1d4+2 days of fresh rations</li><li>20 meters of fiber rope</li><li>A
+    shotgun and one shell</li></ol><p>The Character Builder adds the contents to a new character.
+    Dropped on a character sheet, a package unpacks what it always holds.</p><p>Source: <em>Ashes
+    Without Number</em>, p. 35.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 0
+      items:
+        - name: Primitive melee weapon, or a primitive bow and 20 arrows (your choice)
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.vER9iCHNvCkEFzvF
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.8n9zyGl9ruunwin5
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.EB19OdmJx6WKSLRi
+          quantity: 1
+        - name: Tinderbox
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.tfg32BRtGHRnUBA7
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.IMz2kNZWLdbRiOCR
+          quantity: 1
+        - name: Food and water, 1 day
+          quantity: 1d4
+      choose:
+        pick: 1
+        roll: 3
+        options:
+          - label: A primitive bow and 20 arrows
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.H0J6zXsDWlMgXGf6
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 4
+                name: Arrows, 5
+          - label: Leather clothing
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.AkjsYM0Nq9krJI6u
+                quantity: 1
+          - label: 20 rounds of ammunition
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 4
+          - label: A first aid kit
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.UXOGEuHyEzi2KmtM
+                quantity: 1
+          - label: 1d6+4 units of TL2 scrap
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.q5dCJFFwBssUUHBz
+                quantity: 1d6+4
+          - label: A camping kit with cooking tools
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.jDG2hUJCmPDuFLgm
+                quantity: 1
+          - label: A charged Type A energy cell
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.CxcYEBu4NhSjFVv3
+                quantity: 1
+          - label: An exceptionally fine set of clothing
+            items:
+              - name: Clothes, exceptionally fine
+                quantity: 1
+          - label: A lantern and two flasks of oil
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.n4rdJMgWQRGieRkV
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.Ey1b5kGiFwAKxnB5
+                quantity: 2
+          - label: A suit of scrap mail
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.kVEqcFZVWbbKaROT
+                quantity: 1
+          - label: A TL2 melee weapon of your choice
+            items:
+              - name: Melee weapon of your choice (TL2)
+                quantity: 1
+          - label: A sentimental token of the past
+            items:
+              - name: Sentimental token
+                quantity: 1
+          - label: A perpetual lighter
+            items:
+              - name: Perpetual lighter (TL4)
+                quantity: 1
+          - label: A toolbox with basic hand tools
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.BtkF2esf4SbrjDi5
+                quantity: 1
+          - label: A random high-tech household item
+            items:
+              - table: Compendium.swnr.awn-roll-tables.RollTable.OLR71LaUw57eQgQN
+                quantity: 1
+          - label: A random high-tech tool or piece of hardware
+            items:
+              - table: Compendium.swnr.awn-roll-tables.RollTable.cEMhG7Vm5Q3v5ocl
+                quantity: 1
+          - label: A random high-tech art object or personal effect
+            items:
+              - table: Compendium.swnr.awn-roll-tables.RollTable.NhMBZn05PDdXgVXO
+                quantity: 1
+          - label: 1d4+2 days of fresh rations
+            items:
+              - name: Fresh rations, 1 day
+                quantity: 1d4+2
+          - label: 20 meters of fiber rope
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.sZJ0R3rNBYdol2Ru
+                quantity: 1
+          - label: A shotgun and one shell
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.KltEKsXFaBGbbLzG
+                quantity: 1
+              - name: Shotgun shell
+                quantity: 1
+        table: Compendium.swnr.awn-roll-tables.RollTable.swnrCBr2wHZWfLys
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBdPZRVLdbu0'

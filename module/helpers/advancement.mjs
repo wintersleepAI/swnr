@@ -273,8 +273,42 @@ export function levelGains(items, from, to) {
 }
 
 /**
+ * The levels at which a character picks another Edge or Focus level, from the
+ * world's Edges Gained at Levels and Focus Levels Gained at Levels settings:
+ * free text such as "2, 5, 7, 10". Reported, not applied, like arts: the pick
+ * is the player's to make.
+ * @param {"edgeLevels"|"focusLevels"} setting
+ * @returns {number[]}  Sorted, each once, from level 2 up. Empty when blank.
+ */
+export function pickLevels(setting) {
+  let text = "";
+  try {
+    text = game.settings.get("swnr", setting);
+  } catch {
+    // Not registered: a unit test, or a very early call.
+  }
+  const levels = String(text ?? "").split(/[^0-9]+/).filter(Boolean).map(Number).filter((n) => n >= 2);
+  return [...new Set(levels)].sort((a, b) => a - b);
+}
+
+/**
+ * Edges and Focus levels a character gains between two levels. Edges count only
+ * for a character built from them: one with no Edge has a class in their place.
+ * @param {Actor} actor
+ * @param {number} from
+ * @param {number} to
+ * @returns {{edges: number, foci: number}}
+ */
+export function pickGains(actor, from, to) {
+  const between = (setting) => pickLevels(setting).filter((level) => level > Number(from) && level <= Number(to)).length;
+  const hasEdges = actor.items.some((i) => i.type === "feature" && i.system.type === "edge");
+  return { edges: hasEdges ? between("edgeLevels") : 0, foci: between("focusLevels") };
+}
+
+/**
  * Tell the user who levelled a character up what they now have to pick: new
- * arts and spell levels from the character's features.
+ * arts and spell levels from the character's features, and the Edges and Focus
+ * levels the world's settings give at the new level.
  * @param {Actor} actor  After the update.
  * @param {number} from
  * @param {number} to
@@ -282,6 +316,9 @@ export function levelGains(items, from, to) {
 export function notifyLevelGains(actor, from, to) {
   if (!(Number(to) > Number(from))) return;
   const lines = [];
+  const picks = pickGains(actor, from, to);
+  if (picks.edges) lines.push(game.i18n.format(`swnr.advancement.gains.${picks.edges === 1 ? "edgeOne" : "edgeMany"}`, { count: picks.edges }));
+  if (picks.foci) lines.push(game.i18n.format(`swnr.advancement.gains.${picks.foci === 1 ? "focusOne" : "focusMany"}`, { count: picks.foci }));
   for (const gain of levelGains(actor.items, from, to)) {
     const feature = gain.feature;
     const newArts = gain.arts ? gain.arts.to - gain.arts.from : 0;
@@ -491,6 +528,11 @@ export function describeChanges(actor, changes, options = {}) {
       const before = Number(foundry.utils.getProperty(actor, path));
       const after = Number(get(path));
       if (before !== after) parts.push(`${L(key)} ${before} → ${after}`);
+    }
+    if (toLevel > fromLevel) {
+      const picks = pickGains(actor, fromLevel, toLevel);
+      if (picks.edges) parts.push(`${L("edges")} +${picks.edges}`);
+      if (picks.foci) parts.push(`${L("foci")} +${picks.foci}`);
     }
     for (const gain of levelGains(actor.items, fromLevel, toLevel)) {
       for (const key of ["arts", "spellLevel"]) {

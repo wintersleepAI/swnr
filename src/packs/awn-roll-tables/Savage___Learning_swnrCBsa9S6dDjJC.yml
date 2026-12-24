@@ -1,0 +1,202 @@
+name: Savage - Learning
+img: icons/svg/d20-grey.svg
+description: >-
+  <p>The Learning table of the @UUID[Compendium.swnr.awn-items.Item.swnrCBShWlaeB1SU]{Savage}
+  background, <em>Ashes Without Number</em> p. 12. The Character Builder rolls on it.</p>
+results:
+  - type: text
+    weight: 1
+    range:
+      - 1
+      - 1
+    drawn: false
+    _id: swnrCrcLhEhXY5fc
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Any Combat
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrcLhEhXY5fc'
+  - type: text
+    weight: 1
+    range:
+      - 2
+      - 2
+    drawn: false
+    _id: swnrCrvvplUjYVAP
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Sneak
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrvvplUjYVAP'
+  - type: text
+    weight: 1
+    range:
+      - 3
+      - 3
+    drawn: false
+    _id: swnrCrg7DE8OyhBV
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Survive
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrg7DE8OyhBV'
+  - type: text
+    weight: 1
+    range:
+      - 4
+      - 4
+    drawn: false
+    _id: swnrCrcrt7yjvEXp
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Exert
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrcrt7yjvEXp'
+  - type: text
+    weight: 1
+    range:
+      - 5
+      - 5
+    drawn: false
+    _id: swnrCrhe7PXWoe0k
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Notice
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrhe7PXWoe0k'
+  - type: text
+    weight: 1
+    range:
+      - 6
+      - 6
+    drawn: false
+    _id: swnrCrUPw1pWnQO9
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Heal
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrUPw1pWnQO9'
+  - type: text
+    weight: 1
+    range:
+      - 7
+      - 7
+    drawn: false
+    _id: swnrCrFRPCU6tIzk
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Survive
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrFRPCU6tIzk'
+  - type: text
+    weight: 1
+    range:
+      - 8
+      - 8
+    drawn: false
+    _id: swnrCrcoQhYtAS81
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Any Skill
+    _key: '!tables.results!swnrCBsa9S6dDjJC.swnrCrcoQhYtAS81'
+formula: 1d8
+replacement: true
+displayRoll: true
+folder: swnrCB95wtHFlX7p
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_id: swnrCBsa9S6dDjJC
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!tables!swnrCBsa9S6dDjJC'

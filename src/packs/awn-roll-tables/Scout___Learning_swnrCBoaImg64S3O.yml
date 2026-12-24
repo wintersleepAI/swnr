@@ -1,0 +1,202 @@
+name: Scout - Learning
+img: icons/svg/d20-grey.svg
+description: >-
+  <p>The Learning table of the @UUID[Compendium.swnr.awn-items.Item.swnrCBBtbS5WizEJ]{Scout}
+  background, <em>Ashes Without Number</em> p. 12. The Character Builder rolls on it.</p>
+results:
+  - type: text
+    weight: 1
+    range:
+      - 1
+      - 1
+    drawn: false
+    _id: swnrCrIUEFZkgn3K
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Any Combat
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCrIUEFZkgn3K'
+  - type: text
+    weight: 1
+    range:
+      - 2
+      - 2
+    drawn: false
+    _id: swnrCrSRmss50W0O
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Sneak
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCrSRmss50W0O'
+  - type: text
+    weight: 1
+    range:
+      - 3
+      - 3
+    drawn: false
+    _id: swnrCrVDh2vMYixw
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Notice
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCrVDh2vMYixw'
+  - type: text
+    weight: 1
+    range:
+      - 4
+      - 4
+    drawn: false
+    _id: swnrCrhSQAqbgwSM
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Survive
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCrhSQAqbgwSM'
+  - type: text
+    weight: 1
+    range:
+      - 5
+      - 5
+    drawn: false
+    _id: swnrCr7CbSo85qLC
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Connect
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCr7CbSo85qLC'
+  - type: text
+    weight: 1
+    range:
+      - 6
+      - 6
+    drawn: false
+    _id: swnrCrcPN9gjFkzU
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Exert
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCrcPN9gjFkzU'
+  - type: text
+    weight: 1
+    range:
+      - 7
+      - 7
+    drawn: false
+    _id: swnrCrNNQaF3U3bm
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Drive
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCrNNQaF3U3bm'
+  - type: text
+    weight: 1
+    range:
+      - 8
+      - 8
+    drawn: false
+    _id: swnrCr9M5aRhDdPT
+    img: icons/svg/d20-black.svg
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '13.346'
+      systemId: swnr
+      systemVersion: 2.5.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    name: ''
+    description: Any Skill
+    _key: '!tables.results!swnrCBoaImg64S3O.swnrCr9M5aRhDdPT'
+formula: 1d8
+replacement: true
+displayRoll: true
+folder: swnrCB95wtHFlX7p
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_id: swnrCBoaImg64S3O
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!tables!swnrCBoaImg64S3O'

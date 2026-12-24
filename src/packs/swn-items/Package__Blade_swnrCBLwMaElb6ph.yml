@@ -1,0 +1,80 @@
+name: 'Package: Blade'
+type: item
+_id: swnrCBLwMaElb6ph
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBTKXCWOGsZL
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>Monoblade sword</li><li>Woven Body
+    Armor</li><li>Secure Clothing</li><li>Thermal knife</li><li>Backpack (TL
+    0)</li><li>Compad</li><li>Lazarus patch</li></ul><p>It also comes with 50 in the game's
+    money.</p><p>The Character Builder adds the contents to a new character. Dropped on a character
+    sheet, a package unpacks what it always holds.</p><p>Source: <em>Stars Without Number
+    Revised</em>, p. 25.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 50
+      items:
+        - uuid: Compendium.swnr.swn-items.Item.6gq70zz0hvxi0t4b
+          quantity: 1
+          name: Monoblade sword
+        - uuid: Compendium.swnr.swn-items.Item.eqikc2ypval4fq59
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.wge5e9mmlc46m5kk
+          quantity: 1
+          location: stowed
+        - uuid: Compendium.swnr.swn-items.Item.zdideefy8qo5at9m
+          quantity: 1
+          name: Thermal knife
+        - uuid: Compendium.swnr.swn-items.Item.bazicb6mdk5drto2
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.lbblyvnix5w6apy6
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.6aptyo0bdn6b4x2t
+          quantity: 1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBLwMaElb6ph'

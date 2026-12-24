@@ -1,0 +1,53 @@
+name: 'Background: Carter'
+type: feature
+_id: swnrCB0AU8xVsJt4
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>A hauler of goods or messages along dangerous overland routes.</p><p><strong>Free
+    skill:</strong> Ride. <strong>Quick skills:</strong> Connect, Any Combat.</p><p>Instead of the
+    quick skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBxgKFzXfrpb]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBIeQFVsPHNm]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 13.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Ride
+      quickSkills:
+        - Connect
+        - Any Combat
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBIeQFVsPHNm
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBxgKFzXfrpb
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB0AU8xVsJt4'

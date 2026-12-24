@@ -16,6 +16,7 @@
 @include meta.load-css('components/setup-windows');
 @include meta.load-css('components/hp-roll');
 @include meta.load-css('components/effect-config');
+@include meta.load-css('components/character-builder');
 
 /* Styles limited to swnr sheets */
 .swnr {

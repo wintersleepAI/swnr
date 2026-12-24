@@ -120,6 +120,7 @@ This is a complete re-write of the Stars Without Number Revised system for Found
 - Characters have a lock button/toggle that is needed to edit skills. Other attributes may go under locks in the future
 - **Important**: Old game worlds should NOT be migrated unless a backup is made first
 - Sheet themes are CSS only, and modules can add their own with `swnr.registerSheetTheme()`. See [docs/sheet-themes.md](docs/sheet-themes.md)
+- The Character Builder reads its options from compendiums, and modules can add content, games and steps through `swnr.characterBuilder`. See [docs/character-builder.md](docs/character-builder.md)
 
 ### Getting Started with Development
 

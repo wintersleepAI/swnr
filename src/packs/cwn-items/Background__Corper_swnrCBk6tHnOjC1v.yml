@@ -1,0 +1,53 @@
+name: 'Background: Corper'
+type: feature
+_id: swnrCBk6tHnOjC1v
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A one-time salaried megacorp employee now cast out of that sheltered
+    world.</p><p><strong>Free skill:</strong> Work. <strong>Quick skills:</strong> Talk,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBBk7TTbbGK5]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBQtsFms2NKK]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 9.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Work
+      quickSkills:
+        - Talk
+        - Connect
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBQtsFms2NKK
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBBk7TTbbGK5
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBk6tHnOjC1v'

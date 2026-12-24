@@ -1,0 +1,836 @@
+// The Character Builder window (apps/character-builder.mjs).
+//
+// Colours come from the window's own text colour and Foundry's variables, so
+// the builder reads in every sheet theme and both colour schemes with no rule
+// in themes/_skin.scss.
+
+$builder-line: color-mix(in srgb, currentColor 20%, transparent);
+$builder-faint: color-mix(in srgb, currentColor 7%, transparent);
+$builder-strong: color-mix(in srgb, currentColor 14%, transparent);
+$builder-warn: var(--color-level-warning, #c2410c);
+$builder-ok: var(--color-level-success, #2f8f2f);
+
+.swnr.character-builder {
+  min-width: 640px;
+  min-height: 420px;
+
+  .window-content {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ---------------------------------------- */
+  /*  Steps at the side                       */
+  /* ---------------------------------------- */
+
+  .builder-nav {
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid $builder-line;
+    background: $builder-faint;
+    overflow-y: auto;
+  }
+
+  .builder-game {
+    margin: 0 0.25rem 0.5rem;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .builder-steps {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .builder-step-link a {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: $builder-strong;
+      text-shadow: none;
+    }
+  }
+
+  .builder-step-link.current a {
+    background: $builder-strong;
+    font-weight: bold;
+    box-shadow: inset 3px 0 0 var(--color-warm-2, currentColor);
+  }
+
+  .builder-step-count {
+    min-width: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 0.625rem;
+    background: $builder-warn;
+    color: #fff;
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: bold;
+    line-height: 1.25rem;
+    text-align: center;
+  }
+
+  .builder-step-ok {
+    color: $builder-ok;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .builder-start-over {
+    flex: 0 0 auto;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    font-size: var(--font-size-12, 0.75rem);
+    opacity: 0.8;
+    cursor: pointer;
+  }
+
+  /* ---------------------------------------- */
+  /*  The step                                */
+  /* ---------------------------------------- */
+
+  .builder-step {
+    min-height: 0;
+    padding: 0.75rem 1rem 1rem;
+    overflow-y: auto;
+
+    > h2 {
+      margin: 0 0 0.25rem;
+      // Sized here: a theme's display font for headings runs large.
+      font-size: var(--font-size-20, 1.25rem);
+      line-height: 1.3;
+      border-bottom: 1px solid $builder-line;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: var(--font-size-16, 1rem);
+      border: none;
+    }
+
+    fieldset {
+      margin: 0.5rem 0;
+      padding: 0.25rem 0.75rem 0.5rem;
+      border: 1px solid $builder-line;
+      border-radius: 6px;
+
+      > legend {
+        padding: 0 0.4rem;
+        font-weight: bold;
+      }
+    }
+
+    p {
+      margin: 0.35rem 0;
+    }
+
+    .hint {
+      font-size: var(--font-size-13, 0.8125rem);
+      opacity: 0.8;
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"] {
+      width: auto;
+      min-width: 6rem;
+    }
+
+    .form-group input[type="text"] {
+      flex: 1 1 auto;
+      width: 100%;
+    }
+
+    select.invalid {
+      outline: 2px solid $builder-warn;
+      outline-offset: -1px;
+    }
+
+    button {
+      width: auto;
+      flex: 0 0 auto;
+      padding: 0 0.75rem;
+    }
+
+    button.icon {
+      padding: 0;
+    }
+
+    button.builder-small {
+      min-height: 1.5rem;
+      padding: 0 0.5rem;
+      font-size: var(--font-size-12, 0.75rem);
+      line-height: 1.5rem;
+    }
+  }
+
+  .builder-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid $builder-line;
+
+    button {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 7rem;
+      padding: 0 0.75rem;
+    }
+
+    .builder-progress {
+      flex: 1 1 auto;
+      font-size: var(--font-size-12, 0.75rem);
+      text-align: center;
+      opacity: 0.75;
+    }
+  }
+
+  .builder-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0.5rem 0;
+
+    h3 {
+      flex: 1 1 auto;
+    }
+  }
+
+  .builder-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .builder-check {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.15rem 0;
+    cursor: pointer;
+
+    input {
+      flex: 0 0 auto;
+      margin: 0;
+      // Foundry's checkbox sits on the text's baseline with this.
+      transform: translateY(0.15em);
+    }
+  }
+
+  .builder-count {
+    font-weight: bold;
+  }
+
+  .builder-note {
+    margin-left: 0.4rem;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: normal;
+    opacity: 0.8;
+  }
+
+  .builder-empty {
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid $builder-warn;
+    background: $builder-faint;
+  }
+
+  .builder-problems,
+  .builder-hints {
+    margin: 0.5rem 0;
+    padding: 0.4rem 0.75rem 0.4rem 1.75rem;
+    border-left: 3px solid $builder-warn;
+    background: $builder-faint;
+    font-size: var(--font-size-13, 0.8125rem);
+
+    li {
+      margin: 0.1rem 0;
+    }
+  }
+
+  .builder-hints {
+    border-left-color: $builder-line;
+  }
+
+  .builder-problem {
+    margin-left: 0.4rem;
+    color: $builder-warn;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: bold;
+  }
+
+  /* ---------------------------------------- */
+  /*  Cards: the game and the path            */
+  /* ---------------------------------------- */
+
+  .builder-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .builder-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.4rem;
+    align-items: baseline;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid $builder-line;
+    border-radius: 6px;
+    cursor: pointer;
+
+    input {
+      margin: 0;
+      transform: translateY(0.15em);
+    }
+
+    &.chosen {
+      background: $builder-strong;
+      border-color: currentColor;
+    }
+  }
+
+  .builder-card-title {
+    font-weight: bold;
+  }
+
+  .builder-card-note {
+    grid-column: 2;
+    font-size: var(--font-size-12, 0.75rem);
+    opacity: 0.8;
+  }
+
+  // One row a compendium, one column a kind of option: a box takes that kind
+  // from that compendium.
+  .builder-table.builder-sources {
+    width: 100%;
+
+    th,
+    td {
+      padding: 0.2rem 0.4rem;
+      white-space: nowrap;
+    }
+
+    thead th + th,
+    td {
+      text-align: center;
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    td label {
+      font-size: var(--font-size-12, 0.75rem);
+    }
+
+    input {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    tr.chosen th[scope="row"] {
+      font-weight: bold;
+    }
+
+    tr:not(.chosen) th[scope="row"] {
+      font-weight: normal;
+    }
+  }
+
+  /* ---------------------------------------- */
+  /*  Option lists                            */
+  /* ---------------------------------------- */
+
+  .builder-group-label {
+    margin: 0.75rem 0 0.25rem;
+    padding-bottom: 0.1rem;
+    border-bottom: 1px solid $builder-line;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .builder-options,
+  .builder-pick-list,
+  .builder-results,
+  .builder-chips {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .builder-option {
+    border-bottom: 1px solid $builder-faint;
+
+    &.chosen {
+      background: $builder-faint;
+      box-shadow: inset 3px 0 0 var(--color-warm-2, currentColor);
+    }
+  }
+
+  // Not on offer just now: the Edges are all taken.
+  .builder-option.unavailable .builder-option-pick {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .builder-option-row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .builder-option-pick {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+
+    input {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    select {
+      flex: 0 0 auto;
+      min-width: 5.5rem;
+    }
+
+    img {
+      flex: 0 0 24px;
+      border: none;
+    }
+  }
+
+  .builder-option-name {
+    font-weight: bold;
+  }
+
+  .builder-option-tag {
+    font-size: var(--font-size-12, 0.75rem);
+    opacity: 0.75;
+  }
+
+  .builder-option-toggle {
+    flex: 0 0 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    background: none;
+    box-shadow: none;
+    opacity: 0.7;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  .builder-option-gives,
+  .builder-option-contents {
+    margin: 0 0 0.25rem;
+    padding: 0 0.4rem 0 3.9rem;
+    font-size: var(--font-size-12, 0.75rem);
+    list-style: none;
+    opacity: 0.85;
+  }
+
+  .builder-option-gives li::before {
+    content: "+ ";
+    font-weight: bold;
+  }
+
+  .builder-option-body {
+    margin: 0 0.4rem 0.5rem 3.9rem;
+    padding: 0.4rem 0.6rem;
+    border-left: 2px solid $builder-line;
+    font-size: var(--font-size-13, 0.8125rem);
+
+    p:first-child {
+      margin-top: 0;
+    }
+
+    // A description's own headings, kept to the size of the text around them.
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0.5rem 0 0.2rem;
+      border: none;
+      font-size: var(--font-size-14, 0.875rem);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+  }
+
+  .builder-fold {
+    margin: 0.25rem 0;
+    border: 1px solid $builder-line;
+    border-radius: 6px;
+  }
+
+  .builder-fold-head {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100% !important;
+    padding: 0.25rem 0.6rem !important;
+    border: none;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+  }
+
+  .builder-fold-name {
+    font-weight: bold;
+  }
+
+  .builder-fold-count {
+    font-size: var(--font-size-12, 0.75rem);
+    opacity: 0.75;
+  }
+
+  .builder-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0.25rem 0 0.5rem;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0 0.25rem 0 0.6rem;
+      border: 1px solid $builder-line;
+      border-radius: 1rem;
+      font-size: var(--font-size-13, 0.8125rem);
+    }
+
+    button {
+      width: 1.25rem;
+      height: 1.25rem;
+      min-height: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  /* ---------------------------------------- */
+  /*  Tables                                  */
+  /* ---------------------------------------- */
+
+  .builder-table {
+    width: auto;
+    margin: 0.5rem 0;
+    border-collapse: collapse;
+    border: none;
+    background: none;
+
+    caption {
+      padding: 0.2rem 0;
+      font-weight: bold;
+      text-align: left;
+
+      button {
+        margin-left: 0.5rem;
+        vertical-align: middle;
+      }
+    }
+
+    th,
+    td {
+      padding: 0.2rem 0.6rem;
+      border-bottom: 1px solid $builder-faint;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      border-bottom: 1px solid $builder-line;
+      font-size: var(--font-size-12, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      opacity: 0.75;
+    }
+
+    tbody tr,
+    tfoot tr {
+      background: none;
+    }
+
+    tr.hit,
+    tr.trained {
+      background: $builder-strong;
+      font-weight: bold;
+    }
+
+    tfoot th {
+      text-align: right;
+      font-weight: normal;
+    }
+  }
+
+  .builder-attributes {
+    min-width: 60%;
+
+    .builder-score,
+    .builder-mod {
+      font-weight: bold;
+      text-align: center;
+    }
+
+    input[type="number"] {
+      width: 4.5rem;
+      min-width: 0;
+    }
+  }
+
+  .builder-bg-tables,
+  .builder-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .builder-slots {
+    flex: 1 1 340px;
+
+    th[scope="row"] {
+      font-weight: normal;
+    }
+  }
+
+  .builder-skill-list {
+    flex: 0 0 auto;
+
+    th {
+      font-weight: normal;
+    }
+
+    tr.trained th {
+      font-weight: bold;
+    }
+  }
+
+  .builder-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+
+    input[type="text"] {
+      flex: 1 1 12rem;
+    }
+
+    select {
+      flex: 0 1 14rem;
+    }
+  }
+
+  .builder-picks,
+  .builder-stat-slot,
+  .builder-extra-tables {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.35rem 0;
+  }
+
+  .builder-slot-text {
+    min-width: 6.5rem;
+    font-weight: bold;
+  }
+
+  .builder-rolls {
+    margin: 0.35rem 0;
+    padding-left: 1.5rem;
+
+    li {
+      margin: 0.1rem 0;
+    }
+  }
+
+  .builder-roll-table {
+    display: inline-block;
+    min-width: 5.5rem;
+    font-size: var(--font-size-12, 0.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    opacity: 0.75;
+  }
+
+  .builder-pick-list {
+    columns: 2;
+    column-gap: 1.5rem;
+
+    label {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      padding: 0.1rem 0;
+      cursor: pointer;
+    }
+
+    input {
+      flex: 0 0 auto;
+      margin: 0;
+      transform: translateY(0.15em);
+    }
+  }
+
+  .builder-results li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.15rem 0;
+    border-bottom: 1px solid $builder-faint;
+
+    button {
+      width: 1.5rem;
+      height: 1.5rem;
+      min-height: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  /* ---------------------------------------- */
+  /*  Review                                  */
+  /* ---------------------------------------- */
+
+  .builder-review-stats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .builder-review-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.3rem 0;
+    border: 1px solid $builder-line;
+    border-radius: 6px;
+
+    .label {
+      font-size: var(--font-size-11, 0.6875rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.75;
+    }
+
+    .score {
+      font-size: var(--font-size-20, 1.25rem);
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .mod {
+      font-size: var(--font-size-12, 0.75rem);
+    }
+  }
+
+  .builder-review {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0;
+
+    dt {
+      font-weight: bold;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .builder-unfinished {
+    border-color: $builder-warn !important;
+
+    legend {
+      color: $builder-warn;
+    }
+
+    ul {
+      margin: 0.25rem 0;
+      padding-left: 1.25rem;
+    }
+  }
+}
+
+// The attribute rolls the builder posts to chat.
+.swnr-builder-roll {
+  width: auto;
+  margin: 0.25rem 0;
+
+  td {
+    padding: 0.1rem 0.6rem;
+  }
+
+  td + td {
+    font-weight: bold;
+    text-align: center;
+  }
+}
+
+// The button that opens the builder from a character's sheet.
+.swnr .builder-open-button {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+}
+
+.swnr .builder-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 4px 2px 8px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+
+  p {
+    flex: 1 1 14rem;
+    margin: 0;
+    font-size: var(--font-size-13, 0.8125rem);
+  }
+}

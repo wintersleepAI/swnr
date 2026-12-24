@@ -1,0 +1,53 @@
+name: 'Background: Laborer'
+type: feature
+_id: swnrCBJzSereEk6q
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A manual worker who took whatever day jobs were going.</p><p><strong>Free skill:</strong>
+    Exert. <strong>Quick skills:</strong> Work, Fix.</p><p>Instead of the quick skills, pick two
+    skills from @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBnNJ5j7pI6f]{Learning}, or roll
+    three times split between
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBUWsYKpvijT]{Growth} and Learning. The
+    Character Builder does this from the tables.</p><p>Source: <em>Cities Without Number</em>, p.
+    11.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Exert
+      quickSkills:
+        - Work
+        - Fix
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBUWsYKpvijT
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBnNJ5j7pI6f
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBJzSereEk6q'

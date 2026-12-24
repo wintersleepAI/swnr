@@ -231,7 +231,12 @@ ownership:
   default: 0
   AjdlQlPXkJlcOy63: 3
   lKC5x4Yf023Bizof: 3
-flags: {}
+flags:
+  swnr:
+    builder:
+      powers:
+        - Mutations are bought with mutation points on the Rolls step, or picked here for three points each.
+      note: 'Once the mutation points are spent, one attribute with a modifier of -1 or better takes -1 to it: switch on that one of the Edge''s effects.'
 _stats:
   compendiumSource: null
   duplicateSource: null

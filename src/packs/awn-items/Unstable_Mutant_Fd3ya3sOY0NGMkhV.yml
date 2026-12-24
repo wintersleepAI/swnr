@@ -22,7 +22,11 @@ effects: []
 sort: 28000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      powers:
+        - 'One random positive mutation: roll Positive Mutations on the Rolls step.'
 _stats:
   compendiumSource: null
   duplicateSource: null

@@ -1,0 +1,53 @@
+name: 'Background: Outlander'
+type: feature
+_id: swnrCBHa6GjmpTA2
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>Someone raised or living in the wastes between cities rather than in a
+    megaplex.</p><p><strong>Free skill:</strong> Survive. <strong>Quick skills:</strong> Drive, Any
+    Combat.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBrtxcyZxF0w]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBnpkJL80M6K]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 12.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Survive
+      quickSkills:
+        - Drive
+        - Any Combat
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBnpkJL80M6K
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBrtxcyZxF0w
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBHa6GjmpTA2'

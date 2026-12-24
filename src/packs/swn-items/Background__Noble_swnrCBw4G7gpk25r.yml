@@ -1,0 +1,53 @@
+name: 'Background: Noble'
+type: feature
+_id: swnrCBw4G7gpk25r
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>Born or raised into a ruling class and since pushed out of a comfortable seat at
+    court.</p><p><strong>Free skill:</strong> Lead. <strong>Quick skills:</strong> Connect,
+    Administer.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBOHsSImkpIQ]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBeoMIb91rhF]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 12.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Lead
+      quickSkills:
+        - Connect
+        - Administer
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBeoMIb91rhF
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCBOHsSImkpIQ
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBw4G7gpk25r'

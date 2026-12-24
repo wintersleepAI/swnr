@@ -2,7 +2,10 @@ name: Drone Pilot
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      note: Starts with a Remote Control Unit installed and drones worth up to $1,000 in all.
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.6aodks1j28eu5omw
   duplicateSource: null

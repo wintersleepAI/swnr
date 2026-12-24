@@ -1,0 +1,103 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.background.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.background.intro"}}</p>
+
+  {{#unless hasOptions}}
+  <p class="builder-empty">{{localize "swnr.builder.background.none"}}</p>
+  {{/unless}}
+
+  {{#if selected}}
+  <fieldset class="builder-chosen">
+    <legend>{{selected.name}}</legend>
+    <p>
+      <strong>{{localize "swnr.builder.background.freeSkill"}}:</strong> {{selected.freeSkill}}
+      {{#if selected.quickSkills}}&nbsp;· <strong>{{localize "swnr.builder.background.quickSkills"}}:</strong> {{selected.quickSkills}}{{/if}}
+    </p>
+    {{#each selected.modes}}
+    <label class="builder-check">
+      <input type="radio" name="mode" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}
+    </label>
+    {{/each}}
+
+    {{#if selected.isPick}}
+    <div class="builder-picks">
+      {{#each selected.picks}}
+      <select name="pick.{{index}}" aria-label="{{localize 'swnr.builder.background.pickLabel'}}">
+        <option value="">{{localize "swnr.builder.choose"}}</option>
+        {{#each options}}<option value="{{index}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{text}}</option>{{/each}}
+      </select>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if selected.isRoll}}
+    <p class="hint">{{localize "swnr.builder.background.rollHint" left=selected.rollsLeft count=selected.rollsAllowed}}</p>
+    {{#if selected.rolls.length}}
+    <ol class="builder-rolls">
+      {{#each selected.rolls}}
+      <li><span class="builder-roll-table">{{table}} {{face}}</span> {{text}}</li>
+      {{/each}}
+    </ol>
+    {{/if}}
+    {{#if selected.canClearRolls}}
+    <button type="button" class="builder-small" data-action="step" data-step-action="clearRolls">
+      <i class="fa-solid fa-eraser" inert></i> {{localize "swnr.builder.background.clearRolls"}}
+    </button>
+    {{/if}}
+    {{/if}}
+
+    {{#if selected.statSlots.length}}
+    <div class="builder-stat-slots">
+      {{#each selected.statSlots as |slot|}}
+      <div class="builder-stat-slot">
+        <span class="builder-slot-text">{{slot.text}}</span>
+        {{#each slot.points as |point|}}
+        <select name="stat|{{slot.id}}|{{point.index}}" aria-label="{{slot.text}}" {{#if point.problem}}class="invalid"{{/if}}>
+          <option value="">{{localize "swnr.builder.choose"}}</option>
+          {{#each point.options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        {{#if point.problem}}<span class="builder-problem">{{point.problem}}</span>{{/if}}
+        {{/each}}
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    <div class="builder-bg-tables">
+      {{#each selected.tables}}
+      <table class="builder-table">
+        <caption>
+          {{label}} ({{die}})
+          {{#if canRoll}}
+          <button type="button" class="builder-small" data-action="step" data-step-action="rollTable" data-table="{{key}}">
+            <i class="fa-solid fa-dice" inert></i> {{localize "swnr.builder.roll"}}
+          </button>
+          {{/if}}
+        </caption>
+        <tbody>
+          {{#each rows}}
+          <tr class="{{#if hit}}hit{{/if}}"><th scope="row">{{face}}</th><td>{{text}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{/each}}
+    </div>
+  </fieldset>
+  {{/if}}
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  {{#if hasOptions}}
+  <div class="builder-toolbar">
+    <h3>{{localize "swnr.builder.background.list"}}</h3>
+    {{#if canRoll}}
+    <button type="button" data-action="step" data-step-action="rollBackground">
+      <i class="fa-solid fa-dice-d20" inert></i> {{localize "swnr.builder.background.rollOne"}}
+    </button>
+    {{/if}}
+  </div>
+  {{> "systems/swnr/templates/apps/character-builder/option-list.hbs" groups=groups type="radio" name="background"}}
+  {{/if}}
+</section>

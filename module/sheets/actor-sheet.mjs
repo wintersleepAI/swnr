@@ -7,6 +7,7 @@ import { resetActorSoak } from '../helpers/refresh-orchestrator.mjs';
 import { isPartyMember } from '../helpers/party.mjs';
 import { hasTotalDefense, toggleTotalDefense } from '../helpers/total-defense.mjs';
 import { rollRadiationSave } from '../helpers/radiation.mjs';
+import { CharacterBuilder } from '../apps/character-builder.mjs';
 
 
 const { api, sheets } = foundry.applications;
@@ -74,6 +75,7 @@ export class SWNActorSheet extends SWNBaseSheet {
       stressRoll: this._onStressRoll,
       modStress: this._onModStress,
       toggleTotalDefense: this._onToggleTotalDefense,
+      openBuilder: this._onOpenBuilder,
     },
     // Custom property that's merged into `this.options`
     dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
@@ -268,6 +270,15 @@ export class SWNActorSheet extends SWNBaseSheet {
       }),
     };
     context.totalDefense = hasTotalDefense(this.actor);
+    // The Character Builder (apps/character-builder.mjs): the button on the
+    // Biography tab, and a prompt on a character that has nothing on it yet.
+    if (this.actor.type === "character" && this.isEditable) {
+      const resume = CharacterBuilder.hasDraft(this.actor);
+      context.builder = {
+        label: game.i18n.localize(resume ? "swnr.builder.resume" : "swnr.builder.open"),
+        blank: !this.actor.items.some((i) => i.type === "skill" || i.type === "feature"),
+      };
+    }
 
     // Prepare pool data for display
     this._preparePools(context);
@@ -1031,6 +1042,28 @@ export class SWNActorSheet extends SWNBaseSheet {
    * level. The level change brings the rest with it (helpers/level-progression.mjs).
    * @this SWNActorSheet
    */
+  static _onOpenBuilder(event, _target) {
+    event.preventDefault();
+    CharacterBuilder.open(this.actor);
+  }
+
+  /**
+   * @override
+   * The Character Builder is in a character's window menu too, so it is at
+   * hand from any tab.
+   */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    if (this.actor.type === "character" && this.isEditable) {
+      controls.push({
+        action: "openBuilder",
+        icon: "fa-solid fa-user-plus",
+        label: "swnr.builder.open",
+      });
+    }
+    return controls;
+  }
+
   static async _onLevelUp(event, _target) {
     event.preventDefault();
     const level = Number(this.actor.system.level.value) || 0;

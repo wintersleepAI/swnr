@@ -88,6 +88,13 @@ jobs:
         run: |
           npm run check-pack-grants
 
+      # Fails the release if scripts/builder-content.data.mjs (the Character
+      # Builder's backgrounds, tables, packages and flags) was edited without
+      # running `npm run add-builder-content`.
+      - name: Check Character Builder content matches its data
+        run: |
+          npm run check-builder-content
+
       # Fails the release if a feature, cyberware or power without effects has
       # no verdict in scripts/effect-coverage.data.mjs, or docs/effect-coverage.md
       # was not regenerated (`npm run effect-coverage`).

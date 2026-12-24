@@ -62,7 +62,14 @@ effects:
 sort: 600000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      partial: true
+      skills:
+        - Any Psychic
+      powers:
+        - Each psychic skill comes with its discipline's core technique.
 _stats:
   compendiumSource: null
   duplicateSource: null

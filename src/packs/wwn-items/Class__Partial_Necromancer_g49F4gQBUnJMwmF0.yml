@@ -26,7 +26,15 @@ effects: []
 sort: 1200000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      partial: true
+      skills:
+        - Magic
+      powers:
+        - Two first-level spells from the High Magic or Necromancer lists.
+        - One Necromancer art.
 _stats:
   compendiumSource: null
   duplicateSource: null

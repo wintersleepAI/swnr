@@ -390,7 +390,10 @@ SWN.featureTypes = {
   edge: 'swnr.featureTypes.edge',
   feature: 'swnr.featureTypes.feature',
   // A class or partial class; its level advancement sets AB and hit die.
-  class: 'swnr.featureTypes.class'
+  class: 'swnr.featureTypes.class',
+  // What the character did before adventuring. Its free skill and its Growth
+  // and Learning tables are in flags.swnr.background, for the Character Builder.
+  background: 'swnr.featureTypes.background'
 };
 
 SWN.itemIconPath = "systems/swnr/assets/icons/game-icons.net/item-icons";

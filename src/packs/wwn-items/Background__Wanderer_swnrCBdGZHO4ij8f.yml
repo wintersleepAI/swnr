@@ -1,0 +1,53 @@
+name: 'Background: Wanderer'
+type: feature
+_id: swnrCBdGZHO4ij8f
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>A homeless traveller or exile who roams for reasons of their own.</p><p><strong>Free
+    skill:</strong> Survive. <strong>Quick skills:</strong> Sneak, Notice.</p><p>Instead of the
+    quick skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBD5lJynb6vC]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBtfQ0WaYmlB]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 17.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Survive
+      quickSkills:
+        - Sneak
+        - Notice
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBtfQ0WaYmlB
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBD5lJynb6vC
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBdGZHO4ij8f'

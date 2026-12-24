@@ -125,7 +125,11 @@ effects:
 sort: 5000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Sneak
 _stats:
   compendiumSource: null
   duplicateSource: null

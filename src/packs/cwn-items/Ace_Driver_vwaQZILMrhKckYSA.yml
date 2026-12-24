@@ -2,7 +2,12 @@ name: Ace Driver
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Drive
+      note: Starts with vehicles worth up to $5,000 in all.
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.avyca4bixumyojdt
   duplicateSource: null

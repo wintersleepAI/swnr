@@ -1,0 +1,53 @@
+name: 'Background: Nomad'
+type: feature
+_id: swnrCBvGd24zf1dw
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>One of a wandering people who travel constantly with their herds or
+    wagons.</p><p><strong>Free skill:</strong> Ride. <strong>Quick skills:</strong> Survive, Any
+    Combat.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCB8vefSxGGhI]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCB0nBd2nZXRb]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 14.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Ride
+      quickSkills:
+        - Survive
+        - Any Combat
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCB0nBd2nZXRb
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCB8vefSxGGhI
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBvGd24zf1dw'

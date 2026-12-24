@@ -1,0 +1,53 @@
+name: 'Background: Spy'
+type: feature
+_id: swnrCBL0mOvkf3W7
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A mole or covert agent who gathered secrets for a gang, corp or government and was then
+    dropped.</p><p><strong>Free skill:</strong> Sneak. <strong>Quick skills:</strong> Notice,
+    Talk.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBEq2umldKTC]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBaaOOq5iCif]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 13.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Sneak
+      quickSkills:
+        - Notice
+        - Talk
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBaaOOq5iCif
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBEq2umldKTC
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBL0mOvkf3W7'

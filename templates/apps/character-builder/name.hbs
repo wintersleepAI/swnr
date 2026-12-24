@@ -1,0 +1,28 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.name.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.name.intro"}}</p>
+
+  {{#each parts as |part|}}
+  <fieldset class="builder-name-part">
+    <legend>{{part.label}}</legend>
+    <div class="builder-name-row">
+      <input type="text" name="{{part.key}}" value="{{part.value}}" aria-label="{{part.label}}" autocomplete="off">
+      {{#if part.hasTables}}
+      <select name="{{part.key}}Table" aria-label="{{localize 'swnr.builder.name.tableLabel' part=part.label}}">
+        <option value="">{{localize "swnr.builder.name.anyTable"}}</option>
+        {{#each part.tables}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+      <button type="button" data-action="step" data-step-action="rollName" data-part="{{part.key}}">
+        <i class="fa-solid fa-dice" inert></i>
+        {{#if part.value}}{{localize "swnr.builder.name.reroll"}}{{else}}{{localize "swnr.builder.roll"}}{{/if}}
+      </button>
+      {{/if}}
+    </div>
+    {{#if part.from}}<p class="hint">{{part.from}}</p>{{/if}}
+  </fieldset>
+  {{/each}}
+
+  <p class="builder-count">
+    {{#if full}}{{localize "swnr.builder.name.result" name=full}}{{else}}{{localize "swnr.builder.name.keep" name=current}}{{/if}}
+  </p>
+</section>

@@ -1,0 +1,61 @@
+name: 'Package: Hapless Innocents'
+type: item
+_id: swnrCBa1KIGK8l9P
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCB3VZB8mbuKj
+system:
+  description: >-
+    <p>Ordinary people caught by the end of the world: each character has what its player has in
+    their own pockets and car right now. Add those by hand.</p><p>The Character Builder adds the
+    contents to a new character. Dropped on a character sheet, a package unpacks what it always
+    holds.</p><p>Source: <em>Ashes Without Number</em>, p. 34.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 0
+      items: []
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBa1KIGK8l9P'

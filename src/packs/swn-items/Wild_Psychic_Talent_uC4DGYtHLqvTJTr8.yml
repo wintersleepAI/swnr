@@ -2,7 +2,11 @@ name: Wild Psychic Talent
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: sPYHUjJb2geTuLHp
-flags: {}
+flags:
+  swnr:
+    builder:
+      powers:
+        - One discipline's core technique, or one level-1 technique that does not build on it.
 _stats:
   compendiumSource: Compendium.swnr.foci.Item.xhk596a3mlrg9i80
   duplicateSource: null

@@ -2,7 +2,10 @@ name: Cyberdoc
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      note: Starts with a cyberdoc kit.
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.xtegot07xsjomzir
   duplicateSource: null

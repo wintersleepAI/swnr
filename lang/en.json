@@ -2225,6 +2225,10 @@
       "xpCustomList": "Custom XP Table",
       "xpCopyToCustom": "Copy into Custom",
       "xpManualPlaceholder": "XP to level is not filled in automatically",
+      "edgeLevels": "Edges Gained at Levels",
+      "edgeLevelsHint": "The levels after the first at which a character built from Edges picks another, separated by commas: \"5\" as CWN and AWN have it, or \"3, 5\" for AWN's optional Gifted Survivors rule. Going up to one of these levels reminds the player and notes it in the Advancement Log; nothing is added for them. Leave blank for no reminder.",
+      "focusLevels": "Focus Levels Gained at Levels",
+      "focusLevelsHint": "The levels after the first at which a character picks another Focus level, separated by commas: \"2, 5, 7, 10\" in all four games. Going up to one of these levels reminds the player and notes it in the Advancement Log; nothing is added for them. Leave blank for no reminder.",
       "xpCustomListHint": "Used when XP Progression is Custom; with a preset chosen it shows that preset's table, and Copy into Custom starts a custom table from it. Total XP for each level, starting with level 1 (usually 0), separated by commas or spaces: \"0, 2000, 4000\" or \"0 2,000 4,000\".",
       "sheetTheme": "Sheet Theme",
       "sheetThemeHint": "The look of this system's sheets and windows for everyone in the world: colours, fonts and background. Each theme has a light and a dark version, which follow each user's Foundry colour scheme. Players can pick a different theme for themselves below.",
@@ -2288,6 +2292,10 @@
         "artsOne": "{feature}: pick 1 new art ({total} known).",
         "artsMany": "{feature}: pick {count} new arts ({total} known).",
         "spellLevel": "{feature}: can now cast level {level} spells.",
+        "edgeOne": "Pick 1 new Edge.",
+        "edgeMany": "Pick {count} new Edges.",
+        "focusOne": "Pick 1 new Focus level.",
+        "focusMany": "Pick {count} new Focus levels.",
         "addedNotice": "{actor}: {gains}",
         "featureLine": "{feature}: {parts}.",
         "artsStartOne": "pick 1 art for level {level}",
@@ -2320,6 +2328,8 @@
         "skillPoints": "Skill points",
         "psySkillPoints": "Psychic skill points",
         "arts": "Arts known ({feature})",
+        "edges": "Edges to pick",
+        "foci": "Focus levels to pick",
         "spellLevel": "Max spell level ({feature})"
       },
       "perLevelEffective": "{value} with effects ({base} without)"
@@ -2721,6 +2731,7 @@
       "explore": {
         "title": "Where to look",
         "items": {
+          "builder": "<strong>Character Builder:</strong> the Character Builder button on a character's Biography tab walks through attributes, background, class or Edges, Foci, skills and starting gear, and fills in the sheet at the end.",
           "party": "<strong>Party window:</strong> the Party button in the Actors sidebar shows everyone's HP, AC, saves and XP side by side, and lets the GM award XP and money and end the scene for everyone.",
           "dragDamage": "<strong>Applying damage by dragging:</strong> drag an attack's chat card (or just its damage or Shock box) onto a character's sheet. The attack is checked against that character, and a window shows the calculated result to apply or another figure. No token or target is needed.",
           "themesGM": "<strong>Sheet themes:</strong> Configure Settings, Appearance has SWN, WWN, CWN and AWN looks for the sheets, and can theme the whole Foundry interface.",
@@ -2961,11 +2972,320 @@
       "balance": "Balance",
       "owed": "Owed"
     },
+    "builder": {
+      "title": "Character Builder: {name}",
+      "open": "Character Builder",
+      "openHint": "Walk through making this character step by step: attributes, background, class or Edges, Foci, skills and gear.",
+      "resume": "Continue the Character Builder",
+      "prompt": "New character? The Character Builder walks through attributes, background, class or Edges, Foci, skills and starting gear.",
+      "next": "Next",
+      "back": "Back",
+      "progress": "Step {step} of {total}",
+      "choose": "Choose…",
+      "roll": "Roll",
+      "details": "Show or hide the description",
+      "showDetails": "Description of {name}",
+      "remove": "Remove {name}",
+      "steps": {
+        "heading": "Steps",
+        "setup": "Game",
+        "attributes": "Attributes",
+        "background": "Background",
+        "class": "Class",
+        "edges": "Edges",
+        "foci": "Foci",
+        "skills": "Skills",
+        "powers": "Powers",
+        "extras": "Rolls",
+        "equipment": "Equipment",
+        "name": "Name",
+        "review": "Review"
+      },
+      "games": {
+        "swn": {
+          "label": "Stars Without Number",
+          "reference": "Revised edition, p. 4-27"
+        },
+        "wwn": {
+          "label": "Worlds Without Number",
+          "reference": "p. 6-29"
+        },
+        "cwn": {
+          "label": "Cities Without Number",
+          "reference": "p. 5-27",
+          "moneyNote": "Spend it from the compendium once the character is made. The book also gives one free item worth up to $1,000 and a month of middle-class lifestyle already paid; a Focus or Edge that comes with hardware adds that on top.",
+          "contacts": {
+            "label": "Contacts",
+            "hint": "A new character knows two Acquaintances or one Friend. Roll for ideas as often as you like, remove what does not fit, and what is left is added to the biography."
+          }
+        },
+        "awn": {
+          "label": "Ashes Without Number",
+          "reference": "p. 5-35",
+          "stigma": {
+            "label": "Stigma",
+            "hint": "Every mutant carries a visible mark. Pick one or roll for ideas; what is left here is added to the biography. A Stigma that ordinary clothing hides costs 1 mutation point."
+          },
+          "mutations": {
+            "label": "Mutations",
+            "hint": "The Mutant Edge gives 2 mutation points, Mutation Acceleration 2 more, and each negative mutation accepted (three at most, always rolled, before any positive one) another 2. One point buys a random positive mutation: roll Positive Mutations. Three points buy two rolls on one category's table, or any one mutation of your choice from the Powers step. Mutations left here are added to the character."
+          }
+        }
+      },
+      "setup": {
+        "heading": "Which game?",
+        "intro": "Pick the rules this character is made under. Nothing is written to the sheet until the last step, and you can close this window and come back to it.",
+        "game": "Game",
+        "pathLegend": "Classes or Edges",
+        "pathHint": "Each game starts on its own way, but either works with any of them, drawing on another game's compendium where its own has none. Ask your GM before mixing.",
+        "path": {
+          "class": "Classes",
+          "classHint": "One class, or two partial classes as an Adventurer.",
+          "edge": "Edges",
+          "edgeHint": "No class: a number of Edges instead."
+        },
+        "sources": "Where the options come from",
+        "sourcesHint": "Each row is a compendium, with how much of each kind of option it holds. Tick a row to take everything from it, or single boxes to take only that: another game's backgrounds, say, or a module's Foci. Roll a background rolls among the backgrounds ticked here.",
+        "source": "Compendium",
+        "worldItems": "This world's Items",
+        "kind": {
+          "background": "Backgrounds",
+          "class": "Classes",
+          "edge": "Edges",
+          "focus": "Foci",
+          "skill": "Skills",
+          "package": "Packages",
+          "power": "Powers"
+        },
+        "cellLabel": "{kind} from {source}",
+        "beyondFree": "Include options from outside the free rules",
+        "beyondFreeHint": "The builder follows each game's free edition. Tick this if your table also uses the deluxe editions or supplements.",
+        "held": "{count} such options are left out of the ticked compendiums.",
+        "showPowers": "Add a Powers step, to pick psychic techniques, spells, arts or mutations by hand",
+        "existing": "This character already has items",
+        "existingIntro": "{name} has",
+        "has": {
+          "skill": "skills ({count})",
+          "feature": "features ({count})",
+          "power": "powers ({count})"
+        },
+        "replace": "Remove its current skills, features and powers when the character is created",
+        "replaceHint": "Left unticked, the builder adds to what is there: a skill already on the sheet keeps the better rank, and a feature or power it already has is not added twice. Gear and money are always added."
+      },
+      "attributes": {
+        "heading": "Attributes",
+        "intro": "Six scores from 3 to 18. A score of 14 or more gives a bonus, 7 or less a penalty.",
+        "methodLegend": "Method",
+        "method": {
+          "roll": "Roll {dice} for each, in order",
+          "array": "Assign {array} as you like",
+          "manual": "Enter the scores (another method your GM uses)"
+        },
+        "roll": "Roll {dice} six times",
+        "rollAgain": "Roll again",
+        "rerollTitle": "Roll the attributes again?",
+        "rerollBody": "The scores already rolled are replaced, and the new roll is shown in chat like the first. Check with your GM that a second roll is allowed.",
+        "chatFlavor": "Character Builder: attributes, {formula} each in order",
+        "swap": "Set one score to {score}",
+        "noSwap": "None",
+        "arrayHint": "Give each attribute one of {array}. Choosing a score another attribute holds swaps the two.",
+        "manualHint": "Type each score, from 3 to 18.",
+        "attribute": "Attribute",
+        "rolled": "Rolled",
+        "assign": "Assign",
+        "enter": "Score",
+        "growth": "Background",
+        "score": "Score",
+        "modifier": "Modifier",
+        "totalModifier": "Total of the modifiers"
+      },
+      "background": {
+        "heading": "Background",
+        "intro": "What the character did before adventuring. A background gives one free skill, and then its quick skills, two picks from its Learning table, or three rolls on its Growth and Learning tables.",
+        "none": "The chosen compendiums hold no backgrounds. Carry on without one, or tick another source on the first step.",
+        "list": "Backgrounds",
+        "rollOne": "Roll a background",
+        "freeSkill": "Free skill",
+        "quickSkills": "Quick skills",
+        "mode": {
+          "quick": "Take the quick skills: {skills}",
+          "pick": "Pick {count} skills from the Learning table",
+          "roll": "Roll {count} times, on Growth or Learning as you choose"
+        },
+        "pickLabel": "A skill from the Learning table",
+        "rollHint": "{left} of {count} rolls left. Use the Roll button on the table you want; each roll is shown in chat.",
+        "clearRolls": "Clear the rolls (GM)",
+        "growth": "Growth",
+        "learning": "Learning",
+        "chatRandom": "Character Builder: a random background, {name}",
+        "chatRoll": "Character Builder: {table} roll for {background}, {result}"
+      },
+      "class": {
+        "heading": "Class",
+        "intro": "A class sets the attack bonus and hit points, and may bring an extra Focus, skills or powers.",
+        "none": "The chosen compendiums hold no classes. Tick another source on the first step, or switch to Edges there.",
+        "modeLegend": "One class or two",
+        "mode": {
+          "full": "A full class",
+          "partial": "An Adventurer: two partial classes"
+        },
+        "partialCount": "{count} of 2 partial classes chosen"
+      },
+      "edges": {
+        "heading": "Edges",
+        "intro": "Edges take the place of a class. Each is a talent that sets the character apart.",
+        "none": "The chosen compendiums hold no Edges. Tick another source on the first step, or switch to classes there.",
+        "count": "{taken} of {allowed} Edges chosen",
+        "underdog": "One more than usual: the attribute modifiers total -1 or less (the Underdog Rule).",
+        "laterOne": "Another Edge comes at level {levels} (the world's Edges Gained at Levels setting).",
+        "laterMany": "Another Edge comes at each of levels {levels} (the world's Edges Gained at Levels setting)."
+      },
+      "foci": {
+        "heading": "Foci",
+        "intro": "A Focus is a knack. Most have two levels; two picks may go into one Focus to start it at level 2.",
+        "none": "The chosen compendiums hold no Foci.",
+        "count": "{taken} of {allowed} Focus levels chosen",
+        "level": "Level {level}",
+        "hintAny": "One level of any Focus.",
+        "hintFrom": "One more level of any Focus, from {source}.",
+        "hintKind": "One more level, from {source}: {kind}.",
+        "laterOne": "Another Focus level comes at level {levels} (the world's Focus Levels Gained at Levels setting).",
+        "laterMany": "Another Focus level comes at each of levels {levels} (the world's Focus Levels Gained at Levels setting)."
+      },
+      "skills": {
+        "heading": "Skills",
+        "intro": "A skill gained once is level-0, and gained twice level-1. Nothing starts higher: a third gain becomes any other skill of your choice.",
+        "none": "The chosen compendiums hold no skills, so none can be added. Tick a source with skills on the first step.",
+        "from": "From",
+        "gives": "Gives",
+        "skill": "Skill",
+        "freePick": "Free pick",
+        "overflow": "already level-1",
+        "overflowHint": "This skill is already at level-1, so the gain goes to any other skill.",
+        "result": "The character's skills",
+        "level": "level-{level}"
+      },
+      "powers": {
+        "heading": "Powers",
+        "intro": "Psychic techniques, spells, arts and mutations, from the chosen compendiums. Open a group to pick from it.",
+        "ungrouped": "Other powers",
+        "level": "level {level}",
+        "chosen": "{count} chosen",
+        "groupChosen": "{chosen} of {count} chosen"
+      },
+      "extras": {
+        "heading": "Rolls",
+        "intro": "Tables this game has you roll on. Each roll is shown in chat; remove a result you are not keeping.",
+        "addsItem": "Added to the character as an item"
+      },
+      "equipment": {
+        "heading": "Equipment",
+        "intro": "Starting gear is added to the inventory: weapons and armor readied, the rest stowed.",
+        "modeLegend": "Starting gear",
+        "mode": {
+          "package": "An equipment package",
+          "moneyRoll": "Roll {formula} {currency} and buy gear afterwards",
+          "moneyFixed": "Start with {formula} {currency} and buy gear afterwards",
+          "none": "Nothing: gear is added by hand"
+        },
+        "rollMoney": "Roll {formula}",
+        "moneyRolled": "Rolled {amount} {currency}.",
+        "moneyFixed": "{amount} {currency} to spend.",
+        "chatMoney": "Character Builder: starting {currency}",
+        "chatRoll": "Character Builder: {package}, {result}",
+        "rollOn": "a roll on {table}",
+        "choose": {
+          "legend": "This package's choices",
+          "pick": "Pick {count}",
+          "roll": "Roll {count} times",
+          "count": "{taken} of {allowed} picked",
+          "rollButton": "Roll {die} ({left} left)"
+        }
+      },
+      "name": {
+        "heading": "Name",
+        "intro": "Type a name, or roll one. The first and the last name are rolled apart, each on the table you choose for it, so they need not come from the same language. Roll either again as often as you like; name rolls are not shown in chat.",
+        "first": "First name",
+        "last": "Last name",
+        "anyTable": "Any table",
+        "tableLabel": "Table for the {part}",
+        "reroll": "Roll again",
+        "from": "From {table}.",
+        "result": "The character will be named {name}.",
+        "keep": "Left blank, the character keeps its name: {name}."
+      },
+      "review": {
+        "heading": "Review",
+        "intro": "This is what Create Character writes to the sheet. Go back to any step to change it.",
+        "name": "Name",
+        "unfinished": "Not finished",
+        "money": "Money",
+        "notes": "Left to settle on the sheet",
+        "options": "When the character is created",
+        "rollHp": "Roll first-level hit points"
+      },
+      "gives": {
+        "skill": "Bonus skill: {skill}",
+        "focus": "One more Focus level",
+        "focusKind": "One more Focus level: {kind}"
+      },
+      "startOver": {
+        "button": "Start over",
+        "title": "Start the builder over?",
+        "body": "Every choice in the builder is cleared. Dice already rolled stay as they are: only your GM can clear those.",
+        "bodyGM": "Every choice and every roll in the builder is cleared. The character's sheet is not touched."
+      },
+      "finish": {
+        "button": "Create Character",
+        "unfinishedTitle": "Some steps are not finished",
+        "unfinishedBody": "Create the character anyway? What is missing can be filled in on the sheet.",
+        "done": "{name} is ready.",
+        "failed": "The character could not be created. Nothing more will be written; see the console (F12) for the error.",
+        "notesTitle": "{name}: left to settle",
+        "notesBody": "These choices are made on the sheet:",
+        "missingItem": "{name} is no longer in its compendium and was not added.",
+        "logLine": "Made with the Character Builder"
+      },
+      "package": {
+        "unpacked": "{name}: {count} items added to {actor}.",
+        "unpackedChoices": "{name}: {count} items added to {actor}. The package also has things to pick or roll for: use the Character Builder for those, or add them by hand."
+      },
+      "warn": {
+        "notCharacter": "The Character Builder makes player characters only.",
+        "notOwner": "You need to own this character to use the Character Builder.",
+        "stepFailed": "The {step} step ran into an error; see the console (F12).",
+        "noSources": "No compendium is ticked, so there is nothing to choose from.",
+        "noSkills": "The ticked compendiums hold no skills.",
+        "noClasses": "The ticked compendiums hold no classes.",
+        "noEdges": "The ticked compendiums hold no Edges.",
+        "attributesNotRolled": "The attributes have not been rolled.",
+        "arrayIncomplete": "Give every attribute a score.",
+        "arrayReused": "A score is used more often than the array has it.",
+        "manualIncomplete": "Enter a score from 3 to 18 for every attribute.",
+        "statCapped": "No attribute can go above 18: put that point somewhere else.",
+        "noBackground": "No background is chosen.",
+        "backgroundNotOffered": "The table gave {name}, which is not among the backgrounds on offer. Roll again or pick one.",
+        "picksLeft": "{count} still to pick.",
+        "rollsLeft": "{count} rolls still to make.",
+        "statPoints": "{count} attribute points from the Growth table still to place.",
+        "noClass": "No class is chosen.",
+        "partialLeft": "{count} more partial classes to choose.",
+        "edgesLeft": "{count} more Edges to choose.",
+        "edgesOver": "{count} more Edges than the {allowed} a new character gets.",
+        "fociLeft": "{count} more Focus levels to choose.",
+        "fociOver": "{count} more Focus levels than the {allowed} this character gets.",
+        "skillsLeft": "{count} skills still to choose.",
+        "skillFull": "Already at level-1: choose another.",
+        "noPackage": "No equipment package is chosen.",
+        "moneyNotRolled": "The starting money has not been rolled."
+      }
+    },
     "featureTypes": {
       "focus": "Focus",
       "edge": "Edge",
       "feature": "Feature",
-      "class": "Class"
+      "class": "Class",
+      "background": "Background"
     },
     "featureLabel": "Features (Edge/Focus)",
     "vehicleTypes": {

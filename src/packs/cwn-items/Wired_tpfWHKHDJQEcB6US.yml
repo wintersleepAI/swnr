@@ -2,7 +2,10 @@ name: Wired
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
 folder: bmlxot0Gn0smSX1W
-flags: {}
+flags:
+  swnr:
+    builder:
+      note: 'Starts with up to $200,000 of cyberware, installed and maintained free for two months: add it from the compendium. Its System Strain cannot be more than your Constitution.'
 _stats:
   compendiumSource: Compendium.swnr.cwn-edges.Item.27omtt3k8rw5jysb
   duplicateSource: null

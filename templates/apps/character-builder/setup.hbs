@@ -1,0 +1,98 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.setup.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.setup.intro"}}</p>
+
+  <fieldset>
+    <legend>{{localize "swnr.builder.setup.game"}}</legend>
+    <div class="builder-cards">
+      {{#each games}}
+      <label class="builder-card{{#if selected}} chosen{{/if}}">
+        <input type="radio" name="game" value="{{id}}" {{#if selected}}checked{{/if}}>
+        <span class="builder-card-title">{{label}}</span>
+        <span class="builder-card-note">{{reference}}</span>
+      </label>
+      {{/each}}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "swnr.builder.setup.pathLegend"}}</legend>
+    <div class="builder-cards">
+      {{#each paths}}
+      <label class="builder-card{{#if checked}} chosen{{/if}}">
+        <input type="radio" name="path" value="{{id}}" {{#if checked}}checked{{/if}}>
+        <span class="builder-card-title">{{label}}</span>
+        <span class="builder-card-note">{{hint}}</span>
+      </label>
+      {{/each}}
+    </div>
+    <p class="hint">{{localize "swnr.builder.setup.pathHint"}}</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "swnr.builder.setup.sources"}}</legend>
+    <p class="hint">{{localize "swnr.builder.setup.sourcesHint"}}</p>
+    <table class="builder-table builder-sources">
+      <thead>
+        <tr>
+          <th scope="col">{{localize "swnr.builder.setup.source"}}</th>
+          {{#each columns}}<th scope="col">{{label}}</th>{{/each}}
+        </tr>
+      </thead>
+      <tbody>
+        {{#each sources as |source|}}
+        <tr class="{{#if source.checked}}chosen{{/if}}">
+          <th scope="row">
+            <label>
+              <input type="checkbox" name="sources" value="{{source.id}}" {{#if source.checked}}checked{{/if}}>
+              {{source.label}}
+            </label>
+          </th>
+          {{#each source.cells as |cell|}}
+          <td>
+            {{#if cell.count}}
+            <label>
+              <input type="checkbox" name="kind" value="{{source.id}}|{{cell.kind}}" {{#if cell.checked}}checked{{/if}}
+                     aria-label="{{cell.label}}">
+              {{cell.count}}
+            </label>
+            {{/if}}
+          </td>
+          {{/each}}
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    <label class="builder-check">
+      <input type="checkbox" name="beyondFree" {{#if beyondFree}}checked{{/if}}>
+      {{localize "swnr.builder.setup.beyondFree"}}
+    </label>
+    <p class="hint">
+      {{localize "swnr.builder.setup.beyondFreeHint"}}
+      {{#if held}}{{localize "swnr.builder.setup.held" count=held}}{{/if}}
+    </p>
+    <label class="builder-check">
+      <input type="checkbox" name="showPowers" {{#if showPowers}}checked{{/if}}>
+      {{localize "swnr.builder.setup.showPowers"}}
+    </label>
+  </fieldset>
+
+  {{#if hasExisting}}
+  <fieldset class="builder-existing">
+    <legend>{{localize "swnr.builder.setup.existing"}}</legend>
+    <p>
+      {{localize "swnr.builder.setup.existingIntro" name=actorName}}
+      {{#each existing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.
+    </p>
+    <label class="builder-check">
+      <input type="checkbox" name="replace" {{#if replace}}checked{{/if}}>
+      {{localize "swnr.builder.setup.replace"}}
+    </label>
+    <p class="hint">{{localize "swnr.builder.setup.replaceHint"}}</p>
+  </fieldset>
+  {{/if}}
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+</section>

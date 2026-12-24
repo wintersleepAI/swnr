@@ -1,0 +1,53 @@
+name: 'Background: Politician'
+type: feature
+_id: swnrCBdZGhmSLMxP
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>Sought office or influence at home by whatever means the local culture uses, until it went
+    wrong.</p><p><strong>Free skill:</strong> Talk. <strong>Quick skills:</strong> Lead,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCB0qCbCtTXXp]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBeIO4PLGN5g]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 14.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Talk
+      quickSkills:
+        - Lead
+        - Connect
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBeIO4PLGN5g
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCB0qCbCtTXXp
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBdZGhmSLMxP'

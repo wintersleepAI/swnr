@@ -1,0 +1,82 @@
+name: 'Package: Adventuring Peasant'
+type: item
+_id: swnrCB7VKGss4nTU
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBZUS0Y557ET
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>War Shirt</li><li>Shield, Large</li><li>Spear,
+    Light</li><li>Dagger</li><li>Backpack</li><li>Rations, 1 week</li><li>Mule</li><li>Cart,
+    1-horse</li><li>Tinder Box</li><li>3 × Torch</li></ul><p>The Character Builder adds the contents
+    to a new character. Dropped on a character sheet, a package unpacks what it always
+    holds.</p><p>Source: <em>Worlds Without Number</em>, p. 29.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 0
+      items:
+        - uuid: Compendium.swnr.wwn-items.Item.h6mwqrvr5yxvpfxa
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.vp7nxgc9tacc8f2l
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.dfwzy12unnfsxvyn
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.o695s1xkfma05uyx
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.7qzbfr2w8gb67xyh
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.0sosgst3xtxrzdtv
+          quantity: 1
+        - name: Mule
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.a3v4q0f3jdkl7w4p
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.bfcf25aw2geo35cu
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.mha4g4dqlozjhf2t
+          quantity: 3
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB7VKGss4nTU'

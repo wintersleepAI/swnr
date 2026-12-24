@@ -1,0 +1,53 @@
+name: 'Background: Criminal'
+type: feature
+_id: swnrCBjxjKYWKaDM
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A career lawbreaker such as a thief, con artist or enforcer.</p><p><strong>Free
+    skill:</strong> Sneak. <strong>Quick skills:</strong> Notice, Connect.</p><p>Instead of the
+    quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCB61ms1VTEMB]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBdH8HPEcTjd]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 10.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Sneak
+      quickSkills:
+        - Notice
+        - Connect
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBdH8HPEcTjd
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCB61ms1VTEMB
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBjxjKYWKaDM'

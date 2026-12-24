@@ -1,0 +1,191 @@
+name: 'Package: You Saw It Coming'
+type: item
+_id: swnrCBuFPyjW6MCX
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCB3VZB8mbuKj
+system:
+  description: >-
+    <p>People who prepared. On top of what the Hapless Innocents have, pick four things from the
+    list.</p><p>Then pick 4:</p><ol><li>A light pistol and two loaded magazines, if owning one is
+    legal</li><li>A rifle and two loaded magazines, if owning one is legal</li><li>A non-military
+    firearm of your choice and two loaded magazines, for a criminal</li><li>A knife for work or
+    fighting</li><li>A fully charged smartphone</li><li>Seven days of packed preserved
+    food</li><li>A kit with cooking utensils and a small stove</li><li>A well-stocked first aid
+    kit</li><li>A two-person tent</li><li>A toolbox of hand tools</li><li>A flashlight</li><li>Cold
+    weather clothing and footwear</li><li>A sleeping bag</li><li>$1,000 in small bills</li><li>A
+    fully charged laptop computer</li><li>A pair of walkie-talkies and batteries</li><li>A solar
+    charger and a set of rechargeable batteries</li><li>A portable ham radio rig and
+    batteries</li><li>A lockpicking kit</li><li>A case of 20 disposable lighters</li><li>A bottle of
+    100 water purification tablets</li><li>One item or tool of your background</li><li>An
+    unremarkable backpack</li><li>A pair of binoculars</li><li>A water purification
+    device</li></ol><p>The Character Builder adds the contents to a new character. Dropped on a
+    character sheet, a package unpacks what it always holds.</p><p>Source: <em>Ashes Without
+    Number</em>, p. 34.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 0
+      items: []
+      choose:
+        pick: 4
+        roll: 0
+        options:
+          - label: A light pistol and two loaded magazines, if owning one is legal
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.zQRprkKhfGRFO3Zj
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.1JLCEVVyDavrjavi
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 6
+          - label: A rifle and two loaded magazines, if owning one is legal
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.XaELjbTYYKKi0XEt
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.1JLCEVVyDavrjavi
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 3
+          - label: A non-military firearm of your choice and two loaded magazines, for a criminal
+            items:
+              - name: Firearm of your choice (non-military)
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.1JLCEVVyDavrjavi
+                quantity: 2
+          - label: A knife for work or fighting
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.vER9iCHNvCkEFzvF
+                quantity: 1
+          - label: A fully charged smartphone
+            items:
+              - name: Smartphone
+                quantity: 1
+          - label: Seven days of packed preserved food
+            items:
+              - name: Preserved food, 1 day
+                quantity: 7
+          - label: A kit with cooking utensils and a small stove
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.jDG2hUJCmPDuFLgm
+                quantity: 1
+          - label: A well-stocked first aid kit
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.UXOGEuHyEzi2KmtM
+                quantity: 1
+          - label: A two-person tent
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.kjHlvVBfCRqfU08D
+                quantity: 1
+          - label: A toolbox of hand tools
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.BtkF2esf4SbrjDi5
+                quantity: 1
+          - label: A flashlight
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.Af5udGO5VXIa3gRT
+                quantity: 1
+          - label: Cold weather clothing and footwear
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.ahTVLpePRNXZ032z
+                quantity: 1
+          - label: A sleeping bag
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.EB19OdmJx6WKSLRi
+                quantity: 1
+          - label: $1,000 in small bills
+            items:
+              - name: Cash, $1,000 in small bills
+                quantity: 1
+          - label: A fully charged laptop computer
+            items:
+              - name: Laptop computer
+                quantity: 1
+          - label: A pair of walkie-talkies and batteries
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.VnRDTPcoPzKGzbXD
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.LJsAwfElvvtlsmsC
+                quantity: 1
+          - label: A solar charger and a set of rechargeable batteries
+            items:
+              - name: Solar charger and rechargeable batteries
+                quantity: 1
+          - label: A portable ham radio rig and batteries
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.RfWzAUr6wFEoEDz1
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.LJsAwfElvvtlsmsC
+                quantity: 1
+          - label: A lockpicking kit
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.eb6q48lS9MvCgI4s
+                quantity: 1
+          - label: A case of 20 disposable lighters
+            items:
+              - name: Disposable lighter
+                quantity: 20
+          - label: A bottle of 100 water purification tablets
+            items:
+              - name: Water purification tablets, bottle of 100
+                quantity: 1
+          - label: One item or tool of your background
+            items:
+              - name: Item or tool of your background
+                quantity: 1
+          - label: An unremarkable backpack
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.8n9zyGl9ruunwin5
+                quantity: 1
+          - label: A pair of binoculars
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.m8KYFGweweqAnyB1
+                quantity: 1
+          - label: A water purification device
+            items:
+              - name: Water purification device
+                quantity: 1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBuFPyjW6MCX'

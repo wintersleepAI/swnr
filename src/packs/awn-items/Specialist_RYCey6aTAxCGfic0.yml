@@ -20,7 +20,11 @@ effects: []
 sort: 22000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Any Non-Combat
 _stats:
   compendiumSource: null
   duplicateSource: null

@@ -46,6 +46,7 @@ const SECTIONS = [
   {
     id: "explore",
     items: [
+      { id: "builder" },
       { id: "party", when: () => canViewParty() },
       { id: "dragDamage" },
       { id: "themesGM", audience: "gm" },

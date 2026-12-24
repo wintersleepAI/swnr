@@ -42,6 +42,8 @@ async function readPack(pack) {
   for (const file of await filesIn(path.join(ROOT, SRC, pack))) {
     const doc = yaml.load(await fs.readFile(file, "utf8"));
     if (!doc || !TYPES.includes(doc.type) || String(doc._key ?? "").startsWith("!folders")) {continue;}
+    // A background is data for the Character Builder; it has nothing an effect could do.
+    if (doc.type === "feature" && doc.system?.type === "background") {continue;}
     const item = {
       name: doc.name,
       type: doc.type,

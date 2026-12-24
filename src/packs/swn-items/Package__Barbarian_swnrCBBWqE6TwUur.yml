@@ -1,0 +1,80 @@
+name: 'Package: Barbarian'
+type: item
+_id: swnrCBBWqE6TwUur
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBTKXCWOGsZL
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>Spear</li><li>Primitive hide
+    armor</li><li>Shield</li><li>Knife</li><li>Backpack (TL 0)</li><li>7 × Rations, 1
+    day</li><li>Rope, 20 meters (TL 0)</li></ul><p>It also comes with 500 in the game's
+    money.</p><p>The Character Builder adds the contents to a new character. Dropped on a character
+    sheet, a package unpacks what it always holds.</p><p>Source: <em>Stars Without Number
+    Revised</em>, p. 25.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 500
+      items:
+        - uuid: Compendium.swnr.swn-items.Item.48tgvx98wpth74e5
+          quantity: 1
+          name: Spear
+        - uuid: Compendium.swnr.swn-items.Item.6nbe7o4qt54n6vp0
+          quantity: 1
+          name: Primitive hide armor
+        - uuid: Compendium.swnr.swn-items.Item.1y3uxyqskksdmmc6
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.igse6kpny1zj4uue
+          quantity: 1
+          name: Knife
+        - uuid: Compendium.swnr.swn-items.Item.bazicb6mdk5drto2
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.21oms4ylun5azcb1
+          quantity: 7
+        - uuid: Compendium.swnr.swn-items.Item.fk9b68ryv9dnfirf
+          quantity: 1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBBWqE6TwUur'

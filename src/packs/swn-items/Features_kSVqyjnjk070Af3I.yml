@@ -6,7 +6,10 @@ sorting: a
 _id: kSVqyjnjk070Af3I
 description: ''
 sort: 200000
-flags: {}
+flags:
+  swnr:
+    builder:
+      exclude: true
 _stats:
   compendiumSource: null
   duplicateSource: null

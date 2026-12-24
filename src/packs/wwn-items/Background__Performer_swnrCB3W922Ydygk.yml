@@ -1,0 +1,53 @@
+name: 'Background: Performer'
+type: feature
+_id: swnrCB3W922Ydygk
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>An entertainer such as a singer, dancer, actor or poet who lives by pleasing an
+    audience.</p><p><strong>Free skill:</strong> Perform. <strong>Quick skills:</strong> Convince,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCB9EaqInHcDI]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCB95LVsovtvs]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 15.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Perform
+      quickSkills:
+        - Convince
+        - Connect
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCB95LVsovtvs
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCB9EaqInHcDI
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB3W922Ydygk'

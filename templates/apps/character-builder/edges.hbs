@@ -1,0 +1,20 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.edges.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.edges.intro"}}</p>
+
+  {{#unless hasOptions}}
+  <p class="builder-empty">{{localize "swnr.builder.edges.none"}}</p>
+  {{/unless}}
+
+  <p class="builder-count">
+    {{localize "swnr.builder.edges.count" taken=taken allowed=allowed}}
+    {{#if underdog}}<span class="builder-note">{{localize "swnr.builder.edges.underdog"}}</span>{{/if}}
+  </p>
+  {{#if later}}<p class="hint">{{later}}</p>{{/if}}
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  {{> "systems/swnr/templates/apps/character-builder/option-list.hbs" groups=groups type="checkbox" name="edges"}}
+</section>

@@ -17,7 +17,11 @@ effects: []
 sort: 100000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      foci:
+        - a combat Focus
 _stats:
   compendiumSource: null
   duplicateSource: null

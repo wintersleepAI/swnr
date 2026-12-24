@@ -1,0 +1,53 @@
+name: 'Background: Official'
+type: feature
+_id: swnrCBkZghhebLDS
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>A government employee such as a clerk, inspector, tax collector or police
+    officer.</p><p><strong>Free skill:</strong> Administer. <strong>Quick skills:</strong> Talk,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBH9Fz09EEVE]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCB7PjZcsQcOv]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 12.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Administer
+      quickSkills:
+        - Talk
+        - Connect
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCB7PjZcsQcOv
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCBH9Fz09EEVE
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBkZghhebLDS'

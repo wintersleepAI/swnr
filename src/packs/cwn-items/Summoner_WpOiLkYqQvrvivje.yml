@@ -2,7 +2,10 @@ name: Summoner
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
 folder: bmlxot0Gn0smSX1W
-flags: {}
+flags:
+  swnr:
+    builder:
+      free: false
 _stats:
   compendiumSource: Compendium.swnr.cwn-edges.Item.0dw4erd69v5tu3lf
   duplicateSource: null

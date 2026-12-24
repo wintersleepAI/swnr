@@ -26,7 +26,15 @@ effects: []
 sort: 2000000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      partial: true
+      skills:
+        - Any Non-Combat
+      powers:
+        - Martial Style, Unarmed Might and Unarmored Defense, and one more Vowed art.
+      note: The bonus skill should suit the order (Exert, Know, Pray or Magic are usual); it also sets the Vowed's Effort.
 _stats:
   compendiumSource: null
   duplicateSource: null

@@ -53,7 +53,12 @@ effects:
 sort: 500000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      partial: true
+      foci:
+        - a non-combat Focus
 _stats:
   compendiumSource: null
   duplicateSource: null

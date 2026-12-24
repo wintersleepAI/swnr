@@ -5,6 +5,14 @@
   data-tab='biography'
 >
   <div class="flex flex-col">
+    {{#if builder}}
+    <div class="builder-prompt">
+      <p>{{localize 'swnr.builder.openHint'}}</p>
+      <button type="button" class="builder-open-button" data-action="openBuilder">
+        <i class="fa-solid fa-user-plus" inert></i> {{builder.label}}
+      </button>
+    </div>
+    {{/if}}
     <div class="flex flexrow" style="margin:2px;gap:2px;">
       {{#if (eq actor.type 'character')}}
         {{formGroup systemFields.class value=system.class localize=true}}

@@ -1,0 +1,55 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.powers.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.powers.intro"}}</p>
+
+  {{#if hints.length}}
+  <ul class="builder-hints">
+    {{#each hints}}<li><strong>{{source}}:</strong> {{text}}</li>{{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if chosen.length}}
+  <p class="builder-count">{{localize "swnr.builder.powers.chosen" count=chosen.length}}</p>
+  <ul class="builder-chips">
+    {{#each chosen}}
+    <li>
+      {{name}}
+      <button type="button" class="icon" data-action="step" data-step-action="removePower" data-uuid="{{uuid}}"
+              aria-label="{{localize 'swnr.builder.remove' name=name}}"><i class="fa-solid fa-xmark" inert></i></button>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#each groups as |group|}}
+  <section class="builder-fold{{#if group.open}} open{{/if}}" data-group="{{group.name}}">
+    <button type="button" class="builder-fold-head" data-action="toggleGroup" aria-expanded="{{#if group.open}}true{{else}}false{{/if}}">
+      <i class="fa-solid {{#if group.open}}fa-chevron-down{{else}}fa-chevron-right{{/if}}" inert></i>
+      <span class="builder-fold-name">{{group.name}}</span>
+      <span class="builder-fold-count">{{#if group.chosen}}{{localize "swnr.builder.powers.groupChosen" chosen=group.chosen count=group.count}}{{else}}{{group.count}}{{/if}}</span>
+    </button>
+    {{#if group.open}}
+    <ul class="builder-options">
+      {{#each group.options as |option|}}
+      <li class="builder-option{{#if option.chosen}} chosen{{/if}}{{#if option.open}} open{{/if}}" data-uuid="{{option.uuid}}">
+        <div class="builder-option-row">
+          <label class="builder-option-pick">
+            <input type="checkbox" name="powers" value="{{option.uuid}}" {{#if option.chosen}}checked{{/if}}>
+            <img src="{{option.img}}" alt="" width="24" height="24">
+            <span class="builder-option-name">{{option.name}}</span>
+            {{#if option.tag}}<span class="builder-option-tag">{{option.tag}}</span>{{/if}}
+          </label>
+          <button type="button" class="builder-option-toggle icon" data-action="toggleOption"
+                  aria-expanded="{{#if option.open}}true{{else}}false{{/if}}"
+                  aria-label="{{localize 'swnr.builder.showDetails' name=option.name}}">
+            <i class="fa-solid {{#if option.open}}fa-chevron-up{{else}}fa-chevron-down{{/if}}" inert></i>
+          </button>
+        </div>
+        {{#if option.open}}<div class="builder-option-body">{{{option.description}}}</div>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </section>
+  {{/each}}
+</section>

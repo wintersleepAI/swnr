@@ -2,7 +2,11 @@ name: Specialist
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: sPYHUjJb2geTuLHp
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Any Non-Combat
 _stats:
   compendiumSource: Compendium.swnr.foci.Item.7j0t35mx4j86wtf4
   duplicateSource: null

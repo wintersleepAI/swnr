@@ -28,6 +28,10 @@ import { addActorImportButton, importActorFromJSON } from './helpers/actor-impor
 import { suggestSectorImporter } from './helpers/sector-importer.mjs';
 import { maybeShowWhatsNew, openWhatsNew } from './apps/whats-new.mjs';
 import { RulesPresetApp } from './apps/rules-preset.mjs';
+import { CharacterBuilder } from './apps/character-builder.mjs';
+import * as builderRegistry from './helpers/builder/registry.mjs';
+import { registerBuiltInGames } from './helpers/builder/games.mjs';
+import { registerBuiltInSteps } from './helpers/builder/steps.mjs';
 import { getLanguagePresetList } from './helpers/rules-presets.mjs';
 import * as party from './helpers/party.mjs';
 import * as radiation from './helpers/radiation.mjs';
@@ -59,6 +63,19 @@ globalThis.swnr = {
     SWNActorSheet,
     SWNItemSheet,
     SWNPartySheet,
+    CharacterBuilder,
+  },
+  // The Character Builder: `open(actor)`, and the games and steps a module can
+  // add to. See docs/character-builder.md.
+  characterBuilder: {
+    open: (actor) => CharacterBuilder.open(actor),
+    registerGame: builderRegistry.registerGame,
+    extendGame: builderRegistry.extendGame,
+    getGame: builderRegistry.getGame,
+    listGames: builderRegistry.listGames,
+    registerStep: builderRegistry.registerStep,
+    unregisterStep: builderRegistry.unregisterStep,
+    listSteps: builderRegistry.listSteps,
   },
   // The summary of the release, shown once per user (apps/whats-new.mjs).
   whatsNew: () => openWhatsNew(),
@@ -88,6 +105,10 @@ globalThis.swnr = {
   registerSheetTheme,
   models,
 };
+
+// Before any hook, so a module's init can already change or add to them.
+registerBuiltInGames();
+registerBuiltInSteps();
 
 Hooks.once('init', function () {
   // Add custom constants for configuration.

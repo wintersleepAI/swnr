@@ -1,0 +1,30 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.class.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.class.intro"}}</p>
+
+  {{#unless hasOptions}}
+  <p class="builder-empty">{{localize "swnr.builder.class.none"}}</p>
+  {{/unless}}
+
+  {{#if modes.length}}
+  <fieldset>
+    <legend>{{localize "swnr.builder.class.modeLegend"}}</legend>
+    {{#each modes}}
+    <label class="builder-check">
+      <input type="radio" name="mode" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}
+    </label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  {{#if isPartial}}
+  <p class="builder-count">{{localize "swnr.builder.class.partialCount" count=partialCount}}</p>
+  {{> "systems/swnr/templates/apps/character-builder/option-list.hbs" groups=groups type="checkbox" name="classPartial"}}
+  {{else}}
+  {{> "systems/swnr/templates/apps/character-builder/option-list.hbs" groups=groups type="radio" name="classFull"}}
+  {{/if}}
+</section>

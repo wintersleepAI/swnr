@@ -1,0 +1,53 @@
+name: 'Background: Slave'
+type: feature
+_id: swnrCBqafw2HskK2
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBV9XPQBm3X2
+system:
+  description: >-
+    <p>A forced or indebted labourer who endured and got away.</p><p><strong>Free skill:</strong>
+    Exert. <strong>Quick skills:</strong> Sneak, Survive.</p><p>Instead of the quick skills, pick
+    two skills from @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBHNme9wowvh]{Learning}, or
+    roll three times split between
+    @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBMSzMW68Qrn]{Growth} and Learning. The
+    Character Builder does this from the tables.</p><p>Source: <em>Ashes Without Number</em>, p.
+    13.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Exert
+      quickSkills:
+        - Sneak
+        - Survive
+      growth: Compendium.swnr.awn-roll-tables.RollTable.swnrCBMSzMW68Qrn
+      learning: Compendium.swnr.awn-roll-tables.RollTable.swnrCBHNme9wowvh
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBqafw2HskK2'

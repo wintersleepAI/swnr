@@ -1,0 +1,50 @@
+{{!--
+  A list of options from the compendiums. Hash arguments:
+    groups  [{ label, options: [{ uuid, name, img, chosen, open, disabled?, gives, description, levels?, contents?, credits?, tag? }] }]
+    type    "radio", "checkbox" or "level" (a select of the option's `levels`, named focus|<uuid>)
+    name    the input name for radio and checkbox
+--}}
+{{#each groups as |group|}}
+<section class="builder-group">
+  {{#if group.label}}<h4 class="builder-group-label">{{group.label}}</h4>{{/if}}
+  <ul class="builder-options">
+    {{#each group.options as |option|}}
+    <li class="builder-option{{#if option.chosen}} chosen{{/if}}{{#if option.open}} open{{/if}}{{#if option.disabled}} unavailable{{/if}}" data-uuid="{{option.uuid}}">
+      <div class="builder-option-row">
+        <label class="builder-option-pick">
+          {{#if (eq ../../type "level")}}
+          <select name="focus|{{option.uuid}}" aria-label="{{option.name}}">
+            {{#each option.levels}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          {{else}}
+          <input type="{{../../type}}" name="{{../../name}}" value="{{option.uuid}}" {{#if option.chosen}}checked{{/if}} {{#if option.disabled}}disabled{{/if}}>
+          {{/if}}
+          <img src="{{option.img}}" alt="" width="24" height="24">
+          <span class="builder-option-name">{{option.name}}</span>
+          {{#if option.tag}}<span class="builder-option-tag">{{option.tag}}</span>{{/if}}
+        </label>
+        <button type="button" class="builder-option-toggle icon" data-action="toggleOption"
+                aria-expanded="{{#if option.open}}true{{else}}false{{/if}}"
+                aria-label="{{localize 'swnr.builder.showDetails' name=option.name}}"
+                data-tooltip="{{localize 'swnr.builder.details'}}">
+          <i class="fa-solid {{#if option.open}}fa-chevron-up{{else}}fa-chevron-down{{/if}}" inert></i>
+        </button>
+      </div>
+      {{#if option.gives.length}}
+      <ul class="builder-option-gives">
+        {{#each option.gives}}<li>{{this}}</li>{{/each}}
+      </ul>
+      {{/if}}
+      {{#if option.contents}}
+      <p class="builder-option-contents">
+        {{#each option.contents}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{#if option.credits}}{{#if option.contents.length}}; {{/if}}{{option.credits}}{{/if}}
+      </p>
+      {{/if}}
+      {{#if option.open}}
+      <div class="builder-option-body">{{{option.description}}}</div>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+</section>
+{{/each}}

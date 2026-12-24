@@ -1,0 +1,81 @@
+name: 'Package: Gentry Wayfarer'
+type: item
+_id: swnrCBwRqWRC7hp9
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBZUS0Y557ET
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>Buff Coat</li><li>Shield, Small</li><li>Sword,
+    Short</li><li>Backpack</li><li>Rations, 1 week</li><li>Waterskin, 1 gallon</li><li>Clothes,
+    fine</li><li>Writing Kit</li><li>20 × Paper, sheet</li></ul><p>It also comes with 20 in the
+    game's money.</p><p>The Character Builder adds the contents to a new character. Dropped on a
+    character sheet, a package unpacks what it always holds.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 29.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 20
+      items:
+        - uuid: Compendium.swnr.wwn-items.Item.0c0zsgc4jg7jvq8h
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.5trar78qv0ez4hrh
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.24zu4fhc5dj1cpi0
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.7qzbfr2w8gb67xyh
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.0sosgst3xtxrzdtv
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.a7n99nd410uwr4va
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.d2h1mm5oy5581hxo
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.lj46t8u2n8e2x2zt
+          quantity: 1
+        - uuid: Compendium.swnr.wwn-items.Item.hnpypwhlf30coh9y
+          quantity: 20
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBwRqWRC7hp9'

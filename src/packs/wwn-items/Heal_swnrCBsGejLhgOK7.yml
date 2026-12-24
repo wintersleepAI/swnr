@@ -1,0 +1,32 @@
+name: Heal
+type: skill
+_id: swnrCBsGejLhgOK7
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: swnrCBhhSsy9el43
+system:
+  description: '<p>Medicine: treating injury, illness and poison and stabilising the dying.</p>'
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: WWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBsGejLhgOK7'

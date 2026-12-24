@@ -1,0 +1,76 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.equipment.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.equipment.intro"}}</p>
+
+  <fieldset>
+    <legend>{{localize "swnr.builder.equipment.modeLegend"}}</legend>
+    {{#each modes}}
+    <label class="builder-check">
+      <input type="radio" name="mode" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}
+    </label>
+    {{/each}}
+  </fieldset>
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  {{#if isMoney}}
+  <div class="builder-toolbar">
+    {{#if money.hasDice}}
+    {{#if money.rolled}}
+    <p class="builder-count">{{localize "swnr.builder.equipment.moneyRolled" amount=money.rolled currency=money.currency}}</p>
+    {{else}}
+    <button type="button" data-action="step" data-step-action="rollMoney">
+      <i class="fa-solid fa-dice" inert></i> {{localize "swnr.builder.equipment.rollMoney" formula=money.formula}}
+    </button>
+    {{/if}}
+    {{else}}
+    <p class="builder-count">{{localize "swnr.builder.equipment.moneyFixed" amount=money.formula currency=money.currency}}</p>
+    {{/if}}
+  </div>
+  {{#if money.note}}<p class="hint">{{money.note}}</p>{{/if}}
+  {{/if}}
+
+  {{#if isPackage}}
+  {{#if choice}}
+  <fieldset class="builder-chosen">
+    <legend>{{localize "swnr.builder.equipment.choose.legend"}}</legend>
+    {{#if choice.heading}}<p>{{choice.heading}}</p>{{/if}}
+    {{#each choice.modes}}
+    <label class="builder-check">
+      <input type="radio" name="chooseMode" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}
+    </label>
+    {{/each}}
+    {{#if choice.isRoll}}
+    <div class="builder-toolbar">
+      {{#if choice.rollsLeft}}
+      <button type="button" data-action="step" data-step-action="rollPackage">
+        <i class="fa-solid fa-dice-d20" inert></i> {{localize "swnr.builder.equipment.choose.rollButton" die=choice.die left=choice.rollsLeft}}
+      </button>
+      {{/if}}
+      {{#if choice.canClear}}
+      <button type="button" class="builder-small" data-action="step" data-step-action="clearPackageRolls">
+        <i class="fa-solid fa-eraser" inert></i> {{localize "swnr.builder.background.clearRolls"}}
+      </button>
+      {{/if}}
+    </div>
+    {{#if choice.rolls.length}}
+    <ol class="builder-rolls">
+      {{#each choice.rolls}}<li><span class="builder-roll-table">{{face}}</span> {{label}}</li>{{/each}}
+    </ol>
+    {{/if}}
+    {{/if}}
+    {{#if choice.isPick}}
+    <p class="builder-count">{{localize "swnr.builder.equipment.choose.count" taken=choice.picked allowed=choice.pick}}</p>
+    <ul class="builder-pick-list">
+      {{#each choice.options}}
+      <li><label><input type="checkbox" name="packagePick" value="{{index}}" {{#if checked}}checked{{/if}}> {{label}}</label></li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </fieldset>
+  {{/if}}
+  {{> "systems/swnr/templates/apps/character-builder/option-list.hbs" groups=groups type="radio" name="package"}}
+  {{/if}}
+</section>

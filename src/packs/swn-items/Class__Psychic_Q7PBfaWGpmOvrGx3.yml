@@ -62,7 +62,14 @@ effects:
 sort: 300000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Any Psychic
+        - Any Psychic
+      powers:
+        - Each psychic skill comes with its discipline's core technique. A skill taken twice is level-1 and adds one level-1 technique of that discipline.
 _stats:
   compendiumSource: null
   duplicateSource: null

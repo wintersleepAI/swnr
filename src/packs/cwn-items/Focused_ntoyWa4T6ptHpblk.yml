@@ -2,7 +2,11 @@ name: Focused
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
 folder: bmlxot0Gn0smSX1W
-flags: {}
+flags:
+  swnr:
+    builder:
+      foci:
+        - ''
 _stats:
   compendiumSource: Compendium.swnr.cwn-edges.Item.hn5rltlphthtboy8
   duplicateSource: null

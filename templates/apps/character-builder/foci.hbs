@@ -1,0 +1,20 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.foci.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.foci.intro"}}</p>
+
+  {{#unless hasOptions}}
+  <p class="builder-empty">{{localize "swnr.builder.foci.none"}}</p>
+  {{/unless}}
+
+  <p class="builder-count">{{localize "swnr.builder.foci.count" taken=taken allowed=allowed}}</p>
+  {{#if later}}<p class="hint">{{later}}</p>{{/if}}
+  {{#if hints.length}}
+  <ul class="builder-hints">{{#each hints}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  {{> "systems/swnr/templates/apps/character-builder/option-list.hbs" groups=groups type="level"}}
+</section>

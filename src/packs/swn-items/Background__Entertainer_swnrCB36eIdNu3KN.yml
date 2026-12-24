@@ -1,0 +1,53 @@
+name: 'Background: Entertainer'
+type: feature
+_id: swnrCB36eIdNu3KN
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>A working artist such as a singer, actor, dancer or writer who went looking for an
+    audience.</p><p><strong>Free skill:</strong> Perform. <strong>Quick skills:</strong> Talk,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBQugjhfmmDD]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBSUbgXLyCkt]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 11.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Perform
+      quickSkills:
+        - Talk
+        - Connect
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBSUbgXLyCkt
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCBQugjhfmmDD
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB36eIdNu3KN'

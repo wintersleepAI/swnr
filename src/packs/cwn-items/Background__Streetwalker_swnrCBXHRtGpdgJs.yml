@@ -1,0 +1,53 @@
+name: 'Background: Streetwalker'
+type: feature
+_id: swnrCBXHRtGpdgJs
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A sex worker or paid companion with a practised hand at reading and persuading
+    people.</p><p><strong>Free skill:</strong> Talk. <strong>Quick skills:</strong> Perform,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBkJGHOKIT5f]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCB5KuCPCkYRJ]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 13.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Talk
+      quickSkills:
+        - Perform
+        - Connect
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCB5KuCPCkYRJ
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBkJGHOKIT5f
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBXHRtGpdgJs'

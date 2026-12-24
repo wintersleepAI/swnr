@@ -15,11 +15,13 @@
     "check-pack-effects": "node scripts/add-pack-effects.mjs --check",
     "add-pack-grants": "node scripts/add-pack-grants.mjs",
     "check-pack-grants": "node scripts/add-pack-grants.mjs --check",
+    "add-builder-content": "node scripts/add-builder-content.mjs",
+    "check-builder-content": "node scripts/add-builder-content.mjs --check",
     "effect-coverage": "node scripts/effect-coverage.mjs",
     "check-effect-coverage": "node scripts/effect-coverage.mjs --check",
     "convert-yaml": "node scripts/conversion/convert-yaml.mjs",
     "convert-csv": "node scripts/csv-import/csv-to-yaml.mjs",
-    "local-release": "npm run build && npm run compile-release-notes && npm run check-pack-effects && npm run check-pack-grants && npm run check-effect-coverage && npm run pack-compendium"
+    "local-release": "npm run build && npm run compile-release-notes && npm run check-pack-effects && npm run check-pack-grants && npm run check-builder-content && npm run check-effect-coverage && npm run pack-compendium"
   },
   "browserslist": [
     "last 3 versions"

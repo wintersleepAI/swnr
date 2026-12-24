@@ -470,7 +470,16 @@ export default class SWNCharacter extends SWNActorBase {
     );
   }
 
-  async rollHitDice(_force = false) {
+  /**
+   * Roll hit points for the current level.
+   * @param {boolean} [_force]
+   * @param {object} [options]
+   * @param {boolean} [options.confirm=true]  Ask before rolling. The Character
+   *   Builder has already asked, and passes false.
+   * @param {boolean} [options.fill=false]    Also set current hit points to the
+   *   new maximum: a character just made starts unhurt.
+   */
+  async rollHitDice(_force = false, { confirm = true, fill = false } = {}) {
     // 2e warrior/partial : +2
     // 1e psy 1d4, expert 1d6, warrior 1d8
 
@@ -519,6 +528,8 @@ export default class SWNCharacter extends SWNActorBase {
             health_max_modified: currentLevel,
             health: { 
               max: hpRoll,
+              // The prepared max adds bonus.hp / bonus.hpPerLevel to the stored one.
+              ...(fill ? { value: Math.max(1, hpRoll + (Number(this.healthBonus) || 0)) } : {}),
             }
           }
         }, { swnrHpRoll: { total: roll.total, hitDie: hd, level: currentLevel } });
@@ -532,7 +543,9 @@ export default class SWNCharacter extends SWNActorBase {
       }
     };
 
-    if (hd && isValidHitDie(hd) && formula) {
+    if (hd && isValidHitDie(hd) && formula && !confirm) {
+      await _rollHP();
+    } else if (hd && isValidHitDie(hd) && formula) {
       const performHPRoll = await foundry.applications.api.DialogV2.confirm({
         window: {
           title: game.i18n.format("swnr.dialog.hp.title", {

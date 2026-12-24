@@ -72,7 +72,11 @@ ownership:
   default: 0
   AjdlQlPXkJlcOy63: 3
   lKC5x4Yf023Bizof: 3
-flags: {}
+flags:
+  swnr:
+    builder:
+      edges: -1
+      note: 'Takes the place of both starting Edges: the others come one each at levels 2, 3 and 4, and the usual one at level 5.'
 _stats:
   compendiumSource: null
   duplicateSource: null

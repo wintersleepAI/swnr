@@ -1,0 +1,32 @@
+name: Exert
+type: skill
+_id: swnrCB0A28IuCYcY
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: swnrCBhhSsy9el43
+system:
+  description: '<p>Athletics: running, climbing, swimming, jumping, throwing and long physical labour.</p>'
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: WWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB0A28IuCYcY'

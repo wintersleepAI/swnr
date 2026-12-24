@@ -2,7 +2,11 @@ name: Pop Idol
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Perform
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.113nbi63jiahhprp
   duplicateSource: null

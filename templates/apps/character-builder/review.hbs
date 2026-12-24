@@ -1,0 +1,57 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.review.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.review.intro"}}</p>
+
+  {{#if hasUnfinished}}
+  <fieldset class="builder-unfinished">
+    <legend><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "swnr.builder.review.unfinished"}}</legend>
+    <ul>
+      {{#each unfinished}}
+      <li>
+        <a data-action="gotoStep" data-step="{{id}}">{{label}}</a>:
+        {{#each problems}}{{this}} {{/each}}
+      </li>
+      {{/each}}
+    </ul>
+  </fieldset>
+  {{/if}}
+
+  <div class="builder-review-stats">
+    {{#each stats}}
+    <div class="builder-review-stat"><span class="label">{{label}}</span><span class="score">{{score}}</span><span class="mod">{{mod}}</span></div>
+    {{/each}}
+  </div>
+
+  <dl class="builder-review">
+    <dt>{{localize "swnr.builder.review.name"}}</dt><dd>{{name}}</dd>
+    <dt>{{localize "swnr.builder.setup.game"}}</dt><dd>{{game}}</dd>
+    {{#if background}}<dt>{{localize "swnr.builder.steps.background"}}</dt><dd>{{background}}</dd>{{/if}}
+    {{#if classes}}<dt>{{localize "swnr.builder.steps.class"}}</dt><dd>{{classes}}</dd>{{/if}}
+    {{#if edges}}<dt>{{localize "swnr.builder.steps.edges"}}</dt><dd>{{edges}}</dd>{{/if}}
+    {{#if foci}}<dt>{{localize "swnr.builder.steps.foci"}}</dt><dd>{{foci}}</dd>{{/if}}
+    {{#if skills}}<dt>{{localize "swnr.builder.steps.skills"}}</dt><dd>{{skills}}</dd>{{/if}}
+    {{#if powers}}<dt>{{localize "swnr.builder.steps.powers"}}</dt><dd>{{powers}}</dd>{{/if}}
+    {{#if gear}}<dt>{{localize "swnr.builder.steps.equipment"}}</dt><dd>{{gear}}</dd>{{/if}}
+    {{#if credits}}<dt>{{localize "swnr.builder.review.money"}}</dt><dd>{{credits}}</dd>{{/if}}
+  </dl>
+
+  {{#if notes.length}}
+  <fieldset>
+    <legend>{{localize "swnr.builder.review.notes"}}</legend>
+    <ul>{{#each notes}}<li>{{this}}</li>{{/each}}</ul>
+  </fieldset>
+  {{/if}}
+
+  <fieldset>
+    <legend>{{localize "swnr.builder.review.options"}}</legend>
+    <label class="builder-check">
+      <input type="checkbox" name="rollHp" {{#if rollHp}}checked{{/if}}> {{localize "swnr.builder.review.rollHp"}}
+    </label>
+    {{#if hasExisting}}
+    <label class="builder-check">
+      <input type="checkbox" name="replace" {{#if replace}}checked{{/if}}> {{localize "swnr.builder.setup.replace"}}
+    </label>
+    <p class="hint">{{localize "swnr.builder.setup.replaceHint"}}</p>
+    {{/if}}
+  </fieldset>
+</section>

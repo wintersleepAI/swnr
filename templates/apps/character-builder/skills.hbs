@@ -1,0 +1,55 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.skills.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.skills.intro"}}</p>
+
+  {{#unless hasSkills}}
+  <p class="builder-empty">{{localize "swnr.builder.skills.none"}}</p>
+  {{/unless}}
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+
+  <div class="builder-columns">
+    <table class="builder-table builder-slots">
+      <thead>
+        <tr>
+          <th scope="col">{{localize "swnr.builder.skills.from"}}</th>
+          <th scope="col">{{localize "swnr.builder.skills.gives"}}</th>
+          <th scope="col">{{localize "swnr.builder.skills.skill"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each rows}}
+        <tr class="{{#if open}}open{{/if}}">
+          <th scope="row">{{source}}</th>
+          <td>
+            {{text}}
+            {{#if overflow}}<span class="builder-note" data-tooltip="{{localize 'swnr.builder.skills.overflowHint'}}">{{localize "swnr.builder.skills.overflow"}}</span>{{/if}}
+          </td>
+          <td>
+            {{#if fixed}}
+            {{value}}
+            {{else}}
+            <select name="skill|{{id}}" aria-label="{{source}}" {{#if open}}class="invalid"{{/if}}>
+              <option value="">{{localize "swnr.builder.choose"}}</option>
+              {{#each options}}<option value="{{name}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{name}}</option>{{/each}}
+            </select>
+            {{#if problem}}<span class="builder-problem">{{problem}}</span>{{/if}}
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    <table class="builder-table builder-skill-list">
+      <caption>{{localize "swnr.builder.skills.result"}}</caption>
+      <tbody>
+        {{#each list}}
+        <tr class="{{#if trained}}trained{{/if}}"><th scope="row">{{name}}</th><td>{{rank}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>

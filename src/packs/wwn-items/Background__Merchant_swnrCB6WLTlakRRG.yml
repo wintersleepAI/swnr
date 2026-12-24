@@ -1,0 +1,53 @@
+name: 'Background: Merchant'
+type: feature
+_id: swnrCB6WLTlakRRG
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>A trader, anywhere from a travelling peddler to a wealthy dealer.</p><p><strong>Free
+    skill:</strong> Trade. <strong>Quick skills:</strong> Convince, Connect.</p><p>Instead of the
+    quick skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBQR4YCe1ZF1]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBBVcanS3k8z]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 14.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Trade
+      quickSkills:
+        - Convince
+        - Connect
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBBVcanS3k8z
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBQR4YCe1ZF1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB6WLTlakRRG'

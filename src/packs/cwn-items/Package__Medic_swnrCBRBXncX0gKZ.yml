@@ -1,0 +1,79 @@
+name: 'Package: Medic'
+type: item
+_id: swnrCBRBXncX0gKZ
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBZpcU5wFhLa
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>Light Pistol</li><li>3 × Ammunition
+    Magazine</li><li>45 × Ammunition
+    (Round)</li><li>Clothing,ordinary</li><li>Kit,Cyberdoc</li><li>3 × Trauma Patch</li><li>6 ×
+    Lurch</li><li>Smartphone,basic</li></ul><p>It also comes with 50 in the game's money.</p><p>The
+    Character Builder adds the contents to a new character. Dropped on a character sheet, a package
+    unpacks what it always holds.</p><p>Source: <em>Cities Without Number</em>, p. 25.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 50
+      items:
+        - uuid: Compendium.swnr.cwn-items.Item.DVjaV3gUWS3tIwN1
+          quantity: 1
+        - uuid: Compendium.swnr.cwn-items.Item.GQCn6762YYfw6f1H
+          quantity: 3
+        - uuid: Compendium.swnr.cwn-items.Item.VQvT7HxOQ3FC4a8E
+          quantity: 45
+        - uuid: Compendium.swnr.cwn-items.Item.kZ5hbRszlmMIZwjh
+          quantity: 1
+        - uuid: Compendium.swnr.cwn-items.Item.xWepTA1VQnD0WqOH
+          quantity: 1
+        - uuid: Compendium.swnr.cwn-items.Item.ggJKZQjjCsfyNxMa
+          quantity: 3
+        - uuid: Compendium.swnr.cwn-items.Item.eDd3WuYLLWEQuHih
+          quantity: 6
+        - uuid: Compendium.swnr.cwn-items.Item.LPCo0OM98vSR0G7J
+          quantity: 1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBRBXncX0gKZ'

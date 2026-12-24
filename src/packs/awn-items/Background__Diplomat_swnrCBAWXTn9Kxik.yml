@@ -1,0 +1,53 @@
+name: 'Background: Diplomat'
+type: feature
+_id: swnrCBAWXTn9Kxik
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBV9XPQBm3X2
+system:
+  description: >-
+    <p>A negotiator or envoy who gets by on persuasion rather than force.</p><p><strong>Free
+    skill:</strong> Talk. <strong>Quick skills:</strong> Lead, Connect.</p><p>Instead of the quick
+    skills, pick two skills from
+    @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBf1FHVkY4VP]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBoYnpzZrnyN]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Ashes Without
+    Number</em>, p. 9.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Talk
+      quickSkills:
+        - Lead
+        - Connect
+      growth: Compendium.swnr.awn-roll-tables.RollTable.swnrCBoYnpzZrnyN
+      learning: Compendium.swnr.awn-roll-tables.RollTable.swnrCBf1FHVkY4VP
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBAWXTn9Kxik'

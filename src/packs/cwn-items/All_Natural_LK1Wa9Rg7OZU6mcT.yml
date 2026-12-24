@@ -2,7 +2,10 @@ name: All Natural
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      note: Choose the attribute whose modifier rises by 1.
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.v3sskh7n6rgit9qd
   duplicateSource: null

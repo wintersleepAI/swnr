@@ -1,0 +1,52 @@
+name: 'Background: Hunter'
+type: feature
+_id: swnrCBKxcGbcoHbF
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBV9XPQBm3X2
+system:
+  description: >-
+    <p>A tracker and game-taker at home in the wild.</p><p><strong>Free skill:</strong> Survive.
+    <strong>Quick skills:</strong> Shoot, Sneak.</p><p>Instead of the quick skills, pick two skills
+    from @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBVpJF3vLnAk]{Learning}, or roll three
+    times split between @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBClRtOOFPL5]{Growth}
+    and Learning. The Character Builder does this from the tables.</p><p>Source: <em>Ashes Without
+    Number</em>, p. 10.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Survive
+      quickSkills:
+        - Shoot
+        - Sneak
+      growth: Compendium.swnr.awn-roll-tables.RollTable.swnrCBClRtOOFPL5
+      learning: Compendium.swnr.awn-roll-tables.RollTable.swnrCBVpJF3vLnAk
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBKxcGbcoHbF'

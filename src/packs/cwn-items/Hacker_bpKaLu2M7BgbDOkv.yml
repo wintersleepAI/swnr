@@ -2,7 +2,10 @@ name: Hacker
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
 folder: bmlxot0Gn0smSX1W
-flags: {}
+flags:
+  swnr:
+    builder:
+      note: 'Starts with a Cranial Jack installed, a scrap cyberdeck and eight program elements of your choice: add them from the compendium.'
 _stats:
   compendiumSource: Compendium.swnr.cwn-edges.Item.c2brxxicu0k3bsna
   duplicateSource: null

@@ -1,0 +1,15 @@
+<footer class="builder-footer form-footer">
+  <button type="button" data-action="previousStep" {{#if isFirst}}disabled{{/if}}>
+    <i class="fa-solid fa-arrow-left" inert></i> {{localize "swnr.builder.back"}}
+  </button>
+  <span class="builder-progress">{{localize "swnr.builder.progress" step=step.number total=steps.length}}</span>
+  {{#if isLast}}
+  <button type="button" class="builder-finish" data-action="finish">
+    <i class="fa-solid fa-check" inert></i> {{localize "swnr.builder.finish.button"}}
+  </button>
+  {{else}}
+  <button type="button" class="builder-next" data-action="nextStep">
+    {{localize "swnr.builder.next"}} <i class="fa-solid fa-arrow-right" inert></i>
+  </button>
+  {{/if}}
+</footer>

@@ -1,0 +1,53 @@
+name: 'Background: Corp Security'
+type: feature
+_id: swnrCBnZ2Pb1977w
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>Ex-corporate guard who knows how security teams think and can never go
+    back.</p><p><strong>Free skill:</strong> Any Combat. <strong>Quick skills:</strong> Notice,
+    Exert.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBQ7XKziS4FS]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBjRTLuqkNWY]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 9.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Any Combat
+      quickSkills:
+        - Notice
+        - Exert
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBjRTLuqkNWY
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBQ7XKziS4FS
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBnZ2Pb1977w'

@@ -26,7 +26,10 @@ _stats:
   lastModifiedBy: null
   exportSource: null
 folder: XpfSdfJBDfjFSauP
-flags: {}
+flags:
+  swnr:
+    builder:
+      exclude: true
 effects:
   - _id: swnrAE5ujRzX2jQv
     name: Damage + half level

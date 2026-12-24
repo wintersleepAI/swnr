@@ -131,6 +131,14 @@
 
   </div>    
       {{else}}
+      {{#if builder.blank}}
+      <div class="builder-prompt">
+        <p>{{localize 'swnr.builder.prompt'}}</p>
+        <button type="button" class="builder-open-button" data-action="openBuilder">
+          <i class="fa-solid fa-user-plus" inert></i> {{builder.label}}
+        </button>
+      </div>
+      {{/if}}
       <button class="skill-load-button" type="button" data-action="loadSkills">
         {{localize 'swnr.sheet.loadSkills'}}
       </button>

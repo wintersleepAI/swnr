@@ -27,7 +27,10 @@ _stats:
   lastModifiedBy: null
   exportSource: null
 folder: XpfSdfJBDfjFSauP
-flags: {}
+flags:
+  swnr:
+    builder:
+      exclude: true
 effects:
   - _id: swnrAEp8KOQbK0A9
     name: 'Attribute modifiers: Str +1'

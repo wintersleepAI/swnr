@@ -26,7 +26,14 @@ effects: []
 sort: 300000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Magic
+      powers:
+        - Four first-level spells from the High Magic or Elementalist lists.
+        - Elemental Resilience and Elemental Sparks, and one more Elementalist art.
 _stats:
   compendiumSource: null
   duplicateSource: null

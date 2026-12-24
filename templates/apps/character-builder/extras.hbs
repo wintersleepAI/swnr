@@ -1,0 +1,29 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.extras.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.extras.intro"}}</p>
+
+  {{#each extras as |extra|}}
+  <fieldset class="builder-extra">
+    <legend>{{extra.label}}</legend>
+    {{#if extra.hint}}<p class="hint">{{extra.hint}}</p>{{/if}}
+    <div class="builder-extra-tables">
+      {{#each extra.tables}}
+      <button type="button" data-action="step" data-step-action="rollExtra" data-extra="{{extra.id}}" data-table="{{uuid}}">
+        <i class="fa-solid fa-dice-d20" inert></i> {{name}}
+      </button>
+      {{/each}}
+    </div>
+    {{#if extra.results.length}}
+    <ul class="builder-results">
+      {{#each extra.results}}
+      <li>
+        <span><strong>{{table}}:</strong> {{text}}{{#if uuid}} <i class="fa-solid fa-plus" data-tooltip="{{localize 'swnr.builder.extras.addsItem'}}"></i>{{/if}}</span>
+        <button type="button" class="icon" data-action="step" data-step-action="removeExtra" data-extra="{{extra.id}}" data-index="{{index}}"
+                aria-label="{{localize 'swnr.builder.remove' name=text}}"><i class="fa-solid fa-xmark" inert></i></button>
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </fieldset>
+  {{/each}}
+</section>

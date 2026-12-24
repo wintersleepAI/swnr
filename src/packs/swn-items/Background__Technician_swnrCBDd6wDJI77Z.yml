@@ -1,0 +1,53 @@
+name: 'Background: Technician'
+type: feature
+_id: swnrCBDd6wDJI77Z
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>Builds and repairs things for a living, from a village smith to a starship
+    engineer.</p><p><strong>Free skill:</strong> Fix. <strong>Quick skills:</strong> Exert,
+    Notice.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBVIh0jTxu1E]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBRNc9riK0GH]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 15.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Fix
+      quickSkills:
+        - Exert
+        - Notice
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBRNc9riK0GH
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCBVIh0jTxu1E
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBDd6wDJI77Z'

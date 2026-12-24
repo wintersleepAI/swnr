@@ -1,0 +1,53 @@
+name: 'Background: Dilettante'
+type: feature
+_id: swnrCBfEn1XX1lsj
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>Drifted through hobbies, parties and travel on someone's fortune, which has now run
+    dry.</p><p><strong>Free skill:</strong> Connect. <strong>Quick skills:</strong> Know,
+    Talk.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCB3xiqm8F8QO]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBHZJoS6YHJm]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 11.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Connect
+      quickSkills:
+        - Know
+        - Talk
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBHZJoS6YHJm
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCB3xiqm8F8QO
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBfEn1XX1lsj'

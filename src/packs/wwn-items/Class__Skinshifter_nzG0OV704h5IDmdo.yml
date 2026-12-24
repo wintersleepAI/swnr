@@ -25,7 +25,11 @@ effects: []
 sort: 1800000
 ownership:
   default: 0
-flags: {}
+flags:
+  swnr:
+    builder:
+      free: false
+      partial: true
 _stats:
   compendiumSource: null
   duplicateSource: null

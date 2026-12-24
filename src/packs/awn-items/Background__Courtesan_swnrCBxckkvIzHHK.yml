@@ -1,0 +1,53 @@
+name: 'Background: Courtesan'
+type: feature
+_id: swnrCBxckkvIzHHK
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBV9XPQBm3X2
+system:
+  description: >-
+    <p>Someone who made a living from companionship and reading people.</p><p><strong>Free
+    skill:</strong> Talk. <strong>Quick skills:</strong> Perform, Connect.</p><p>Instead of the
+    quick skills, pick two skills from
+    @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBeUB76cp1Xw]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBHvoBjvngKS]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Ashes Without
+    Number</em>, p. 8.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Talk
+      quickSkills:
+        - Perform
+        - Connect
+      growth: Compendium.swnr.awn-roll-tables.RollTable.swnrCBHvoBjvngKS
+      learning: Compendium.swnr.awn-roll-tables.RollTable.swnrCBeUB76cp1Xw
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBxckkvIzHHK'

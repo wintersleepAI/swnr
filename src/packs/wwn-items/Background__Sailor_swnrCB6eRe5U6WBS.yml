@@ -1,0 +1,53 @@
+name: 'Background: Sailor'
+type: feature
+_id: swnrCB6eRe5U6WBS
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>A crew member of a sea or river vessel, from deckhand to captain.</p><p><strong>Free
+    skill:</strong> Sail. <strong>Quick skills:</strong> Exert, Notice.</p><p>Instead of the quick
+    skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBZsh5T3Uw6k]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBPErQFR8UE0]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 16.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Sail
+      quickSkills:
+        - Exert
+        - Notice
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBPErQFR8UE0
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBZsh5T3Uw6k
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB6eRe5U6WBS'

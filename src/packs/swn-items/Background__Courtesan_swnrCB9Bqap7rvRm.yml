@@ -1,0 +1,53 @@
+name: 'Background: Courtesan'
+type: feature
+_id: swnrCB9Bqap7rvRm
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>Made a living from companionship and pleasure, anywhere from the street to the salons of the
+    rich.</p><p><strong>Free skill:</strong> Perform. <strong>Quick skills:</strong> Notice,
+    Connect.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBJ54A66QubY]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBbB7Kf0qA7o]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 11.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Perform
+      quickSkills:
+        - Notice
+        - Connect
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBbB7Kf0qA7o
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCBJ54A66QubY
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB9Bqap7rvRm'

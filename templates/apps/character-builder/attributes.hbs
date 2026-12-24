@@ -1,0 +1,87 @@
+<section class="builder-step" data-step="{{stepId}}">
+  <h2>{{localize "swnr.builder.attributes.heading"}}</h2>
+  <p class="hint">{{localize "swnr.builder.attributes.intro"}}</p>
+
+  <fieldset>
+    <legend>{{localize "swnr.builder.attributes.methodLegend"}}</legend>
+    {{#each methods}}
+    <label class="builder-check">
+      <input type="radio" name="method" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}
+    </label>
+    {{/each}}
+  </fieldset>
+
+  {{#if isRoll}}
+  <div class="builder-toolbar">
+    <button type="button" data-action="step" data-step-action="rollAttributes">
+      <i class="fa-solid fa-dice" inert></i>
+      {{#if rolled}}{{localize "swnr.builder.attributes.rollAgain"}}{{else}}{{localize "swnr.builder.attributes.roll" dice=dice}}{{/if}}
+    </button>
+    {{#if rolled}}{{#if swapTo}}
+    <label class="builder-inline">
+      {{localize "swnr.builder.attributes.swap" score=swapTo}}
+      <select name="swap">
+        <option value="">{{localize "swnr.builder.attributes.noSwap"}}</option>
+        {{#each swapOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+    {{/if}}{{/if}}
+  </div>
+  {{/if}}
+  {{#if isArray}}
+  <p class="hint">{{localize "swnr.builder.attributes.arrayHint" array=arrayText}}</p>
+  {{/if}}
+  {{#if isManual}}
+  <p class="hint">{{localize "swnr.builder.attributes.manualHint"}}</p>
+  {{/if}}
+
+  <table class="builder-table builder-attributes">
+    <thead>
+      <tr>
+        <th scope="col">{{localize "swnr.builder.attributes.attribute"}}</th>
+        {{#if isRoll}}<th scope="col">{{localize "swnr.builder.attributes.rolled"}}</th>{{/if}}
+        {{#if isArray}}<th scope="col">{{localize "swnr.builder.attributes.assign"}}</th>{{/if}}
+        {{#if isManual}}<th scope="col">{{localize "swnr.builder.attributes.enter"}}</th>{{/if}}
+        {{#if hasGains}}<th scope="col">{{localize "swnr.builder.attributes.growth"}}</th>{{/if}}
+        <th scope="col">{{localize "swnr.builder.attributes.score"}}</th>
+        <th scope="col">{{localize "swnr.builder.attributes.modifier"}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each rows}}
+      <tr>
+        <th scope="row">{{label}}</th>
+        {{#if @root.isRoll}}
+        <td>{{#if swapped}}<s>{{rolled}}</s>{{else}}{{rolled}}{{/if}}</td>
+        {{/if}}
+        {{#if @root.isArray}}
+        <td>
+          <select name="array.{{key}}" aria-label="{{label}}">
+            <option value=""></option>
+            {{#each @root.arrayOptions}}<option value="{{value}}" {{#if (eq value ../arrayValue)}}selected{{/if}}>{{value}}</option>{{/each}}
+          </select>
+        </td>
+        {{/if}}
+        {{#if @root.isManual}}
+        <td><input type="number" name="manual.{{key}}" value="{{manualValue}}" min="3" max="18" step="1" aria-label="{{label}}"></td>
+        {{/if}}
+        {{#if @root.hasGains}}<td>{{#if gain}}+{{gain}}{{/if}}</td>{{/if}}
+        <td class="builder-score">{{score}}</td>
+        <td class="builder-mod">{{mod}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+    {{#if total}}
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="{{#if hasGains}}4{{else}}3{{/if}}">{{localize "swnr.builder.attributes.totalModifier"}}</th>
+        <td class="builder-mod">{{total}}</td>
+      </tr>
+    </tfoot>
+    {{/if}}
+  </table>
+
+  {{#if problems.length}}
+  <ul class="builder-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
+  {{/if}}
+</section>

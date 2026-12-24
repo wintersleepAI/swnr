@@ -32,6 +32,8 @@ export const SETTING_GROUPS = [
     keys: [
       "xpProgression",
       "xpCustomList",
+      "edgeLevels",
+      "focusLevels",
       "useHeroicDamage",
       "useTrauma",
       "useCWNArmor",

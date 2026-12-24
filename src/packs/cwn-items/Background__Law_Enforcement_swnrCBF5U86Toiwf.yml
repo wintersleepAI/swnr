@@ -1,0 +1,53 @@
+name: 'Background: Law Enforcement'
+type: feature
+_id: swnrCBF5U86Toiwf
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A former city police officer, whether patrol, investigation or desk duty.</p><p><strong>Free
+    skill:</strong> Administer. <strong>Quick skills:</strong> Any Combat, Notice.</p><p>Instead of
+    the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBZKVKpOM5Fk]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCB5uZULvKMH2]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 11.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Administer
+      quickSkills:
+        - Any Combat
+        - Notice
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCB5uZULvKMH2
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBZKVKpOM5Fk
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBF5U86Toiwf'

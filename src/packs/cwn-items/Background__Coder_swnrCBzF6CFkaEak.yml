@@ -1,0 +1,53 @@
+name: 'Background: Coder'
+type: feature
+_id: swnrCBzF6CFkaEak
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBhWuVOTpw6L
+system:
+  description: >-
+    <p>A working programmer, whether freelance, self-taught or a low-rung corporate
+    hire.</p><p><strong>Free skill:</strong> Program. <strong>Quick skills:</strong> Administer,
+    Fix.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCB3kp77LIsvn]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.cwn-roll-tables.RollTable.swnrCBqidSOincsB]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Cities Without
+    Number</em>, p. 9.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Program
+      quickSkills:
+        - Administer
+        - Fix
+      growth: Compendium.swnr.cwn-roll-tables.RollTable.swnrCBqidSOincsB
+      learning: Compendium.swnr.cwn-roll-tables.RollTable.swnrCB3kp77LIsvn
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBzF6CFkaEak'

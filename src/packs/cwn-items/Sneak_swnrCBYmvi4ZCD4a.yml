@@ -1,0 +1,32 @@
+name: Sneak
+type: skill
+_id: swnrCBYmvi4ZCD4a
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book-white.svg
+folder: swnrCB1a1zuxfkPo
+system:
+  description: <p>Stealth, disguise, sleight of hand and physically defeating locks and security.</p>
+  favorite: false
+  rank: -1
+  defaultStat: ask
+  pool: ask
+  source: CWN
+  remember:
+    use: false
+    modifier: 0
+  stats: dex
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBYmvi4ZCD4a'

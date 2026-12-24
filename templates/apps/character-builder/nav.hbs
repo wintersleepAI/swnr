@@ -1,0 +1,21 @@
+<nav class="builder-nav" aria-label="{{localize 'swnr.builder.steps.heading'}}">
+  <p class="builder-game">{{gameLabel}}</p>
+  <ol class="builder-steps">
+    {{#each steps}}
+    <li class="builder-step-link{{#if current}} current{{/if}}{{#if count}} unfinished{{else}} done{{/if}}">
+      <a data-action="gotoStep" data-step="{{id}}" {{#if current}}aria-current="step"{{/if}}>
+        <i class="{{icon}}" inert></i>
+        <span class="builder-step-name">{{label}}</span>
+        {{#if count}}
+        <span class="builder-step-count" data-tooltip="{{#each problems}}{{this}} {{/each}}">{{count}}</span>
+        {{else}}
+        <i class="fa-solid fa-check builder-step-ok" inert></i>
+        {{/if}}
+      </a>
+    </li>
+    {{/each}}
+  </ol>
+  <a class="builder-start-over" data-action="startOver">
+    <i class="fa-solid fa-rotate-left" inert></i> {{localize "swnr.builder.startOver.button"}}
+  </a>
+</nav>

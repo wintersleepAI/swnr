@@ -2,7 +2,13 @@ name: Roamer
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Survive
+        - Drive
+      note: Starts with vehicles worth up to $5,000 in all.
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.ai7puu30x0y2lhqg
   duplicateSource: null

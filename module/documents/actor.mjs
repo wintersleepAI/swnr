@@ -130,7 +130,9 @@ export class SWNActor extends Actor {
     noticeEncumbranceChange(this, userId);
     // A feature that sets attack bonus, hit die or saves: only the user who added
     // it is asked about applying them.
-    if (collection === "items" && userId === game.user.id && parent === this) {
+    // The Character Builder (helpers/builder/apply.mjs) does these itself and
+    // waits for them, so the hit point roll that follows sees the new hit die.
+    if (collection === "items" && userId === game.user.id && parent === this && !options.swnrBuilder) {
       offerFeatureAdvancement(this, documents);
       // Arts to pick and spell level from a new class, at the current level.
       notifyFeatureGains(this, documents);

@@ -1,0 +1,53 @@
+name: 'Background: Healer'
+type: feature
+_id: swnrCB0fB9deu7da
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBV9XPQBm3X2
+system:
+  description: >-
+    <p>A medic, nurse or folk healer who tends the sick and wounded.</p><p><strong>Free
+    skill:</strong> Heal. <strong>Quick skills:</strong> Notice, Know.</p><p>Instead of the quick
+    skills, pick two skills from
+    @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCB7vdHHPpeIt]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBaQFzsuEh3C]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Ashes Without
+    Number</em>, p. 9.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Heal
+      quickSkills:
+        - Notice
+        - Know
+      growth: Compendium.swnr.awn-roll-tables.RollTable.swnrCBaQFzsuEh3C
+      learning: Compendium.swnr.awn-roll-tables.RollTable.swnrCB7vdHHPpeIt
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB0fB9deu7da'

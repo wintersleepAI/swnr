@@ -543,6 +543,28 @@ export const registerSettings = function () {
     default: "xpFast",
   });
 
+  // When a character picks another Edge or Focus level. Reminders only: going
+  // up a level says so and logs it (helpers/advancement.mjs#pickGains), and the
+  // Character Builder shows the levels on its Edges and Foci steps. Free text,
+  // so a table's own schedule fits.
+  game.settings.register("swnr", "edgeLevels", {
+    name: "swnr.settings.edgeLevels",
+    hint: "swnr.settings.edgeLevelsHint",
+    scope: "world",
+    config: true,
+    type: String,
+    default: "5",
+  });
+
+  game.settings.register("swnr", "focusLevels", {
+    name: "swnr.settings.focusLevels",
+    hint: "swnr.settings.focusLevelsHint",
+    scope: "world",
+    config: true,
+    type: String,
+    default: "2, 5, 7, 10",
+  });
+
   game.settings.register("swnr", "xpCustomList", {
     name: "swnr.settings.xpCustomList",
     hint: "swnr.settings.xpCustomListHint",

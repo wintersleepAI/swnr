@@ -2,7 +2,10 @@ name: Expert Programmer
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: rLKHK9Ka1PgqNDEq
-flags: {}
+flags:
+  swnr:
+    builder:
+      note: Starts with three more program elements of your choice.
 _stats:
   compendiumSource: Compendium.swnr.cwn-foci.Item.z47f9jvaviaswji0
   duplicateSource: null

@@ -1,0 +1,187 @@
+name: 'Package: Wasteland Warrior (Near-Future Survivor)'
+type: item
+_id: swnrCB4gcXGlOzVJ
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCB3VZB8mbuKj
+system:
+  description: >-
+    <p>A survivor in a world that fell within living memory: a basic kit, and either one pick from
+    the table or three rolls on it.</p><ul><li>Primitive melee weapon, or a primitive bow and 20
+    arrows (your choice)</li><li>Knife</li><li>Backpack</li><li>Sleeping
+    bag</li><li>Tinderbox</li><li>Torches, 3</li><li>Clothes, basic</li><li>1d4 × Food and water, 1
+    day</li></ul><p>Then pick 1, or roll 3 times:</p><ol><li>A light pistol and two loaded
+    magazines</li><li>A camping kit with cooking tools</li><li>A hand tool such as an axe or
+    saw</li><li>A plate carrier</li><li>A crowbar</li><li>A lockpicking kit</li><li>A pair of
+    binoculars</li><li>A flashlight</li><li>A rifle and two loaded magazines</li><li>A pair of
+    walkie-talkies and batteries</li><li>1d4 frag grenades</li><li>A once-valuable piece of
+    jewelry</li><li>Protective sporting gear</li><li>1d4 days of preserved rations</li><li>A first
+    aid kit</li><li>A toolbox with basic hand tools</li><li>A semi-auto shotgun and two
+    magazines</li><li>A spare set of batteries</li><li>20 meters of nylon rope</li><li>An item from
+    your old profession</li></ol><p>The Character Builder adds the contents to a new character.
+    Dropped on a character sheet, a package unpacks what it always holds.</p><p>Source: <em>Ashes
+    Without Number</em>, p. 35.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 0
+      items:
+        - name: Primitive melee weapon, or a primitive bow and 20 arrows (your choice)
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.vER9iCHNvCkEFzvF
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.8n9zyGl9ruunwin5
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.EB19OdmJx6WKSLRi
+          quantity: 1
+        - name: Tinderbox
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.tfg32BRtGHRnUBA7
+          quantity: 1
+        - uuid: Compendium.swnr.awn-items.Item.IMz2kNZWLdbRiOCR
+          quantity: 1
+        - name: Food and water, 1 day
+          quantity: 1d4
+      choose:
+        pick: 1
+        roll: 3
+        options:
+          - label: A light pistol and two loaded magazines
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.zQRprkKhfGRFO3Zj
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.1JLCEVVyDavrjavi
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 6
+          - label: A camping kit with cooking tools
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.jDG2hUJCmPDuFLgm
+                quantity: 1
+          - label: A hand tool such as an axe or saw
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.8s2fmKRFdgKXBKkY
+                quantity: 1
+          - label: A plate carrier
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.cY1iN2jg5ivyBkS6
+                quantity: 1
+          - label: A crowbar
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.0LskTlb1ATVtx1Vu
+                quantity: 1
+          - label: A lockpicking kit
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.eb6q48lS9MvCgI4s
+                quantity: 1
+          - label: A pair of binoculars
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.m8KYFGweweqAnyB1
+                quantity: 1
+          - label: A flashlight
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.Af5udGO5VXIa3gRT
+                quantity: 1
+          - label: A rifle and two loaded magazines
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.XaELjbTYYKKi0XEt
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.1JLCEVVyDavrjavi
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 3
+          - label: A pair of walkie-talkies and batteries
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.VnRDTPcoPzKGzbXD
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.LJsAwfElvvtlsmsC
+                quantity: 1
+          - label: 1d4 frag grenades
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.DCHCEUAMTZDSh6WB
+                quantity: 1d4
+          - label: A once-valuable piece of jewelry
+            items:
+              - name: Jewelry, once valuable
+                quantity: 1
+          - label: Protective sporting gear
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.Cy20ZtNAFosGvdsk
+                quantity: 1
+          - label: 1d4 days of preserved rations
+            items:
+              - name: Preserved rations, 1 day
+                quantity: 1d4
+          - label: A first aid kit
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.UXOGEuHyEzi2KmtM
+                quantity: 1
+          - label: A toolbox with basic hand tools
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.BtkF2esf4SbrjDi5
+                quantity: 1
+          - label: A semi-auto shotgun and two magazines
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.BmU2oLm5A637QSiv
+                quantity: 1
+              - uuid: Compendium.swnr.awn-items.Item.1JLCEVVyDavrjavi
+                quantity: 2
+              - uuid: Compendium.swnr.awn-items.Item.AiPXvrfnusD1WQWG
+                quantity: 3
+          - label: A spare set of batteries
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.LJsAwfElvvtlsmsC
+                quantity: 1
+          - label: 20 meters of nylon rope
+            items:
+              - uuid: Compendium.swnr.awn-items.Item.sZJ0R3rNBYdol2Ru
+                quantity: 1
+          - label: An item from your old profession
+            items:
+              - name: Item from your old profession
+                quantity: 1
+        table: Compendium.swnr.awn-roll-tables.RollTable.swnrCBnXJlzh6vk5
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB4gcXGlOzVJ'

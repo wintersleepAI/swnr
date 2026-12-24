@@ -2,7 +2,11 @@ name: Psychic Training
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
 folder: sPYHUjJb2geTuLHp
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Any Psychic
 _stats:
   compendiumSource: Compendium.swnr.foci.Item.yhuf75cltmtxx8ap
   duplicateSource: null

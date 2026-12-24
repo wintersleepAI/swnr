@@ -3,6 +3,7 @@ import { ContainerHelper } from '../helpers/container-helper.mjs';
 import { getChatMessageMode } from '../helpers/utils.mjs';
 import { applyHealthDropToActor, applyTraumaDamage, isAttackDamageMessage } from '../helpers/chat.mjs';
 import { applyResultToActor } from '../helpers/apply-result.mjs';
+import { unpackPackage } from '../helpers/builder/apply.mjs';
 
 /**
  * How a stored or effective value reads in the "with active effects" tooltip.
@@ -141,6 +142,11 @@ export class SWNBaseSheet extends api.HandlebarsApplicationMixin(
     // Handle item sorting within the same Actor
     if (this.actor.uuid === item.parent?.uuid)
       return this._onSortItem(event, item);
+
+    // An equipment package (flags.swnr.package) unpacks into what it holds.
+    if (this.actor.type === "character" && item.flags?.swnr?.package) {
+      return unpackPackage(this.actor, item);
+    }
 
     // Handle powers added to NPC 
     if (this.actor.type === "npc" && item.type === "power" && item.system.consumptions.length > 0) {

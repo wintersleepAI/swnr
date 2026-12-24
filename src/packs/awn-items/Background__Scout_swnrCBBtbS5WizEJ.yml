@@ -1,0 +1,53 @@
+name: 'Background: Scout'
+type: feature
+_id: swnrCBBtbS5WizEJ
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBV9XPQBm3X2
+system:
+  description: >-
+    <p>A recon specialist who slips through dangerous ground and reports back.</p><p><strong>Free
+    skill:</strong> Sneak. <strong>Quick skills:</strong> Notice, Survive.</p><p>Instead of the
+    quick skills, pick two skills from
+    @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCBoaImg64S3O]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.awn-roll-tables.RollTable.swnrCB4VZvv5oMm3]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Ashes Without
+    Number</em>, p. 12.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Sneak
+      quickSkills:
+        - Notice
+        - Survive
+      growth: Compendium.swnr.awn-roll-tables.RollTable.swnrCB4VZvv5oMm3
+      learning: Compendium.swnr.awn-roll-tables.RollTable.swnrCBoaImg64S3O
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBBtbS5WizEJ'

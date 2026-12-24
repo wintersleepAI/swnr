@@ -1,0 +1,53 @@
+name: 'Background: Slave'
+type: feature
+_id: swnrCBibC674OLqT
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBRkgEoZalFH
+system:
+  description: >-
+    <p>Someone held in bondage, or who escaped it, in a household, mine or
+    workshop.</p><p><strong>Free skill:</strong> Sneak. <strong>Quick skills:</strong> Survive,
+    Exert.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBcbUe6OiYC3]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.wwn-roll-tables.RollTable.swnrCBXTfhGixH0u]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Worlds Without
+    Number</em>, p. 17.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Sneak
+      quickSkills:
+        - Survive
+        - Exert
+      growth: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBXTfhGixH0u
+      learning: Compendium.swnr.wwn-roll-tables.RollTable.swnrCBcbUe6OiYC3
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBibC674OLqT'

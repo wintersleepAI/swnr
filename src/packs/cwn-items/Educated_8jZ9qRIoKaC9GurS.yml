@@ -2,7 +2,11 @@ name: Educated
 type: feature
 img: systems/swnr/assets/icons/game-icons.net/item-icons/edge.svg
 folder: bmlxot0Gn0smSX1W
-flags: {}
+flags:
+  swnr:
+    builder:
+      skills:
+        - Any Skill
 _stats:
   compendiumSource: Compendium.swnr.cwn-edges.Item.bspbtq86p83hs9zb
   duplicateSource: null

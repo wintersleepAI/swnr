@@ -1,0 +1,53 @@
+name: 'Background: Physician'
+type: feature
+_id: swnrCB4aSlKtjEHn
+img: systems/swnr/assets/icons/game-icons.net/item-icons/book.svg
+folder: swnrCBDah2Z89yvG
+system:
+  description: >-
+    <p>Trained to treat body or mind, as a hospital doctor, ship's surgeon, field medic or
+    back-alley sawbones.</p><p><strong>Free skill:</strong> Heal. <strong>Quick skills:</strong>
+    Know, Notice.</p><p>Instead of the quick skills, pick two skills from
+    @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBOO7Sjjk8uH]{Learning}, or roll three times
+    split between @UUID[Compendium.swnr.swn-roll-tables.RollTable.swnrCBz9LN3TokYb]{Growth} and
+    Learning. The Character Builder does this from the tables.</p><p>Source: <em>Stars Without
+    Number Revised</em>, p. 13.</p>
+  favorite: false
+  level: null
+  type: background
+  advancement:
+    ab: ''
+    hitDie: ''
+    saves: ''
+    arts: ''
+    spellLevel: ''
+    saveBonus:
+      physical: ''
+      evasion: ''
+      mental: ''
+      luck: ''
+  poolsGranted: []
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    background:
+      freeSkill: Heal
+      quickSkills:
+        - Know
+        - Notice
+      growth: Compendium.swnr.swn-roll-tables.RollTable.swnrCBz9LN3TokYb
+      learning: Compendium.swnr.swn-roll-tables.RollTable.swnrCBOO7Sjjk8uH
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCB4aSlKtjEHn'

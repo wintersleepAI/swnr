@@ -1,0 +1,82 @@
+name: 'Package: Technician'
+type: item
+_id: swnrCBKcc4zeqboC
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBTKXCWOGsZL
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>Laser Pistol</li><li>Armored
+    Undersuit</li><li>Monoblade knife</li><li>Toolkit/Postech</li><li>6 × Spare parts</li><li>4 ×
+    Power cell, type A</li><li>Backpack (TL 0)</li><li>Dataslab</li><li>Metatool</li></ul><p>It also
+    comes with 200 in the game's money.</p><p>The Character Builder adds the contents to a new
+    character. Dropped on a character sheet, a package unpacks what it always holds.</p><p>Source:
+    <em>Stars Without Number Revised</em>, p. 25.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 200
+      items:
+        - uuid: Compendium.swnr.swn-items.Item.riv15o9cz8pyggz9
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.4db5hotc4rsfteh8
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.zdideefy8qo5at9m
+          quantity: 1
+          name: Monoblade knife
+        - uuid: Compendium.swnr.swn-items.Item.l6vmgz9xbxf91ly6
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.6fezly9tde35gkb2
+          quantity: 6
+        - uuid: Compendium.swnr.swn-items.Item.nnqhfqde7zw3lc6c
+          quantity: 4
+        - uuid: Compendium.swnr.swn-items.Item.bazicb6mdk5drto2
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.2qjood9ynr7y0fwh
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.s7yt8a7t0t79mrya
+          quantity: 1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBKcc4zeqboC'

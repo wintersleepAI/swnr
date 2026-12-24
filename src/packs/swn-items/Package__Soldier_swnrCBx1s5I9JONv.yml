@@ -1,0 +1,75 @@
+name: 'Package: Soldier'
+type: item
+_id: swnrCBx1s5I9JONv
+img: systems/swnr/assets/icons/game-icons.net/item-icons/wooden-crate.svg
+folder: swnrCBTKXCWOGsZL
+system:
+  description: >-
+    <p>A starting equipment package.</p><ul><li>Combat Rifle</li><li>Woven Body
+    Armor</li><li>Knife</li><li>4 × Ammo, 20 rounds</li><li>Backpack (TL
+    0)</li><li>Compad</li></ul><p>It also comes with 100 in the game's money.</p><p>The Character
+    Builder adds the contents to a new character. Dropped on a character sheet, a package unpacks
+    what it always holds.</p><p>Source: <em>Stars Without Number Revised</em>, p. 25.</p>
+  favorite: false
+  quantity: 1
+  bundle:
+    bundled: false
+    amount: null
+  encumbrance: 0
+  cost: 0
+  tl: null
+  location: stowed
+  quality: stock
+  noEncReadied: false
+  container:
+    isContainer: false
+    isOpen: true
+    capacity:
+      max: 0
+      value: 0
+  containerId: ''
+  roll:
+    diceNum: null
+    diceSize: null
+    diceBonus: null
+  formula: ''
+  uses:
+    max: 1
+    value: 1
+    emptyQuantity: 0
+    consumable: none
+    ammo: none
+    keepEmpty: true
+effects: []
+sort: 0
+ownership:
+  default: 0
+flags:
+  swnr:
+    package:
+      credits: 100
+      items:
+        - uuid: Compendium.swnr.swn-items.Item.r6n59ruycwlic5qq
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.eqikc2ypval4fq59
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.igse6kpny1zj4uue
+          quantity: 1
+          name: Knife
+        - uuid: Compendium.swnr.swn-items.Item.13k1tjpye9u4suj8
+          quantity: 4
+        - uuid: Compendium.swnr.swn-items.Item.bazicb6mdk5drto2
+          quantity: 1
+        - uuid: Compendium.swnr.swn-items.Item.lbblyvnix5w6apy6
+          quantity: 1
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '13.346'
+  systemId: swnr
+  systemVersion: 2.5.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!swnrCBx1s5I9JONv'
