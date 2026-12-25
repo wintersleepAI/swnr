@@ -45,7 +45,21 @@ export const TWO_ARTISTS = {
 };
 
 /** Icons changed from the ones the items first came with. */
-export const SWAPS = [];
+export const SWAPS = [
+  ["cwn", "item", "Boneshaker", "syringe"],
+  ["swn", "item", "Instapanel", "metal-plate"],
+  ["cwn", "feature", "Sniper's Eye", "dead-eye"],
+  ["awn", "feature", "Ghost", "hooded-figure"],
+  ["cwn", "weapon", "Heavy Pistol", "desert-eagle"],
+  ["cwn", "*", "Body Blades I", "wolverine-claws"],
+  ["cwn", "*", "Body Blades II", "wolverine-claws"],
+  ["cwn", "weapon", "Body Weaponry", "wolverine-claws"],
+  ["swn", "weapon", "D4 Weapon", "d4"],
+  ["swn", "weapon", "D6 Weapon", "dice-six-faces-six"],
+  ["swn", "weapon", "D8 Weapon", "dice-eight-faces-eight"],
+  ["swn", "weapon", "D10 Weapon", "d10"],
+  ["swn", "weapon", "D12 Weapon", "d12"],
+];
 
 /** Icons for items that had only their type's default. */
 export const PICKS = [];
