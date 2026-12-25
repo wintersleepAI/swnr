@@ -1,7 +1,7 @@
 name: Predictive Analysis
 type: power
 _id: 5LB626WmB7eCBOiT
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/histogram.svg
 folder: P3wxxt63iKBD3swV
 system:
   description: >-
@@ -38,7 +38,7 @@ system:
 effects:
   - _id: swnrAECSsBSHM1sp
     name: 'Option: Intelligence modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/histogram.svg
     type: base
     changes:
       - key: system.stats.int.bonus
@@ -74,7 +74,7 @@ effects:
     _key: '!items.effects!5LB626WmB7eCBOiT.swnrAECSsBSHM1sp'
   - _id: swnrAESaJah1dRwr
     name: 'Option: Wisdom modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/histogram.svg
     type: base
     changes:
       - key: system.stats.wis.bonus

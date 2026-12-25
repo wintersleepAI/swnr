@@ -1,7 +1,7 @@
 name: Armsmaster
 type: feature
 _id: 1b2C5u1mKsYphRP7
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -21,7 +21,7 @@ system:
 effects:
   - _id: swnrAEJP5174viS7
     name: Stab skill to melee damage and Shock
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
     type: base
     changes:
       - key: system.bonus.damage.melee
@@ -61,7 +61,7 @@ effects:
     _key: '!items.effects!1b2C5u1mKsYphRP7.swnrAEJP5174viS7'
   - _id: swnrAEoVBYloh3X6
     name: 'Level 2: +1 to hit in melee'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
     type: base
     changes:
       - key: system.bonus.hit.melee
@@ -99,7 +99,7 @@ effects:
     _key: '!items.effects!1b2C5u1mKsYphRP7.swnrAEoVBYloh3X6'
   - _id: swnrAESQ7B8UN3Dy
     name: 'Level 2: Shock treats AC as 10'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
     type: base
     changes:
       - key: system.bonus.shockAsAc10

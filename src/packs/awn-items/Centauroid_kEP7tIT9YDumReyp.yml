@@ -1,7 +1,7 @@
 name: Centauroid
 type: power
 _id: kEP7tIT9YDumReyp
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/creature-icons/centaur.svg
 folder: E1cMYUdnxDmsOWWU
 system:
   description: >-
@@ -26,7 +26,7 @@ system:
 effects:
   - _id: swnrAEcgVYI3wFWB
     name: Move +10 m
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/centaur.svg
     type: base
     changes:
       - key: system.speed

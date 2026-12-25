@@ -33,7 +33,7 @@ flags: {}
 effects:
   - _id: swnrAEH5bZ242cl7
     name: Stab skill to melee damage and Shock
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
     type: base
     changes:
       - key: system.bonus.damage.melee
@@ -73,7 +73,7 @@ effects:
     _key: '!items.effects!orpagnhsl9t1usx3.swnrAEH5bZ242cl7'
   - _id: swnrAEEd7tTXQjRn
     name: 'Level 2: +1 to hit in melee'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
     type: base
     changes:
       - key: system.bonus.hit.melee
@@ -111,7 +111,7 @@ effects:
     _key: '!items.effects!orpagnhsl9t1usx3.swnrAEEd7tTXQjRn'
   - _id: swnrAEAeFEWR1H3V
     name: 'Level 2: Shock treats AC as 10'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-swords.svg
     type: base
     changes:
       - key: system.bonus.shockAsAc10

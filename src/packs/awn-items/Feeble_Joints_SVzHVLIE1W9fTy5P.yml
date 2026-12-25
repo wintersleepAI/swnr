@@ -1,7 +1,7 @@
 name: Feeble Joints
 type: power
 _id: SVzHVLIE1W9fTy5P
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/broken-bone.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEZwz8qLG5W0
     name: 'Attribute modifiers: Str -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/broken-bone.svg
     type: base
     changes:
       - key: system.stats.str.bonus

@@ -1,7 +1,7 @@
 name: Feral Mind
 type: power
 _id: MkWSeCq9Gr9Bd3oC
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/creature-icons/beast-eye.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAE1kVhuQIq2o
     name: 'Attribute modifiers: Int -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/beast-eye.svg
     type: base
     changes:
       - key: system.stats.int.bonus

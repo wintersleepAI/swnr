@@ -1,7 +1,7 @@
 name: Memory Damage
 type: power
 _id: uLfLwfosIcVu4PDS
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/brain-leak.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAEImzi7xUDJI
     name: 'Attribute modifiers: Int -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/brain-leak.svg
     type: base
     changes:
       - key: system.stats.int.bonus

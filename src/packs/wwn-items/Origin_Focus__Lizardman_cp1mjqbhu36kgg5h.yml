@@ -34,7 +34,7 @@ flags: {}
 effects:
   - _id: swnrAEBXV7Qd7OeY
     name: Innate Armor Class 13
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/lizardman.svg
     type: base
     changes:
       - key: system.baseAc
@@ -70,7 +70,7 @@ effects:
     _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEBXV7Qd7OeY'
   - _id: swnrAEx2f6hGYXY8
     name: 'Option: Strength modifier +1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/lizardman.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -106,7 +106,7 @@ effects:
     _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEx2f6hGYXY8'
   - _id: swnrAEhEpr3p4Atb
     name: 'Option: Charisma modifier +1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/lizardman.svg
     type: base
     changes:
       - key: system.stats.cha.bonus
@@ -142,7 +142,7 @@ effects:
     _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAEhEpr3p4Atb'
   - _id: swnrAE3mFqB2ipeI
     name: 'Option: Dexterity modifier -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/lizardman.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -178,7 +178,7 @@ effects:
     _key: '!items.effects!cp1mjqbhu36kgg5h.swnrAE3mFqB2ipeI'
   - _id: swnrAEnMkpeiLxN0
     name: 'Option: Charisma modifier -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/lizardman.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

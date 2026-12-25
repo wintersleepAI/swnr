@@ -1,7 +1,7 @@
 name: Narrow Focus
 type: power
 _id: O4KCAIiaAt5kFKXc
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/convergence-target.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEhcXP13jgxQ
     name: 'Attribute modifiers: Wis -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/convergence-target.svg
     type: base
     changes:
       - key: system.stats.wis.bonus

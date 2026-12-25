@@ -1,7 +1,7 @@
 name: Musclebound
 type: power
 _id: Qb8inZlUPkG2Vald
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/muscular-torso.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -23,7 +23,7 @@ system:
 effects:
   - _id: swnrAEimfp2n6m1q
     name: 'Attribute modifiers: Dex -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/muscular-torso.svg
     type: base
     changes:
       - key: system.stats.dex.bonus

@@ -1,7 +1,7 @@
 name: Shocking Assault
 type: feature
 _id: Hj7YU15TeRBRV7mz
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/lightning-trio.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -20,7 +20,7 @@ system:
 effects:
   - _id: swnrAE3PBA9sDZMn
     name: Shock treats AC as 10
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/lightning-trio.svg
     type: base
     changes:
       - key: system.bonus.shockAsAc10
@@ -56,7 +56,7 @@ effects:
     _key: '!items.effects!Hj7YU15TeRBRV7mz.swnrAE3PBA9sDZMn'
   - _id: swnrAEeOsjxJDDAu
     name: 'Level 2: Shock +2'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/lightning-trio.svg
     type: base
     changes:
       - key: system.bonus.shock

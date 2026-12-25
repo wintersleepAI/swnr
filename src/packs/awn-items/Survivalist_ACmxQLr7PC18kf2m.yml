@@ -1,7 +1,7 @@
 name: Survivalist
 type: feature
 _id: ACmxQLr7PC18kf2m
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/desert-camp.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -21,7 +21,7 @@ system:
 effects:
   - _id: swnrAEOCm1cFJzrc
     name: 'Level 2: Con +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/desert-camp.svg
     type: base
     changes:
       - key: system.stats.con.bonus

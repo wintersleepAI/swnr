@@ -1,7 +1,7 @@
 name: Insensate Flesh
 type: power
 _id: gzjVZ1GQOEQ6tEL8
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/voodoo-doll.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAE3DrgeennE1
     name: '-1 hit point per level'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/voodoo-doll.svg
     type: base
     changes:
       - key: system.bonus.hpPerLevel

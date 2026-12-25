@@ -1,7 +1,7 @@
 name: Strong Back
 type: feature
 _id: RHZHokUE4Ca5bQk7
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/strong-man.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -20,7 +20,7 @@ system:
 effects:
   - _id: swnrAEKGxkN3O4Sp
     name: Strength 18 for Encumbrance
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/strong-man.svg
     type: base
     changes:
       - key: system.tweak.modifiers.readied
@@ -60,7 +60,7 @@ effects:
     _key: '!items.effects!RHZHokUE4Ca5bQk7.swnrAEKGxkN3O4Sp'
   - _id: swnrAEbzv8jR7kxb
     name: 'Level 2: Str +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/strong-man.svg
     type: base
     changes:
       - key: system.stats.str.bonus

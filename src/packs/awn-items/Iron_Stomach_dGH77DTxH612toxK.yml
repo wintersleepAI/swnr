@@ -1,7 +1,7 @@
 name: Iron Stomach
 type: feature
 _id: dGH77DTxH612toxK
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/stomach.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -21,7 +21,7 @@ system:
 effects:
   - _id: swnrAE8A0nhf1e4Z
     name: 'Level 2: Maximum System Strain +2'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/stomach.svg
     type: base
     changes:
       - key: system.systemStrain.permanent

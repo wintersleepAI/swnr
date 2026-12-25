@@ -1,7 +1,7 @@
 name: Augmented Muscle
 type: power
 _id: 6nNsZBDZFop1AwjN
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/biceps.svg
 folder: VwVQ6ZA85WMXVMkh
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAE8Nzr2hRi26
     name: 'Attribute modifiers: Str +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/biceps.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -60,7 +60,7 @@ effects:
     _key: '!items.effects!6nNsZBDZFop1AwjN.swnrAE8Nzr2hRi26'
   - _id: swnrAEbUqSEYkGKE
     name: Strength +4 for Encumbrance
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/biceps.svg
     type: base
     changes:
       - key: system.tweak.modifiers.readied

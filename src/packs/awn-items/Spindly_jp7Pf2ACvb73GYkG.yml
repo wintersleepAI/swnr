@@ -1,7 +1,7 @@
 name: Spindly
 type: power
 _id: jp7Pf2ACvb73GYkG
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/skeleton.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEpYviRPZiSI
     name: 'Attribute modifiers: Str -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/skeleton.svg
     type: base
     changes:
       - key: system.stats.str.bonus

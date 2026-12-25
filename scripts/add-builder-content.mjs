@@ -24,6 +24,7 @@ import path from "path";
 import yaml from "js-yaml";
 import { GAMES } from "./builder-content.data.mjs";
 import { parseEntry } from "../module/helpers/builder/rules.mjs";
+import { packIcon } from "./pack-icons.mjs";
 
 const ROOT = process.cwd();
 const SRC = "src/packs";
@@ -97,6 +98,11 @@ function folderDoc(id, name, type, parent, color = null) {
   };
 }
 
+/** The icon pack-icons.data.mjs gives an item this script makes, or the default for its kind. */
+function iconFor(game, type, name, fallback) {
+  return packIcon(game.items.split("-")[0], type, name) ?? `${ICONS}/${fallback}`;
+}
+
 function itemBase(id, name, type, img, folder, system, flags = {}) {
   return {
     name, type, _id: id, img, folder, system, effects: [], sort: 0, ownership: { default: 0 }, flags,
@@ -133,7 +139,8 @@ function backgroundDoc(game, bg, id, folder, tableIds) {
       },
     },
   };
-  return itemBase(id, `Background: ${bg.name}`, "feature", `${ICONS}/book.svg`, folder, system, flags);
+  const name = `Background: ${bg.name}`;
+  return itemBase(id, name, "feature", iconFor(game, "feature", name, "book.svg"), folder, system, flags);
 }
 
 function skillDoc(game, skill, id, folder) {
@@ -147,7 +154,7 @@ function skillDoc(game, skill, id, folder) {
     remember: { use: false, modifier: 0 },
     stats: "dex",
   };
-  return itemBase(id, skill.name, "skill", `${ICONS}/book-white.svg`, folder, system);
+  return itemBase(id, skill.name, "skill", iconFor(game, "skill", skill.name, "book-white.svg"), folder, system);
 }
 
 function tableResult(tableId, index, data, span = 1) {
@@ -362,7 +369,8 @@ async function buildGame(game, report) {
         formula: "",
         uses: { max: 1, value: 1, emptyQuantity: 0, consumable: "none", ammo: "none", keepEmpty: true },
       };
-      wantItems.set(id, itemBase(id, `Package: ${pkg.name}`, "item", `${ICONS}/wooden-crate.svg`, pkgFolder, system, { swnr: { package: data } }));
+      const name = `Package: ${pkg.name}`;
+      wantItems.set(id, itemBase(id, name, "item", iconFor(game, "item", name, "wooden-crate.svg"), pkgFolder, system, { swnr: { package: data } }));
     }
   }
 

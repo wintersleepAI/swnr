@@ -1,7 +1,7 @@
 name: Attribute Deficiency
 type: power
 _id: QMtl9TH8VASUoVfa
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEGqbaqiwVYN
     name: 'Option: Strength modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -60,7 +60,7 @@ effects:
     _key: '!items.effects!QMtl9TH8VASUoVfa.swnrAEGqbaqiwVYN'
   - _id: swnrAEjVmQXuVLC2
     name: 'Option: Dexterity modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -96,7 +96,7 @@ effects:
     _key: '!items.effects!QMtl9TH8VASUoVfa.swnrAEjVmQXuVLC2'
   - _id: swnrAE0zsZC224sa
     name: 'Option: Constitution modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
     type: base
     changes:
       - key: system.stats.con.bonus
@@ -132,7 +132,7 @@ effects:
     _key: '!items.effects!QMtl9TH8VASUoVfa.swnrAE0zsZC224sa'
   - _id: swnrAEdzeWCg9WIb
     name: 'Option: Intelligence modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
     type: base
     changes:
       - key: system.stats.int.bonus
@@ -168,7 +168,7 @@ effects:
     _key: '!items.effects!QMtl9TH8VASUoVfa.swnrAEdzeWCg9WIb'
   - _id: swnrAER9gTAmNRJH
     name: 'Option: Wisdom modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
     type: base
     changes:
       - key: system.stats.wis.bonus
@@ -204,7 +204,7 @@ effects:
     _key: '!items.effects!QMtl9TH8VASUoVfa.swnrAER9gTAmNRJH'
   - _id: swnrAE53EQF0oYYr
     name: 'Option: Charisma modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/health-decrease.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

@@ -1,7 +1,7 @@
 name: Glowbug
 type: power
 _id: F7mjV7LMQzIbFwh6
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/ball-glow.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAEtujOFxNRJ0
     name: 'Attribute modifiers: Con -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/ball-glow.svg
     type: base
     changes:
       - key: system.stats.con.bonus

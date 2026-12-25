@@ -1,7 +1,7 @@
 name: Jackfolk Origin Focus
 type: feature
 _id: 5ve1nN1KKwvLnxY1
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/rabbit-head.svg
 folder: 0Jt2YRIwjsdDHFJi
 system:
   description: >-
@@ -18,7 +18,7 @@ system:
 effects:
   - _id: swnrAEHgYKeOcUxa
     name: 'Option: Dexterity modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rabbit-head.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -54,7 +54,7 @@ effects:
     _key: '!items.effects!5ve1nN1KKwvLnxY1.swnrAEHgYKeOcUxa'
   - _id: swnrAEl0rp8kZ85Q
     name: 'Option: Wisdom modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rabbit-head.svg
     type: base
     changes:
       - key: system.stats.wis.bonus
@@ -90,7 +90,7 @@ effects:
     _key: '!items.effects!5ve1nN1KKwvLnxY1.swnrAEl0rp8kZ85Q'
   - _id: swnrAERiuhIrfrgb
     name: 'Option: Strength modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rabbit-head.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -126,7 +126,7 @@ effects:
     _key: '!items.effects!5ve1nN1KKwvLnxY1.swnrAERiuhIrfrgb'
   - _id: swnrAEwG3ujnYrsA
     name: 'Option: Constitution modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rabbit-head.svg
     type: base
     changes:
       - key: system.stats.con.bonus

@@ -1,7 +1,7 @@
 name: Augmented Cognition
 type: power
 _id: mjCyD87IPnjcOOzG
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/frontal-lobe.svg
 folder: P3wxxt63iKBD3swV
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEox9NcoAztC
     name: 'Option: Intelligence modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/frontal-lobe.svg
     type: base
     changes:
       - key: system.stats.int.bonus
@@ -60,7 +60,7 @@ effects:
     _key: '!items.effects!mjCyD87IPnjcOOzG.swnrAEox9NcoAztC'
   - _id: swnrAEOdUSrKpRps
     name: 'Option: Wisdom modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/frontal-lobe.svg
     type: base
     changes:
       - key: system.stats.wis.bonus
@@ -96,7 +96,7 @@ effects:
     _key: '!items.effects!mjCyD87IPnjcOOzG.swnrAEOdUSrKpRps'
   - _id: swnrAEsO2VjkyceV
     name: 'Option: Charisma modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/frontal-lobe.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

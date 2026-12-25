@@ -1,7 +1,7 @@
 name: Mustang Origin Focus
 type: feature
 _id: T9DRfm8mQcBxHhAV
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
 folder: 0Jt2YRIwjsdDHFJi
 system:
   description: >-
@@ -15,7 +15,7 @@ system:
 effects:
   - _id: swnrAEz0ZYRdeC5u
     name: Move +5 m
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.speed
@@ -51,7 +51,7 @@ effects:
     _key: '!items.effects!T9DRfm8mQcBxHhAV.swnrAEz0ZYRdeC5u'
   - _id: swnrAEQq7JuBzY9c
     name: 'Attribute modifiers: Con -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.stats.con.bonus
@@ -87,7 +87,7 @@ effects:
     _key: '!items.effects!T9DRfm8mQcBxHhAV.swnrAEQq7JuBzY9c'
   - _id: swnrAE77Xj27j0WL
     name: 'Option: Strength modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -123,7 +123,7 @@ effects:
     _key: '!items.effects!T9DRfm8mQcBxHhAV.swnrAE77Xj27j0WL'
   - _id: swnrAEGDmwVV2Y9w
     name: 'Option: Dexterity modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.stats.dex.bonus

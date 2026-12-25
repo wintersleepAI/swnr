@@ -1,7 +1,7 @@
 name: Loose Limbs
 type: power
 _id: YuhZnKzdYSC24Y6B
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/arm-sling.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAE1W2jxtDBRy
     name: 'Attribute modifiers: Dex -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/arm-sling.svg
     type: base
     changes:
       - key: system.stats.dex.bonus

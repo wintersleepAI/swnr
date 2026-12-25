@@ -29,7 +29,7 @@ flags: {}
 effects:
   - _id: swnrAE2NqoY7TuA9
     name: 'Attribute modifiers: Dex +1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/bad-gnome.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -65,7 +65,7 @@ effects:
     _key: '!items.effects!stdceen29d68fa9c.swnrAE2NqoY7TuA9'
   - _id: swnrAEVHBh5ZMxba
     name: 'Option: Strength modifier -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/bad-gnome.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -101,7 +101,7 @@ effects:
     _key: '!items.effects!stdceen29d68fa9c.swnrAEVHBh5ZMxba'
   - _id: swnrAEflKWA2sqw9
     name: 'Option: Wisdom modifier -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/bad-gnome.svg
     type: base
     changes:
       - key: system.stats.wis.bonus

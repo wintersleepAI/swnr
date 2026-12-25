@@ -1,7 +1,7 @@
 name: Slippery
 type: feature
 _id: vTwbTGel2NgSVyxg
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/dodging.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -19,7 +19,7 @@ system:
 effects:
   - _id: swnrAEXKlvurgjnD
     name: 'Level 2: Dex +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/dodging.svg
     type: base
     changes:
       - key: system.stats.dex.bonus

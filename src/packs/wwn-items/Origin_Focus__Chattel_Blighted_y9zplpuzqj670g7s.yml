@@ -37,7 +37,7 @@ flags: {}
 effects:
   - _id: swnrAE8bCfcV5FR4
     name: '-2 to hit'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rough-wound.svg
     type: base
     changes:
       - key: system.bonus.hit.melee
@@ -77,7 +77,7 @@ effects:
     _key: '!items.effects!y9zplpuzqj670g7s.swnrAE8bCfcV5FR4'
   - _id: swnrAEm2hGiPhTkU
     name: 'Option: Constitution modifier +1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rough-wound.svg
     type: base
     changes:
       - key: system.stats.con.bonus
@@ -113,7 +113,7 @@ effects:
     _key: '!items.effects!y9zplpuzqj670g7s.swnrAEm2hGiPhTkU'
   - _id: swnrAE3H8AVkyku6
     name: 'Option: Charisma modifier +1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/rough-wound.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

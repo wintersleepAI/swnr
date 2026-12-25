@@ -1,7 +1,7 @@
 name: Weak Heart
 type: power
 _id: fB6mSMZtBCer807r
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/broken-heart.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEcnQyNzkM5N
     name: 'Attribute modifiers: Con -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/broken-heart.svg
     type: base
     changes:
       - key: system.stats.con.bonus

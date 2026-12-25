@@ -1,7 +1,7 @@
 name: Improved Joints
 type: power
 _id: QDATg2CxIR0YUTE0
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/joint.svg
 folder: VwVQ6ZA85WMXVMkh
 system:
   description: >-
@@ -24,7 +24,7 @@ system:
 effects:
   - _id: swnrAEpROE4a3yFh
     name: 'Attribute modifiers: Dex +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/joint.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -60,7 +60,7 @@ effects:
     _key: '!items.effects!QDATg2CxIR0YUTE0.swnrAEpROE4a3yFh'
   - _id: swnrAEPz8QgfvQO3
     name: Move +5 m
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/joint.svg
     type: base
     changes:
       - key: system.speed

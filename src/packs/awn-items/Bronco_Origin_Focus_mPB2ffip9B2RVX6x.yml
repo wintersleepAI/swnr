@@ -1,7 +1,7 @@
 name: Bronco Origin Focus
 type: feature
 _id: mPB2ffip9B2RVX6x
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
 folder: 0Jt2YRIwjsdDHFJi
 system:
   description: >-
@@ -17,7 +17,7 @@ system:
 effects:
   - _id: swnrAEtuNYQ8bood
     name: Strength 18
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.stats.str.boost
@@ -53,7 +53,7 @@ effects:
     _key: '!items.effects!mPB2ffip9B2RVX6x.swnrAEtuNYQ8bood'
   - _id: swnrAEJ3T6k3CCzE
     name: Move 20 m
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.speed
@@ -89,7 +89,7 @@ effects:
     _key: '!items.effects!mPB2ffip9B2RVX6x.swnrAEJ3T6k3CCzE'
   - _id: swnrAEMUILKwaAlt
     name: Innate Armor Class 14
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/horse-head.svg
     type: base
     changes:
       - key: system.baseAc

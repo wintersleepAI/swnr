@@ -32,7 +32,7 @@ system:
 effects:
   - _id: swnrAErrb5IpRINn
     name: Immune to Shock
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/punch.svg
     type: base
     changes:
       - key: system.bonus.shockImmune
@@ -68,7 +68,7 @@ effects:
     _key: '!items.effects!hzp9jglcWbIwRfNK.swnrAErrb5IpRINn'
   - _id: swnrAEOUs3WZvxnQ
     name: 'Level 2: Shock treats AC as 10'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/punch.svg
     type: base
     changes:
       - key: system.bonus.shockAsAc10

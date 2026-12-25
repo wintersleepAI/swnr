@@ -31,7 +31,7 @@ flags: {}
 effects:
   - _id: swnrAEi3D2brhe6f
     name: 'Attribute modifiers: Str +1, Con +1, Int -1, Cha -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/meeple.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -79,7 +79,7 @@ effects:
     _key: '!items.effects!vgeif6gl9zn64et3.swnrAEi3D2brhe6f'
   - _id: swnrAEgS11qtQzPr
     name: Mental saves -2
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/meeple.svg
     type: base
     changes:
       - key: system.tweak.modifiers.mentalSave

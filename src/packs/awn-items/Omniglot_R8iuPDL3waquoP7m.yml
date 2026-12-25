@@ -1,7 +1,7 @@
 name: Omniglot
 type: power
 _id: R8iuPDL3waquoP7m
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/conversation.svg
 folder: P3wxxt63iKBD3swV
 system:
   description: >-
@@ -26,7 +26,7 @@ system:
 effects:
   - _id: swnrAEudgF1ywmpC
     name: 'Attribute modifiers: Cha +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/conversation.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

@@ -1,7 +1,7 @@
 name: Unnumbered Friends
 type: feature
 _id: u2F2ZPKYV87MeZxb
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/three-friends.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -21,7 +21,7 @@ system:
 effects:
   - _id: swnrAEQFgYwbPDXm
     name: 'Level 2: Cha +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/three-friends.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

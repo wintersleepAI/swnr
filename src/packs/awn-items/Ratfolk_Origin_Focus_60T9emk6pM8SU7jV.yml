@@ -1,7 +1,7 @@
 name: Ratfolk Origin Focus
 type: feature
 _id: 60T9emk6pM8SU7jV
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/animal-icons/rat.svg
 folder: 0Jt2YRIwjsdDHFJi
 system:
   description: >-
@@ -16,7 +16,7 @@ system:
 effects:
   - _id: swnrAEpZocmWGkfG
     name: 'Attribute modifiers: Dex +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/rat.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -52,7 +52,7 @@ effects:
     _key: '!items.effects!60T9emk6pM8SU7jV.swnrAEpZocmWGkfG'
   - _id: swnrAEQDYaZmEVxZ
     name: 'Option: Strength modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/rat.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -88,7 +88,7 @@ effects:
     _key: '!items.effects!60T9emk6pM8SU7jV.swnrAEQDYaZmEVxZ'
   - _id: swnrAEsTG7rouKCV
     name: 'Option: Intelligence modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/rat.svg
     type: base
     changes:
       - key: system.stats.int.bonus

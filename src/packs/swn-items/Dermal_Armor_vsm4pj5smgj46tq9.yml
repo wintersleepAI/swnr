@@ -35,7 +35,7 @@ system:
 effects:
   - _id: swnrAE9fwFaO3AEG
     name: 'Dermal armor: Armor Class 16'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/cyber-eye.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/armoured-shell.svg
     type: base
     changes:
       - key: system.baseAc
@@ -71,7 +71,7 @@ effects:
     _key: '!items.effects!vsm4pj5smgj46tq9.swnrAE9fwFaO3AEG'
   - _id: swnrAED7VWbA2T9j
     name: 'Active: immune to Shock (primitive weapons)'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/cyber-eye.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/armoured-shell.svg
     type: base
     changes:
       - key: system.bonus.shockImmune

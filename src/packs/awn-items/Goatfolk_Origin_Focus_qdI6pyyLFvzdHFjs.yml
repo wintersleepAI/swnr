@@ -1,7 +1,7 @@
 name: Goatfolk Origin Focus
 type: feature
 _id: qdI6pyyLFvzdHFjs
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/animal-icons/goat.svg
 folder: 0Jt2YRIwjsdDHFJi
 system:
   description: >-
@@ -17,7 +17,7 @@ system:
 effects:
   - _id: swnrAEfyC9yCsEAn
     name: 'Option: Dexterity modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/goat.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -53,7 +53,7 @@ effects:
     _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEfyC9yCsEAn'
   - _id: swnrAEEZOBatKGzD
     name: 'Option: Charisma modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/goat.svg
     type: base
     changes:
       - key: system.stats.cha.bonus
@@ -89,7 +89,7 @@ effects:
     _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEEZOBatKGzD'
   - _id: swnrAEh9pHV7jgFU
     name: 'Option: Wisdom modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/goat.svg
     type: base
     changes:
       - key: system.stats.wis.bonus
@@ -125,7 +125,7 @@ effects:
     _key: '!items.effects!qdI6pyyLFvzdHFjs.swnrAEh9pHV7jgFU'
   - _id: swnrAEIvlgKqZNXV
     name: 'Option: Strength modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/goat.svg
     type: base
     changes:
       - key: system.stats.str.bonus

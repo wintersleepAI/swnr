@@ -1,7 +1,7 @@
 name: Natural Immunity
 type: feature
 _id: Iqc9DOJeVGbbAyqi
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/biohazard.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -19,7 +19,7 @@ system:
 effects:
   - _id: swnrAEes9f18cN7j
     name: Maximum System Strain +2
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/biohazard.svg
     type: base
     changes:
       - key: system.systemStrain.permanent
@@ -55,7 +55,7 @@ effects:
     _key: '!items.effects!Iqc9DOJeVGbbAyqi.swnrAEes9f18cN7j'
   - _id: swnrAEdwjMsIkopY
     name: 'Level 2: Maximum System Strain +2 more'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/biohazard.svg
     type: base
     changes:
       - key: system.systemStrain.permanent

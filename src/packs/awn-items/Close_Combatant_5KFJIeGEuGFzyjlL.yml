@@ -1,7 +1,7 @@
 name: Close Combatant
 type: feature
 _id: 5KFJIeGEuGFzyjlL
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/punch.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -21,7 +21,7 @@ system:
 effects:
   - _id: swnrAEnCxxSJ49si
     name: Immune to Shock
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/punch.svg
     type: base
     changes:
       - key: system.bonus.shockImmune
@@ -57,7 +57,7 @@ effects:
     _key: '!items.effects!5KFJIeGEuGFzyjlL.swnrAEnCxxSJ49si'
   - _id: swnrAEJLswK35kAR
     name: 'Level 2: Shock treats AC as 10'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/punch.svg
     type: base
     changes:
       - key: system.bonus.shockAsAc10

@@ -1,7 +1,7 @@
 name: Bullfolk Origin Focus
 type: feature
 _id: YAdIZLk6EF4s2HNJ
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/animal-icons/bull.svg
 folder: 0Jt2YRIwjsdDHFJi
 system:
   description: >-
@@ -17,7 +17,7 @@ system:
 effects:
   - _id: swnrAEFH9yJtuNfr
     name: 'Option: Strength modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/bull.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -53,7 +53,7 @@ effects:
     _key: '!items.effects!YAdIZLk6EF4s2HNJ.swnrAEFH9yJtuNfr'
   - _id: swnrAEpILasFP4sG
     name: 'Option: Constitution modifier +1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/bull.svg
     type: base
     changes:
       - key: system.stats.con.bonus
@@ -89,7 +89,7 @@ effects:
     _key: '!items.effects!YAdIZLk6EF4s2HNJ.swnrAEpILasFP4sG'
   - _id: swnrAEczVdPatxZG
     name: 'Option: Dexterity modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/bull.svg
     type: base
     changes:
       - key: system.stats.dex.bonus
@@ -125,7 +125,7 @@ effects:
     _key: '!items.effects!YAdIZLk6EF4s2HNJ.swnrAEczVdPatxZG'
   - _id: swnrAE1fYK7KSPoD
     name: 'Option: Intelligence modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/animal-icons/bull.svg
     type: base
     changes:
       - key: system.stats.int.bonus

@@ -1,7 +1,7 @@
 name: Anosmia
 type: power
 _id: WuyCkPM69SYBbyqm
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/nose-front.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAE2uCEzUnQCx
     name: 'Attribute modifiers: Wis -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/nose-front.svg
     type: base
     changes:
       - key: system.stats.wis.bonus

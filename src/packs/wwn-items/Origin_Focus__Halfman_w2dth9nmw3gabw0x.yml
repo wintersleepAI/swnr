@@ -31,7 +31,7 @@ flags: {}
 effects:
   - _id: swnrAEJJKhHQPjz4
     name: 'Attribute modifiers: Con +1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/person.svg
     type: base
     changes:
       - key: system.stats.con.bonus
@@ -67,7 +67,7 @@ effects:
     _key: '!items.effects!w2dth9nmw3gabw0x.swnrAEJJKhHQPjz4'
   - _id: swnrAE3JbwDK02xt
     name: Mental saves -2
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/person.svg
     type: base
     changes:
       - key: system.tweak.modifiers.mentalSave

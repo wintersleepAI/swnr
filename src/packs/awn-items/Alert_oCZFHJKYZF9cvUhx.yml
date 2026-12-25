@@ -1,7 +1,7 @@
 name: Alert
 type: feature
 _id: oCZFHJKYZF9cvUhx
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/library/awareness.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -20,7 +20,7 @@ system:
 effects:
   - _id: swnrAEr02RKLVXMK
     name: 'Initiative: roll twice'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/awareness.svg
     type: base
     changes:
       - key: system.tweak.advInit

@@ -41,7 +41,7 @@ flags: {}
 effects:
   - _id: swnrAEVgv9zcgsJY
     name: 'Option: heavy gravity, Str +1, Dex -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/dragon-head.svg
     type: base
     changes:
       - key: system.stats.str.bonus
@@ -81,7 +81,7 @@ effects:
     _key: '!items.effects!n5lp7c4gkbll44ar.swnrAEVgv9zcgsJY'
   - _id: swnrAEGnTJBnM977
     name: 'Option: light gravity, Dex +1, Str -1'
-    img: icons/svg/aura.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/dragon-head.svg
     type: base
     changes:
       - key: system.stats.dex.bonus

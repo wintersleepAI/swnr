@@ -1,7 +1,7 @@
 name: Vexation Field
 type: power
 _id: m9qpjVMTE0Au9x94
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/uncertainty.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAETLK0txsTPW
     name: 'Attribute modifiers: Cha -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/uncertainty.svg
     type: base
     changes:
       - key: system.stats.cha.bonus

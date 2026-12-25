@@ -1,7 +1,7 @@
 name: Digitigrade Legs
 type: power
 _id: 131du83G3epEuHyp
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/library/leg.svg
 folder: E1cMYUdnxDmsOWWU
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAEkwktGa2r7e
     name: Move +5 m
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/library/leg.svg
     type: base
     changes:
       - key: system.speed

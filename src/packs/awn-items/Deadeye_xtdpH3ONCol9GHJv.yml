@@ -1,7 +1,7 @@
 name: Deadeye
 type: feature
 _id: xtdpH3ONCol9GHJv
-img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-pistols.svg
 folder: xHzLUIafYxVoFYbk
 system:
   description: >-
@@ -25,7 +25,7 @@ system:
 effects:
   - _id: swnrAEGw6FzgZpyz
     name: Shoot skill to ranged damage
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/reticule.svg
+    img: systems/swnr/assets/icons/game-icons.net/weapons-icons/crossed-pistols.svg
     type: base
     changes:
       - key: system.bonus.damage.ranged

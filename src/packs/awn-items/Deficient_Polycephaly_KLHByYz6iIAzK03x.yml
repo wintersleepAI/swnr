@@ -1,7 +1,7 @@
 name: Deficient Polycephaly
 type: power
 _id: KLHByYz6iIAzK03x
-img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+img: systems/swnr/assets/icons/game-icons.net/creature-icons/hydra.svg
 folder: A1HlDrJ7bRBLcN7d
 system:
   description: >-
@@ -26,7 +26,7 @@ system:
 effects:
   - _id: swnrAEfW6ie0OKDx
     name: 'Option: Intelligence modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/hydra.svg
     type: base
     changes:
       - key: system.stats.int.bonus
@@ -62,7 +62,7 @@ effects:
     _key: '!items.effects!KLHByYz6iIAzK03x.swnrAEfW6ie0OKDx'
   - _id: swnrAExOdNAqkK5J
     name: 'Option: Wisdom modifier -1'
-    img: systems/swnr/assets/icons/game-icons.net/item-icons/psychic-waves-white.svg
+    img: systems/swnr/assets/icons/game-icons.net/creature-icons/hydra.svg
     type: base
     changes:
       - key: system.stats.wis.bonus
