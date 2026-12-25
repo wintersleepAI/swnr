@@ -22,6 +22,7 @@
 
 import { promises as fs } from "fs";
 import path from "path";
+import { pathToFileURL } from "url";
 import yaml from "js-yaml";
 
 const ROOT = process.cwd();
@@ -136,7 +137,10 @@ async function main() {
   if (dryRun) console.log("\n(dry run -- nothing written)");
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+// Run only as a script: pack-icons.mjs imports addIntrinsicSize from here.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
