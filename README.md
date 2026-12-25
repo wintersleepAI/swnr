@@ -1,6 +1,6 @@
 # Systems Without Number Redux for Foundry VTT
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-11-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-14-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 ![Foundry v13](https://img.shields.io/badge/foundry-v13-green)
@@ -101,7 +101,7 @@ active effects, see [docs/active-effects.md](docs/active-effects.md).
 
 ## License and Attribution
 
-The background art for this system is taken from the SWN Revised book download and is used per the license file. The artwork is by Grzegorz Pedrycz. Asset tokens were provided by Hawkin. Additional icons provided by game-icons.net.
+The background art for this system is taken from the SWN Revised book download and is used per the license file. The artwork is by Grzegorz Pedrycz. Asset tokens were provided by Hawkin. Additional icons provided by [game-icons.net](https://game-icons.net) under CC BY 3.0 (a few are CC0); their artists are listed in `assets/icons/game-icons.net/license.txt`.
 
 ---
 
@@ -176,6 +176,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/pandanielxd"><img src="https://avatars.githubusercontent.com/u/65407753?v=4?s=100" width="100px;" alt="pandanielxd"/><br /><sub><b>pandanielxd</b></sub></a><br /><a href="https://github.com/wintersleepAI/swnr/commits?author=pandanielxd" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/illyja"><img src="https://avatars.githubusercontent.com/u/21970862?v=4?s=100" width="100px;" alt="Ilija Anastasijević"/><br /><sub><b>Ilija Anastasijević</b></sub></a><br /><a href="https://github.com/wintersleepAI/swnr/commits?author=illyja" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/gvigh"><img src="https://avatars.githubusercontent.com/u/50030969?v=4?s=100" width="100px;" alt="gvigh"/><br /><sub><b>gvigh</b></sub></a><br /><a href="https://github.com/wintersleepAI/swnr/commits?author=gvigh" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/cristianmtr"><img src="https://avatars.githubusercontent.com/u/8330330?v=4?s=100" width="100px;" alt="cristian"/><br /><sub><b>cristian</b></sub></a><br /><a href="#content-cristianmtr" title="Content">🖋</a></td>
     </tr>
   </tbody>
 </table>

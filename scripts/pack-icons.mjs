@@ -105,7 +105,7 @@ function table() {
 }
 
 /** The table row for an item: the most exact of game and type wins. */
-function findRow(game, type, name) {
+export function findRow(game, type, name) {
   const t = table();
   return t.get(rowKey(game, type, name)) ?? t.get(rowKey("*", type, name))
     ?? t.get(rowKey(game, "*", name)) ?? t.get(rowKey("*", "*", name)) ?? null;
@@ -151,7 +151,7 @@ async function ymlFiles(dir) {
  * The line numbers of the `img:` of each item an actor carries, in order.
  * @returns {number[]|null} null when the file's layout is not the expected one.
  */
-function embeddedImageLines(lines, count) {
+export function embeddedImageLines(lines, count) {
   const start = lines.indexOf("items:");
   if (start === -1) {return count ? null : [];}
   let indent = null;

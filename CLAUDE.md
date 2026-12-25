@@ -154,6 +154,20 @@ Consumable dialog
   preview with `--dry-run`.
 - Item icons are only ever rendered in HTML sheets, so they are unaffected by the sizing
   bug -- but normalising them anyway keeps the library consistent.
+- Pack item icons are data: to change one, add a `[game, type, name, icon]` row to `SWAPS`
+  or `PICKS` in `scripts/pack-icons.data.mjs` and run `npm run pack-icons` (not the YAML
+  by hand). It sets the item and every copy an NPC carries, and copies a new icon, sized,
+  from a game-icons.net download (`--source`, default `../icons/ffffff/transparent`) into
+  `assets/icons/game-icons.net/library`; `-- --prune` removes library icons nothing uses.
+  The release fails on `npm run check-pack-icons` if a pack names an image the system
+  does not hold. Never point a pack at a module's files.
+- Three scripts copy an item's icon and must run after an icon changes: the builder's
+  backgrounds, skills and packages (`add-builder-content`, which looks the icon up in the
+  same tables), effects (`add-pack-effects`) and items made from a template
+  (`add-pack-grants`). An item of the last kind takes its template's icon, so it gets no
+  row of its own.
+- SWN faction assets show their category's image (`assets/icons/hawkin/`), as assets made
+  on the faction sheet do; `CATEGORY_ASSET_GAMES` in the data file lists the games.
 
 ## CSS/SCSS Development
 - **NEVER edit `css/swnr.css` directly** - it's compiled from SCSS sources.
