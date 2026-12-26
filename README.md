@@ -101,7 +101,7 @@ active effects, see [docs/active-effects.md](docs/active-effects.md).
 
 ## License and Attribution
 
-The background art for this system is taken from the SWN Revised book download and is used per the license file. The artwork is by Grzegorz Pedrycz. Asset tokens were provided by Hawkin. Additional icons provided by [game-icons.net](https://game-icons.net) under CC BY 3.0 (a few are CC0); their artists are listed in `assets/icons/game-icons.net/license.txt`.
+The background art for this system is taken from the SWN Revised book download and is used per the license file. The artwork is by Grzegorz Pedrycz. Asset tokens were provided by Hawkin. Additional icons provided by [game-icons.net](https://game-icons.net) under CC BY 3.0 (a few are CC0); their artists are listed in `assets/icons/game-icons.net/license.txt`, and the artist of each icon in [docs/game-icons-credits.md](docs/game-icons-credits.md).
 
 ---
 
